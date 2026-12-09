@@ -10,6 +10,8 @@ import {
   setActiveLesson,
   getActiveLesson,
   markLessonComplete,
+  getReadPageIds,
+  markLessonPageRead,
   getAssessmentProgress,
   saveAssessmentProgress,
   toggleLessonBookmark,
@@ -57,6 +59,18 @@ test("academy state persists lesson resume, completion, bookmarks, and notes", (
   assert.deepEqual(state.completedLessonIds["course-1"], ["chapter-1-lesson-1"]);
   assert.deepEqual(state.bookmarkedLessonIds["course-1"], ["chapter-1-lesson-2"]);
   assert.equal(state.lessonNotes["course-1"]["chapter-1-lesson-2"], "Review this calculation.");
+});
+
+test("academy state persists read page IDs without duplicates", () => {
+  const storage = createMemoryStorage();
+  markLessonPageRead("course-1", "lesson-page-1-en", storage, "student-pages");
+  markLessonPageRead("course-1", "lesson-page-1-en", storage, "student-pages");
+  markLessonPageRead("course-1", "lesson-page-2-en", storage, "student-pages");
+
+  assert.deepEqual(getReadPageIds("course-1", storage, "student-pages"), [
+    "lesson-page-1-en",
+    "lesson-page-2-en",
+  ]);
 });
 
 test("academy state persists assessment answers, corrections, and authoritative final attempts", () => {

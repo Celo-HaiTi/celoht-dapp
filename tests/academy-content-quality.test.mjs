@@ -13,12 +13,11 @@ test("content audit checks all catalog courses and blocks incomplete publication
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
     assert.equal(report.languages[language].lessonsInspected, 3600);
-    const authoredEnglishLesson = language === "en" ? 1 : 0;
-    assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredEnglishLesson);
-    assert.equal(report.languages[language].pagesBelowMinimum, 18000 - (language === "en" ? 5 : 0));
-    assert.equal(report.languages[language].lessonsMissingExamples, 3600 - authoredEnglishLesson);
-    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredEnglishLesson);
-    assert.equal(report.languages[language].lessonsMissingReferences, 3600 - authoredEnglishLesson);
+    assert.equal(report.languages[language].lessonsBelowMinimum, 3599);
+    assert.equal(report.languages[language].pagesBelowMinimum, 17995);
+    assert.equal(report.languages[language].lessonsMissingExamples, 3599);
+    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3599);
+    assert.equal(report.languages[language].lessonsMissingReferences, 3599);
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18000);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
@@ -39,10 +38,8 @@ test("content audit checks all catalog courses and blocks incomplete publication
     assert.ok(Object.values(audit.languages).every((language) =>
       language.lessonRelationshipsComplete,
     ), audit.courseId);
-    for (const [language, result] of Object.entries(audit.languages)) {
-      const authoredLessonHasLanguageParity =
-        audit.courseId !== "trading-risk-management" || language === "en";
-      assert.equal(result.translationStructureComplete, authoredLessonHasLanguageParity, audit.courseId);
+    for (const result of Object.values(audit.languages)) {
+      assert.equal(result.translationStructureComplete, true, audit.courseId);
     }
     assert.ok(audit.issues.includes("lessons-below-word-target"), audit.courseId);
     assert.ok(audit.issues.includes("pages-below-word-target"), audit.courseId);

@@ -278,7 +278,9 @@ export function auditCourseContent(course: Course): CourseContentAudit {
 
   const editorialReviewComplete = english.stages.every((stage) =>
     stage.pages?.length === 5 &&
-    stage.pages.every((page) => page.editorialStatus === "approved"),
+    stage.pages.every((page) =>
+      page.editorialStatus === "academically_reviewed" || page.editorialStatus === "published",
+    ),
   );
   if (!editorialReviewComplete) issues.add("editorial-review-incomplete");
 
@@ -332,7 +334,9 @@ export function auditCourseContent(course: Course): CourseContentAudit {
           pagesBelowMinimum++;
         }
         if (!page.exercise?.trim()) pagesMissingExercises++;
-        if (page.editorialStatus !== "approved") pagesWithoutEditorialApproval++;
+        if (page.editorialStatus !== "academically_reviewed" && page.editorialStatus !== "published") {
+          pagesWithoutEditorialApproval++;
+        }
       }
 
       for (const page of stage.pages ?? []) {

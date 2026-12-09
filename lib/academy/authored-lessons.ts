@@ -1,5 +1,6 @@
 import type { CourseTranslationStatus } from "../../courses";
 import type { LessonPage, LessonQuestion } from "./lessons.ts";
+import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
 
 type AuthoredLesson = {
   courseId: string;
@@ -15,6 +16,7 @@ const finraFrequentTradingReference = {
   publisher: "Financial Industry Regulatory Authority (FINRA)",
   url: "https://www.finra.org/investors/insights/frequent-intraday-trading",
   accessedAt: "2026-12-09",
+  publishedAt: "2026-06-04",
 };
 
 const authoredTradingRiskLesson: AuthoredLesson = {
@@ -25,7 +27,7 @@ const authoredTradingRiskLesson: AuthoredLesson = {
     {
       id: "trading-risk-foundations-page-1-en",
       title: "Risk, exposure, and the decision being made",
-      editorialStatus: "in_review",
+      editorialStatus: "academic_review_pending",
       learningObjectives: [
         "Distinguish a possible loss from a forecast of what the market will do.",
         "Identify market, leverage, liquidity, cost, and operational sources of trading risk.",
@@ -47,7 +49,7 @@ const authoredTradingRiskLesson: AuthoredLesson = {
     {
       id: "trading-risk-foundations-page-2-en",
       title: "How a planned loss can differ from a realized loss",
-      editorialStatus: "in_review",
+      editorialStatus: "academic_review_pending",
       paragraphs: [
         "A basic position-sizing calculation begins with the distance between an assumed entry and an intended exit. For a linear instrument quoted in the account currency, estimated price risk per unit is the absolute entry-to-exit difference multiplied by the contract multiplier. The estimated position quantity is a chosen loss budget divided by that per-unit amount. This arithmetic can make a plan internally consistent, but it does not determine whether the trade is suitable, whether the exit will execute, or whether the budget is appropriate for a particular person.",
         "For example, a stop order is an instruction about what should happen after a trigger condition; it is not necessarily a guaranteed fill at the trigger price. A fast market, a gap between sessions, a trading halt, or limited depth can produce slippage. A limit order controls the worst acceptable price but may not execute at all. The trader therefore faces an execution trade-off: price certainty versus execution certainty. A plan that counts on an unfilled limit as if it were a completed risk reduction can understate exposure.",
@@ -71,7 +73,7 @@ const authoredTradingRiskLesson: AuthoredLesson = {
     {
       id: "trading-risk-foundations-page-3-en",
       title: "Worked example: calculate, then challenge the estimate",
-      editorialStatus: "in_review",
+      editorialStatus: "academic_review_pending",
       paragraphs: [
         "Consider an explicitly hypothetical exercise account with equity of $10,000. A learner assumes an entry at $25 per share and a planned exit at $24.50. The price distance is $0.50 per share. For a simple share position with a multiplier of one, a $50 exercise budget divided by $0.50 produces 100 shares. The assumed notional value is 100 × $25, or $2,500. These figures illustrate arithmetic only; they are not a recommended risk percentage, trade size, or forecast.",
         "Now include the assumptions that the first calculation left out. Suppose round-trip trading costs are estimated at $4 and a stress allowance for adverse execution is $0.10 per share. Under this deliberately simplified stress case, loss exposure becomes 100 × ($0.50 + $0.10) + $4 = $64, rather than $50. The position does not meet the original arithmetic budget under those assumptions. The learner could reconsider the assumptions, reduce units, or decide not to proceed; the equation does not choose among those actions.",
@@ -105,7 +107,7 @@ const authoredTradingRiskLesson: AuthoredLesson = {
     {
       id: "trading-risk-foundations-page-4-en",
       title: "Case laboratory: two positions, one shared risk",
-      editorialStatus: "in_review",
+      editorialStatus: "academic_review_pending",
       paragraphs: [
         "This case is illustrative, not a report of an actual investor or historical market event. A learner records two hypothetical positions. Position A has a planned loss estimate of $50 and Position B has a planned loss estimate of $40. The arithmetic sum is $90 before costs and any slippage beyond the assumed exits. That sum is useful, but it does not fully describe portfolio risk. If both positions depend on the same sector, currency, interest-rate expectation, or market direction, one event may affect them together.",
         "The first laboratory task is to identify common drivers without pretending to know a precise correlation. Write down what could cause each position to lose and mark overlapping factors. Then ask whether the same liquidity condition, news event, venue interruption, or financing constraint could affect both. A portfolio with several symbols is not automatically diversified; apparent variety can conceal concentration in a common source of risk. The conclusion should describe the evidence and uncertainty rather than invent a correlation coefficient.",
@@ -135,7 +137,7 @@ const authoredTradingRiskLesson: AuthoredLesson = {
     {
       id: "trading-risk-foundations-page-5-en",
       title: "Synthesis, knowledge check, and professional practice",
-      editorialStatus: "in_review",
+      editorialStatus: "academic_review_pending",
       paragraphs: [
         "The central lesson is that risk is a structured question about exposure, assumptions, and possible loss—not a prediction of the next price. A position-size formula can translate a hypothetical budget and price distance into units, but its result is only as useful as its instrument specification, execution assumptions, and cost data. Stops and limits are order instructions with different execution properties; neither should be described as a universal guarantee against loss.",
         "Before evaluating a trade, distinguish market movement from leverage, liquidity, transaction costs, account rules, and operational failure. At portfolio level, review whether different positions depend on the same economic driver. At account level, know how cash, borrowing, margin, and settlement affect available resources. For frequent trading, FINRA advises investors to consider their financial goals and risk tolerance, understand trading costs and firm systems, and avoid using essential assets. Regulations, account terms, and protections vary, so learners must verify current information with their own firm and applicable authorities.",
@@ -264,7 +266,7 @@ const authoredTradingRiskLesson: AuthoredLesson = {
 };
 
 const authoredLessons = new Map(
-  [authoredTradingRiskLesson].map((lesson) => [
+  [authoredTradingRiskLesson, ...authoredTradingRiskTranslations].map((lesson) => [
     `${lesson.courseId}:${lesson.lessonId}:${lesson.language}`,
     lesson,
   ]),

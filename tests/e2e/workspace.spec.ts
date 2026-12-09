@@ -55,16 +55,19 @@ test("Academy keeps courses available under review and persists lesson assessmen
   await correctOption.check();
   await page.getByRole("button", { name: "Check answer" }).nth(1).click();
   await expect(page.getByText(/Correct\./).first()).toBeVisible();
+  await pageNavigation.getByRole("button").nth(4).click();
+  await page.getByRole("button", { name: "Mark page read" }).click();
   await page.reload();
   await expect(page.getByText(/under development and editorial and academic review/i)).toBeVisible();
   await expect(page.getByRole("radio").nth(3)).toBeChecked();
   await expect(page.getByText(/Correct\./).first()).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Lesson page navigation" }).getByRole("button").nth(4)).toHaveClass(/is-read/);
   await expect(page.getByRole("button", { name: "Remove lesson bookmark" })).toHaveAttribute("aria-pressed", "true");
 
   const languageSelector = page.locator(".academy-language-selector select");
   await languageSelector.selectOption("fr");
   await expect(page.getByRole("navigation", { name: "Navigation entre les pages de la leçon" })).toBeVisible();
-  await expect(page.getByText(/n’a pas encore passé la révision académique/i)).toBeVisible();
+  await expect(page.getByText("Brouillon — recherche et révision académique incomplètes.").first()).toBeVisible();
   await languageSelector.selectOption("en");
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -88,10 +91,25 @@ test("researched Trading Risk lesson renders its citation and keeps other locale
   const pageNavigation = page.getByRole("navigation", { name: "Lesson page navigation" });
   await pageNavigation.getByRole("button").nth(4).click();
   await expect(page.getByRole("heading", { name: "Synthesis, knowledge check, and professional practice" })).toBeVisible();
+  await pageNavigation.getByRole("button").first().click();
 
-  await page.locator(".academy-language-selector select").selectOption("ht");
-  await expect(page.getByText(/paj sa a poko pase revizyon akademik/i).first()).toBeVisible();
-  await expect(page.getByText("Frequent Intraday Trading: Understanding the Basics", { exact: true })).toHaveCount(0);
+  const languageSelector = page.locator(".academy-language-selector select");
+  const localizedEditions = [
+    ["ht", "Risk, ekspozisyon ak desizyon k ap fèt la", "Jesyon risk kòmanse lè nou nonmen desizyon an"],
+    ["en", "Risk, exposure, and the decision being made", "Risk management begins by naming the decision"],
+    ["es", "Riesgo, exposición y la decisión que se está tomando", "La gestión del riesgo comienza por nombrar la decisión"],
+    ["fr", "Risque, exposition et décision étudiée", "La gestion du risque commence par nommer la décision"],
+    ["pt-BR", "Risco, exposição e a decisão em análise", "A gestão de risco começa ao nomear a decisão"],
+  ] as const;
+  for (const [language, title, opening] of localizedEditions) {
+    await languageSelector.selectOption(language);
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(page.getByText(opening)).toBeVisible();
+  }
+  await languageSelector.selectOption("ht");
+  await expect(page.getByText("Ap tann revizyon akademik.").first()).toBeVisible();
+  await expect(page.getByText(/Jesyon risk kòmanse lè nou nonmen desizyon an/).first()).toBeVisible();
+  await expect(page.getByText("Risk management begins by naming the decision and the ways it can go wrong.", { exact: true })).toHaveCount(0);
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(mobileWidth).toBeLessThanOrEqual(390);
