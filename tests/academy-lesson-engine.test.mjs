@@ -49,3 +49,15 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.ok(lesson.stages.every((stage) => stage.questions.length >= 1 || stage.id === "knowledge-check-and-completion"));
   }
 });
+
+test("generic catalog courses receive a 60-lesson, 300-page learning structure", () => {
+  const course = {
+    title: "Blockchain and Cryptocurrency Foundations",
+    summary: "Understand distributed ledgers and digital assets.",
+  };
+  for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+    const lesson = buildLessonBlueprint(course, language);
+    assert.equal(lesson.stages.length, 60);
+    assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
+  }
+});

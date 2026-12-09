@@ -176,6 +176,8 @@ export type TranslationKey =
   | "learn.professional"
   | "learn.completed"
   | "learn.academicCourse"
+  | "learn.reviewPending"
+  | "learn.reviewedEdition"
   | "course.lesson"
   | "course.lessonNotFound"
   | "course.backToAcademy"

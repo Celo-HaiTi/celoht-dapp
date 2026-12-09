@@ -172,6 +172,8 @@ export const ht: TranslationDictionary = {
   "learn.professional": "Pwofesyonèl",
   "learn.completed": "Konplè",
   "learn.academicCourse": "Kou akademik",
+  "learn.reviewPending": "Revizyon editoryal an pwosesis",
+  "learn.reviewedEdition": "Edisyon revize",
   "course.lesson": "Leson",
   "course.lessonNotFound": "Leson an pa jwenn",
   "course.backToAcademy": "Retounen nan Akademi",

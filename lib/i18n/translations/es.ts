@@ -174,6 +174,8 @@ export const es: TranslationDictionary = {
   "learn.professional": "Profesional",
   "learn.completed": "Completado",
   "learn.academicCourse": "Curso académico",
+  "learn.reviewPending": "Revisión editorial pendiente",
+  "learn.reviewedEdition": "Edición revisada",
   "course.lesson": "Lección",
   "course.lessonNotFound": "Lección no encontrada",
   "course.backToAcademy": "Volver a la Academia",

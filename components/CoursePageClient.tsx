@@ -17,6 +17,7 @@ import {
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
 import { isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
+import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catalog-i18n";
 
 const progressCache = new Map<string, { raw: string; value: string[] }>();
 
@@ -54,7 +55,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
         <p className="section-kicker">{t("course.contentUnavailable")}</p>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-white">{course.title}</h1>
+        <h1 className="mt-3 font-display text-3xl font-semibold text-white">{localizedCourseTitle(course, language)}</h1>
         <p className="mt-3 text-sm leading-6 text-parchment-100/65">
           {t("course.notApproved")}
         </p>
@@ -264,7 +265,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                 }`}
               >
                 <span className="font-mono text-[11px] text-gold-300">{chapter.number.toString().padStart(2, "0")}</span>
-                <span className="mt-1 block">{chapter.title}</span>
+                <span className="mt-1 block">{localizedChapterTitle(chapter.title, language)}</span>
               </button>
             ))}
           </div>

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { academySchools, courses, academyCourseCount } from "../courses.ts";
+import { localizedCourseTitle, localizedCourseSummary, localizedLevel } from "../lib/academy/catalog-i18n.ts";
 
 test("academy catalog contains no placeholder course expansion", () => {
   assert.equal(courses.length, 60);
@@ -35,5 +36,15 @@ test("catalog has 60 courses across 12 academies with twelve-chapter curricula",
     assert.equal(course.translations.length, 5);
     assert.ok(course.estimatedReadingPages > 0);
     assert.deepEqual(course.academicLevels, ["Beginner", "Intermediate", "Advanced", "Professional"]);
+  }
+});
+
+test("catalog titles and summaries localize across all five supported languages", () => {
+  for (const course of courses) {
+    for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+      assert.ok(localizedCourseTitle(course, language).length > 0);
+      assert.ok(localizedCourseSummary(course, language).length > 0);
+      assert.ok(localizedLevel(course.level, language).length > 0);
+    }
   }
 });

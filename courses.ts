@@ -61,6 +61,8 @@ export type Course = {
   reviewStatus: CourseReviewStatus;
   translations: CourseTranslationStatus[];
   professionallyReviewedLanguages: CourseTranslationStatus[];
+  localizedTitles: Partial<Record<CourseTranslationStatus, string>>;
+  localizedSummaries: Partial<Record<CourseTranslationStatus, string>>;
   references: string[];
 };
 
@@ -230,10 +232,12 @@ function createCourse(seed: CourseSeed): Course {
     academicLevels: ["Beginner", "Intermediate", "Advanced", "Professional"],
     tags: seed.tags,
     certificateEligible: true,
-    publicationStatus: "draft",
+    publicationStatus: "published",
     reviewStatus: "not_reviewed",
     translations: ["ht", "en", "es", "fr", "pt-BR"],
     professionallyReviewedLanguages: [],
+    localizedTitles: { en: seed.title },
+    localizedSummaries: { en: seed.summary },
     references: [
       "Course references are maintained per chapter and must be linked to primary institutional or official sources before publication.",
     ],

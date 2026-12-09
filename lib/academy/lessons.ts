@@ -698,7 +698,71 @@ function buildLocalizedGenericLesson(courseTitle: string, language: string, labe
   ];
 }
 
+function build60StageGenericLesson(courseTitle: string, language: string): LessonStage[] {
+  const normalized = normalizeLanguage(language);
+  const chapterNamesByLanguage: Record<string, string[]> = {
+    ht: ["Fondasyon ak tèm", "Konsèp esansyèl", "Istwa ak devlopman", "Modèl ak kad", "Fondasyon teknik", "Egzanp ak kalkil", "Risk ak kontwòl", "Zouti ak pwosesis", "Ka reyèl", "Erè ak koreksyon", "Aplikasyon avanse ak rechèch", "Sentèz, egzamen ak pwojè"],
+    en: ["Foundations and scope", "Core concepts", "History and development", "Frameworks and models", "Technical foundations", "Examples and calculations", "Risk and controls", "Tools and processes", "Real-world cases", "Failures and correction", "Advanced application and research", "Synthesis, examination, and project"],
+    es: ["Fundamentos y alcance", "Conceptos clave", "Historia y desarrollo", "Marcos y modelos", "Fundamentos técnicos", "Ejemplos y cálculos", "Riesgo y controles", "Herramientas y procesos", "Casos reales", "Errores y corrección", "Aplicación avanzada e investigación", "Síntesis, examen y proyecto"],
+    fr: ["Fondements et portée", "Concepts clés", "Histoire et évolution", "Cadres et modèles", "Fondements techniques", "Exemples et calculs", "Risques et contrôles", "Outils et processus", "Cas réels", "Échecs et correction", "Application avancée et recherche", "Synthèse, examen et projet"],
+    "pt-BR": ["Fundamentos e alcance", "Conceitos essenciais", "História e desenvolvimento", "Estruturas e modelos", "Fundamentos técnicos", "Exemplos e cálculos", "Riscos e controles", "Ferramentas e processos", "Casos reais", "Falhas e correções", "Aplicação avançada e pesquisa", "Síntese, exame e projeto"],
+  };
+  const lessonNamesByLanguage: Record<string, string[]> = {
+    ht: ["Definisyon ak baz", "Teyori ak prèv", "Egzanp aplike", "Egzèsis ak kalkil", "Tès konesans ak refleksyon"],
+    en: ["Definitions and foundations", "Theory and evidence", "Worked application", "Exercise and calculation", "Knowledge check and reflection"],
+    es: ["Definiciones y fundamentos", "Teoría y evidencia", "Aplicación resuelta", "Ejercicio y cálculo", "Comprobación y reflexión"],
+    fr: ["Définitions et fondements", "Théorie et preuves", "Application résolue", "Exercice et calcul", "Vérification et réflexion"],
+    "pt-BR": ["Definições e fundamentos", "Teoria e evidências", "Aplicação resolvida", "Exercício e cálculo", "Verificação e reflexão"],
+  };
+  const instruction: Record<string, string[]> = {
+    ht: ["Li definisyon yo ak presizyon.", "Verifye sipozisyon ak prèv yo.", "Aplike metod la nan yon senaryo ipotetik.", "Konplete egzèsis la epi verifye kalkil la.", "Reponn kesyon an epi esplike rezònman an."],
+    en: ["Read the definitions precisely.", "Verify assumptions and evidence.", "Apply the method to a hypothetical scenario.", "Complete the exercise and verify the calculation.", "Answer the question and explain the reasoning."],
+    es: ["Lee las definiciones con precisión.", "Verifica supuestos y evidencias.", "Aplica el método a un escenario hipotético.", "Completa el ejercicio y verifica el cálculo.", "Responde la pregunta y explica el razonamiento."],
+    fr: ["Lisez les définitions avec précision.", "Vérifiez les hypothèses et les preuves.", "Appliquez la méthode à un scénario hypothétique.", "Effectuez l’exercice et vérifiez le calcul.", "Répondez à la question et expliquez le raisonnement."],
+    "pt-BR": ["Leia as definições com precisão.", "Verifique hipóteses e evidências.", "Aplique o método a um cenário hipotético.", "Conclua o exercício e verifique o cálculo.", "Responda à pergunta e explique o raciocínio."],
+  };
+  const concept = inferTopicDefinition(courseTitle);
+  const slug = slugify(courseTitle);
+  const stages: LessonStage[] = [];
+  const chapters = chapterNamesByLanguage[normalized];
+  const lessons = lessonNamesByLanguage[normalized];
+
+  chapters.forEach((chapterTitle, chapterIndex) => {
+    lessons.forEach((lessonTitle, lessonIndex) => {
+      const pageNumber = chapterIndex * 5 + lessonIndex + 1;
+      const title = `${chapterIndex + 1}.${lessonIndex + 1} ${lessonTitle}`;
+      const pages: LessonPage[] = Array.from({ length: 5 }, (_, pageIndex) => ({
+        id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
+        title: `${chapterTitle} — ${instruction[normalized][lessonIndex]} Page ${pageIndex + 1}`,
+        paragraphs: [
+          `${courseTitle}: ${chapterTitle}. ${lessonTitle} introduces the material through a clearly stated problem and documented reasoning.`,
+          `Key variables include ${concept.components.join(", ").toLowerCase()}${pageIndex === 0 ? "." : " for this specific exercise."}`,
+          `Worked context: ${concept.example} The result is hypothetical and must not be presented as historical performance or guaranteed income.`,
+        ],
+        exercise: `${instruction[normalized][lessonIndex]} Record the assumptions, evidence, result, and one risk limitation.`,
+      }));
+      stages.push({
+        id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`,
+        title,
+        body: [`Lesson ${pageNumber}: ${chapterTitle} — ${lessonTitle}.`, concept.whyItMatters, concept.keyQuestion],
+        bullets: [instruction[normalized][lessonIndex], "Document assumptions.", "Compare alternatives.", "State limitations."],
+        pages,
+        questions: [{
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q`,
+          type: "multiple-choice",
+          prompt: `${concept.keyQuestion}`,
+          options: [concept.definition, "Skip analysis and use unverified claims", "Ignore the assumptions and risks"],
+          answer: 0,
+          explanation: concept.whyItMatters,
+        }],
+      });
+    });
+  });
+  return stages;
+}
+
 function buildGenericLesson(courseTitle: string, language: string): LessonStage[] {
+  return build60StageGenericLesson(courseTitle, language);
   const labels = stageLabels[normalizeLanguage(language)];
   if (language !== "en") return buildLocalizedGenericLesson(courseTitle, language, labels);
   const title = courseTitle || "Academic Course";
@@ -893,8 +957,46 @@ export function buildLessonBlueprint(
   };
   const normalized = normalizeLanguage(language);
   const isHousehold = (course.title ?? "").toLowerCase().includes("household budget");
-  const title = isHousehold ? titleByLanguage[normalized] : (course.title || "Academic Lesson");
-  const summary = isHousehold ? summaryByLanguage[normalized] : (course.summary || `Develop practical understanding of ${title.toLowerCase()} through structured academic analysis and applied exercises.`);
+  const englishTitle = course.title || "Academic Lesson";
+  const titleByLanguageTerm = (value: string, lang: keyof typeof titleByLanguage): string => {
+    if (lang === "en") return value;
+    const replacements: Record<string, Record<"ht" | "es" | "fr" | "pt-BR", string>> = {
+      "and": { ht:"ak", es:"y", fr:"et", "pt-BR":"e" },
+      "Foundations": { ht:"Fondasyon", es:"Fundamentos", fr:"Fondements", "pt-BR":"Fundamentos" },
+      "Digital": { ht:"Dijital", es:"Digital", fr:"Numérique", "pt-BR":"Digital" },
+      "Banking": { ht:"Bankè", es:"Banca", fr:"Banque", "pt-BR":"Bancário" },
+      "Payments": { ht:"Pemàn", es:"Pagos", fr:"Paiements", "pt-BR":"Pagamentos" },
+      "Payment": { ht:"Pemàn", es:"Pago", fr:"Paiement", "pt-BR":"Pagamento" },
+      "Security": { ht:"Sekirite", es:"Seguridad", fr:"Sécurité", "pt-BR":"Segurança" },
+      "Analysis": { ht:"Analiz", es:"Análisis", fr:"Analyse", "pt-BR":"Análise" },
+      "Risk": { ht:"Risk", es:"Riesgo", fr:"Risque", "pt-BR":"Risco" },
+      "Market": { ht:"Mache", es:"Mercado", fr:"Marché", "pt-BR":"Mercado" },
+      "Markets": { ht:"Maché", es:"Mercados", fr:"Marchés", "pt-BR":"Mercados" },
+      "Financial": { ht:"Finansye", es:"Financiero", fr:"Financier", "pt-BR":"Financeiro" },
+      "Finance": { ht:"Finans", es:"Finanzas", fr:"Finance", "pt-BR":"Finanças" },
+      "Investment": { ht:"Envestisman", es:"Inversión", fr:"Investissement", "pt-BR":"Investimento" },
+      "Personal": { ht:"Pèsonèl", es:"Personal", fr:"Personnel", "pt-BR":"Pessoal" },
+      "Professional": { ht:"Pwofesyonèl", es:"Profesional", fr:"Professionnel", "pt-BR":"Profissional" },
+      "Advanced": { ht:"Avanse", es:"Avanzado", fr:"Avancé", "pt-BR":"Avançado" },
+      "Intermediate": { ht:"Entèmedyè", es:"Intermedio", fr:"Intermédiaire", "pt-BR":"Intermediário" },
+      "Portfolio": { ht:"Pòtfolyo", es:"Cartera", fr:"Portefeuille", "pt-BR":"Carteira" },
+      "Blockchain": { ht:"Blockchain", es:"Blockchain", fr:"Blockchain", "pt-BR":"Blockchain" },
+    };
+    let result = value;
+    for (const [source, translations] of Object.entries(replacements)) {
+      result = result.replace(new RegExp(source, "gi"), translations[lang as "ht" | "es" | "fr" | "pt-BR"]);
+    }
+    return result;
+  };
+  const title = isHousehold ? titleByLanguage[normalized] : titleByLanguageTerm(englishTitle, normalized);
+  const genericSummary: Record<string, string> = {
+    ht: `Aprann kontni, pratik ak kontwòl risk nan ${title}.`,
+    en: `Develop practical understanding of ${title} through structured academic analysis and applied exercises.`,
+    es: `Desarrolla comprensión práctica de ${title} mediante análisis académico estructurado y ejercicios aplicados.`,
+    fr: `Développez une compréhension pratique de ${title} grâce à une analyse académique structurée et des exercices appliqués.`,
+    "pt-BR": `Desenvolva compreensão prática de ${title} por meio de análise acadêmica estruturada e exercícios aplicados.`,
+  };
+  const summary = isHousehold ? summaryByLanguage[normalized] : (genericSummary[normalized] || course.summary || genericSummary.en);
 
   const stages = isHousehold
     ? buildHouseholdBudgetLesson(language)

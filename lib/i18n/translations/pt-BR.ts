@@ -172,6 +172,8 @@ export const ptBR: TranslationDictionary = {
   "learn.professional": "Profissional",
   "learn.completed": "Concluído",
   "learn.academicCourse": "Curso acadêmico",
+  "learn.reviewPending": "Revisão editorial pendente",
+  "learn.reviewedEdition": "Edição revisada",
   "course.lesson": "Aula",
   "course.lessonNotFound": "Aula não encontrada",
   "course.backToAcademy": "Voltar à Academia",

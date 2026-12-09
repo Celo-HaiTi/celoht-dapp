@@ -6,6 +6,7 @@ import { ArrowRight, Award, BookOpenCheck, CheckCircle2, Clock3, Leaf, LockKeyho
 import { academySchools, courses } from "@/lib/data/courses";
 import { getAcademyState } from "@/lib/academy/state";
 import { buildLessonBlueprint } from "@/lib/academy/lessons";
+import { localizedCourseSummary, localizedCourseTitle, localizedLevel } from "@/lib/academy/catalog-i18n";
 import { useI18n } from "@/lib/i18n/context";
 
 const levels = ["Beginner", "Intermediate", "Advanced", "Professional"] as const;
@@ -25,7 +26,13 @@ export default function LearnPage() {
 
   const localizedCourses = publishedCourses.map((course) => {
     const lesson = buildLessonBlueprint(course, language);
-    return { course, title: lesson.title, summary: lesson.summary };
+    return {
+      course,
+      title: localizedCourseTitle(course, language),
+      summary: localizedCourseSummary(course, language),
+      lessonTitle: lesson.title,
+      lessonSummary: lesson.summary,
+    };
   });
 
   const filteredCourses = localizedCourses.filter(({ course, title, summary }) => {
@@ -55,10 +62,7 @@ export default function LearnPage() {
             <option value="all">{t("learn.allLevels")}</option>
             {levels.map((levelOption) => (
               <option key={levelOption} value={levelOption.toLowerCase()}>
-                {levelOption === "Beginner" ? t("learn.beginner")
-                  : levelOption === "Intermediate" ? t("learn.intermediate")
-                  : levelOption === "Advanced" ? t("learn.advanced")
-                  : t("learn.professional")}
+                {localizedLevel(levelOption, language)}
               </option>
             ))}
           </select>
@@ -126,7 +130,7 @@ export default function LearnPage() {
                   <section key={levelTitle} aria-labelledby={`level-${levelTitle}`}>
                     <div className="flex items-center gap-3">
                       <span className="level-marker">{levelTitle === "Beginner" ? "01" : levelTitle === "Intermediate" ? "02" : levelTitle === "Advanced" ? "03" : "04"}</span>
-                      <h3 id={`level-${levelTitle}`} className="font-display text-lg font-semibold text-white">{levelTitle === "Beginner" ? t("learn.beginner") : levelTitle === "Intermediate" ? t("learn.intermediate") : levelTitle === "Advanced" ? t("learn.advanced") : t("learn.professional")}</h3>
+                      <h3 id={`level-${levelTitle}`} className="font-display text-lg font-semibold text-white">{localizedLevel(levelTitle, language)}</h3>
                       <span className="text-xs text-parchment-100/42">{levelCourses.length} {levelCourses.length === 1 ? t("learn.course") : t("learn.courses")}</span>
                     </div>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -139,9 +143,10 @@ export default function LearnPage() {
                           complete={completed.includes(course.id)}
                           reviewLabel={t("learn.reviewCourse")}
                           openLabel={t("learn.openCourse")}
-                          levelLabel={course.level === "Beginner" ? t("learn.beginner") : course.level === "Intermediate" ? t("learn.intermediate") : course.level === "Advanced" ? t("learn.advanced") : t("learn.professional")}
+                          levelLabel={localizedLevel(course.level, language)}
                           lessonsLabel={t("learn.lessons")}
                           minutesLabel={t("learn.minutes")}
+                          reviewStatusLabel={course.reviewStatus === "approved" ? t("learn.reviewedEdition") : t("learn.reviewPending")}
                         />
                       ))}
                     </div>
@@ -182,7 +187,7 @@ export default function LearnPage() {
                   {completedCourses.map((course) => (
                     <Link key={course.id} href={`/learn/${course.id}`} className="completed-course">
                       <CheckCircle2 size={14} aria-hidden="true" />
-                      {course.title}
+                      {localizedCourseTitle(course, language)}
                     </Link>
                   ))}
                 </div>
@@ -205,6 +210,7 @@ function CourseCard({
   levelLabel,
   lessonsLabel,
   minutesLabel,
+  reviewStatusLabel,
 }: {
   course: (typeof courses)[number];
   localizedTitle: string;
@@ -215,6 +221,7 @@ function CourseCard({
   levelLabel: string;
   lessonsLabel: string;
   minutesLabel: string;
+  reviewStatusLabel: string;
 }) {
   const actionLabel = complete ? reviewLabel : openLabel;
 
@@ -226,6 +233,7 @@ function CourseCard({
       </div>
       <h4 className="mt-6 font-display text-lg font-semibold text-white">{localizedTitle}</h4>
       <p className="mt-2 min-h-10 text-sm leading-5 text-parchment-100/58">{localizedSummary}</p>
+      <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.12em] text-gold-200/70">{reviewStatusLabel}</p>
       <div className="mt-5 flex items-center gap-4 text-xs text-parchment-100/45">
         <span className="inline-flex items-center gap-1"><BookOpenCheck size={14} aria-hidden="true" />{course.modules.length} {lessonsLabel}</span>
         <span className="inline-flex items-center gap-1"><Clock3 size={14} aria-hidden="true" />{course.durationMinutes} {minutesLabel}</span>
