@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import ts from "typescript";
+import { readFileSync } from "node:fs";
+
+const source = readFileSync(new URL("../lib/academy/review.ts", import.meta.url), "utf8");
+const javascript = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const review = await import(`data:text/javascript;base64,${Buffer.from(javascript).toString("base64")}`);
+
+function memoryStorage() {
+  const data = new Map();
+  return {
+    getItem(key) { return data.has(key) ? data.get(key) : null; },
+    setItem(key, value) { data.set(key, String(value)); },
+    removeItem(key) { data.delete(key); },
+  };
+}
+
+test("review workflow blocks publication until academic and five translation reviews pass", () => {
+  const record = review.createReviewRecord("household-budget");
+  assert.equal(review.publicationGate(record).eligible, false);
+
+  record.academicStatus = "approved";
+  for (const language of ["ht", "en", "fr", "es", "pt-BR"]) {
+    record.languages[language].status = "approved";
+  }
+  assert.equal(review.publicationGate(record).eligible, true);
+  assert.deepEqual(review.publicationGate(record).missing, []);
+});
+
+test("review records persist in local review storage without pretending to be server records", () => {
+  const storage = memoryStorage();
+  const record = review.createReviewRecord("course-1");
+  record.academicReviewer = "Named subject reviewer";
+  record.academicNotes = "Evidence and calculations reviewed.";
+  review.saveReviewRecord(record, storage);
+
+  const loaded = review.getReviewRecord("course-1", storage);
+  assert.equal(loaded.academicReviewer, "Named subject reviewer");
+  assert.equal(loaded.academicNotes, "Evidence and calculations reviewed.");
+});
