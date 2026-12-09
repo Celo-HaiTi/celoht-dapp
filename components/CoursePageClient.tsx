@@ -520,6 +520,21 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
               </li>
             ))}
           </ul>
+          {selectedCourse.sourceLinks.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {selectedCourse.sourceLinks.map((link) => (
+                <a
+                  key={link}
+                  href={link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-gold-400/25 px-3 py-1.5 text-xs text-gold-200 hover:border-gold-300"
+                >
+                  Official source
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">

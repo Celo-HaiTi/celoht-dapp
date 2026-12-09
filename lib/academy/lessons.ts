@@ -709,6 +709,184 @@ function buildLocalizedGenericLesson(courseTitle: string, language: string, labe
   ];
 }
 
+type DomainPack = {
+  facts: Record<string, string[]>;
+  questionPrompts: Record<string, string[]>;
+  correctAnswers: Record<string, string[]>;
+  explanations: Record<string, string[]>;
+};
+
+const domainPacks: Record<string, DomainPack> = {
+  trading: {
+    facts: {
+      en: [
+        "Market structure describes participants, venues, orders, liquidity, and price discovery. A public price reflects executed activity rather than a prediction.",
+        "Technical analysis studies historical and current market data, but charts do not establish future certainty.",
+        "Risk management starts with account exposure, position size, invalidation level, and maximum loss. It does not begin after a trade is open.",
+        "Backtesting can measure a rule on historical data, but transaction costs, slippage, survivorship, and overfitting can distort results.",
+        "Trading psychology affects execution and review; a process journal separates evidence from impulse and supports repeatable decisions.",
+      ],
+    },
+    questionPrompts: { en: ["What is market structure?", "What does technical analysis study?", "What defines the risk before a trade?", "Which can invalidate a backtest?", "Why maintain a trading journal?"] },
+    correctAnswers: { en: ["Participants, venues, orders, liquidity, and price discovery", "Historical and current market data", "Maximum loss, position size, exposure, and invalidation", "Overfitting, costs, slippage, or survivorship bias", "To document decisions and review execution against evidence"] },
+    explanations: { en: ["Market structure explains how trading activity is organized.", "Technical analysis is a data-based framework, not a prediction guarantee.", "Risk must be defined before entry.", "Historical testing is only valid with realistic and robust assumptions.", "A journal improves process review and discipline."] },
+  },
+  cryptocurrency: {
+    facts: {
+      en: [
+        "A blockchain is a shared append-oriented record. Consistency depends on network rules, consensus, finality, and node behavior.",
+        "Wallet software manages key material and transaction construction; a wallet balance is an interpretation of on-chain state.",
+        "A token is a program-defined representation, not necessarily the blockchain's native asset.",
+        "Stablecoins differ by reserve custody, redemption, collateral, and peg mechanism; a claim of a stable price does not remove risk.",
+        "Bridges and exchanges introduce custody, bridge, oracle, smart-contract, and liquidity risks in addition to network risk.",
+      ],
+    },
+    questionPrompts: { en: ["What makes a blockchain record consistent?", "What does wallet software manage?", "What is a token?", "Which factor matters for stablecoins?", "What risks do bridges add?"] },
+    correctAnswers: { en: ["Network rules, consensus, finality, and nodes", "Key material and transaction construction", "A program-defined representation", "Reserve, redemption, collateral, and peg mechanism", "Custody, bridge, oracle, contract, and liquidity risk"] },
+    explanations: { en: ["These components determine how state is agreed and finalized.", "Wallets do not change chain rules.", "Token behavior comes from its contract or protocol.", "Redemption and reserve structures must be verified.", "A bridge can expand the system's attack surface."] },
+  },
+  fintech: {
+    facts: {
+      en: [
+        "Electronic money and bank deposits are distinct liabilities and must be reconciled under the applicable jurisdiction.",
+        "A payment flow has authorization, clearing, settlement, reconciliation, and exception processes.",
+        "Fintech product controls include customer authentication, idempotency, audit trails, fraud monitoring, and incident response.",
+        "Payment processors expose operational dependencies and may hold funds or settle later than authorization.",
+        "Financial inclusion requires usable access, affordability, consumer protection, and responsible service design.",
+      ],
+    },
+    questionPrompts: { en: ["How does payment processing proceed?", "What controls are required for a FinTech API?", "Why is reconciliation essential?", "What does authorization not guarantee?", "What supports financial inclusion?"] },
+    correctAnswers: { en: ["Authorization, clearing, settlement, reconciliation, and exceptions", "Authentication, idempotency, audit trails, monitoring, and incident response", "To compare expected and actual money movement", "Final settlement or availability of funds", "Usable access, affordability, protection, and responsible design"] },
+    explanations: { en: ["These stages have different operational meanings.", "Controls protect integrity and accountability.", "Reconciliation detects discrepancies.", "Authorization may precede clearing and settlement.", "Access alone does not equal inclusion."] },
+  },
+  fraud: {
+    facts: {
+      en: [
+        "A Ponzi scheme uses payments from later participants or deceptive claims rather than a sustainable economic return.",
+        "Pyramid incentives depend on recruitment; the activity becomes unsustainable when the inflow of new participants cannot continue.",
+        "A phishing claim becomes dangerous when urgency, impersonation, or requests for secrets bypass normal verification.",
+        "Rug pulls involve privileged control over liquidity or contracts, but each incident requires evidence from transactions and source code.",
+        "Fraud investigations preserve data integrity, chain of custody, provenance, timestamps, and reviewer actions.",
+      ],
+    },
+    questionPrompts: { en: ["What sustains a Ponzi scheme?", "What is a pyramid incentive?", "What makes phishing effective?", "What evidence indicates a rug pull?", "What does chain of custody protect?"] },
+    correctAnswers: { en: ["Later participant funds or deceptive claims", "Returns tied to recruitment", "Urgency, impersonation, or secret requests", "Liquidity removal and privileged contract behavior", "Data integrity and accountable evidence handling"] },
+    explanations: { en: ["No genuine investment return supports the claimed outcome.", "Recruitment dependence is the defining pressure.", "Verification is bypassed through social pressure.", "On-chain transactions and source code must be correlated.", "Evidence must remain attributable and unchanged."] },
+  },
+  payments: {
+    facts: {
+      en: [
+        "Card payments involve issuer, acquirer, network, merchant, authorization, clearing, and settlement roles.",
+        "A virtual card is a controlled payment credential that may have limits, expiry, merchant restrictions, or tokenization.",
+        "Authorization reserves or validates a payment but does not by itself prove final settlement.",
+        "Strong payment security separates credentials, verifies identity, monitors anomalies, and limits authorization scope.",
+        "Reconciliation compares authorization, capture, clearing, fees, refunds, chargebacks, and treasury records.",
+      ],
+    },
+    questionPrompts: { en: ["What parties participate in card payments?", "What controls a virtual card?", "What does authorization mean?", "What strengthens payment security?", "What is reconciled after settlement?"] },
+    correctAnswers: { en: ["Issuer, acquirer, network, merchant, and processors", "Limits, expiry, merchant rules, or tokenization", "Validation or reservation before final settlement", "Credential separation, authentication, monitoring, and least privilege", "Authorization, capture, clearing, fees, refunds, and chargebacks"] },
+    explanations: { en: ["Each role has a distinct economic and technical responsibility.", "Credential controls reduce misuse.", "Capture and settlement are separate phases.", "Defense-in-depth limits harm.", "The ledger must match the financial records."] },
+  },
+  income: {
+    facts: {
+      en: [
+        "Freelance income includes revenue, direct costs, taxes, unpaid work, and risk of nonpayment.",
+        "E-commerce has product, supplier, fulfillment, customer-service, platform, return, and margin dependencies.",
+        "Affiliate content must disclose material relationships and is affected by platform, audience, and conversion risk.",
+        "Digital products require validation, support, maintenance, distribution, licensing, and cost estimation.",
+        "Online income projections must distinguish gross revenue, net profit, taxes, cash flow, and breakeven.",
+      ],
+    },
+    questionPrompts: { en: ["What defines freelance profitability?", "Which costs matter in e-commerce?", "What is required for affiliate content?", "What supports a digital product?", "Which metric is not the same as gross revenue?"] },
+    correctAnswers: { en: ["Net revenue after direct costs, taxes, unpaid work, and risk", "Supplier, fulfillment, support, returns, platform, and margin", "Clear disclosure of material relationships", "Validation, support, maintenance, distribution, and licensing", "Net profit"] },
+    explanations: { en: ["Revenue and profit are different measures.", "Cash margin includes fulfillment and support.", "Transparency is required for ethical monetization.", "A downloadable file is not a complete business model.", "Net profit accounts for relevant costs."] },
+  },
+  investment: {
+    facts: {
+      en: [
+        "A stock represents an ownership claim with variable rights and uncertain value.",
+        "An ETF combines pooled assets and exchange trading; tracking, costs, holdings, and liquidity matter.",
+        "Bonds are obligations with issuer credit, maturity, duration, coupon, and interest-rate risk.",
+        "Fundamental analysis compares financial statements, assumptions, valuation, and operating context.",
+        "Diversification can reduce some asset-specific risk but cannot eliminate market or model risk.",
+      ],
+    },
+    questionPrompts: { en: ["What is a stock?", "What does an ETF require review of?", "What risks affect a bond?", "What supports fundamental valuation?", "What can diversification reduce?"] },
+    correctAnswers: { en: ["An ownership claim with uncertain value", "Holdings, cost, tracking, and liquidity", "Issuer credit, maturity, duration, and interest rates", "Financial statements, assumptions, valuation, and context", "Some asset-specific risk"] },
+    explanations: { en: ["Equity claims differ from debt claims.", "Fund structure affects exposure.", "Bond prices and yields respond to rates and credit.", "Valuation depends on supportable assumptions.", "Diversification does not remove every risk."] },
+  },
+  security: {
+    facts: {
+      en: [
+        "Private keys authorize transactions and must never be shared or entered into untrusted websites.",
+        "Seed phrases and private keys require offline or appropriately secured recovery plans.",
+        "Hardware wallets isolate signing, but transaction details and connected addresses still require independent verification.",
+        "Smart-contract approvals can grant broad spending permissions; least privilege and allowance review reduce exposure.",
+        "Incident response preserves evidence, disconnects compromised sessions, revokes approvals, and escalates to providers.",
+      ],
+    },
+    questionPrompts: { en: ["Who should receive a private key?", "How should a seed phrase be protected?", "What does a hardware wallet isolate?", "Why limit smart-contract approvals?", "What starts incident response?"] },
+    correctAnswers: { en: ["No third party; it remains under the key holder's control", "Offline or with a documented secure recovery process", "Signing and key operations", "To reduce unauthorized asset movement", "Contain compromise, preserve evidence, and revoke access"] },
+    explanations: { en: ["Private-key disclosure transfers authorization.", "Recovery data is equally sensitive.", "A trusted screen and verification remain important.", "Unlimited approvals increase blast radius.", "Rapid containment should not destroy evidence."] },
+  },
+  literacy: {
+    facts: {
+      en: [
+        "Financial literacy is the ability to understand and compare money choices, costs, risks, and consequences.",
+        "Cash flow compares inflows and outflows over time; profit and cash are not identical.",
+        "A reserve is designed for emergencies and should match time horizon and expected uncertainty.",
+        "Debt cost includes principal, interest, fees, term, and total repayment.",
+        "An ethical household plan protects essential needs and avoids presenting estimates as guarantees.",
+      ],
+    },
+    questionPrompts: { en: ["What is financial literacy?", "What does a cash-flow statement compare?", "What is the purpose of a reserve?", "What determines debt cost?", "What should an ethical budget protect?"] },
+    correctAnswers: { en: ["Understanding and comparing money choices, costs, risks, and consequences", "Inflows and outflows over time", "Emergency needs and uncertainty", "Principal, interest, fees, term, and total repayment", "Essential needs and avoid misleading guarantees"] },
+    explanations: { en: ["It is an applied decision skill.", "Timing matters.", "A reserve is part of risk planning.", "The term and fees affect total cost.", "Plans must be transparent and realistic."] },
+  },
+  defi: {
+    facts: {
+      en: [
+        "DeFi protocols encode financial rules in smart contracts and rely on liquidity, collateral, and participant behavior.",
+        "Automated market makers use pools and formulas rather than a traditional order book.",
+        "Lending risk includes liquidation, utilization, oracle accuracy, governance, and protocol solvency.",
+        "Governance tokens and voting procedures do not remove technical or administrative risk.",
+        "A yield rate does not prove net profitability after fees, volatility, impermanent loss, or liquidation.",
+      ],
+    },
+    questionPrompts: { en: ["How do DeFi protocols operate?", "What does an AMM use?", "What can create lending risk?", "What can governance control?", "What reduces apparent yield reliability?"] },
+    correctAnswers: { en: ["Smart contracts, liquidity, collateral, and participants", "Pools and formulas", "Liquidation, utilization, oracles, governance, and solvency", "Protocol parameters or upgrades", "Fees, volatility, impermanent loss, and liquidation"] },
+    explanations: { en: ["Protocol rules are transparent but not risk-free.", "AMM pricing differs from an order book.", "Multiple risks can interact.", "Voting rights require accountable execution.", "Gross yield is not net return."] },
+  },
+  compliance: {
+    facts: {
+      en: [
+        "Financial regulation defines authorized activities, customer protection, reporting, and supervisory obligations.",
+        "AML controls identify customers, monitor transactions, investigate anomalies, and report as applicable by jurisdiction.",
+        "Sanctions compliance requires current, jurisdiction-appropriate screening and documented handling.",
+        "Compliance evidence should be complete, attributable, retained, and reviewable.",
+        "A compliance program combines governance, risk assessment, policy, training, monitoring, audit, and remediation.",
+      ],
+    },
+    questionPrompts: { en: ["What is the purpose of financial regulation?", "What do AML controls do?", "Why are sanctions screening sources important?", "What makes compliance evidence useful?", "Which components form a compliance program?"] },
+    correctAnswers: { en: ["Define authorized activities and customer, reporting, and supervisory obligations", "Identify customers and monitor, investigate, and report transactions", "They must be current and jurisdiction-specific", "Completeness, attribution, retention, and reviewability", "Governance, risk, policy, training, monitoring, audit, and remediation"] },
+    explanations: { en: ["Regulation varies by jurisdiction and service.", "Controls identify and escalate unusual activity.", "Stale data creates screening risk.", "Evidence supports accountable decisions.", "Compliance is an operating system."] },
+  },
+  analysis: {
+    facts: {
+      en: [
+        "Financial statement analysis evaluates profitability, liquidity, solvency, and cash flow with accounting and industry context.",
+        "Net income is an accounting measure and not automatically equivalent to operating cash flow.",
+        "Valuation depends on assumptions, time horizon, discount rates, growth, and comparability.",
+        "Stress testing varies assumptions and measures the effect on capital, liquidity, and solvency.",
+        "A good conclusion distinguishes established results, modeled estimates, and professional judgment.",
+      ],
+    },
+    questionPrompts: { en: ["What does financial statement analysis evaluate?", "Why is net income not the same as cash flow?", "What drives valuation?", "What is the purpose of stress testing?", "What should an analysis conclusion distinguish?"] },
+    correctAnswers: { en: ["Profitability, liquidity, solvency, and cash flow", "Accruals and non-cash items differ from cash movement", "Assumptions, time horizon, discount rates, growth, and comparability", "Effect of changed assumptions on resilience", "Results, estimates, and judgment"] },
+    explanations: { en: ["A complete analysis uses multiple statements and ratios.", "Cash and earnings have different timing.", "Valuation is highly assumption-sensitive.", "Stress testing reveals vulnerabilities.", "Transparency improves analytical quality."] },
+  },
+};
+
 function build60StageGenericLesson(courseTitle: string, language: string): LessonStage[] {
   const normalized = normalizeLanguage(language);
   const chapterNamesByLanguage: Record<string, string[]> = {
@@ -776,6 +954,23 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
     ],
   };
 
+  const lowerCourseTitle = courseTitle.toLowerCase();
+  const domainKey =
+    lowerCourseTitle.includes("trading") || lowerCourseTitle.includes("price action") || lowerCourseTitle.includes("forex") || lowerCourseTitle.includes("commodity") || lowerCourseTitle.includes("technical analysis") || lowerCourseTitle.includes("fundamental market") ? "trading"
+      : lowerCourseTitle.includes("crypto") || lowerCourseTitle.includes("bitcoin") || lowerCourseTitle.includes("ethereum") || lowerCourseTitle.includes("blockchain") || lowerCourseTitle.includes("token") || lowerCourseTitle.includes("stablecoin") || lowerCourseTitle.includes("bridge") || lowerCourseTitle.includes("exchange") ? "cryptocurrency"
+      : lowerCourseTitle.includes("payment") || lowerCourseTitle.includes("card") || lowerCourseTitle.includes("payment rail") || lowerCourseTitle.includes("reconciliation") || lowerCourseTitle.includes("treasury") ? "payments"
+      : lowerCourseTitle.includes("fraud") || lowerCourseTitle.includes("ponzi") || lowerCourseTitle.includes("phishing") || lowerCourseTitle.includes("rug pull") || lowerCourseTitle.includes("investigation") ? "fraud"
+      : lowerCourseTitle.includes("freelanc") || lowerCourseTitle.includes("e-commerce") || lowerCourseTitle.includes("affiliate") || lowerCourseTitle.includes("digital product") || lowerCourseTitle.includes("online business") || lowerCourseTitle.includes("income") ? "income"
+      : lowerCourseTitle.includes("stock") || lowerCourseTitle.includes("etf") || lowerCourseTitle.includes("bond") || lowerCourseTitle.includes("valuation") || lowerCourseTitle.includes("portfolio") || lowerCourseTitle.includes("investment") ? "investment"
+      : lowerCourseTitle.includes("private key") || lowerCourseTitle.includes("wallet security") || lowerCourseTitle.includes("smart contract") || lowerCourseTitle.includes("incident response") || lowerCourseTitle.includes("crypto security") ? "security"
+      : lowerCourseTitle.includes("budget") || lowerCourseTitle.includes("financial literacy") || lowerCourseTitle.includes("debt") || lowerCourseTitle.includes("resilience") || lowerCourseTitle.includes("money management") ? "literacy"
+      : lowerCourseTitle.includes("defi") || lowerCourseTitle.includes("lending") || lowerCourseTitle.includes("governance") || lowerCourseTitle.includes("risk engineering") ? "defi"
+      : lowerCourseTitle.includes("compliance") || lowerCourseTitle.includes("regulation") || lowerCourseTitle.includes("risk and audit") ? "compliance"
+      : lowerCourseTitle.includes("financial statement") || lowerCourseTitle.includes("capital market") || lowerCourseTitle.includes("financial analysis") ? "analysis"
+      : "fintech";
+  const pack = domainPacks[domainKey];
+  const domainFacts = pack.facts.en;
+
   chapters.forEach((chapterTitle, chapterIndex) => {
     lessons.forEach((lessonTitle, lessonIndex) => {
       const pageNumber = chapterIndex * 5 + lessonIndex + 1;
@@ -788,9 +983,9 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
           ethereumFacts[normalized][pageIndex],
           `Verification requirement: distinguish established protocol behavior from a hypothetical application example. Confirm the network, contract address, source code, deployed bytecode, transaction receipt, and relevant official documentation before acting.`,
         ] : [
-          `${courseTitle}: ${chapterTitle}. ${lessonTitle} introduces the material through a clearly stated problem and documented reasoning.`,
-          `Key variables include ${concept.components.join(", ").toLowerCase()}${pageIndex === 0 ? "." : " for this specific exercise."}`,
-          `Worked context: ${concept.example} The result is hypothetical and must not be presented as historical performance or guaranteed income.`,
+          `${courseTitle}: ${chapterTitle}. ${lessonTitle}.`,
+          domainFacts[(chapterIndex + lessonIndex + pageIndex) % domainFacts.length],
+          `Application check: identify assumptions, calculate or document the result, verify sources, and state one limitation. This example is educational and is not a forecast or a guarantee.`,
         ],
         exercise: `${instruction[normalized][lessonIndex]} Record the assumptions, evidence, result, and one risk limitation.`,
       }));
@@ -875,37 +1070,45 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
         {
           id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
           type: "multiple-choice",
-          prompt: concept.keyQuestion,
-          options: [concept.definition, "Skip analysis and use unverified claims", "Ignore the assumptions and risks"],
+          prompt: pack.questionPrompts.en[(chapterIndex + lessonIndex) % pack.questionPrompts.en.length],
+          options: [
+            pack.correctAnswers.en[(chapterIndex + lessonIndex) % pack.correctAnswers.en.length],
+            "Skip analysis and use unverified claims",
+            "Ignore the assumptions and risks",
+          ],
           answer: 0,
-          explanation: concept.whyItMatters,
+          explanation: pack.explanations.en[(chapterIndex + lessonIndex) % pack.explanations.en.length],
         },
         {
           id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
           type: "multiple-choice",
-          prompt: `Which set contains relevant variables for ${courseTitle}?`,
-          options: [concept.components.slice(0, 4).join(", "), "Only a social-media claim", "Only a past return"],
+          prompt: pack.questionPrompts.en[(chapterIndex + lessonIndex + 1) % pack.questionPrompts.en.length],
+          options: [
+            pack.correctAnswers.en[(chapterIndex + lessonIndex + 1) % pack.correctAnswers.en.length],
+            "A social-media claim",
+            "A past return without context",
+          ],
           answer: 0,
-          explanation: "A defensible analysis identifies relevant variables before choosing an action.",
+          explanation: pack.explanations.en[(chapterIndex + lessonIndex + 1) % pack.explanations.en.length],
         },
         {
           id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
           type: "true-false",
-          prompt: `A practical decision about ${courseTitle} should compare alternatives and document assumptions.`,
+          prompt: `${pack.explanations.en[(chapterIndex + lessonIndex + 2) % pack.explanations.en.length]} This principle should guide a real ${courseTitle} decision.`,
           answer: true,
-          explanation: concept.whyItMatters,
+          explanation: pack.explanations.en[(chapterIndex + lessonIndex + 2) % pack.explanations.en.length],
         },
         {
           id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
           type: "short-answer",
-          prompt: `Name one limitation or risk that should be considered for ${courseTitle}.`,
-          answer: "risk",
-          explanation: "Evidence quality, assumptions, and risk limitations must be stated explicitly.",
+          prompt: `Name one correct concept from this ${courseTitle} lesson.`,
+          answer: pack.correctAnswers.en[(chapterIndex + lessonIndex + 3) % pack.correctAnswers.en.length].split(",")[0].toLowerCase(),
+          explanation: pack.explanations.en[(chapterIndex + lessonIndex + 3) % pack.explanations.en.length],
         },
         {
           id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
           type: "true-false",
-          prompt: `The example for ${courseTitle} is hypothetical and does not prove future performance.`,
+          prompt: `${domainFacts[(chapterIndex + lessonIndex + 4) % domainFacts.length]} This statement should be checked against primary sources.`,
           answer: true,
           explanation: "Educational examples demonstrate reasoning but are not forecasts or guaranteed outcomes.",
         },

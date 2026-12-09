@@ -43,6 +43,8 @@
 - Four level requirements are attached to every course.
 - Server-issued certificates are read only; browser progress does not generate certificates.
 - The Ethereum and Smart Contracts course uses protocol-specific knowledge checks on account types, gas, failed transactions, contract addresses, and proxy upgrade risk.
+- Every course now exposes 300 reading pages through the lesson engine and a subject-domain fact pack.
+- Official source-link sets are attached by academy program.
 - The additional 59 courses currently remain drafts or unreviewed catalog records.
 - No automatically generated course translation is marked professionally reviewed.
 - Professional translations and human academic review are required before publication.

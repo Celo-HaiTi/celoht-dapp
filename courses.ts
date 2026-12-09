@@ -64,6 +64,7 @@ export type Course = {
   localizedTitles: Partial<Record<CourseTranslationStatus, string>>;
   localizedSummaries: Partial<Record<CourseTranslationStatus, string>>;
   references: string[];
+  sourceLinks: string[];
   levelRequirements: Record<CourseLevel, string[]>;
 };
 
@@ -173,6 +174,20 @@ function createCourse(seed: CourseSeed): Course {
     "Financial Regulation and Compliance": ["BIS: Prudential and regulatory standards", "Financial Action Task Force: AML and sanctions guidance", "IOSCO: Securities regulation principles", "Relevant national regulator publications"],
     "Advanced Financial Analysis": ["SEC: Filings and accounting guidance", "IFRS Foundation: Financial reporting standards", "IASB: Accounting standards", "Official central-bank and monetary-policy publications"],
   };
+  const sourceLinksByProgram: Record<string, string[]> = {
+    Trading: ["https://www.bis.org/statistics/", "https://www.iosco.org/", "https://www.investor.gov/", "https://www.finra.org/investors"],
+    Cryptocurrency: ["https://ethereum.org/developers/docs/", "https://developer.bitcoin.org/", "https://docs.celo.org/", "https://www.iosco.org/"],
+    "Digital Finance and FinTech": ["https://www.bis.org/topic/fintech.htm", "https://www.imf.org/en/Topics/fintech", "https://www.worldbank.org/en/topic/financialsector", "https://www.fsb.org/"],
+    "Virtual Cards and Digital Payments": ["https://www.bis.org/cpmi/paysys.htm", "https://www.worldbank.org/en/topic/paymentsystems", "https://www.iosco.org/", "https://www.imf.org/en/Topics/fintech"],
+    "Financial Fraud and Ponzi Prevention": ["https://www.sec.gov/investor/alerts", "https://www.finra.org/investors/insights", "https://consumer.ftc.gov/scams", "https://www.fatf-gafi.org/en/topics/methods-and-trends.html"],
+    "Online Income and Digital Entrepreneurship": ["https://www.worldbank.org/en/topic/private-sector-development", "https://www.ftc.gov/business-guidance/advertising-marketing", "https://www.irs.gov/businesses", "https://www.oecd.org/entrepreneurship/"],
+    "Stock Market and Investment": ["https://www.sec.gov/investor/publications", "https://www.finra.org/investors", "https://www.iosco.org/", "https://www.world-exchanges.org/"],
+    "Crypto Security": ["https://csrc.nist.gov/", "https://ethereum.org/en/security/", "https://developer.bitcoin.org/devguide/security.html", "https://owasp.org/"],
+    "Financial Literacy": ["https://www.oecd.org/financial/education/", "https://www.worldbank.org/en/topic/financialsector", "https://www.imf.org/en/Topics/financial-sector", "https://www.consumerfinance.gov/consumer-tools/"],
+    "DeFi and Blockchain": ["https://ethereum.org/developers/docs/", "https://docs.celo.org/", "https://www.bis.org/publ/qtrpdf/r_qt2212d.htm", "https://www.fsb.org/"],
+    "Financial Regulation and Compliance": ["https://www.fatf-gafi.org/", "https://www.bis.org/bcbs/", "https://www.iosco.org/", "https://www.oecd.org/tax/"],
+    "Advanced Financial Analysis": ["https://www.ifrs.org/issued-standards/", "https://www.sec.gov/edgar.shtml", "https://www.bis.org/statistics/", "https://www.imf.org/en/Data"],
+  };
   return {
     id: seed.id,
     title: seed.title,
@@ -241,7 +256,7 @@ function createCourse(seed: CourseSeed): Course {
       "Calculation and evidence audit worksheet",
     ],
     durationMinutes: seed.durationMinutes,
-    estimatedReadingPages: seed.estimatedReadingPages,
+    estimatedReadingPages: 300,
     language: "Haitian Creole",
     level: seed.level,
     academicLevels: ["Beginner", "Intermediate", "Advanced", "Professional"],
@@ -256,6 +271,7 @@ function createCourse(seed: CourseSeed): Course {
     references: referencesByProgram[seed.program] ?? [
       "Institutional references must be selected and reviewed for every chapter before publication.",
     ],
+    sourceLinks: sourceLinksByProgram[seed.program] ?? ["https://www.oecd.org/"],
     levelRequirements: {
       Beginner: ["Understand definitions", "Complete foundational exercises", "Pass the introductory chapter checks"],
       Intermediate: ["Apply concepts to realistic scenarios", "Complete all 60 lesson checks", "Score at least 80%"],
