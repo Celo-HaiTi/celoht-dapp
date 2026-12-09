@@ -73,3 +73,60 @@ This repository is a static frontend; the canonical backend and database schema 
 - `tests/academy-persistence.test.mjs`
 - `tests/academy-review.test.mjs`
 - `tests/e2e/workspace.spec.ts`
+
+## Premium Academy experience refresh
+
+This feature-branch update improves the existing Academy interface without changing course IDs, course content generation, backend contracts, or progress/assessment rules.
+
+### Implemented
+
+- Kept `/learn` as the single Academy catalog, with all 60 existing courses and their 12 existing categories. Category filters replace the former repeated school/Academy cards.
+- Added course search, category and existing course-level filters, course illustrations, genuine lesson counts and durations, editorial status labels, and a Continue Learning panel backed by saved Academy progress.
+- Added an Academy language selector on catalog and lesson pages, and localized the Academy hero, new discovery controls, category labels, and review notices in Haitian Creole, English, Spanish, French, and Brazilian Portuguese.
+- Added reading-position progress, accessible lesson/chapter navigation states, and horizontally scrollable lesson tables on course pages.
+- Routed the legacy `/education` and `/education/courses` pages to the canonical `/learn` catalog instead of rendering duplicate catalogs.
+- Preserved the existing navy, gold, and green palette and used restrained gradients without reintroducing a repeating background texture.
+
+### Current content and publication status
+
+- All 60 existing courses remain in review; none is represented as a fully published academic course.
+- The Academy interface and category names have five-language UI translations. Course-level educational translations remain incomplete: no course declares a complete and professionally reviewed language edition, and the course pages display an explicit language-incomplete notice.
+- No new course content, academic references, learner progress, certificates, or database records were fabricated. The earlier content audit's authorship, reference, and translation blockers remain.
+- Difficulty filtering uses each course's existing `level` field; the catalog does not have separate verified difficulty and learning-level metadata.
+- No database migration or backend/API change was required. The legacy route forwarding is client-side to remain compatible with the repository's static export.
+
+### Redesign verification
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 62 tests passed.
+- `npm run build` — passed.
+- `npm run test:e2e` — production static build completed; 5 Chromium browser tests passed, including one Academy identity, legacy route forwarding, search/category/level filters, language switching, existing assessment persistence, and mobile/desktop overflow checks.
+- Manual rendered-view inspection — desktop 1440px and mobile 390px; all 60 cards render and document width matches viewport at both sizes.
+- Background-pattern search — no repeating grid, square, or dotted background declarations found in application styles.
+
+### Files changed for the premium refresh
+
+- `ACADEMY_IMPLEMENTATION_REPORT.md`
+- `app/learn/page.tsx`
+- `app/education/page.tsx`
+- `app/education/courses/page.tsx`
+- `components/AcademyLanguageSelector.tsx`
+- `components/AcademyRouteRedirect.tsx`
+- `components/CoursePageClient.tsx`
+- `globals.css`
+- `lib/academy/catalog-i18n.ts`
+- `lib/i18n/types.ts`
+- `lib/i18n/translations/en.ts`
+- `lib/i18n/translations/es.ts`
+- `lib/i18n/translations/fr.ts`
+- `lib/i18n/translations/ht.ts`
+- `lib/i18n/translations/pt-BR.ts`
+- `tests/academy-catalog.test.mjs`
+- `tests/e2e/workspace.spec.ts`
+
+### Delivery status
+
+- Branch: `feature/academy-premium-learning`.
+- Pull request: not created.
+- Production deployment: not performed.

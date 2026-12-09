@@ -60,6 +60,48 @@ test("Academy keeps courses available under review and persists lesson assessmen
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
+test("Academy keeps one identity and filters the unified catalog across languages and layouts", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/education/");
+  await expect(page).toHaveURL(/\/learn\/$/);
+  await page.goto("/education/courses/");
+  await expect(page).toHaveURL(/\/learn\/$/);
+  await page.goto("/learn/");
+
+  await expect(page.getByRole("heading", { name: "Build knowledge. Master your future." })).toBeVisible();
+  await expect(page.getByText("CeloHT Academy", { exact: true })).toHaveCount(1);
+  await expect(page.locator(".course-card")).toHaveCount(60);
+
+  await page.getByRole("button", { name: /Markets and Trading/ }).click();
+  const tradingCards = page.locator(".course-card");
+  await expect(tradingCards).not.toHaveCount(60);
+  await expect(tradingCards.first()).toBeVisible();
+
+  await page.getByLabel("Difficulty").selectOption("advanced");
+  const levels = await tradingCards.locator(".course-level").allTextContents();
+  expect(levels.length).toBeGreaterThan(0);
+  expect(levels.every((level) => level === "Advanced")).toBe(true);
+
+  await page.getByLabel("Difficulty").selectOption("all");
+  await page.getByRole("button", { name: "All categories" }).click();
+  await page.getByRole("searchbox").fill("Bitcoin");
+  const searchResults = page.locator(".course-card");
+  expect(await searchResults.count()).toBeGreaterThan(0);
+  expect(await searchResults.count()).toBeLessThan(60);
+
+  await page.getByRole("searchbox").clear();
+  await page.getByRole("combobox", { name: "Language" }).selectOption("fr");
+  await expect(page.getByRole("heading", { name: "Développez vos connaissances. Maîtrisez votre avenir." })).toBeVisible();
+  await expect(page.getByText(/Cette édition dans cette langue est incomplète/i).first()).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(mobileWidth).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopWidth).toBeLessThanOrEqual(1440);
+});
+
 test("injected wallet connects and disconnects without signing a transaction", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
