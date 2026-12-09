@@ -1,0 +1,68 @@
+# CeloHT Academy Implementation Report
+
+## Implemented
+
+- 12 academy groups and 60 canonical course records.
+- Exactly 12 curriculum chapters and 60 lesson outlines per course.
+- Four academic levels represented across the catalog.
+- Five-language delivery model for Haitian Creole, English, Spanish, French, and Brazilian Portuguese.
+- Course metadata for objectives, prerequisites, study time, exercises, examinations, projects, grading, and references.
+- One complete, published Household Budget Design course.
+- Chapter, lesson, bookmark, personal-note, resume, and backend-progress state in the Academy implementation.
+- Static export support for every course route.
+
+## Catalog status
+
+| Academy | Courses |
+|---|---:|
+| Trading | 10 |
+| Cryptocurrency | 10 |
+| Digital Finance and FinTech | 6 |
+| Virtual Cards and Digital Payments | 4 |
+| Financial Fraud and Ponzi Prevention | 5 |
+| Online Income and Digital Entrepreneurship | 5 |
+| Stock Market and Investment | 5 |
+| Crypto Security | 4 |
+| Financial Literacy | 3 |
+| DeFi and Blockchain | 4 |
+| Financial Regulation and Compliance | 2 |
+| Advanced Financial Analysis | 2 |
+
+## Translation and review status
+
+- The app supports the five interface locales.
+- The Household Budget course has an explicit localized lesson blueprint.
+- The additional 59 courses currently remain drafts or unreviewed catalog records.
+- No automatically generated course translation is marked professionally reviewed.
+- Professional translations and human academic review are required before publication.
+
+## Database boundary
+
+This repository is a static frontend and has no Supabase service credentials or migrations.
+It calls the official backend through `lib/backend.ts`.
+Existing documented backend progress and assessment helpers remain the server persistence boundary.
+
+No migration was added locally because database migrations must be owned and reviewed in the canonical
+`Celo-HaiTi/celoht-supabase` repository, with RLS and backend authorization tests.
+
+## Remaining limitations
+
+- 59 course bodies have curriculum metadata and outline structures, but are not yet 100-300 page professionally authored textbooks.
+- A backend CMS for 60-course authoring, revisions, approvals, and five-language review is not implemented.
+- Enrollment, chapter progress, bookmarks, and notes need documented authenticated backend routes before all learner state can be database-authoritative.
+- Final project submission requires a server implementation that validates identity and stores submissions securely.
+- References must be reviewed and completed for every chapter and factual claim.
+- The first published course is the only course currently intended for learner publication.
+
+## Verification
+
+Run:
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+npm run build:custom-domain
+npm run contracts:sync
+npm run audit
+```

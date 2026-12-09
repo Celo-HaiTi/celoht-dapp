@@ -6,6 +6,11 @@ import {
   getAcademyState,
   getCertificateRecords,
   markCourseComplete,
+  setActiveLesson,
+  getActiveLesson,
+  markLessonComplete,
+  toggleLessonBookmark,
+  saveLessonNote,
 } from "../lib/academy/state.ts";
 import { courses } from "../courses.ts";
 
@@ -35,4 +40,18 @@ test("academy state snapshots are stable for external-store subscriptions", () =
   assert.equal(first.completedCourseIds, second.completedCourseIds);
   assert.equal(first.enrolledCourseIds, second.enrolledCourseIds);
   assert.equal(first.certificateRecords, second.certificateRecords);
+});
+
+test("academy state persists lesson resume, completion, bookmarks, and notes", () => {
+  const storage = createMemoryStorage();
+  setActiveLesson("course-1", "chapter-1-lesson-2", storage, "student-3");
+  markLessonComplete("course-1", "chapter-1-lesson-1", storage, "student-3");
+  toggleLessonBookmark("course-1", "chapter-1-lesson-2", storage, "student-3");
+  saveLessonNote("course-1", "chapter-1-lesson-2", "Review this calculation.", storage, "student-3");
+
+  const state = getAcademyState(storage, "student-3");
+  assert.equal(getActiveLesson("course-1", storage, "student-3"), "chapter-1-lesson-2");
+  assert.deepEqual(state.completedLessonIds["course-1"], ["chapter-1-lesson-1"]);
+  assert.deepEqual(state.bookmarkedLessonIds["course-1"], ["chapter-1-lesson-2"]);
+  assert.equal(state.lessonNotes["course-1"]["chapter-1-lesson-2"], "Review this calculation.");
 });

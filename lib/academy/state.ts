@@ -13,6 +13,10 @@ export type AcademyState = {
   enrolledCourseIds: string[];
   completedCourseIds: string[];
   certificateRecords: AcademyCertificateRecord[];
+  activeLessonIds: Record<string, string>;
+  completedLessonIds: Record<string, string[]>;
+  bookmarkedLessonIds: Record<string, string[]>;
+  lessonNotes: Record<string, Record<string, string>>;
   updatedAt: string;
 };
 
@@ -28,6 +32,10 @@ function sameAcademyState(left: AcademyState, right: AcademyState) {
     left.enrolledCourseIds.every((courseId, index) => courseId === right.enrolledCourseIds[index]) &&
     left.completedCourseIds.length === right.completedCourseIds.length &&
     left.completedCourseIds.every((courseId, index) => courseId === right.completedCourseIds[index]) &&
+    JSON.stringify(left.activeLessonIds) === JSON.stringify(right.activeLessonIds) &&
+    JSON.stringify(left.completedLessonIds) === JSON.stringify(right.completedLessonIds) &&
+    JSON.stringify(left.bookmarkedLessonIds) === JSON.stringify(right.bookmarkedLessonIds) &&
+    JSON.stringify(left.lessonNotes) === JSON.stringify(right.lessonNotes) &&
     left.certificateRecords.length === right.certificateRecords.length &&
     left.certificateRecords.every((record, index) => {
       const other = right.certificateRecords[index];
@@ -78,6 +86,10 @@ const defaultState = (studentId = "guest"): AcademyState => ({
   enrolledCourseIds: [],
   completedCourseIds: [],
   certificateRecords: [],
+  activeLessonIds: {},
+  completedLessonIds: {},
+  bookmarkedLessonIds: {},
+  lessonNotes: {},
   updatedAt: new Date().toISOString(),
 });
 
@@ -102,6 +114,10 @@ export function getAcademyState(storage?: StorageLike, studentId = "guest"): Aca
       enrolledCourseIds: Array.isArray(parsed.enrolledCourseIds) ? parsed.enrolledCourseIds.filter((courseId): courseId is string => typeof courseId === "string") : [],
       completedCourseIds: Array.isArray(parsed.completedCourseIds) ? parsed.completedCourseIds.filter((courseId): courseId is string => typeof courseId === "string") : [],
       certificateRecords: Array.isArray(parsed.certificateRecords) ? parsed.certificateRecords.filter((record): record is AcademyCertificateRecord => !!record && typeof record.courseId === "string" && typeof record.id === "string") : [],
+      activeLessonIds: parsed.activeLessonIds && typeof parsed.activeLessonIds === "object" ? parsed.activeLessonIds as Record<string, string> : {},
+      completedLessonIds: parsed.completedLessonIds && typeof parsed.completedLessonIds === "object" ? parsed.completedLessonIds as Record<string, string[]> : {},
+      bookmarkedLessonIds: parsed.bookmarkedLessonIds && typeof parsed.bookmarkedLessonIds === "object" ? parsed.bookmarkedLessonIds as Record<string, string[]> : {},
+      lessonNotes: parsed.lessonNotes && typeof parsed.lessonNotes === "object" ? parsed.lessonNotes as Record<string, Record<string, string>> : {},
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : new Date().toISOString(),
     };
 
@@ -183,4 +199,58 @@ export function getCertificateRecords(storage?: StorageLike, studentId = "guest"
 
 export function getCompletedCourseIds(storage?: StorageLike, studentId = "guest") {
   return getAcademyState(storage, studentId).completedCourseIds;
+}
+
+export function setActiveLesson(courseId: string, lessonId: string, storage?: StorageLike, studentId = "guest") {
+  const state = getAcademyState(storage, studentId);
+  writeAcademyState({
+    ...state,
+    activeLessonIds: { ...state.activeLessonIds, [courseId]: lessonId },
+  }, storage);
+  return lessonId;
+}
+
+export function getActiveLesson(courseId: string, storage?: StorageLike, studentId = "guest") {
+  return getAcademyState(storage, studentId).activeLessonIds[courseId];
+}
+
+export function markLessonComplete(courseId: string, lessonId: string, storage?: StorageLike, studentId = "guest") {
+  const state = getAcademyState(storage, studentId);
+  const completed = state.completedLessonIds[courseId] ?? [];
+  writeAcademyState({
+    ...state,
+    completedLessonIds: {
+      ...state.completedLessonIds,
+      [courseId]: [...new Set([...completed, lessonId])],
+    },
+  }, storage);
+  return true;
+}
+
+export function toggleLessonBookmark(courseId: string, lessonId: string, storage?: StorageLike, studentId = "guest") {
+  const state = getAcademyState(storage, studentId);
+  const bookmarks = state.bookmarkedLessonIds[courseId] ?? [];
+  const next = bookmarks.includes(lessonId)
+    ? bookmarks.filter((id) => id !== lessonId)
+    : [...bookmarks, lessonId];
+  writeAcademyState({
+    ...state,
+    bookmarkedLessonIds: { ...state.bookmarkedLessonIds, [courseId]: next },
+  }, storage);
+  return next;
+}
+
+export function saveLessonNote(courseId: string, lessonId: string, note: string, storage?: StorageLike, studentId = "guest") {
+  const state = getAcademyState(storage, studentId);
+  writeAcademyState({
+    ...state,
+    lessonNotes: {
+      ...state.lessonNotes,
+      [courseId]: {
+        ...(state.lessonNotes[courseId] ?? {}),
+        [lessonId]: note,
+      },
+    },
+  }, storage);
+  return note;
 }

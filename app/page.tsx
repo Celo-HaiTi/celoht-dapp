@@ -117,10 +117,6 @@ function ActionButton({ href, icon, label }: { href: string; icon: React.ReactNo
   return <Link href={href} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-navy-950 transition hover:bg-gold-300"><span aria-hidden="true">{icon}</span>{label}</Link>;
 }
 
-function progressKey(address?: string) {
-  return `celoht-academy-progress:${address?.toLowerCase() ?? "guest"}`;
-}
-
 function readProgress(address?: string): string[] {
   return getAcademyState(undefined, address?.toLowerCase() ?? "guest").completedCourseIds;
 }

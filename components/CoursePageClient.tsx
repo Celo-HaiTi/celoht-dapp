@@ -5,9 +5,16 @@ import { ArrowLeft, CheckCircle2, CircleHelp, Lightbulb } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
 import { courses } from "@/lib/data/courses";
-import { getAcademyState, markCourseComplete } from "@/lib/academy/state";
+import {
+  getAcademyState,
+  markCourseComplete,
+  markLessonComplete,
+  saveLessonNote,
+  setActiveLesson,
+  toggleLessonBookmark,
+} from "@/lib/academy/state";
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
-import { isBackendConfigured, submitBackendAssessment } from "@/lib/backend";
+import { isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
 
 const progressCache = new Map<string, { raw: string; value: string[] }>();
@@ -23,6 +30,8 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   const [answers, setAnswers] = useState<Record<string, string | number | boolean>>({});
   const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>({});
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const studentId = address?.toLowerCase() ?? "guest";
+  const [lessonNote, setLessonNote] = useState("");
 
   if (!course) {
     return (
@@ -49,6 +58,8 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       </div>
     );
   }
+
+  const selectedCourse = course;
 
   const allQuestions = lesson.stages.flatMap((stage) => stage.questions);
   const correctCount = allQuestions.filter((question) => results[question.id]?.correct).length;
@@ -107,6 +118,30 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     const result = evaluateAnswer(question, value);
     setResults((previous) => ({ ...previous, [question.id]: result }));
     setStatusMessage(result.correct ? t("course.answerRecorded") : result.feedback);
+    if (result.correct) {
+      const lessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
+      markLessonComplete(selectedCourse.id, lessonId, undefined, studentId);
+      setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
+      if (isBackendConfigured()) {
+        void saveBackendProgress(lessonId, true).catch(() => undefined);
+      }
+    }
+  }
+
+  function openCurriculumLesson(chapterIndex: number, lessonIndex: number) {
+    const chapter = selectedCourse.curriculum[chapterIndex];
+    const lessonId = chapter?.lessonIds[lessonIndex];
+    if (!lessonId) return;
+    setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
+    setActiveStage(chapterIndex);
+  }
+
+  function toggleBookmark(lessonId: string) {
+    toggleLessonBookmark(selectedCourse.id, lessonId, undefined, studentId);
+  }
+
+  function saveNote(lessonId: string, note: string) {
+    saveLessonNote(selectedCourse.id, lessonId, note, undefined, studentId);
   }
 
   async function completeLesson() {
@@ -168,6 +203,27 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
               </li>
             ))}
           </ol>
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <h2 className="font-display text-lg font-semibold text-white">{t("course.textbookChapters")}</h2>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            {selectedCourse.curriculum.map((chapter, chapterIndex) => (
+              <button
+                key={chapter.number}
+                type="button"
+                onClick={() => openCurriculumLesson(chapterIndex, 0)}
+                className={`rounded-lg border px-3 py-3 text-left text-sm ${
+                  chapterIndex === activeStage
+                    ? "border-gold-400/50 bg-gold-400/10 text-white"
+                    : "border-white/10 bg-black/10 text-parchment-100/65"
+                }`}
+              >
+                <span className="font-mono text-[11px] text-gold-300">{chapter.number.toString().padStart(2, "0")}</span>
+                <span className="mt-1 block">{chapter.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-navy-950/60 p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
@@ -358,6 +414,27 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
           </div>
         </div>
 
+        <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => toggleBookmark(lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`)}
+              className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm text-gold-100"
+            >
+              {t("course.bookmark")}
+            </button>
+          </div>
+          <label className="mt-4 block text-sm text-parchment-100/70" htmlFor="lesson-note">{t("course.personalNote")}</label>
+          <textarea
+            id="lesson-note"
+            value={lessonNote}
+            onChange={(event) => setLessonNote(event.target.value)}
+            onBlur={(event) => saveNote(lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`, event.target.value)}
+            className="mt-2 min-h-24 w-full rounded-lg border border-white/10 bg-navy-950 px-3 py-3 text-sm text-white"
+            placeholder={t("course.notePlaceholder")}
+          />
+        </div>
+
         <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-parchment-100/65">
           <div className="flex items-start gap-3">
             <Lightbulb size={17} className="mt-0.5 text-gold-300" aria-hidden="true" />
@@ -372,10 +449,6 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       </article>
     </div>
   );
-}
-
-function progressKey(address?: string) {
-  return `celoht-academy-progress:${address?.toLowerCase() ?? "guest"}`;
 }
 
 function readProgress(address?: string): string[] {
