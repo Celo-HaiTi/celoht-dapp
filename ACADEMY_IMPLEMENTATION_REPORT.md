@@ -12,10 +12,10 @@ This change adds a catalog-wide content audit and publication gate. It does **no
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 0 of 3,600 in each language |
+| Lessons meeting the 800-word minimum | 1 English lesson; 0 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-The lesson-page text ranges from 373 to 457 words per lesson (median 414). The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds long unchanged paragraphs in Haitian Creole (29,844), Spanish (29,484), French (29,484), and Brazilian Portuguese (29,484). These are exact-text matches, not a language-detection score.
+The authored English lesson has five pages meeting the 400-word page threshold; the other 17,995 English pages and all 18,000 pages per other language remain below it. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds unchanged paragraphs in Haitian Creole (50,398), Spanish (50,038), French (50,038), and Brazilian Portuguese (50,038). These are exact-text matches, not a language-detection score.
 
 ## Changes made
 
@@ -33,11 +33,11 @@ The lesson-page text ranges from 373 to 457 words per lesson (median 414). The a
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** all 3,600 lesson outlines per language are below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,599 of 3,600 English lessons and all 3,600 lessons in each other language are below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** not performed in this implementation. No facts, citations, professional reviews, or translations were fabricated to fill the gaps.
+- **Academic research and translation review:** one lesson has a FINRA source; the remaining lessons and all course-level translation editions have not been researched and reviewed to the required standard. No professional reviews or translations were fabricated to fill the gaps.
 
 ## Backend boundary
 
@@ -127,6 +127,47 @@ This feature-branch update improves the existing Academy interface without chang
 
 ### Delivery status
 
-- Branch: `feature/academy-premium-learning`.
-- Pull request: not created.
-- Production deployment: not performed.
+- The premium redesign was merged in PR [#2](https://github.com/Celo-HaiTi/celoht-dapp/pull/2).
+- GitHub Pages deployment workflow `48425450793` succeeded for merge commit `4f03464ce30905d284540ccc17f1273c790e6938`.
+- The deployed `/learn/` page was checked at `https://app.celoht.com/learn/`; it returned HTTP 200 and displayed the unified catalog.
+
+## Current content-authoring increment
+
+The current branch replaces the shared generic Trading chapter sequence with distinct, subject-specific 12-chapter outlines for all 10 existing Trading courses. Topics now include market structure, technical-analysis evidence, price-action context, position sizing, trading psychology, foreign exchange, indices and commodities, fundamental analysis, backtesting, and professional journaling.
+
+This is curriculum-outline work only. It does not author the 60 lesson bodies per course, complete five-language educational translations, add verified lesson-level academic references, or complete professional review. No publication states were changed; all 60 catalog courses remain `in_review`, and the existing publication gate remains intact.
+
+### Current increment verification
+
+- `npm test` — 63 tests passed, including a regression test for distinct subject-specific curricula across the 10 Trading courses.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run build` — passed; all 60 course routes were statically generated.
+
+## Structured lesson engine and reading experience
+
+The lesson model now supports page-level learning objectives, definitions, formulas with variables and worked calculations, step-by-step examples, tables, expandable supplementary explanations, traceable references, and editorial status. The existing lesson IDs and five-page structure remain unchanged. The lesson reader presents these structures when authored, adds keyboard-accessible five-page navigation and refined responsive reading surfaces, displays lesson-mapped citations with access dates, and explicitly labels general course sources when a lesson has no verified citations. Bookmark state is visible and continues to use the existing local persistence.
+
+The publication audit now checks a minimum of 400 substantive words per page, structured examples and exercises, at least 10 assessment questions per lesson, lesson-level references, HTTPS source URL validity, five-page and language-structure parity, and explicit editorial approval for every page. Exact repeated text and generated-template checks remain in place. These checks do not claim that word count or matching structure proves academic quality or translation accuracy; specialist review remains required.
+
+### Current lesson-authoring progress and remaining blockers
+
+- **Research-backed lesson bodies authored in this increment:** 1 English lesson for Trading Risk Management, with five substantive pages, 10 explained assessment questions, and a lesson-level FINRA reference. It is explicitly marked `in_review`; this is not professional academic approval.
+- **Published courses:** 0 of 60. All 60 remain in review; the publication gate was not relaxed.
+- **Lesson outputs:** 3,600 per language. The authored English lesson meets the current page word threshold and has an example and mapped reference. The other 3,599 English lessons and all 3,600 lessons in each other language remain below the 800-word lesson threshold; incomplete lessons remain blocked.
+- **Five language editions:** no course is declared complete or professionally reviewed in any language. Structural parity is checked, but untranslated and generated text remains blocked.
+- **Academic research and translation review:** research for the single authored lesson used FINRA's investor guidance. The remaining lessons and all non-English authored editions have not been researched and reviewed to the required standard. No professional reviews or translations were fabricated to fill the gaps.
+
+### Structured lesson increment verification
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 66 tests passed.
+- `npm run build` — passed; all 60 course routes were statically generated.
+- `npm run test:e2e` — 6 browser tests passed, including authored lesson citation rendering, locale separation, five-page navigation, French lesson labels, bookmark persistence after reload, and mobile/desktop overflow checks.
+
+### Current branch delivery status
+
+- Branch: `feature/academy-content-authoring`.
+- The prior curriculum increment was pushed as commit `3333bd8`; this lesson-engine follow-up has additional uncommitted changes.
+- No pull request has been created for this branch, and this follow-up is not deployed.

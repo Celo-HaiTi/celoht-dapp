@@ -43,6 +43,13 @@ test("Academy keeps courses available under review and persists lesson assessmen
   await expect(page.locator(".course-card")).toHaveCount(60);
   await page.locator(".course-card").first().click();
   await expect(page.getByText(/under development and editorial and academic review/i)).toBeVisible();
+  const pageNavigation = page.getByRole("navigation", { name: "Lesson page navigation" });
+  await expect(pageNavigation.getByRole("button")).toHaveCount(5);
+  await pageNavigation.getByRole("button").nth(1).click();
+  await expect(page.getByText("Page 2 of 5")).toBeVisible();
+
+  await page.getByRole("button", { name: "Bookmark lesson" }).click();
+  await expect(page.getByRole("button", { name: "Remove lesson bookmark" })).toHaveAttribute("aria-pressed", "true");
 
   const correctOption = page.getByRole("radio").nth(3);
   await correctOption.check();
@@ -52,6 +59,39 @@ test("Academy keeps courses available under review and persists lesson assessmen
   await expect(page.getByText(/under development and editorial and academic review/i)).toBeVisible();
   await expect(page.getByRole("radio").nth(3)).toBeChecked();
   await expect(page.getByText(/Correct\./).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remove lesson bookmark" })).toHaveAttribute("aria-pressed", "true");
+
+  const languageSelector = page.locator(".academy-language-selector select");
+  await languageSelector.selectOption("fr");
+  await expect(page.getByRole("navigation", { name: "Navigation entre les pages de la leçon" })).toBeVisible();
+  await expect(page.getByText(/n’a pas encore passé la révision académique/i)).toBeVisible();
+  await languageSelector.selectOption("en");
+
+  const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(mobileWidth).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopWidth).toBeLessThanOrEqual(1440);
+});
+
+test("researched Trading Risk lesson renders its citation and keeps other locales separate", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/trading-risk-management/");
+
+  await expect(page.getByRole("heading", { name: "Risk, exposure, and the decision being made" })).toBeVisible();
+  await expect(page.getByText("Frequent Intraday Trading: Understanding the Basics", { exact: true })).toBeVisible();
+  await expect(page.locator('a[href="https://www.finra.org/investors/insights/frequent-intraday-trading"]').first()).toBeVisible();
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Check answer" }).first().click();
+  await expect(page.getByText("Correct.").first()).toBeVisible();
+
+  const pageNavigation = page.getByRole("navigation", { name: "Lesson page navigation" });
+  await pageNavigation.getByRole("button").nth(4).click();
+  await expect(page.getByRole("heading", { name: "Synthesis, knowledge check, and professional practice" })).toBeVisible();
+
+  await page.locator(".academy-language-selector select").selectOption("ht");
+  await expect(page.getByText(/paj sa a poko pase revizyon akademik/i).first()).toBeVisible();
+  await expect(page.getByText("Frequent Intraday Trading: Understanding the Basics", { exact: true })).toHaveCount(0);
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(mobileWidth).toBeLessThanOrEqual(390);

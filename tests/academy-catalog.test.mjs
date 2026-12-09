@@ -79,3 +79,35 @@ test("every existing catalog category has a localized label in all five language
     assert.ok(labels.every((label) => label !== school.id));
   }
 });
+
+test("Trading courses use distinct subject-specific chapter curricula", () => {
+  const tradingCourses = courses.filter((course) => course.schoolId === "trading");
+  assert.equal(tradingCourses.length, 10);
+
+  const curriculumSequences = tradingCourses.map((course) =>
+    JSON.stringify(course.curriculum.map((chapter) => chapter.title)),
+  );
+  assert.equal(new Set(curriculumSequences).size, tradingCourses.length);
+
+  const topicChecks = new Map([
+    ["trading-market-foundations", /market|venue|participant|settlement/i],
+    ["trading-technical-analysis", /technical|chart|indicator|trend/i],
+    ["trading-price-action", /candle|price.action|swing|pattern/i],
+    ["trading-risk-management", /risk|position|exposure|drawdown/i],
+    ["trading-psychology", /decision|bias|emotion|psycholog/i],
+    ["trading-forex", /foreign.exchange|currency|forex|fx/i],
+    ["trading-indices-commodities", /index|indices|commodity|futures/i],
+    ["trading-fundamental-analysis", /fundamental|economic|earnings|valuation/i],
+    ["trading-backtesting", /backtest|data|bias|robustness/i],
+    ["trading-professional-journal", /journal|recordkeeping|execution|review/i],
+  ]);
+  for (const course of tradingCourses) {
+    const topicPattern = topicChecks.get(course.id);
+    assert.ok(topicPattern, `Unexpected Trading course: ${course.id}`);
+    assert.ok(
+      course.curriculum.some((chapter) => topicPattern.test(chapter.title)),
+      `${course.id} is missing a subject-specific chapter`,
+    );
+    assert.equal(course.curriculum.length, 12);
+  }
+});

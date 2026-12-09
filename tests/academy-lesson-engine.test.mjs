@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { courses } from "../courses.ts";
+import { evaluateLessonAnswer } from "../lib/academy/assessment.ts";
 import { buildLessonBlueprint } from "../lib/academy/lessons.ts";
 
 test("household budget lesson contains real educational material and required stages", () => {
@@ -69,15 +70,69 @@ test("all 60 catalog courses generate distinct, substantive lessons with five as
     const lesson = buildLessonBlueprint(course);
     assert.equal(lesson.stages.length, 60, course.id);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
-    assert.ok(lesson.stages.every((stage) => stage.questions.length === 5), course.id);
+    assert.ok(lesson.stages.every((stage) =>
+      stage.questions.length === (stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ? 10 : 5),
+    ), course.id);
     assert.ok(lesson.stages.every((stage) => stage.commonMistakes?.length && stage.riskConsiderations?.length), course.id);
     assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length && stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
-    assert.ok(lesson.stages.every((stage) => stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text))), course.id);
-    assert.ok(lesson.stages.every((stage) => stage.pages?.[4].paragraphs.some((text) => text.includes("https://"))), course.id);
+    assert.ok(lesson.stages.every((stage) =>
+      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
+        ? stage.pages?.[3].examples?.length === 1
+        : stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text)),
+    ), course.id);
+    assert.ok(lesson.stages.every((stage) =>
+      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
+        ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
+        : stage.pages?.[4].paragraphs.some((text) => text.includes("https://")),
+    ), course.id);
     assert.equal(lesson.stages[0].title, course.lessonOutlines[0].title);
     firstLessonSummaries.add(lesson.stages[0].pages?.[0].paragraphs[0]);
   }
   assert.equal(firstLessonSummaries.size, courses.length);
+});
+
+test("generated lesson pages retain draft or review status until editorial approval", () => {
+  const generatedCourse = courses.find((course) => course.id === "trading-risk-management");
+  assert.ok(generatedCourse);
+  const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
+  assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "in_review"), true);
+  assert.ok(generatedLesson.stages.slice(1).every((stage) =>
+    stage.pages?.length === 5 &&
+    stage.pages.every((page) => page.editorialStatus === "draft"),
+  ));
+
+  const householdCourse = courses.find((course) => course.id === "financial-literacy-household-budget-design");
+  assert.ok(householdCourse);
+  const householdLesson = buildLessonBlueprint(householdCourse, "en");
+  assert.ok(householdLesson.stages.every((stage) =>
+    stage.pages?.length === 5 &&
+    stage.pages.every((page) => page.editorialStatus === "in_review"),
+  ));
+});
+
+test("authored trading lesson is complete, cited, and not reused for other languages", () => {
+  const course = courses.find((item) => item.id === "trading-risk-management");
+  assert.ok(course);
+  const english = buildLessonBlueprint(course, "en");
+  const authored = english.stages[0];
+  assert.equal(authored.id, "trading-risk-and-position-sizing-chapter-1-lesson-1");
+  assert.equal(authored.pages?.length, 5);
+  assert.equal(authored.questions.length, 10);
+  assert.ok(authored.questions.every((question) => question.explanation.trim().length > 0));
+  assert.ok(authored.questions.every((question) => evaluateLessonAnswer(question, question.answer)));
+  assert.equal(evaluateLessonAnswer(authored.questions[0], authored.questions[0].options?.[1] ?? ""), false);
+  assert.ok(authored.pages?.every((page) =>
+    page.editorialStatus === "in_review" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) => reference.url === "https://www.finra.org/investors/insights/frequent-intraday-trading"),
+  ));
+
+  const translated = buildLessonBlueprint(course, "ht").stages[0];
+  assert.ok(translated.pages?.every((page) => !page.id.endsWith("-en")));
+  assert.ok(translated.questions.every((question) => !question.id.includes("-authored-")));
+  assert.ok(!translated.pages?.some((page) =>
+    page.paragraphs.some((paragraph) => paragraph.includes("FINRA cautions that frequent trading")),
+  ));
 });
 
 test("Ethereum course provides verified account, gas, and security knowledge checks", () => {

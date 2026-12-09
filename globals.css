@@ -771,6 +771,49 @@ body {
 .course-reading-progress { display: flex; align-items: center; gap: 0.8rem; color: rgba(238, 242, 246, 0.56); font-size: 0.72rem; }
 .course-reading-progress-track { height: 0.3rem; flex: 1; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.11); }
 .course-reading-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f6b4f, #f5c842); }
+.lesson-reading-card { overflow: hidden; border: 1px solid rgba(248, 220, 143, 0.16); border-radius: 1.15rem; background: radial-gradient(ellipse at 92% 0%, rgba(245, 200, 66, 0.055), transparent 28rem), linear-gradient(155deg, rgba(20, 30, 50, 0.88), rgba(11, 17, 32, 0.96) 58%); padding: clamp(1.15rem, 3.5vw, 2.25rem); box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.2); }
+.lesson-page-progress { height: 0.22rem; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+.lesson-page-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f6b4f, #f5c842); transition: width 180ms ease; }
+.lesson-page-navigation { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; }
+.lesson-page-step { display: grid; min-height: 2.8rem; gap: 0.55rem; border: 0; background: transparent; padding: 0.2rem; color: rgba(238, 242, 246, 0.42); text-align: left; }
+.lesson-page-step span { font-family: ui-monospace, monospace; font-size: 0.66rem; font-weight: 700; }
+.lesson-page-step i { display: block; height: 0.2rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); transition: background-color 160ms ease; }
+.lesson-page-step.is-read i { background: rgba(47, 107, 79, 0.9); }
+.lesson-page-step.is-active { color: #f8dc8f; }
+.lesson-page-step.is-active i { background: #f5c842; }
+.lesson-page-step:focus-visible { border-radius: 0.3rem; outline: 2px solid #f5c842; outline-offset: 3px; }
+.lesson-page-title { max-width: 34ch; line-height: 1.2; text-wrap: balance; }
+.lesson-draft-notice { border-left: 2px solid rgba(245, 200, 66, 0.65); background: rgba(245, 200, 66, 0.055); padding: 0.7rem 0.85rem; color: rgba(248, 220, 143, 0.85); font-size: 0.76rem; line-height: 1.55; }
+.lesson-block-label { color: #f8dc8f; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.lesson-prose { max-width: 74ch; color: rgba(238, 242, 246, 0.82); font-size: 1rem; line-height: 1.85; }
+.lesson-prose p + p { margin-top: 1.1rem; }
+.lesson-objectives { max-width: 74ch; border: 1px solid rgba(108, 194, 146, 0.2); border-radius: 0.85rem; background: rgba(47, 107, 79, 0.09); padding: 1rem 1.1rem; }
+.lesson-definition { max-width: 74ch; border-left: 3px solid #4c9271; border-radius: 0 0.7rem 0.7rem 0; background: rgba(47, 107, 79, 0.1); padding: 0.9rem 1rem; }
+.lesson-definition dt { color: #b7e5cd; font-family: var(--font-display), Georgia, serif; font-size: 1.05rem; font-weight: 600; }
+.lesson-definition dd { margin-top: 0.35rem; color: rgba(238, 242, 246, 0.76); font-size: 0.9rem; line-height: 1.7; }
+.lesson-formula, .lesson-worked-example { max-width: 74ch; border: 1px solid rgba(248, 220, 143, 0.2); border-radius: 0.85rem; background: rgba(0, 0, 0, 0.18); padding: 1rem 1.1rem; }
+.lesson-formula > code { display: block; overflow-wrap: anywhere; margin-top: 0.65rem; border-radius: 0.55rem; background: rgba(245, 200, 66, 0.08); padding: 0.8rem; color: #f8dc8f; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; }
+.lesson-variable-list { display: grid; gap: 0.45rem; }
+.lesson-variable-list > div { display: grid; grid-template-columns: minmax(3rem, auto) minmax(0, 1fr); gap: 0.75rem; font-size: 0.8rem; line-height: 1.5; }
+.lesson-variable-list dt { color: #f8dc8f; font-family: ui-monospace, monospace; }
+.lesson-variable-list dd { color: rgba(238, 242, 246, 0.68); }
+.lesson-example-badge { border: 1px solid rgba(248, 220, 143, 0.2); border-radius: 999px; background: rgba(245, 200, 66, 0.07); padding: 0.25rem 0.5rem; color: #f8dc8f; font-size: 0.62rem; font-weight: 700; }
+.lesson-table { max-width: 74ch; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 0.75rem; background: rgba(0, 0, 0, 0.14); }
+.lesson-table th { background: rgba(255, 255, 255, 0.045); padding: 0.75rem 0.85rem; color: #f8dc8f; font-size: 0.72rem; font-weight: 700; }
+.lesson-table td { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 0.75rem 0.85rem; color: rgba(238, 242, 246, 0.76); font-size: 0.78rem; line-height: 1.55; vertical-align: top; }
+.lesson-supplementary { max-width: 74ch; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; background: rgba(255, 255, 255, 0.025); }
+.lesson-supplementary summary { min-height: 2.75rem; cursor: pointer; padding: 0.8rem 1rem; color: #f8dc8f; font-size: 0.82rem; font-weight: 600; }
+.lesson-supplementary summary:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+.lesson-supplementary .lesson-prose { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 1rem; font-size: 0.9rem; }
+.lesson-exercise { max-width: 74ch; border: 1px solid rgba(248, 220, 143, 0.2); border-radius: 0.8rem; background: rgba(245, 200, 66, 0.055); padding: 1rem 1.1rem; }
+.lesson-primary-action, .lesson-secondary-action { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 0.65rem; padding: 0.65rem 0.9rem; font-size: 0.78rem; font-weight: 650; transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+.lesson-primary-action { border: 1px solid rgba(245, 200, 66, 0.36); background: rgba(245, 200, 66, 0.12); color: #f8dc8f; }
+.lesson-primary-action:hover { border-color: rgba(245, 200, 66, 0.65); background: rgba(245, 200, 66, 0.18); transform: translateY(-1px); }
+.lesson-primary-action:disabled { cursor: default; opacity: 0.55; transform: none; }
+.lesson-secondary-action { border: 1px solid rgba(255, 255, 255, 0.13); color: rgba(238, 242, 246, 0.75); }
+.lesson-secondary-action:hover { border-color: rgba(255, 255, 255, 0.28); color: white; }
+.lesson-primary-action:focus-visible, .lesson-secondary-action:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+.lesson-inline-references { max-width: 74ch; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.1rem; }
 .academy-empty-state { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.9rem; background: rgba(255, 255, 255, 0.035); padding: 2.5rem 1rem; color: rgba(238, 242, 246, 0.7); text-align: center; }
 .academy-footer { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1rem 2rem; align-items: start; border-top: 1px solid rgba(255, 255, 255, 0.1); border-left: 0; padding: 1.75rem 0 0; }
 .academy-footer-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; }
