@@ -127,6 +127,25 @@ This feature-branch update improves the existing Academy interface without chang
 
 ### Delivery status
 
-- Branch: `feature/academy-premium-learning`.
-- Pull request: not created.
-- Production deployment: not performed.
+- The premium redesign was merged in PR [#2](https://github.com/Celo-HaiTi/celoht-dapp/pull/2).
+- GitHub Pages deployment workflow `48425450793` succeeded for merge commit `4f03464ce30905d284540ccc17f1273c790e6938`.
+- The deployed `/learn/` page was checked at `https://app.celoht.com/learn/`; it returned HTTP 200 and displayed the unified catalog.
+
+## Current content-authoring increment
+
+The current branch replaces the shared generic Trading chapter sequence with distinct, subject-specific 12-chapter outlines for all 10 existing Trading courses. Topics now include market structure, technical-analysis evidence, price-action context, position sizing, trading psychology, foreign exchange, indices and commodities, fundamental analysis, backtesting, and professional journaling.
+
+This is curriculum-outline work only. It does not author the 60 lesson bodies per course, complete five-language educational translations, add verified lesson-level academic references, or complete professional review. No publication states were changed; all 60 catalog courses remain `in_review`, and the existing publication gate remains intact.
+
+### Current increment verification
+
+- `npm test` — 63 tests passed, including a regression test for distinct subject-specific curricula across the 10 Trading courses.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run build` — passed; all 60 course routes were statically generated.
+
+### Current increment delivery status
+
+- Branch: `feature/academy-content-authoring`.
+- Files changed in this increment: `courses.ts`, `tests/academy-catalog.test.mjs`, and this report.
+- These content-authoring changes are not committed or pushed, have no pull request, and are not deployed.
