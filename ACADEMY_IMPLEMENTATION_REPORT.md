@@ -42,6 +42,7 @@
 - All 60 courses use a 60-lesson, 300-page generated learning structure; pages require institutional author review before professional certification.
 - Four level requirements are attached to every course.
 - Server-issued certificates are read only; browser progress does not generate certificates.
+- The Ethereum and Smart Contracts course uses protocol-specific knowledge checks on account types, gas, failed transactions, contract addresses, and proxy upgrade risk.
 - The additional 59 courses currently remain drafts or unreviewed catalog records.
 - No automatically generated course translation is marked professionally reviewed.
 - Professional translations and human academic review are required before publication.

@@ -61,3 +61,19 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
   }
 });
+
+test("Ethereum course provides verified account, gas, and security knowledge checks", () => {
+  const lesson = buildLessonBlueprint({
+    title: "Ethereum and Smart Contracts",
+    summary: "Understand Ethereum accounts, gas, smart contracts, and contract risk.",
+  }, "en");
+
+  assert.equal(lesson.stages.length, 60);
+  assert.equal(lesson.stages.every((stage) => stage.questions.length === 5), true);
+  const accountQuestion = lesson.stages[0].questions[0];
+  assert.equal(accountQuestion.answer, 0);
+  assert.match(accountQuestion.prompt, /private key/i);
+  assert.deepEqual(accountQuestion.options?.[0], "Externally owned account");
+  assert.match(lesson.stages[0].pages?.[0].paragraphs[1] ?? "", /Ethereum Virtual Machine/i);
+  assert.match(lesson.stages[0].pages?.[2].paragraphs[1] ?? "", /Gas/i);
+});

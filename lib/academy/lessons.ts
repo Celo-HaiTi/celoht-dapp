@@ -578,6 +578,17 @@ function inferTopicDefinition(title: string): {
 } {
   const lowerTitle = title.toLowerCase();
 
+  if (lowerTitle.includes("ethereum") || lowerTitle.includes("smart contract")) {
+    return {
+      definition: "Ethereum is a decentralized blockchain network that runs an Ethereum Virtual Machine. Smart contracts are programs deployed to the network and executed deterministically by Ethereum nodes.",
+      whyItMatters: "Smart contracts can automate transfers and application rules, but deployment, authorization, upgrades, and external dependencies require careful security review.",
+      components: ["Externally owned accounts", "Contract accounts", "Bytecode", "Gas", "Transactions", "Approvals", "Events", "Proxy patterns"],
+      example: "A user signs a transaction that calls a verified contract. The contract checks authorization and account state, executes bytecode, emits an event, and consumes gas. The result can change shared state only according to network rules.",
+      metricLabel: "execution cost",
+      keyQuestion: "Which statement correctly distinguishes an externally owned account from a contract account?",
+    };
+  }
+
   if (lowerTitle.includes("budget") || lowerTitle.includes("cash flow") || lowerTitle.includes("finance")) {
     return {
       definition: "A household budget is a plan for income, essential spending, savings, and future obligations over a defined period.",
@@ -726,6 +737,44 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
   const stages: LessonStage[] = [];
   const chapters = chapterNamesByLanguage[normalized];
   const lessons = lessonNamesByLanguage[normalized];
+  const ethereumFocused = /ethereum|smart contract/i.test(courseTitle);
+  const ethereumFacts: Record<string, string[]> = {
+    ht: [
+      "Ethereum itilize kont pou ekzekite tranzaksyon ak aplikasyon desantralize sou Ethereum Virtual Machine.",
+      "Yon kont ki posede pa yon kle prive se yon externally owned account; yon kont kontrè se yon kont ki gen bytecode ak eta pwòp li.",
+      "Gas mezire resous ekzekisyon. Yon itilizatè dwe apwouve limit gas ak pri, epi retrè oswa echèk ka toujou konsome resous.",
+      "Smart contract pa otomatimman garanti sekirite. Erè, aprovasyon twòp, patèn upgradability, ak oracle ka kreye risk.",
+      "Evènman blockchain yo bay prèv sou ekzekisyon kontrè a, men yo dwe verifye ak eta ak adrès kontrè yo ak lòt done ofisyèl.",
+    ],
+    en: [
+      "Ethereum uses accounts to submit transactions and run decentralized applications on the Ethereum Virtual Machine.",
+      "An externally owned account is controlled by a private key. A contract account is controlled by deployed bytecode and holds contract state.",
+      "Gas measures execution resources. Users approve a gas limit and fee; failed transactions can still consume gas and retain transaction metadata.",
+      "A smart contract does not automatically guarantee safety. Logic errors, unlimited approvals, upgrade patterns, and external oracle dependencies can create risk.",
+      "Contract events provide an execution trace, but learners should verify contract addresses, network, transaction receipts, source code, and deployed bytecode before acting.",
+    ],
+    es: [
+      "Ethereum usa cuentas para enviar transacciones y ejecutar aplicaciones descentralizadas en la Ethereum Virtual Machine.",
+      "Una cuenta externa está controlada por una clave privada. Una cuenta de contrato está controlada por bytecode desplegado y mantiene estado.",
+      "El gas mide los recursos de ejecución. El usuario aprueba límite y tarifa; una transacción fallida puede consumir gas y conservar metadatos.",
+      "Un contrato inteligente no garantiza automáticamente seguridad. Errores, aprobaciones ilimitadas, patrones de actualización y oráculos pueden crear riesgo.",
+      "Los eventos son una señal de ejecución, pero deben verificarse dirección, red, recibo, código fuente y bytecode desplegado.",
+    ],
+    fr: [
+      "Ethereum utilise des comptes pour soumettre des transactions et exécuter des applications décentralisées sur l’Ethereum Virtual Machine.",
+      "Un compte externe est contrôlé par une clé privée. Un compte de contrat est contrôlé par du bytecode déployé et conserve son état.",
+      "Le gaz mesure les ressources d’exécution. L’utilisateur approuve une limite et des frais; une transaction échouée peut consommer du gaz.",
+      "Un smart contract ne garantit pas automatiquement la sécurité. Erreurs, approvals illimités, proxies et oracles peuvent créer des risques.",
+      "Les événements donnent une trace d’exécution, mais l’adresse, le réseau, le reçu, le code source et le bytecode doivent être vérifiés.",
+    ],
+    "pt-BR": [
+      "O Ethereum usa contas para enviar transações e executar aplicações descentralizadas na Ethereum Virtual Machine.",
+      "Uma conta externa é controlada por uma chave privada. Uma conta de contrato é controlada por bytecode implantado e mantém estado.",
+      "Gas mede recursos de execução. O usuário aprova limite e taxa; uma transação falha ainda pode consumir gas e manter metadados.",
+      "Um contrato inteligente não garante automaticamente segurança. Erros, aprovações ilimitadas, proxies e oráculos podem criar risco.",
+      "Eventos são sinais de execução, mas endereço, rede, recibo, código-fonte e bytecode implantado devem ser verificados.",
+    ],
+  };
 
   chapters.forEach((chapterTitle, chapterIndex) => {
     lessons.forEach((lessonTitle, lessonIndex) => {
@@ -734,27 +783,140 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
       const pages: LessonPage[] = Array.from({ length: 5 }, (_, pageIndex) => ({
         id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
         title: `${chapterTitle} — ${instruction[normalized][lessonIndex]} Page ${pageIndex + 1}`,
-        paragraphs: [
+        paragraphs: ethereumFocused ? [
+          `${courseTitle}: ${chapterTitle}. ${lessonTitle}.`,
+          ethereumFacts[normalized][pageIndex],
+          `Verification requirement: distinguish established protocol behavior from a hypothetical application example. Confirm the network, contract address, source code, deployed bytecode, transaction receipt, and relevant official documentation before acting.`,
+        ] : [
           `${courseTitle}: ${chapterTitle}. ${lessonTitle} introduces the material through a clearly stated problem and documented reasoning.`,
           `Key variables include ${concept.components.join(", ").toLowerCase()}${pageIndex === 0 ? "." : " for this specific exercise."}`,
           `Worked context: ${concept.example} The result is hypothetical and must not be presented as historical performance or guaranteed income.`,
         ],
         exercise: `${instruction[normalized][lessonIndex]} Record the assumptions, evidence, result, and one risk limitation.`,
       }));
+      const ethereumQuestions: LessonQuestion[] = normalized === "en" ? [
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
+          type: "multiple-choice",
+          prompt: "Which account type is controlled by a private key?",
+          options: ["Externally owned account", "Contract account", "Both are controlled only by bytecode"],
+          answer: 0,
+          explanation: "An externally owned account is controlled by a private key; a contract account is controlled by deployed contract bytecode.",
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
+          type: "multiple-choice",
+          prompt: "What does gas measure in an Ethereum transaction?",
+          options: ["Execution resources and fee costs", "The balance of a contract", "A user's private key"],
+          answer: 0,
+          explanation: "Gas is a unit of execution resource. A transaction specifies a gas limit and pays a fee determined by the selected fee mechanism.",
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
+          type: "true-false",
+          prompt: "A transaction may fail after consuming gas.",
+          answer: true,
+          explanation: "Failed execution can consume gas even though state changes made by the transaction are reverted.",
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
+          type: "short-answer",
+          prompt: "Name one thing to verify before interacting with a smart contract.",
+          answer: "address",
+          explanation: "At minimum verify the exact contract address and network; source code and deployed bytecode add further context.",
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
+          type: "true-false",
+          prompt: "A proxy pattern may make a deployed contract's behavior changeable by an authorized upgrade process.",
+          answer: true,
+          explanation: "Proxy patterns separate a stable address from implementation logic; upgrade authority is an important operational and security risk.",
+        },
+      ] : [
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
+          type: "multiple-choice",
+          prompt: ethereumFocused ? ethereumFacts[normalized][1] : concept.keyQuestion,
+          options: ethereumFocused ? ["Cuenta externa / externally owned account", "Dirección sin clave", "Hash arbitrario"] : [concept.definition, "Ignore evidence", "Skip verification"],
+          answer: 0,
+          explanation: ethereumFocused ? ethereumFacts[normalized][1] : concept.whyItMatters,
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
+          type: "multiple-choice",
+          prompt: ethereumFocused ? ethereumFacts[normalized][2] : concept.keyQuestion,
+          options: ethereumFocused ? ["Execution resources", "Private key", "Wallet recovery phrase"] : [concept.definition, "Unverified claims", "Random assumptions"],
+          answer: 0,
+          explanation: ethereumFocused ? ethereumFacts[normalized][2] : concept.whyItMatters,
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
+          type: "true-false",
+          prompt: ethereumFocused ? ethereumFacts[normalized][3] : `The evidence and assumptions of ${courseTitle} must be documented.`,
+          answer: true,
+          explanation: ethereumFocused ? ethereumFacts[normalized][3] : concept.whyItMatters,
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
+          type: "short-answer",
+          prompt: ethereumFocused ? ethereumFacts[normalized][4] : `Name one key variable for ${courseTitle}.`,
+          answer: ethereumFocused ? "address" : "evidence",
+          explanation: ethereumFocused ? ethereumFacts[normalized][4] : concept.whyItMatters,
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
+          type: "true-false",
+          prompt: ethereumFocused ? "Proxy upgrade authority is a risk to review." : `A practical decision about ${courseTitle} should compare alternatives.`,
+          answer: true,
+          explanation: ethereumFocused ? ethereumFacts[normalized][3] : concept.whyItMatters,
+        },
+      ];
+      const genericQuestions: LessonQuestion[] = ethereumFocused ? ethereumQuestions : [
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
+          type: "multiple-choice",
+          prompt: concept.keyQuestion,
+          options: [concept.definition, "Skip analysis and use unverified claims", "Ignore the assumptions and risks"],
+          answer: 0,
+          explanation: concept.whyItMatters,
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
+          type: "multiple-choice",
+          prompt: `Which set contains relevant variables for ${courseTitle}?`,
+          options: [concept.components.slice(0, 4).join(", "), "Only a social-media claim", "Only a past return"],
+          answer: 0,
+          explanation: "A defensible analysis identifies relevant variables before choosing an action.",
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
+          type: "true-false",
+          prompt: `A practical decision about ${courseTitle} should compare alternatives and document assumptions.`,
+          answer: true,
+          explanation: concept.whyItMatters,
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
+          type: "short-answer",
+          prompt: `Name one limitation or risk that should be considered for ${courseTitle}.`,
+          answer: "risk",
+          explanation: "Evidence quality, assumptions, and risk limitations must be stated explicitly.",
+        },
+        {
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
+          type: "true-false",
+          prompt: `The example for ${courseTitle} is hypothetical and does not prove future performance.`,
+          answer: true,
+          explanation: "Educational examples demonstrate reasoning but are not forecasts or guaranteed outcomes.",
+        },
+      ];
       stages.push({
         id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`,
         title,
         body: [`Lesson ${pageNumber}: ${chapterTitle} — ${lessonTitle}.`, concept.whyItMatters, concept.keyQuestion],
         bullets: [instruction[normalized][lessonIndex], "Document assumptions.", "Compare alternatives.", "State limitations."],
         pages,
-        questions: [{
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q`,
-          type: "multiple-choice",
-          prompt: `${concept.keyQuestion}`,
-          options: [concept.definition, "Skip analysis and use unverified claims", "Ignore the assumptions and risks"],
-          answer: 0,
-          explanation: concept.whyItMatters,
-        }],
+        questions: ethereumFocused ? ethereumQuestions : genericQuestions,
       });
     });
   });
