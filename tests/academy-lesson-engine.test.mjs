@@ -16,10 +16,10 @@ test("household budget lesson contains real educational material and required st
   const lesson = buildLessonBlueprint(course);
 
   assert.equal(lesson.title, "Household Budget Design");
-  assert.equal(lesson.stages.length, 6);
-  assert.ok(lesson.stages.some((stage) => stage.title === "Academic Introduction"));
-  assert.ok(lesson.stages.some((stage) => stage.title === "Core Concepts"));
-  assert.ok(lesson.stages.some((stage) => stage.title === "Knowledge Check and Completion"));
+  assert.equal(lesson.stages.length, 60);
+  assert.equal(lesson.stages[0].title, "1.1 Concepts and definitions");
+  assert.ok(lesson.stages[4].title.includes("Knowledge check"));
+  assert.ok(lesson.stages[59].title.includes("Knowledge check"));
   assert.ok(lesson.summary.toLowerCase().includes("budget"));
   assert.ok(lesson.stages.some((stage) => stage.body.some((text) => text.toLowerCase().includes("income"))));
   assert.ok(!lesson.stages.some((stage) => stage.body.some((text) => text.includes("This lesson explains a practical idea in clear language."))));
@@ -42,7 +42,7 @@ test("household budget lesson is localized in all supported languages", () => {
   for (const [language, title] of Object.entries(expectedTitles)) {
     const lesson = buildLessonBlueprint(course, language);
     assert.equal(lesson.title, title);
-    assert.equal(lesson.stages.length, 6);
+    assert.equal(lesson.stages.length, 60);
     assert.ok(lesson.stages.every((stage) => stage.body.length > 0));
     assert.ok(lesson.stages.every((stage) => stage.questions.length >= 1 || stage.id === "knowledge-check-and-completion"));
   }

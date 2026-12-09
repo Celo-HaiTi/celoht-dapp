@@ -206,7 +206,7 @@ function buildLocalizedHouseholdBudgetLesson(language: string, labels: (typeof s
   ];
 }
 
-function buildHouseholdBudgetLesson(language: string): LessonStage[] {
+function buildLegacyHouseholdBudgetLesson(language: string): LessonStage[] {
   const labels = stageLabels[normalizeLanguage(language)];
   if (language !== "en") return buildLocalizedHouseholdBudgetLesson(language, labels);
 
@@ -390,6 +390,127 @@ function buildHouseholdBudgetLesson(language: string): LessonStage[] {
       ],
     },
   ];
+}
+
+const householdChapterCopy: Record<string, { chapterTitles: string[]; lessonTitles: string[]; intro: string; question: string; correct: string; incorrect: string; explanation: string; continueText: string }> = {
+  ht: {
+    chapterTitles: ["Fondasyon bidjè kay", "Revni ak sik lajan", "Klasifikasyon depans", "Priyorite ak alokasyon", "Ekonomize ak fon irjans", "Dèt ak kapasite peman", "Planifikasyon ak senaryo", "Swivi ak ajisteman", "Etik ak jistis finansye", "Zouti ak travay", "Etid ka ak analiz", "Egzamen ak pwojè final"],
+    lessonTitles: ["Konsepsyon ak definisyon", "Prensip ak teyori", "Egzanp aplike", "Egzèsis ak travay pratik", "Tès konesans ak refleksyon"],
+    intro: "Nan leson sa a, elèv la dwe konprann objektif chapit la, diferansye definisyon yo, epi aplike yon metòd ki ka verifye.",
+    question: "Ki aksyon ki pi bon pou aplike prensip chapit sa a?",
+    correct: "Sèvi ak yon plan dokimante ak prèv",
+    incorrect: "Devine san verifye done yo",
+    explanation: "Yon desizyon finansye solid dwe define done yo, verifye kalkil yo, ak konsidere risk.",
+    continueText: "Sèlman kontinye apre w verifye repons ou epi konprann rezònman an.",
+  },
+  en: {
+    chapterTitles: ["Household budget foundations", "Income and cash flow", "Expense classification", "Priorities and allocation", "Savings and emergency reserves", "Debt and repayment capacity", "Planning and scenarios", "Tracking and adjustment", "Ethics and financial fairness", "Tools and worksheet practice", "Case studies and analysis", "Final examination and project"],
+    lessonTitles: ["Concepts and definitions", "Principles and theory", "Worked application", "Practical exercise", "Knowledge check and reflection"],
+    intro: "In this lesson, the learner should understand the chapter objective, distinguish key definitions, and apply a verifiable method.",
+    question: "Which action best applies the principle of this chapter?",
+    correct: "Use a documented plan supported by evidence",
+    incorrect: "Guess without checking the available data",
+    explanation: "A sound financial decision identifies its inputs, verifies calculations, and considers risk.",
+    continueText: "Continue only after checking the answer and understanding the reasoning.",
+  },
+  es: {
+    chapterTitles: ["Fundamentos del presupuesto familiar", "Ingresos y flujo de caja", "Clasificación de gastos", "Prioridades y asignación", "Ahorro y reservas", "Deuda y capacidad de pago", "Planificación y escenarios", "Seguimiento y ajuste", "Ética y justicia financiera", "Herramientas y hojas de cálculo", "Casos y análisis", "Examen final y proyecto"],
+    lessonTitles: ["Conceptos y definiciones", "Principios y teoría", "Aplicación resuelta", "Ejercicio práctico", "Comprobación y reflexión"],
+    intro: "En esta lección, el estudiante debe comprender el objetivo del capítulo, distinguir las definiciones y aplicar un método verificable.",
+    question: "¿Qué acción aplica mejor el principio de este capítulo?",
+    correct: "Usar un plan documentado y respaldado por evidencia",
+    incorrect: "Adivinar sin revisar los datos disponibles",
+    explanation: "Una decisión financiera sólida identifica sus datos, verifica cálculos y considera riesgos.",
+    continueText: "Continúe solo después de verificar la respuesta y comprender el razonamiento.",
+  },
+  fr: {
+    chapterTitles: ["Fondements du budget familial", "Revenus et trésorerie", "Classification des dépenses", "Priorités et allocation", "Épargne et réserves", "Dette et capacité de remboursement", "Planification et scénarios", "Suivi et ajustement", "Éthique et équité financière", "Outils et exercices", "Études de cas et analyse", "Examen final et projet"],
+    lessonTitles: ["Concepts et définitions", "Principes et théorie", "Application résolue", "Exercice pratique", "Vérification et réflexion"],
+    intro: "Dans cette leçon, l’apprenant doit comprendre l’objectif du chapitre, distinguer les définitions et appliquer une méthode vérifiable.",
+    question: "Quelle action applique le mieux le principe de ce chapitre ?",
+    correct: "Utiliser un plan documenté appuyé par des preuves",
+    incorrect: "Deviner sans vérifier les données disponibles",
+    explanation: "Une décision financière solide identifie ses données, vérifie les calculs et considère les risques.",
+    continueText: "Continuez seulement après avoir vérifié la réponse et compris le raisonnement.",
+  },
+  "pt-BR": {
+    chapterTitles: ["Fundamentos do orçamento doméstico", "Renda e fluxo de caixa", "Classificação de despesas", "Prioridades e alocação", "Poupança e reservas", "Dívida e capacidade de pagamento", "Planejamento e cenários", "Acompanhamento e ajuste", "Ética e justiça financeira", "Ferramentas e exercícios", "Casos e análise", "Exame final e projeto"],
+    lessonTitles: ["Conceitos e definições", "Princípios e teoria", "Aplicação resolvida", "Exercício prático", "Verificação e reflexão"],
+    intro: "Nesta aula, o estudante deve compreender o objetivo do capítulo, distinguir definições-chave e aplicar um método verificável.",
+    question: "Qual ação aplica melhor o princípio deste capítulo?",
+    correct: "Usar um plano documentado e baseado em evidências",
+    incorrect: "Adivinhar sem verificar os dados disponíveis",
+    explanation: "Uma decisão financeira sólida identifica os dados, verifica cálculos e considera riscos.",
+    continueText: "Continue somente depois de verificar a resposta e compreender o raciocínio.",
+  },
+};
+
+function buildHouseholdBudgetLesson(language: string): LessonStage[] {
+  const normalized = normalizeLanguage(language);
+  void buildLegacyHouseholdBudgetLesson;
+  const copy = householdChapterCopy[normalized];
+  const stages: LessonStage[] = [];
+  const lessonInstruction: Record<string, [string, string, string]> = {
+    ht: [
+      "Elèv la dwe idantifye varyab revni, depans, risk oswa alokasyon ki enpòtan.",
+      "Itilize kalkil ipotetik pou pratike yon metòd repetitif; sa pa reprezante pèfòmans oswa garanti.",
+      "Defini done yo, ekri sipozisyon yo, epi konpare omwen de opsyon anvan desizyon an.",
+    ],
+    en: [
+      "The learner should identify the relevant income, expense, risk, or allocation variable.",
+      "Use hypothetical calculations to practice a repeatable method; they do not represent performance or guarantee an outcome.",
+      "State the available evidence, record assumptions, and compare at least two options before deciding.",
+    ],
+    es: [
+      "El estudiante debe identificar la variable relevante de ingreso, gasto, riesgo o asignación.",
+      "Use cálculos hipotéticos para practicar un método repetible; no representan resultados reales ni garantizan un resultado.",
+      "Registre la evidencia disponible, escriba los supuestos y compare al menos dos opciones antes de decidir.",
+    ],
+    fr: [
+      "L’apprenant doit identifier la variable pertinente : revenu, dépense, risque ou allocation.",
+      "Utilisez des calculs hypothétiques pour pratiquer une méthode reproductible; ils ne représentent pas une performance réelle.",
+      "Présentez les preuves disponibles, notez les hypothèses et comparez au moins deux options avant de décider.",
+    ],
+    "pt-BR": [
+      "O estudante deve identificar a variável relevante de renda, gasto, risco ou alocação.",
+      "Use cálculos hipotéticos para praticar um método repetível; eles não representam desempenho real nem garantem resultados.",
+      "Registre as evidências disponíveis, escreva as hipóteses e compare pelo menos duas opções antes de decidir.",
+    ],
+  };
+  const [identifyText, hypotheticalText, evidenceText] = lessonInstruction[normalized];
+
+  copy.chapterTitles.forEach((chapterTitle, chapterIndex) => {
+    copy.lessonTitles.forEach((lessonTitle, lessonIndex) => {
+      const chapterNumber = chapterIndex + 1;
+      const lessonNumber = lessonIndex + 1;
+      stages.push({
+        id: `household-budget-chapter-${chapterNumber}-lesson-${lessonNumber}`,
+        title: `${chapterNumber}.${lessonNumber} ${lessonTitle}`,
+        body: [
+          `${copy.intro} ${chapterTitle} — ${lessonTitle}.`,
+          `${identifyText} ${evidenceText}`,
+          hypotheticalText,
+        ],
+        bullets: [
+          `${copy.question}`,
+          `${chapterTitle}: define the problem before choosing a result.`,
+          copy.continueText,
+        ],
+        questions: [
+          {
+            id: `budget-chapter-${chapterNumber}-lesson-${lessonNumber}-knowledge-check`,
+            type: "multiple-choice",
+            prompt: `${copy.question} (${chapterTitle})`,
+            options: [copy.incorrect, copy.correct, "Ignore assumptions and rely on a claim"],
+            answer: 1,
+            explanation: copy.explanation,
+          },
+        ],
+      });
+    });
+  });
+
+  return stages;
 }
 
 function inferTopicDefinition(title: string): {
@@ -720,7 +841,7 @@ export function buildLessonBlueprint(
   const title = isHousehold ? titleByLanguage[normalized] : (course.title || "Academic Lesson");
   const summary = isHousehold ? summaryByLanguage[normalized] : (course.summary || `Develop practical understanding of ${title.toLowerCase()} through structured academic analysis and applied exercises.`);
 
-  const stages = title.toLowerCase().includes("household budget")
+  const stages = isHousehold
     ? buildHouseholdBudgetLesson(language)
     : buildGenericLesson(title, language);
 

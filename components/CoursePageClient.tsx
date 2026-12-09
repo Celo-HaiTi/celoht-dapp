@@ -7,6 +7,7 @@ import { useAccount } from "wagmi";
 import { courses } from "@/lib/data/courses";
 import {
   getAcademyState,
+  getActiveLesson,
   markCourseComplete,
   markLessonComplete,
   saveLessonNote,
@@ -25,13 +26,16 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   const { address } = useAccount();
   const progress = useSyncExternalStore(subscribeProgress, () => readProgress(address), () => []);
   const lesson = useMemo(() => buildLessonBlueprint(course ?? {}, language), [course, language]);
-
-  const [activeStage, setActiveStage] = useState(0);
+  const studentId = address?.toLowerCase() ?? "guest";
+  const [activeStage, setActiveStage] = useState(() => {
+    if (!course) return 0;
+    const activeLessonId = getActiveLesson(course.id, undefined, address?.toLowerCase() ?? "guest");
+    const index = lesson.stages.findIndex((item) => item.id === activeLessonId);
+    return index >= 0 ? index : 0;
+  });
   const [answers, setAnswers] = useState<Record<string, string | number | boolean>>({});
   const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>({});
   const [statusMessage, setStatusMessage] = useState<string>("");
-  const studentId = address?.toLowerCase() ?? "guest";
-  const [lessonNote, setLessonNote] = useState("");
 
   if (!course) {
     return (
@@ -133,7 +137,14 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     const lessonId = chapter?.lessonIds[lessonIndex];
     if (!lessonId) return;
     setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
-    setActiveStage(chapterIndex);
+    goToStage(chapterIndex * 5 + lessonIndex);
+  }
+
+  function goToStage(index: number) {
+    const stageItem = lesson.stages[index];
+    if (!stageItem) return;
+    setActiveStage(index);
+    setActiveLesson(selectedCourse.id, stageItem.id, undefined, studentId);
   }
 
   function toggleBookmark(lessonId: string) {
@@ -190,18 +201,26 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
           </div>
 
           <ol className="mt-5 space-y-3">
-            {lesson.stages.map((item, index) => (
-              <li
-                key={item.id}
-                className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-sm ${
-                  index <= activeStage ? "border-gold-500/40 text-white" : "border-white/10 text-parchment-100/55"
-                }`}
-              >
-                <span className="font-mono text-xs text-gold-300">{index + 1}</span>
-                {item.title}
-                {index < activeStage && <CheckCircle2 size={16} className="ml-auto text-emerald-300" aria-label={t("course.stepComplete")} />}
-              </li>
-            ))}
+            {lesson.stages
+              .slice(Math.floor(activeStage / 5) * 5, Math.floor(activeStage / 5) * 5 + 5)
+              .map((item, offset) => {
+                const index = Math.floor(activeStage / 5) * 5 + offset;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => goToStage(index)}
+                      className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm ${
+                        index === activeStage ? "border-gold-500/40 text-white" : "border-white/10 text-parchment-100/55"
+                      }`}
+                    >
+                      <span className="font-mono text-xs text-gold-300">{index + 1}</span>
+                      {item.title}
+                      {index < activeStage && <CheckCircle2 size={16} className="ml-auto text-emerald-300" aria-label={t("course.stepComplete")} />}
+                    </button>
+                  </li>
+                );
+              })}
           </ol>
         </div>
 
@@ -214,7 +233,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                 type="button"
                 onClick={() => openCurriculumLesson(chapterIndex, 0)}
                 className={`rounded-lg border px-3 py-3 text-left text-sm ${
-                  chapterIndex === activeStage
+                  chapterIndex === Math.floor(activeStage / 5)
                     ? "border-gold-400/50 bg-gold-400/10 text-white"
                     : "border-white/10 bg-black/10 text-parchment-100/65"
                 }`}
@@ -380,7 +399,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
 
             <div className="flex gap-3">
               {activeStage > 0 && (
-                <button type="button" onClick={() => setActiveStage((value) => value - 1)} className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white">
+                <button type="button" onClick={() => goToStage(activeStage - 1)} className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white">
                   {t("course.previous")}
                 </button>
               )}
@@ -393,7 +412,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                       setStatusMessage(t("course.answerStageRequired"));
                       return;
                     }
-                    setActiveStage((value) => value + 1);
+                    goToStage(activeStage + 1);
                   }}
                   disabled={!stageCompleted}
                   className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-4 py-2 text-sm font-medium text-gold-100 disabled:cursor-not-allowed disabled:opacity-50"
@@ -426,9 +445,9 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
           </div>
           <label className="mt-4 block text-sm text-parchment-100/70" htmlFor="lesson-note">{t("course.personalNote")}</label>
           <textarea
+            key={lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`}
             id="lesson-note"
-            value={lessonNote}
-            onChange={(event) => setLessonNote(event.target.value)}
+            defaultValue={getAcademyState(undefined, studentId).lessonNotes[courseId]?.[lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`] ?? ""}
             onBlur={(event) => saveNote(lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`, event.target.value)}
             className="mt-2 min-h-24 w-full rounded-lg border border-white/10 bg-navy-950 px-3 py-3 text-sm text-white"
             placeholder={t("course.notePlaceholder")}
