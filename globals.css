@@ -48,6 +48,9 @@
   --celoht-radius-md: 0.875rem;
   --celoht-radius-lg: 1.25rem;
   --celoht-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --celoht-app-background:
+    radial-gradient(ellipse at 82% 0%, rgba(245, 200, 66, 0.04), transparent 34rem),
+    linear-gradient(155deg, #111b2d 0%, #0b1120 52%, #0b1120 100%);
 }
 .dark {
   color-scheme: dark;
@@ -72,7 +75,7 @@ textarea {
 
 html {
   scroll-behavior: smooth;
-  background: #070c18;
+  background: #0b1120;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,25 +102,8 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 78% -10%, rgba(245, 200, 66, 0.1), transparent 30rem),
-    radial-gradient(circle at 10% 35%, rgba(42, 124, 128, 0.08), transparent 32rem),
-    #070c18;
+  background: var(--celoht-app-background);
   color: #f4f7fa;
-}
-
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
-  opacity: 0.6;
-  content: "";
 }
 
 ::selection {
@@ -226,14 +212,6 @@ body::before {
 
 .workspace-bg {
   position: relative;
-  background: radial-gradient(circle at 82% 0%, rgba(245, 200, 66, 0.08), transparent 28rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%);
-}
-
-.workspace-bg::before {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at top right, rgba(74, 190, 201, 0.06), transparent 28rem);
-  content: "";
 }
 
 .app-sidebar {
@@ -421,7 +399,6 @@ body::before {
 .status-dot { display: inline-block; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #e7b83b; }
 .status-dot-live { background: #6cc292; box-shadow: 0 0 0.55rem rgba(108, 194, 146, 0.5); }
 
-.wallet-shell { background: radial-gradient(circle at 82% 0%, rgba(245, 200, 66, 0.07), transparent 25rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .wallet-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 1.75rem; }
 .wallet-connection { display: flex; align-items: center; gap: 1rem; }
 .portfolio-panel, .wallet-panel, .quick-actions { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.9rem; background: rgba(255, 255, 255, 0.045); padding: 1.35rem; }
@@ -554,7 +531,6 @@ body::before {
 .qr-frame { border-radius: 0.7rem; background: white; padding: 0.6rem; }
 .empty-wallet { display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.25rem; color: rgba(238, 242, 246, 0.52); font-size: 0.8rem; }
 .empty-wallet .wallet-secondary { margin-left: auto; }
-.profile-shell { background: radial-gradient(circle at 80% 0%, rgba(245, 200, 66, 0.06), transparent 26rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .profile-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 1.75rem; }
 .profile-connect, .identity-panel, .profile-panel, .security-panel { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.9rem; background: rgba(255, 255, 255, 0.045); padding: 1.25rem; }
 .profile-connect { display: flex; align-items: center; gap: 1rem; }
@@ -585,7 +561,6 @@ body::before {
 .profile-shortcuts a { display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.6rem; color: rgba(238, 242, 246, 0.65); font-size: 0.72rem; font-weight: 700; transition: border-color 180ms ease, color 180ms ease; }
 .profile-shortcuts a:hover { border-color: rgba(248, 220, 143, 0.45); color: white; }
 
-.settings-shell { background: radial-gradient(circle at 80% 0%, rgba(74, 190, 201, 0.06), transparent 26rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .settings-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 1.75rem; }
 .settings-header-link, .settings-action, .settings-module-link { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.6rem; padding: 0.65rem 0.8rem; color: rgba(238, 242, 246, 0.7); font-size: 0.75rem; font-weight: 700; transition: border-color 180ms ease, color 180ms ease, transform 180ms ease; }
 .settings-header-link:hover, .settings-action:hover, .settings-module-link:hover { border-color: rgba(248, 220, 143, 0.5); color: white; transform: translateY(-1px); }
@@ -657,14 +632,12 @@ body::before {
 .notification-unread { background: rgba(245, 200, 66, 0.045); }
 .notification-read { align-self: center; height: 0.75rem; width: 0.75rem; border: 0; border-radius: 999px; background: #f5c842; }
 .notification-read:hover { transform: scale(1.15); }
-.notifications-shell { background: radial-gradient(circle at 82% 0%, rgba(31, 102, 109, 0.16), transparent 26rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .notifications-header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgba(248, 220, 143, 0.14); padding-bottom: 1.5rem; }
 .notification-history-list { margin-top: 1.5rem; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--celoht-radius-md); background: rgba(15, 29, 49, 0.82); box-shadow: var(--celoht-shadow); }
 .notification-history-item { padding: 1.25rem; }
 .notification-history-empty { margin-top: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--celoht-radius-md); background: rgba(15, 29, 49, 0.82); padding: 3rem 1.5rem; text-align: center; }
 @media (max-width: 639px) { .notifications-header { align-items: flex-start; flex-direction: column; } .notification-panel { right: -3.25rem; } }
 
-.activity-shell { background: radial-gradient(circle at 82% 0%, rgba(74, 190, 201, 0.06), transparent 27rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .activity-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 1.75rem; }
 .activity-refresh, .activity-secondary, .activity-close { display: inline-flex; min-height: 2.6rem; align-items: center; justify-content: center; gap: 0.45rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.6rem; padding: 0.6rem 0.8rem; color: rgba(238, 242, 246, 0.7); font-size: 0.75rem; font-weight: 700; transition: transform 200ms ease, border-color 200ms ease, color 200ms ease; }
 .activity-refresh:hover, .activity-secondary:hover, .activity-close:hover { border-color: rgba(248, 220, 143, 0.5); color: white; transform: translateY(-1px); }
@@ -714,7 +687,6 @@ body::before {
   }
 }
 
-.learn-shell { background: radial-gradient(circle at 78% 0%, rgba(74, 190, 201, 0.06), transparent 27rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .learn-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 1.75rem; }
 .learn-header-link { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.65rem; padding: 0.65rem 0.85rem; color: rgba(238, 242, 246, 0.7); font-size: 0.75rem; font-weight: 700; transition: border-color 200ms ease, color 200ms ease, transform 200ms ease; }
 .learn-header-link:hover { border-color: rgba(248, 220, 143, 0.5); color: white; transform: translateY(-1px); }
@@ -741,7 +713,6 @@ body::before {
 .completed-strip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 1.25rem; }
 .completed-course { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid rgba(108, 194, 146, 0.25); border-radius: 999px; padding: 0.45rem 0.65rem; color: #9bd6b5; font-size: 0.7rem; }
 
-.agents-shell { background: radial-gradient(circle at 82% 0%, rgba(74, 190, 201, 0.07), transparent 25rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .agents-header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 1.75rem; }
 .agent-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 1.25rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.9rem; background: rgba(255, 255, 255, 0.035); }
 .agent-metric { min-width: 0; padding: 1rem 1.1rem; border-right: 1px solid rgba(255, 255, 255, 0.08); }
@@ -810,10 +781,6 @@ body::before {
   .agent-unavailable { grid-column: 1 / -1; padding-left: 3rem; }
   .agent-status { justify-self: end; }
   .agent-trust { margin-top: 1rem; }
-}
-
-.reforest-shell {
-  background: radial-gradient(circle at 84% 8%, rgba(76, 146, 113, 0.13), transparent 25rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%);
 }
 
 .reforest-hero {
@@ -922,7 +889,6 @@ body::before {
 
 .app-sidebar { border-right-color: rgba(248, 220, 143, 0.12); background: linear-gradient(180deg, #0b1120 0%, #09101d 100%); }
 .app-header { background: rgba(7, 12, 24, 0.86); border-bottom-color: rgba(248, 220, 143, 0.12); }
-.workspace-bg { background: radial-gradient(circle at 82% -4%, rgba(31, 102, 109, 0.2), transparent 25rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .page-hero { position: relative; border-bottom: 1px solid rgba(248, 220, 143, 0.14); }
 .page-hero::after { position: absolute; right: 1.5rem; bottom: -1px; width: 5rem; height: 2px; background: #f5c842; content: ""; }
 .page-section { position: relative; }
@@ -1130,13 +1096,8 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   color: var(--color-navy-950);
 }
 
-.app-shell {
-  background: linear-gradient(145deg, #070c18 0%, #0b1426 58%, #102b2a 140%);
-}
-
 .app-topbar { background: rgba(7, 12, 24, 0.78); border-bottom: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(18px); }
-.workspace-canvas { position: relative; overflow: hidden; background: radial-gradient(circle at 82% 0%, rgba(22, 95, 118, 0.18), transparent 28rem), linear-gradient(145deg, #070c18 0%, #0a1426 58%, #0d2529 140%); }
-.overview-hero { background: radial-gradient(circle at 85% 12%, rgba(70, 174, 190, 0.16), transparent 17rem), linear-gradient(125deg, rgba(21, 42, 73, 0.96), rgba(14, 53, 57, 0.92)); }
+.workspace-canvas { position: relative; overflow: hidden; }
 .surface-panel { border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 1.25rem; background: rgba(255, 255, 255, 0.045); }
 .section-label { color: rgba(238, 242, 246, 0.52); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
 .icon-tile { display: inline-flex; height: 2.25rem; width: 2.25rem; align-items: center; justify-content: center; border-radius: 0.75rem; background: rgba(255,255,255,0.06); }
@@ -1149,11 +1110,6 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .module-icon.green { color: #8bd4ad; background: rgba(76, 146, 113, 0.14); }
 
 @media (prefers-reduced-motion: reduce) { .action-card, .module-card { transition: none; } }
-
-.dashboard-grid {
-  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
 
 .hero-panel {
   position: relative;
@@ -1312,10 +1268,6 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Sovereign Finance UI surface pass */
-.wallet-shell,
-.profile-shell,
-.settings-shell,
-.trust-shell { background: radial-gradient(circle at 82% 0%, rgba(31, 102, 109, 0.16), transparent 26rem), linear-gradient(145deg, #070c18 0%, #0b1426 62%, #102b2a 140%); }
 .wallet-header,
 .profile-header,
 .settings-header,
@@ -1811,13 +1763,6 @@ textarea:focus,
     box-shadow: 0 1.25rem 3rem rgba(1, 5, 12, 0.24), inset 0 1px rgba(248, 220, 143, 0.04);
     transform: translateY(-2px);
   }
-}
-
-.app-shell,
-.help-shell {
-  background:
-    radial-gradient(ellipse at 86% 0%, rgba(245, 200, 66, 0.055), transparent 28rem),
-    linear-gradient(155deg, #070c18 0%, #0b1426 62%, #102b2a 140%);
 }
 
 .error-surface,
