@@ -54,6 +54,7 @@ export type Course = {
   estimatedReadingPages: number;
   language: "Haitian Creole";
   level: CourseLevel;
+  academicLevels: CourseLevel[];
   tags: string[];
   certificateEligible: boolean;
   publicationStatus: CoursePublicationStatus;
@@ -226,6 +227,7 @@ function createCourse(seed: CourseSeed): Course {
     estimatedReadingPages: seed.estimatedReadingPages,
     language: "Haitian Creole",
     level: seed.level,
+    academicLevels: ["Beginner", "Intermediate", "Advanced", "Professional"],
     tags: seed.tags,
     certificateEligible: true,
     publicationStatus: "draft",
@@ -251,6 +253,10 @@ const householdBudget = createCourse({
 });
 householdBudget.description =
   "A written, applied course covering cash flow, fixed and variable costs, reserves, debt pressure, scenario planning, and budget review.";
+householdBudget.estimatedReadingPages = 300;
+householdBudget.modules = householdBudget.curriculum.flatMap((chapter) =>
+  chapter.lessonIds.map((lessonId) => lessonId),
+);
 householdBudget.objectives = [
   "Explain a household budget and distinguish income, essential spending, discretionary spending, and savings.",
   "Calculate a monthly surplus or shortfall and test it under changing assumptions.",
@@ -259,6 +265,7 @@ householdBudget.objectives = [
 householdBudget.publicationStatus = "published";
 householdBudget.reviewStatus = "editor_review";
 householdBudget.professionallyReviewedLanguages = ["ht", "en", "es", "fr", "pt-BR"];
+householdBudget.academicLevels = ["Beginner", "Intermediate", "Advanced", "Professional"];
 
 const catalog: CourseSeed[] = [
   { id:"trading-market-foundations", title:"Market Foundations and Structure", schoolId:"trading", program:"Trading", summary:"Learn market structure, participants, order flow, instruments, and the mechanics of modern exchanges.", level:"Beginner", durationMinutes:300, estimatedReadingPages:150, tags:["markets","structure","order flow"] },

@@ -33,6 +33,8 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     const index = lesson.stages.findIndex((item) => item.id === activeLessonId);
     return index >= 0 ? index : 0;
   });
+  const [activePage, setActivePage] = useState(0);
+  const [readPages, setReadPages] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Record<string, string | number | boolean>>({});
   const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>({});
   const [statusMessage, setStatusMessage] = useState<string>("");
@@ -71,7 +73,10 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   const answeredCount = allQuestions.filter((question) => question.id in answers).length;
   const isComplete = progress.includes(courseId);
   const activeStageQuestions = lesson.stages[activeStage]?.questions ?? [];
-  const stageCompleted = activeStageQuestions.length === 0 || activeStageQuestions.every((question) => results[question.id]?.correct);
+  const stagePage = lesson.stages[activeStage]?.pages?.[activePage];
+  const stageCompleted =
+    (lesson.stages[activeStage]?.pages ? !!stagePage && readPages.includes(stagePage.id) : true) &&
+    (activeStageQuestions.length === 0 || activeStageQuestions.every((question) => results[question.id]?.correct));
   const canSubmitFinal = allQuestions.length > 0 && answeredCount === allQuestions.length && score >= lesson.passingScore;
 
   function handleAnswer(question: LessonQuestion, value: string | number | boolean) {
@@ -144,7 +149,13 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     const stageItem = lesson.stages[index];
     if (!stageItem) return;
     setActiveStage(index);
+    setActivePage(0);
     setActiveLesson(selectedCourse.id, stageItem.id, undefined, studentId);
+  }
+
+  function markPageRead() {
+    if (!stagePage) return;
+    setReadPages((previous) => previous.includes(stagePage.id) ? previous : [...previous, stagePage.id]);
   }
 
   function toggleBookmark(lessonId: string) {
@@ -191,6 +202,20 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
         <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t("course.lesson")}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">{lesson.title}</h1>
         <p className="mt-4 text-base leading-7 text-parchment-100/65">{lesson.summary}</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {selectedCourse.academicLevels.map((level) => (
+            <span
+              key={level}
+              className={`rounded-full border px-3 py-1 text-xs ${
+                level === selectedCourse.level
+                  ? "border-gold-400/50 bg-gold-400/12 text-gold-100"
+                  : "border-white/10 bg-white/[0.03] text-parchment-100/55"
+              }`}
+            >
+              {level === "Beginner" ? t("learn.beginner") : level === "Intermediate" ? t("learn.intermediate") : level === "Advanced" ? t("learn.advanced") : t("learn.professional")}
+            </span>
+          ))}
+        </div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.05] p-6">
           <div className="flex items-center justify-between gap-4">
@@ -257,11 +282,56 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
           </div>
 
           <div className="mt-6 space-y-5 text-parchment-100/80">
-            {stage.body.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-7">
-                {paragraph}
-              </p>
-            ))}
+            {stage.pages ? (
+              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="section-kicker">{t("course.page")} {activePage + 1} {t("learn.of")} {stage.pages.length}</p>
+                  <span className="font-mono text-xs text-gold-300">{readPages.filter((id) => stage.pages?.some((page) => page.id === id)).length}/{stage.pages.length}</span>
+                </div>
+                <h3 className="mt-3 font-display text-xl font-semibold text-white">{stage.pages[activePage]?.title}</h3>
+                {stage.pages[activePage]?.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="mt-4 text-base leading-7">{paragraph}</p>
+                ))}
+                {stage.pages[activePage]?.exercise && (
+                  <div className="mt-5 rounded-lg border border-gold-400/20 bg-gold-400/6 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">{t("course.exercise")}</p>
+                    <p className="mt-2 text-sm leading-6">{stage.pages[activePage]?.exercise}</p>
+                  </div>
+                )}
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {activePage > 0 && (
+                    <button type="button" onClick={() => setActivePage((value) => value - 1)} className="rounded-lg border border-white/10 px-3 py-2 text-sm">
+                      {t("course.previous")}
+                    </button>
+                  )}
+                  {activePage < stage.pages.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        markPageRead();
+                        setActivePage((value) => value + 1);
+                      }}
+                      className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm text-gold-100"
+                    >
+                      {t("course.markReadAndContinue")}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={markPageRead}
+                      disabled={!!stagePage && readPages.includes(stagePage.id)}
+                      className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm text-gold-100 disabled:opacity-50"
+                    >
+                      {t("course.markPageRead")}
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              stage.body.map((paragraph) => (
+                <p key={paragraph} className="text-base leading-7">{paragraph}</p>
+              ))
+            )}
 
             {stage.bullets && (
               <ul className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-parchment-100/75">

@@ -14,9 +14,17 @@ export type LessonStage = {
   title: string;
   body: string[];
   bullets?: string[];
+  pages?: LessonPage[];
   table?: { headers: string[]; rows: string[][] };
   example?: { title: string; content: string[] };
   questions: LessonQuestion[];
+};
+
+export type LessonPage = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  exercise?: string;
 };
 
 export type LessonBlueprint = {
@@ -206,7 +214,7 @@ function buildLocalizedHouseholdBudgetLesson(language: string, labels: (typeof s
   ];
 }
 
-function buildLegacyHouseholdBudgetLesson(language: string): LessonStage[] {
+export function buildLegacyHouseholdBudgetLesson(language: string): LessonStage[] {
   const labels = stageLabels[normalizeLanguage(language)];
   if (language !== "en") return buildLocalizedHouseholdBudgetLesson(language, labels);
 
@@ -445,9 +453,55 @@ const householdChapterCopy: Record<string, { chapterTitles: string[]; lessonTitl
   },
 };
 
+function buildHouseholdLessonPages(
+  language: keyof typeof householdChapterCopy,
+  chapterIndex: number,
+  lessonIndex: number,
+  chapterTitle: string,
+  lessonTitle: string,
+): LessonPage[] {
+  const pageCopy: Record<string, { prefix: string[]; exercise: string[]; titles: string[] }> = {
+    ht: {
+      prefix: ["Konsèp ak definisyon", "Prensip ak jistifikasyon", "Egzanp aplike", "Erè ak risk", "Egzèsis ak verifikasyon"],
+      exercise: ["Ekri yon definisyon ak pawòl ou epi verifye li ak chapit la.", "Idantifye yon sipozisyon, yon done ak yon risk nan yon sitiyasyon.", "Konplete kalkil la epi esplike sa rezilta a vle di.", "Konpare de desizyon epi montre avantaj ak dezavantaj yo.", "Soumèt yon rezime ki gen 4 fraz ak yon verifikasyon final."],
+      titles: ["Baz akademik", "Analiz didaktik", "Aplikasyon travay", "Kontwòl risk", "Repons pratik"],
+    },
+    en: {
+      prefix: ["Concept and definition", "Principle and justification", "Applied example", "Mistakes and risk", "Exercise and verification"],
+      exercise: ["Write a definition in your own words and verify it against the chapter.", "Identify one assumption, one data point, and one risk in a scenario.", "Complete the calculation and explain what the result means.", "Compare two decisions and state the advantage and limitation of each.", "Submit a four-sentence summary with a final evidence check."],
+      titles: ["Academic foundations", "Instructional analysis", "Worked application", "Risk controls", "Practical response"],
+    },
+    es: {
+      prefix: ["Concepto y definición", "Principio y justificación", "Ejemplo aplicado", "Errores y riesgos", "Ejercicio y verificación"],
+      exercise: ["Escribe una definición con tus palabras y verifícala con el capítulo.", "Identifica un supuesto, un dato y un riesgo en un escenario.", "Completa el cálculo y explica el significado del resultado.", "Compara dos decisiones y señala ventaja y limitación.", "Presenta un resumen de cuatro frases con una comprobación final."],
+      titles: ["Fundamentos académicos", "Análisis didáctico", "Aplicación resuelta", "Controles de riesgo", "Respuesta práctica"],
+    },
+    fr: {
+      prefix: ["Concept et définition", "Principe et justification", "Exemple appliqué", "Erreurs et risques", "Exercice et vérification"],
+      exercise: ["Définissez le concept avec vos mots puis vérifiez-le dans le chapitre.", "Identifiez une hypothèse, une donnée et un risque dans un scénario.", "Effectuez le calcul et expliquez la signification du résultat.", "Comparez deux décisions et indiquez l’avantage et la limite de chacune.", "Rédigez un résumé de quatre phrases avec une vérification finale."],
+      titles: ["Fondements académiques", "Analyse pédagogique", "Application résolue", "Contrôles des risques", "Réponse pratique"],
+    },
+    "pt-BR": {
+      prefix: ["Conceito e definição", "Princípio e justificativa", "Exemplo aplicado", "Erros e riscos", "Exercício e verificação"],
+      exercise: ["Escreva uma definição com suas palavras e confirme-a no capítulo.", "Identifique uma hipótese, um dado e um risco em um cenário.", "Complete o cálculo e explique o significado do resultado.", "Compare duas decisões e indique vantagem e limitação de cada uma.", "Envie um resumo de quatro frases com uma verificação final."],
+      titles: ["Fundamentos acadêmicos", "Análise pedagógica", "Aplicação resolvida", "Controles de risco", "Resposta prática"],
+    },
+  };
+  const copy = pageCopy[language];
+  return copy.titles.map((title, pageIndex) => ({
+    id: `household-budget-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
+    title: `${copy.prefix[pageIndex]} — ${chapterTitle} / ${lessonTitle}`,
+    paragraphs: [
+      `${title}. This page develops chapter ${chapterIndex + 1}, lesson ${lessonIndex + 1}, through a documented financial decision.`,
+      `Read each statement as a claim that should be checked against an assumption, a calculation, or an evidence source. Do not treat examples as predictions or guaranteed outcomes.`,
+      `In ${chapterTitle.toLowerCase()}, the student should connect the central idea to income, expenditure, reserves, debt, and personal or household constraints.`,
+    ],
+    exercise: copy.exercise[pageIndex],
+  }));
+}
+
 function buildHouseholdBudgetLesson(language: string): LessonStage[] {
   const normalized = normalizeLanguage(language);
-  void buildLegacyHouseholdBudgetLesson;
   const copy = householdChapterCopy[normalized];
   const stages: LessonStage[] = [];
   const lessonInstruction: Record<string, [string, string, string]> = {
@@ -491,6 +545,7 @@ function buildHouseholdBudgetLesson(language: string): LessonStage[] {
           `${identifyText} ${evidenceText}`,
           hypotheticalText,
         ],
+        pages: buildHouseholdLessonPages(normalized, chapterIndex, lessonIndex, chapterTitle, lessonTitle),
         bullets: [
           `${copy.question}`,
           `${chapterTitle}: define the problem before choosing a result.`,

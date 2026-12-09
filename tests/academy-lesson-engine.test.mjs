@@ -24,6 +24,8 @@ test("household budget lesson contains real educational material and required st
   assert.ok(lesson.stages.some((stage) => stage.body.some((text) => text.toLowerCase().includes("income"))));
   assert.ok(!lesson.stages.some((stage) => stage.body.some((text) => text.includes("This lesson explains a practical idea in clear language."))));
   assert.ok(lesson.stages.some((stage) => stage.questions.length > 0));
+  assert.equal(lesson.stages.length, 60);
+  assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
 });
 
 test("household budget lesson is localized in all supported languages", () => {

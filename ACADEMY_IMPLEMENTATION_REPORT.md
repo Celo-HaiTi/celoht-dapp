@@ -3,6 +3,9 @@
 ## Implemented
 
 - 12 academy groups and 60 canonical course records.
+- All 60 course records expose Beginner, Intermediate, Advanced, and Professional academic-level metadata.
+- The first published textbook, Household Budget Design, provides 12 chapters, 60 lessons, and 300 reading pages.
+- Household Budget lesson pages include navigation, applied exercises, knowledge checks, and page-read tracking.
 - Exactly 12 curriculum chapters and 60 lesson outlines per course.
 - Four academic levels represented across the catalog.
 - Five-language delivery model for Haitian Creole, English, Spanish, French, and Brazilian Portuguese.
