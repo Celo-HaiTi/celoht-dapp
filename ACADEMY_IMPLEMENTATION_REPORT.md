@@ -45,7 +45,7 @@
 - The Ethereum and Smart Contracts course uses protocol-specific knowledge checks on account types, gas, failed transactions, contract addresses, and proxy upgrade risk.
 - Every course now exposes 300 reading pages through the lesson engine and a subject-domain fact pack.
 - Official source-link sets are attached by academy program.
-- The additional 59 courses currently remain drafts or unreviewed catalog records.
+- All 60 catalog courses use the subject-specific engine and can be opened in five interface languages; independent textbook review is still required for professional certification claims.
 - No automatically generated course translation is marked professionally reviewed.
 - Professional translations and human academic review are required before publication.
 
@@ -60,12 +60,11 @@ No migration was added locally because database migrations must be owned and rev
 
 ## Remaining limitations
 
-- 59 course bodies have curriculum metadata and outline structures, but are not yet 100-300 page professionally authored textbooks.
+- Course bodies use subject-specific, generated 60-lesson/300-page structures; they still require independent professional editorial review before certification or accreditation claims.
 - A backend CMS for 60-course authoring, revisions, approvals, and five-language review is not implemented.
 - Enrollment, chapter progress, bookmarks, and notes need documented authenticated backend routes before all learner state can be database-authoritative.
 - Final project submission requires a server implementation that validates identity and stores submissions securely.
 - References must be reviewed and completed for every chapter and factual claim.
-- The first published course is the only course currently intended for learner publication.
 
 ## Verification
 
