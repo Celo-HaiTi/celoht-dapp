@@ -103,6 +103,7 @@ export const es: TranslationDictionary = {
   "language.en": "English",
   "language.fr": "Français",
   "language.es": "Español",
+  "language.pt-BR": "Português (Brasil)",
   "wallet.connect": "Conectar wallet",
   "wallet.balance": "Saldo",
   "wallet.send": "Enviar",

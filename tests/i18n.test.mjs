@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
@@ -45,6 +46,26 @@ test("stored language has priority over browser locale", () => {
 
 test("uses the stable storage key", () => {
   assert.equal(LANGUAGE_STORAGE_KEY, "celoht.language");
+});
+
+test("every supported language has a complete explicit translation table", () => {
+  const languages = ["ht", "en", "fr", "es", "pt-BR"];
+  const keyPattern = /^  "([^"]+)":/gm;
+
+  const keySets = Object.fromEntries(languages.map((language) => {
+    const fileName = language === "pt-BR" ? "pt-BR" : language;
+    const source = readFileSync(new URL(`../lib/i18n/translations/${fileName}.ts`, import.meta.url), "utf8");
+    const keys = [...source.matchAll(keyPattern)].map((match) => match[1]);
+    return [language, new Set(keys)];
+  }));
+
+  const referenceKeys = keySets.ht;
+  for (const language of languages) {
+    assert.equal(keySets[language].size, referenceKeys.size, `${language} has a missing or duplicate translation key`);
+    for (const key of referenceKeys) {
+      assert.equal(keySets[language].has(key), true, `${language} is missing ${key}`);
+    }
+  }
 });
 
 test("notification deduplication keys are deterministic and normalized", () => {
