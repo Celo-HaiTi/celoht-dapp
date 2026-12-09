@@ -1,3 +1,5 @@
+import { getAuthoredLesson } from "./authored-lessons.ts";
+
 export type LessonQuestionType = "multiple-choice" | "true-false" | "number" | "short-answer";
 
 export type LessonQuestion = {
@@ -7,6 +9,36 @@ export type LessonQuestion = {
   options?: string[];
   answer: string | number | boolean;
   explanation: string;
+};
+
+export type LessonEditorialStatus = "draft" | "in_review" | "approved";
+
+export type LessonReference = {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  accessedAt: string;
+  publishedAt?: string;
+};
+
+export type LessonDefinition = {
+  term: string;
+  explanation: string;
+};
+
+export type LessonFormula = {
+  expression: string;
+  explanation: string;
+  variables?: Array<{ symbol: string; meaning: string }>;
+  workedCalculation?: string;
+};
+
+export type LessonExample = {
+  title: string;
+  steps: string[];
+  conclusion?: string;
+  illustrative: boolean;
 };
 
 export type LessonStage = {
@@ -28,6 +60,14 @@ export type LessonPage = {
   title: string;
   paragraphs: string[];
   exercise?: string;
+  learningObjectives?: string[];
+  definitions?: LessonDefinition[];
+  formulas?: LessonFormula[];
+  examples?: LessonExample[];
+  tables?: Array<{ title?: string; headers: string[]; rows: string[][] }>;
+  supplementary?: Array<{ summary: string; paragraphs: string[] }>;
+  references?: LessonReference[];
+  editorialStatus?: LessonEditorialStatus;
 };
 
 export type LessonBlueprint = {
@@ -1051,6 +1091,7 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
       const pages: LessonPage[] = Array.from({ length: 5 }, (_, pageIndex) => ({
         id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
         title: `${chapterTitle} — ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
+        editorialStatus: "draft",
         paragraphs: [
           `${courseTitle} — ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
           pageIndex === 0
@@ -1516,11 +1557,35 @@ export function buildLessonBlueprint(
       };
     })
     : buildGenericLesson(title, language, course);
+  const editorialStatus: LessonEditorialStatus = isHousehold ? "in_review" : "draft";
+  const stagesWithEditorialStatus = stages.map((stage) => {
+    const authoredLesson = course.id
+      ? getAuthoredLesson(course.id, stage.id, normalized)
+      : undefined;
+    const contentStage = authoredLesson
+      ? {
+        ...stage,
+        body: [],
+        bullets: undefined,
+        table: undefined,
+        example: undefined,
+        pages: authoredLesson.pages,
+        questions: authoredLesson.questions,
+      }
+      : stage;
+    return {
+      ...contentStage,
+      pages: contentStage.pages?.map((page) => ({
+        ...page,
+        editorialStatus: page.editorialStatus ?? editorialStatus,
+      })),
+    };
+  });
 
   return {
     title,
     summary,
-    stages,
+    stages: stagesWithEditorialStatus,
     passingScore: 80,
     sourceLinks: course.sourceLinks,
   };

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, CircleHelp, Lightbulb } from "lucide-react";
+import { ArrowLeft, Bookmark, BookmarkCheck, CheckCircle2, ChevronLeft, ChevronRight, CircleHelp, Lightbulb } from "lucide-react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
 import { courses } from "@/lib/data/courses";
@@ -69,6 +69,9 @@ function CoursePageContent({
   const [activePage, setActivePage] = useState(0);
   const [readPages, setReadPages] = useState<string[]>([]);
   const [readingProgress, setReadingProgress] = useState(0);
+  const [bookmarkedLessonIds, setBookmarkedLessonIds] = useState(
+    () => getAcademyState(undefined, studentId).bookmarkedLessonIds[courseId] ?? [],
+  );
 
   useEffect(() => {
     function updateReadingProgress() {
@@ -130,6 +133,11 @@ function CoursePageContent({
   const selectedCourse = course;
 
   const allQuestions = lesson.stages.flatMap((stage) => stage.questions);
+  const activeLessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
+  const isActiveLessonBookmarked = bookmarkedLessonIds.includes(activeLessonId);
+  const lessonReferences = selectedCourse.academicReferences.filter((reference) =>
+    reference.lessonIds.includes(activeLessonId),
+  );
   const correctCount = allQuestions.filter((question) => results[question.id]?.correct).length;
   const score = allQuestions.length > 0 ? Math.round((correctCount / allQuestions.length) * 100) : 0;
   const answeredCount = allQuestions.filter((question) => question.id in answers).length;
@@ -198,7 +206,7 @@ function CoursePageContent({
   }
 
   function toggleBookmark(lessonId: string) {
-    toggleLessonBookmark(selectedCourse.id, lessonId, undefined, studentId);
+    setBookmarkedLessonIds(toggleLessonBookmark(selectedCourse.id, lessonId, undefined, studentId));
   }
 
   function saveNote(lessonId: string, note: string) {
@@ -356,24 +364,135 @@ function CoursePageContent({
 
           <div className="mt-6 space-y-5 text-parchment-100/80">
             {stage.pages ? (
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+              <section className="lesson-reading-card" aria-labelledby="lesson-page-heading">
                 <div className="flex items-center justify-between gap-3">
                   <p className="section-kicker">{t("course.page")} {activePage + 1} {t("learn.of")} {stage.pages.length}</p>
                   <span className="font-mono text-xs text-gold-300">{readPages.filter((id) => stage.pages?.some((page) => page.id === id)).length}/{stage.pages.length}</span>
                 </div>
-                <h3 className="mt-3 font-display text-xl font-semibold text-white">{stage.pages[activePage]?.title}</h3>
-                {stage.pages[activePage]?.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="mt-4 text-base leading-7">{paragraph}</p>
+                <div className="lesson-page-progress mt-4" aria-hidden="true">
+                  <span style={{
+                    width: `${(readPages.filter((id) => stage.pages?.some((page) => page.id === id)).length / stage.pages.length) * 100}%`,
+                  }} />
+                </div>
+                <nav className="lesson-page-navigation mt-5" aria-label={t("course.pageNavigation")}>
+                  {stage.pages.map((page, pageIndex) => (
+                    <button
+                      key={page.id}
+                      type="button"
+                      onClick={() => setActivePage(pageIndex)}
+                      aria-current={pageIndex === activePage ? "step" : undefined}
+                      aria-label={`${t("course.page")} ${pageIndex + 1}: ${page.title}`}
+                      className={`lesson-page-step ${pageIndex === activePage ? "is-active" : ""} ${readPages.includes(page.id) ? "is-read" : ""}`}
+                    >
+                      <span>{String(pageIndex + 1).padStart(2, "0")}</span>
+                      <i aria-hidden="true" />
+                    </button>
+                  ))}
+                </nav>
+                <h3 id="lesson-page-heading" className="lesson-page-title mt-5 font-display text-2xl font-semibold text-white sm:text-3xl">
+                  {stage.pages[activePage]?.title}
+                </h3>
+                {stage.pages[activePage]?.editorialStatus !== "approved" && (
+                  <p className="lesson-draft-notice mt-4" role="status">{t("course.pageReviewNotice")}</p>
+                )}
+                {stage.pages[activePage]?.learningObjectives && stage.pages[activePage].learningObjectives!.length > 0 && (
+                  <section className="lesson-objectives mt-6" aria-labelledby="lesson-objectives-heading">
+                    <h4 id="lesson-objectives-heading" className="lesson-block-label">{t("course.learningObjectives")}</h4>
+                    <ul className="mt-3 space-y-2">
+                      {stage.pages[activePage].learningObjectives!.map((objective, objectiveIndex) => (
+                        <li key={`${stagePage?.id}-objective-${objectiveIndex}`} className="flex gap-3 text-sm leading-6 text-parchment-100/80">
+                          <CheckCircle2 size={16} className="mt-1 shrink-0 text-emerald-300" aria-hidden="true" />
+                          <span>{objective}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                <div className="lesson-prose mt-5">
+                  {stage.pages[activePage]?.paragraphs.map((paragraph, paragraphIndex) => (
+                    <p key={`${stagePage?.id}-paragraph-${paragraphIndex}`}>{paragraph}</p>
+                  ))}
+                </div>
+                {stage.pages[activePage]?.definitions?.map((definition, definitionIndex) => (
+                  <dl key={`${stagePage?.id}-definition-${definitionIndex}`} className="lesson-definition mt-5">
+                    <dt>{definition.term}</dt>
+                    <dd>{definition.explanation}</dd>
+                  </dl>
+                ))}
+                {stage.pages[activePage]?.formulas?.map((formula, formulaIndex) => (
+                  <section key={`${stagePage?.id}-formula-${formulaIndex}`} className="lesson-formula mt-5" aria-label={t("course.formula")}>
+                    <p className="lesson-block-label">{t("course.formula")}</p>
+                    <code>{formula.expression}</code>
+                    <p className="mt-3 text-sm leading-6 text-parchment-100/75">{formula.explanation}</p>
+                    {formula.variables && formula.variables.length > 0 && (
+                      <dl className="lesson-variable-list mt-3">
+                        {formula.variables.map((variable) => (
+                          <div key={`${formula.expression}-${variable.symbol}`}>
+                            <dt>{variable.symbol}</dt>
+                            <dd>{variable.meaning}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    {formula.workedCalculation && <p className="mt-3 text-sm leading-6 text-white">{formula.workedCalculation}</p>}
+                  </section>
+                ))}
+                {stage.pages[activePage]?.examples?.map((example, exampleIndex) => (
+                  <section key={`${stagePage?.id}-example-${exampleIndex}`} className="lesson-worked-example mt-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="font-display text-lg font-semibold text-white">{example.title}</h4>
+                      {example.illustrative && <span className="lesson-example-badge">{t("course.illustrativeExample")}</span>}
+                    </div>
+                    <ol className="mt-3 space-y-2">
+                      {example.steps.map((step, stepIndex) => (
+                        <li key={`${stagePage?.id}-example-${exampleIndex}-step-${stepIndex}`} className="flex gap-3 text-sm leading-6 text-parchment-100/75">
+                          <span className="font-mono text-xs text-gold-300">{String(stepIndex + 1).padStart(2, "0")}</span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    {example.conclusion && <p className="mt-4 border-t border-white/10 pt-3 text-sm leading-6 text-white">{example.conclusion}</p>}
+                  </section>
+                ))}
+                {stage.pages[activePage]?.tables?.map((table, tableIndex) => (
+                  <div key={`${stagePage?.id}-table-${tableIndex}`} className="lesson-table mt-5">
+                    {table.title && <p className="lesson-block-label mb-2">{table.title}</p>}
+                    <div className="overflow-x-auto">
+                      <table className="min-w-full text-left text-sm">
+                        <thead>
+                          <tr>{table.headers.map((header) => <th key={header}>{header}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                          {table.rows.map((row, rowIndex) => (
+                            <tr key={`${stagePage?.id}-table-${tableIndex}-row-${rowIndex}`}>
+                              {row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>)}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
+                {stage.pages[activePage]?.supplementary?.map((section, sectionIndex) => (
+                  <details key={`${stagePage?.id}-supplementary-${sectionIndex}`} className="lesson-supplementary mt-5">
+                    <summary>{section.summary}</summary>
+                    <div className="lesson-prose">
+                      {section.paragraphs.map((paragraph, paragraphIndex) => (
+                        <p key={`${stagePage?.id}-supplementary-${sectionIndex}-${paragraphIndex}`}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </details>
                 ))}
                 {stage.pages[activePage]?.exercise && (
-                  <div className="mt-5 rounded-lg border border-gold-400/20 bg-gold-400/6 p-4">
+                  <div className="lesson-exercise mt-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">{t("course.exercise")}</p>
                     <p className="mt-2 text-sm leading-6">{stage.pages[activePage]?.exercise}</p>
                   </div>
                 )}
                 <div className="mt-5 flex flex-wrap gap-3">
                   {activePage > 0 && (
-                    <button type="button" onClick={() => setActivePage((value) => value - 1)} className="rounded-lg border border-white/10 px-3 py-2 text-sm">
+                    <button type="button" onClick={() => setActivePage((value) => value - 1)} className="lesson-secondary-action">
+                      <ChevronLeft size={16} aria-hidden="true" />
                       {t("course.previous")}
                     </button>
                   )}
@@ -384,22 +503,40 @@ function CoursePageContent({
                         markPageRead();
                         setActivePage((value) => value + 1);
                       }}
-                      className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm text-gold-100"
+                      className="lesson-primary-action"
                     >
                       {t("course.markReadAndContinue")}
+                      <ChevronRight size={16} aria-hidden="true" />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={markPageRead}
                       disabled={!!stagePage && readPages.includes(stagePage.id)}
-                      className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm text-gold-100 disabled:opacity-50"
+                      className="lesson-primary-action"
                     >
                       {t("course.markPageRead")}
                     </button>
                   )}
                 </div>
-              </div>
+                {stage.pages[activePage]?.references && stage.pages[activePage].references!.length > 0 && (
+                  <div className="lesson-inline-references mt-6">
+                    <h4 className="lesson-block-label">{t("course.references")}</h4>
+                    <ul className="mt-3 space-y-3">
+                      {stage.pages[activePage].references!.map((reference) => {
+                        const href = getSafeHttpsHref(reference.url);
+                        return (
+                          <li key={reference.id} className="text-sm leading-6 text-parchment-100/75">
+                            <span className="font-medium text-white">{reference.title}</span>
+                            <span> · {reference.publisher}</span>
+                            {href && <a className="ml-2 text-gold-200 underline underline-offset-2" href={href} target="_blank" rel="noreferrer">{t("course.officialSource")}</a>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </section>
             ) : (
               stage.body.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-7">{paragraph}</p>
@@ -580,28 +717,52 @@ function CoursePageContent({
 
         <div className="mt-6 rounded-xl border border-gold-400/20 bg-gold-400/5 p-5">
           <p className="section-kicker">{t("course.references")}</p>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-parchment-100/70">
-            {selectedCourse.references.map((reference) => (
-              <li key={reference} className="flex gap-2">
-                <span className="text-gold-300">•</span>
-                <span>{reference}</span>
-              </li>
-            ))}
-          </ul>
-          {selectedCourse.sourceLinks.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {selectedCourse.sourceLinks.map((link) => (
-                <a
-                  key={link}
-                  href={link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-gold-400/25 px-3 py-1.5 text-xs text-gold-200 hover:border-gold-300"
-                >
-                  {t("course.officialSource")}
-                </a>
-              ))}
-            </div>
+          {lessonReferences.length > 0 ? (
+            <ul className="mt-3 space-y-3 text-sm leading-6 text-parchment-100/70">
+              {lessonReferences.map((reference) => {
+                const href = getSafeHttpsHref(reference.url);
+                return (
+                  <li key={reference.id} className="rounded-lg border border-white/10 bg-black/10 p-3">
+                    <p className="font-medium text-white">{reference.title}</p>
+                    <p className="mt-1">{reference.publisher}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+                      {href && <a className="text-gold-200 underline underline-offset-2" href={href} target="_blank" rel="noreferrer">{t("course.officialSource")}</a>}
+                      <span>{t("course.accessedAt")}: <time dateTime={reference.accessedAt}>{reference.accessedAt}</time></span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <>
+              <p className="mt-3 text-sm leading-6 text-amber-100/80">{t("course.generalReferencesNotice")}</p>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-parchment-100/70">
+                {selectedCourse.references.map((reference) => (
+                  <li key={reference} className="flex gap-2">
+                    <span className="text-gold-300" aria-hidden="true">•</span>
+                    <span>{reference}</span>
+                  </li>
+                ))}
+              </ul>
+              {selectedCourse.sourceLinks.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {selectedCourse.sourceLinks.map((link) => {
+                    const href = getSafeHttpsHref(link);
+                    return href ? (
+                      <a
+                        key={link}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full border border-gold-400/25 px-3 py-1.5 text-xs text-gold-200 hover:border-gold-300"
+                      >
+                        {t("course.officialSource")}
+                      </a>
+                    ) : null;
+                  })}
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -609,10 +770,14 @@ function CoursePageContent({
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => toggleBookmark(lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`)}
+              onClick={() => toggleBookmark(activeLessonId)}
+              aria-pressed={isActiveLessonBookmarked}
               className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm text-gold-100"
             >
-              {t("course.bookmark")}
+              {isActiveLessonBookmarked
+                ? <BookmarkCheck size={16} aria-hidden="true" />
+                : <Bookmark size={16} aria-hidden="true" />}
+              {isActiveLessonBookmarked ? t("course.removeBookmark") : t("course.bookmark")}
             </button>
           </div>
           <label className="mt-4 block text-sm text-parchment-100/70" htmlFor="lesson-note">{t("course.personalNote")}</label>
@@ -640,6 +805,17 @@ function CoursePageContent({
       </article>
     </div>
   );
+}
+
+function getSafeHttpsHref(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname && !url.username && !url.password
+      ? url.toString()
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function readProgress(address?: string): string[] {

@@ -12,10 +12,10 @@ This change adds a catalog-wide content audit and publication gate. It does **no
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 0 of 3,600 in each language |
+| Lessons meeting the 800-word minimum | 1 English lesson; 0 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-The lesson-page text ranges from 373 to 457 words per lesson (median 414). The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds long unchanged paragraphs in Haitian Creole (29,844), Spanish (29,484), French (29,484), and Brazilian Portuguese (29,484). These are exact-text matches, not a language-detection score.
+The authored English lesson has five pages meeting the 400-word page threshold; the other 17,995 English pages and all 18,000 pages per other language remain below it. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds unchanged paragraphs in Haitian Creole (50,398), Spanish (50,038), French (50,038), and Brazilian Portuguese (50,038). These are exact-text matches, not a language-detection score.
 
 ## Changes made
 
@@ -33,11 +33,11 @@ The lesson-page text ranges from 373 to 457 words per lesson (median 414). The a
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** all 3,600 lesson outlines per language are below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,599 of 3,600 English lessons and all 3,600 lessons in each other language are below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** not performed in this implementation. No facts, citations, professional reviews, or translations were fabricated to fill the gaps.
+- **Academic research and translation review:** one lesson has a FINRA source; the remaining lessons and all course-level translation editions have not been researched and reviewed to the required standard. No professional reviews or translations were fabricated to fill the gaps.
 
 ## Backend boundary
 
@@ -144,8 +144,30 @@ This is curriculum-outline work only. It does not author the 60 lesson bodies pe
 - `npm run typecheck` — passed.
 - `npm run build` — passed; all 60 course routes were statically generated.
 
-### Current increment delivery status
+## Structured lesson engine and reading experience
+
+The lesson model now supports page-level learning objectives, definitions, formulas with variables and worked calculations, step-by-step examples, tables, expandable supplementary explanations, traceable references, and editorial status. The existing lesson IDs and five-page structure remain unchanged. The lesson reader presents these structures when authored, adds keyboard-accessible five-page navigation and refined responsive reading surfaces, displays lesson-mapped citations with access dates, and explicitly labels general course sources when a lesson has no verified citations. Bookmark state is visible and continues to use the existing local persistence.
+
+The publication audit now checks a minimum of 400 substantive words per page, structured examples and exercises, at least 10 assessment questions per lesson, lesson-level references, HTTPS source URL validity, five-page and language-structure parity, and explicit editorial approval for every page. Exact repeated text and generated-template checks remain in place. These checks do not claim that word count or matching structure proves academic quality or translation accuracy; specialist review remains required.
+
+### Current lesson-authoring progress and remaining blockers
+
+- **Research-backed lesson bodies authored in this increment:** 1 English lesson for Trading Risk Management, with five substantive pages, 10 explained assessment questions, and a lesson-level FINRA reference. It is explicitly marked `in_review`; this is not professional academic approval.
+- **Published courses:** 0 of 60. All 60 remain in review; the publication gate was not relaxed.
+- **Lesson outputs:** 3,600 per language. The authored English lesson meets the current page word threshold and has an example and mapped reference. The other 3,599 English lessons and all 3,600 lessons in each other language remain below the 800-word lesson threshold; incomplete lessons remain blocked.
+- **Five language editions:** no course is declared complete or professionally reviewed in any language. Structural parity is checked, but untranslated and generated text remains blocked.
+- **Academic research and translation review:** research for the single authored lesson used FINRA's investor guidance. The remaining lessons and all non-English authored editions have not been researched and reviewed to the required standard. No professional reviews or translations were fabricated to fill the gaps.
+
+### Structured lesson increment verification
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 66 tests passed.
+- `npm run build` — passed; all 60 course routes were statically generated.
+- `npm run test:e2e` — 6 browser tests passed, including authored lesson citation rendering, locale separation, five-page navigation, French lesson labels, bookmark persistence after reload, and mobile/desktop overflow checks.
+
+### Current branch delivery status
 
 - Branch: `feature/academy-content-authoring`.
-- Files changed in this increment: `courses.ts`, `tests/academy-catalog.test.mjs`, and this report.
-- These content-authoring changes are not committed or pushed, have no pull request, and are not deployed.
+- The prior curriculum increment was pushed as commit `3333bd8`; this lesson-engine follow-up has additional uncommitted changes.
+- No pull request has been created for this branch, and this follow-up is not deployed.
