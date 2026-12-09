@@ -40,6 +40,35 @@
   --color-celoht-danger: #e58b8b;
 }
 
+button[aria-controls="mobile-menu"] {
+  min-width: 44px;
+  min-height: 44px;
+  border-color: var(--celoht-stroke);
+  background: rgba(255, 255, 255, 0.035);
+  transition: background-color 180ms var(--celoht-ease), border-color 180ms var(--celoht-ease), transform 180ms var(--celoht-ease);
+}
+
+button[aria-controls="mobile-menu"]:hover {
+  border-color: var(--celoht-stroke-strong);
+  background: rgba(245, 200, 66, 0.075);
+}
+
+:is(.primary-cta, .wallet-primary, .learn-primary-action, .reforest-primary-cta, .profile-action),
+button.bg-gold-500,
+a.bg-gold-500 {
+  background-image: linear-gradient(135deg, #f8dc8f 0%, #f5c842 72%);
+  box-shadow: 0 0.65rem 1.7rem rgba(245, 200, 66, 0.18), inset 0 1px rgba(255, 255, 255, 0.26);
+}
+
+:is(.primary-cta, .wallet-primary, .learn-primary-action, .reforest-primary-cta, .profile-action):hover,
+button.bg-gold-500:hover,
+a.bg-gold-500:hover {
+  background-image: linear-gradient(135deg, #ffe9a8 0%, #f8d66c 72%);
+  box-shadow: 0 0.8rem 2rem rgba(245, 200, 66, 0.25), inset 0 1px rgba(255, 255, 255, 0.32);
+}
+
+main { min-width: 0; }
+
 :root {
   color-scheme: light;
   --celoht-sidebar-width: 16rem;
@@ -49,8 +78,9 @@
   --celoht-radius-lg: 1.25rem;
   --celoht-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --celoht-app-background:
-    radial-gradient(ellipse at 82% 0%, rgba(245, 200, 66, 0.04), transparent 34rem),
-    linear-gradient(155deg, #111b2d 0%, #0b1120 52%, #0b1120 100%);
+    radial-gradient(ellipse at 84% -3%, rgba(245, 200, 66, 0.06), transparent 34rem),
+    radial-gradient(ellipse at 5% 82%, rgba(47, 107, 79, 0.07), transparent 42rem),
+    linear-gradient(150deg, #121e32 0%, #0b1120 48%, #0b1120 100%);
 }
 .dark {
   color-scheme: dark;
@@ -942,7 +972,7 @@ select option {
 }
 
 input::placeholder {
-  color: rgba(238, 242, 246, 0.42);
+  color: rgba(238, 242, 246, 0.56);
 }
 
 @media (max-width: 1023px) {
@@ -1313,15 +1343,15 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 :root {
   color-scheme: dark;
   --celoht-ink-strong: #f8fafc;
-  --celoht-ink: rgba(238, 242, 246, 0.78);
-  --celoht-ink-muted: rgba(238, 242, 246, 0.52);
-  --celoht-surface-0: #070c18;
-  --celoht-surface-1: rgba(15, 29, 49, 0.82);
-  --celoht-surface-2: rgba(22, 38, 61, 0.76);
-  --celoht-stroke: rgba(196, 211, 229, 0.14);
-  --celoht-stroke-strong: rgba(248, 220, 143, 0.28);
-  --celoht-shadow: 0 1.5rem 4rem rgba(1, 5, 12, 0.24);
-  --celoht-shadow-hover: 0 1.75rem 4.5rem rgba(1, 5, 12, 0.34);
+  --celoht-ink: rgba(238, 242, 246, 0.84);
+  --celoht-ink-muted: rgba(238, 242, 246, 0.66);
+  --celoht-surface-0: #0b1120;
+  --celoht-surface-1: rgba(18, 30, 49, 0.9);
+  --celoht-surface-2: rgba(26, 41, 63, 0.84);
+  --celoht-stroke: rgba(208, 221, 239, 0.15);
+  --celoht-stroke-strong: rgba(248, 220, 143, 0.34);
+  --celoht-shadow: 0 1.25rem 3.5rem rgba(1, 5, 12, 0.28), inset 0 1px rgba(255, 255, 255, 0.025);
+  --celoht-shadow-hover: 0 1.5rem 3.75rem rgba(1, 5, 12, 0.34), inset 0 1px rgba(248, 220, 143, 0.045);
 }
 
 body {
@@ -1333,8 +1363,8 @@ body {
 
 .app-sidebar {
   border-right: 1px solid rgba(248, 220, 143, 0.14);
-  background: linear-gradient(180deg, rgba(12, 22, 39, 0.98), rgba(6, 11, 22, 0.99));
-  box-shadow: 1.5rem 0 4rem rgba(1, 5, 12, 0.18);
+  background: linear-gradient(180deg, rgba(17, 29, 48, 0.98), rgba(7, 13, 25, 0.99));
+  box-shadow: 1.5rem 0 4rem rgba(1, 5, 12, 0.22), inset -1px 0 rgba(255, 255, 255, 0.02);
 }
 
 .brand-mark,
@@ -1359,8 +1389,8 @@ body {
 .app-header {
   min-height: 4.25rem;
   border-bottom: 1px solid rgba(248, 220, 143, 0.14);
-  background: rgba(6, 11, 22, 0.78);
-  box-shadow: 0 1rem 3rem rgba(1, 5, 12, 0.14);
+  background: rgba(9, 16, 29, 0.84);
+  box-shadow: 0 0.75rem 2.5rem rgba(1, 5, 12, 0.2), inset 0 1px rgba(255, 255, 255, 0.025);
 }
 
 .app-header button,
@@ -1405,6 +1435,10 @@ body {
 .workspace-panel,
 .portfolio-panel,
 .wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
 .activity-empty,
 .activity-card,
 .learning-progress,
@@ -1412,7 +1446,26 @@ body {
 .agent-empty,
 .agent-onboarding,
 .reforest-workspace,
+.trust-panel,
 .surface-panel { background-color: var(--celoht-surface-1); }
+
+.workspace-panel,
+.module-card,
+.portfolio-panel,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.activity-empty,
+.activity-card,
+.agent-onboarding,
+.reforest-workspace,
+.trust-panel,
+.surface-panel,
+.premium-card {
+  border-radius: 1rem;
+}
 
 .workspace-panel:hover,
 .module-card:hover,
@@ -1471,6 +1524,25 @@ textarea:focus,
 .profile-icon-button:hover { background: rgba(245, 200, 66, 0.08); border-color: var(--celoht-stroke-strong); transform: translateY(-1px); }
 
 .section-kicker { color: rgba(248, 220, 143, 0.86); letter-spacing: 0.2em; }
+
+.page-hero-lead { color: var(--celoht-ink-muted); }
+
+.page-hero-title,
+.page-section-title { text-shadow: 0 0.75rem 2rem rgba(1, 5, 12, 0.2); }
+
+.module-card-gold .module-icon,
+.module-card-cyan .module-icon,
+.module-card-green .module-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.module-card-gold .module-icon { border-color: rgba(248, 220, 143, 0.2); }
+.module-card-cyan .module-icon { border-color: rgba(140, 225, 231, 0.2); }
+.module-card-green .module-icon { border-color: rgba(120, 196, 155, 0.2); }
 
 .celoht-skeleton {
   background: linear-gradient(100deg, rgba(255, 255, 255, 0.05) 20%, rgba(248, 220, 143, 0.13) 38%, rgba(255, 255, 255, 0.05) 56%);
@@ -1533,13 +1605,13 @@ textarea:focus,
 .sidebar-nav-link {
   position: relative;
   display: flex;
-  min-height: 2.65rem;
+  min-height: 2.8rem;
   align-items: center;
   gap: 0.75rem;
   border: 1px solid transparent;
   border-radius: 0.65rem;
   padding: 0.55rem 0.8rem;
-  color: rgba(238, 242, 246, 0.64);
+  color: rgba(238, 242, 246, 0.74);
   font-size: 0.8rem;
   font-weight: 550;
   transition: background-color 180ms var(--celoht-ease), border-color 180ms var(--celoht-ease), color 180ms var(--celoht-ease), transform 180ms var(--celoht-ease);
@@ -1564,9 +1636,9 @@ textarea:focus,
 }
 
 .sidebar-nav-link-active {
-  border-color: rgba(248, 220, 143, 0.17);
-  background: linear-gradient(90deg, rgba(245, 200, 66, 0.12), rgba(245, 200, 66, 0.035));
-  box-shadow: inset 2px 0 0 var(--color-gold-500);
+  border-color: rgba(248, 220, 143, 0.22);
+  background: linear-gradient(90deg, rgba(245, 200, 66, 0.15), rgba(245, 200, 66, 0.045));
+  box-shadow: inset 2px 0 0 var(--color-gold-500), 0 0.5rem 1.5rem rgba(245, 200, 66, 0.035);
   color: var(--color-gold-300);
   font-weight: 650;
 }
@@ -1655,7 +1727,7 @@ textarea:focus,
 .mobile-bottom-nav {
   padding-inline: max(0.55rem, env(safe-area-inset-left)) max(0.55rem, env(safe-area-inset-right));
   padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
-  background: rgba(7, 12, 24, 0.94);
+  background: rgba(9, 16, 29, 0.96);
   backdrop-filter: blur(22px) saturate(130%);
 }
 
@@ -1751,16 +1823,16 @@ textarea:focus,
 
 .premium-card {
   border-color: var(--celoht-stroke);
-  background: linear-gradient(155deg, rgba(22, 38, 61, 0.68), rgba(15, 29, 49, 0.78));
-  box-shadow: 0 1rem 2.5rem rgba(1, 5, 12, 0.18), inset 0 1px rgba(255, 255, 255, 0.025);
+  background: linear-gradient(155deg, rgba(25, 41, 63, 0.88), rgba(14, 24, 41, 0.95));
+  box-shadow: var(--celoht-shadow);
   animation: celoht-card-enter 420ms var(--celoht-ease) both;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .premium-card:hover {
-    border-color: rgba(248, 220, 143, 0.3);
-    background: linear-gradient(155deg, rgba(25, 42, 66, 0.78), rgba(15, 29, 49, 0.84));
-    box-shadow: 0 1.25rem 3rem rgba(1, 5, 12, 0.24), inset 0 1px rgba(248, 220, 143, 0.04);
+    border-color: var(--celoht-stroke-strong);
+    background: linear-gradient(155deg, rgba(30, 47, 70, 0.92), rgba(17, 28, 46, 0.96));
+    box-shadow: var(--celoht-shadow-hover);
     transform: translateY(-2px);
   }
 }
@@ -1872,6 +1944,7 @@ textarea:focus,
   .page-hero::before { left: 1rem; height: 2.6rem; }
   .page-hero::after { right: 1rem; width: 3rem; }
   .page-section { scroll-margin-top: 5rem; }
+  .mobile-nav-active { background: rgba(245, 200, 66, 0.1); }
 }
 
 @media (max-width: 767px) {
