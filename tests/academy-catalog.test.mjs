@@ -36,6 +36,9 @@ test("catalog has 60 courses across 12 academies with twelve-chapter curricula",
     assert.equal(course.translations.length, 5);
     assert.ok(course.estimatedReadingPages > 0);
     assert.deepEqual(course.academicLevels, ["Beginner", "Intermediate", "Advanced", "Professional"]);
+    assert.equal(Object.keys(course.levelRequirements).length, 4);
+    assert.ok(course.references.length >= 1);
+    assert.equal(course.publicationStatus, "published");
   }
 });
 

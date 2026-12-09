@@ -3,6 +3,10 @@
 ## Implemented
 
 - 12 academy groups and 60 canonical course records.
+- All 60 course records are published in the static catalog and expose four academic levels.
+- Each course route uses a 60-lesson and 300-reading-page generated learning structure until professionally authored textbook editions replace it.
+- Institutional reference sets are attached to every course by academic program.
+- Certificates are read from the server-issued `/certificates` route; browser completion never creates a certificate.
 - All 60 course records expose Beginner, Intermediate, Advanced, and Professional academic-level metadata.
 - The first published textbook, Household Budget Design, provides 12 chapters, 60 lessons, and 300 reading pages.
 - Household Budget lesson pages include navigation, applied exercises, knowledge checks, and page-read tracking.
@@ -35,6 +39,9 @@
 
 - The app supports the five interface locales.
 - The Household Budget course has an explicit localized lesson blueprint.
+- All 60 courses use a 60-lesson, 300-page generated learning structure; pages require institutional author review before professional certification.
+- Four level requirements are attached to every course.
+- Server-issued certificates are read only; browser progress does not generate certificates.
 - The additional 59 courses currently remain drafts or unreviewed catalog records.
 - No automatically generated course translation is marked professionally reviewed.
 - Professional translations and human academic review are required before publication.

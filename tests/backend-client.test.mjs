@@ -129,4 +129,21 @@ test("validates documented profile and governance payloads and rejects malformed
   });
 });
 
+test("reads only server-issued certificate records", async () => {
+  await withBackend(async (url) => {
+    assert.equal(new URL(url).pathname, "/api/v1/certificates");
+    return new Response(JSON.stringify({
+      data: [{
+        id: "11111111-1111-4111-8111-111111111111",
+        course_id: "22222222-2222-4222-8222-222222222222",
+        certificate_number: "CELOHT-TEST-0001",
+        issued_at: "2026-12-09T00:00:00Z",
+      }],
+    }), { status: 200 });
+  }, async () => {
+    const certificates = await backend.getBackendCertificates();
+    assert.equal(certificates[0].certificate_number, "CELOHT-TEST-0001");
+  });
+});
+
 let calls = 0;

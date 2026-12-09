@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, CircleHelp, Lightbulb } from "lucide-react";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
 import { courses } from "@/lib/data/courses";
 import {
@@ -15,7 +15,7 @@ import {
   toggleLessonBookmark,
 } from "@/lib/academy/state";
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
-import { isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
+import { enrollBackendCourse, isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
 import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catalog-i18n";
 
@@ -36,6 +36,12 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   });
   const [activePage, setActivePage] = useState(0);
   const [readPages, setReadPages] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!course || !isBackendConfigured()) return;
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(course.id)) return;
+    void enrollBackendCourse(course.id).catch(() => undefined);
+  }, [course]);
   const [answers, setAnswers] = useState<Record<string, string | number | boolean>>({});
   const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>({});
   const [statusMessage, setStatusMessage] = useState<string>("");
@@ -132,7 +138,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       const lessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
       markLessonComplete(selectedCourse.id, lessonId, undefined, studentId);
       setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
-      if (isBackendConfigured()) {
+      if (isBackendConfigured() && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(lessonId)) {
         void saveBackendProgress(lessonId, true).catch(() => undefined);
       }
     }
@@ -502,6 +508,18 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
               )}
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-gold-400/20 bg-gold-400/5 p-5">
+          <p className="section-kicker">Institutional references</p>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-parchment-100/70">
+            {selectedCourse.references.map((reference) => (
+              <li key={reference} className="flex gap-2">
+                <span className="text-gold-300">•</span>
+                <span>{reference}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">

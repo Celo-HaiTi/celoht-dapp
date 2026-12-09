@@ -6,17 +6,39 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Card, CardDescription, CardTitle } from "@/components/ui/Card";
 import { abis, getContractAddress, isContractDeployed } from "@/lib/contracts";
-import { getAcademyState } from "@/lib/academy/state";
 import { useWalletChainId } from "@/lib/web3/useWalletChainId";
+import { useEffect, useState } from "react";
+import { getBackendCertificates, isBackendConfigured, type BackendCertificate } from "@/lib/backend";
 
 export default function CertificatesPage() {
   const { address, isConnected } = useAccount();
-  const studentId = (address ?? "guest").toLowerCase();
-  const state = getAcademyState(undefined, studentId);
   const chainId = useWalletChainId();
   const deployed = isContractDeployed(chainId, "CeloHTEducation");
   const educationAddress = getContractAddress(chainId, "CeloHTEducation");
   const eligiblePayments = useReadContract({ address: educationAddress, abi: abis.CeloHTEducation, functionName: "eligiblePayments", args: address ? [address] : undefined, query: { enabled: Boolean(address && deployed) } });
+  const [serverCertificates, setServerCertificates] = useState<BackendCertificate[]>([]);
+  const [certificateStatus, setCertificateStatus] = useState(
+    isBackendConfigured() && isConnected
+      ? "Checking server-issued certificates…"
+      : "Server verification unavailable",
+  );
+
+  useEffect(() => {
+    if (!isBackendConfigured() || !isConnected) {
+      return;
+    }
+    let active = true;
+    getBackendCertificates()
+      .then((records) => {
+        if (!active) return;
+        setServerCertificates(records);
+        setCertificateStatus(records.length ? `${records.length} server-issued certificate record(s)` : "No server-issued certificates");
+      })
+      .catch(() => {
+        if (active) setCertificateStatus("Server verification unavailable");
+      });
+    return () => { active = false; };
+  }, [isConnected]);
 
   return (
     <>
@@ -30,18 +52,18 @@ export default function CertificatesPage() {
         <Card className="max-w-2xl">
           <CardTitle>{!isConnected ? "Learning record" : "Certificate record"}</CardTitle>
           <CardDescription className="mt-3">
-            {state.certificateRecords.length === 0 ? "No certificates have been issued yet. Complete a course to create a certificate record." : `Issued certificates: ${state.certificateRecords.length}.`}
+            {certificateStatus}. Browser progress is not a certificate.
           </CardDescription>
-          {state.certificateRecords.length > 0 && (
+          {serverCertificates.length > 0 && (
             <div className="mt-5 space-y-3">
-              {state.certificateRecords.map((record) => (
+              {serverCertificates.map((record) => (
                 <div key={record.id} className="rounded-xl border border-gold-500/30 bg-gold-500/5 p-4">
                   <div className="flex items-center justify-between gap-4">
-                    <strong className="text-white">{record.title}</strong>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-gold-300">Issued</span>
+                    <strong className="text-white">{record.certificate_number}</strong>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-gold-300">Server issued</span>
                   </div>
                   <p className="mt-2 text-sm text-parchment-100/60">
-                    {new Date(record.issuedAt).toLocaleDateString()} · {record.studentId}
+                    {new Date(record.issued_at).toLocaleDateString()} · Course {record.course_id}
                   </p>
                 </div>
               ))}

@@ -64,6 +64,7 @@ export type Course = {
   localizedTitles: Partial<Record<CourseTranslationStatus, string>>;
   localizedSummaries: Partial<Record<CourseTranslationStatus, string>>;
   references: string[];
+  levelRequirements: Record<CourseLevel, string[]>;
 };
 
 const slugify = (value: string) => value
@@ -158,6 +159,20 @@ type CourseSeed = {
 
 function createCourse(seed: CourseSeed): Course {
   const generated = buildCurriculum(seed.title);
+  const referencesByProgram: Record<string, string[]> = {
+    Trading: ["BIS: Markets and market structure publications", "IOSCO: Investor protection and market conduct", "SEC: Investor education and market regulation", "FINRA: Investor education and broker-dealer guidance"],
+    Cryptocurrency: ["Bitcoin: Official protocol documentation", "Ethereum: Official documentation", "Celo: Official documentation", "IOSCO: Crypto-asset recommendations"],
+    "Digital Finance and FinTech": ["Bank for International Settlements: FinTech publications", "Financial Stability Board: FinTech and financial stability", "World Bank: Digital financial inclusion", "IMF: Fintech and payments guidance"],
+    "Virtual Cards and Digital Payments": ["BIS: Retail payments and stable settlement publications", "European and national central-bank payment guidance", "Card network rule documentation", "IOSCO: Market and payment-system standards"],
+    "Financial Fraud and Ponzi Prevention": ["SEC: Investment scam and Ponzi guidance", "FINRA: Fraud and investor alerts", "Official law-enforcement fraud guidance", "FTC: Consumer protection and scam reporting"],
+    "Online Income and Digital Entrepreneurship": ["World Bank: Entrepreneurship and digital economy", "US or relevant national tax authority guidance", "FTC: Advertising, affiliate, and consumer disclosures", "Official platform policy and terms"],
+    "Stock Market and Investment": ["SEC: Investor education", "FINRA: Investment and retirement guidance", "Official exchange investor materials", "IOSCO: Investor protection principles"],
+    "Crypto Security": ["NIST: Cryptographic and incident-response guidance", "Official wallet and hardware-wallet documentation", "Ethereum and Bitcoin security documentation", "OWASP: Application and smart-contract risk"],
+    "Financial Literacy": ["World Bank: Financial capability resources", "OECD: Financial education principles", "National financial literacy agency guidance", "IMF: Financial literacy and inclusion"],
+    "DeFi and Blockchain": ["Ethereum: Official protocol and smart-contract documentation", "BIS: DeFi and distributed-ledger publications", "Financial Stability Board: Digital-asset risk", "IOSCO: DeFi and crypto-asset policy"],
+    "Financial Regulation and Compliance": ["BIS: Prudential and regulatory standards", "Financial Action Task Force: AML and sanctions guidance", "IOSCO: Securities regulation principles", "Relevant national regulator publications"],
+    "Advanced Financial Analysis": ["SEC: Filings and accounting guidance", "IFRS Foundation: Financial reporting standards", "IASB: Accounting standards", "Official central-bank and monetary-policy publications"],
+  };
   return {
     id: seed.id,
     title: seed.title,
@@ -238,9 +253,15 @@ function createCourse(seed: CourseSeed): Course {
     professionallyReviewedLanguages: [],
     localizedTitles: { en: seed.title },
     localizedSummaries: { en: seed.summary },
-    references: [
-      "Course references are maintained per chapter and must be linked to primary institutional or official sources before publication.",
+    references: referencesByProgram[seed.program] ?? [
+      "Institutional references must be selected and reviewed for every chapter before publication.",
     ],
+    levelRequirements: {
+      Beginner: ["Understand definitions", "Complete foundational exercises", "Pass the introductory chapter checks"],
+      Intermediate: ["Apply concepts to realistic scenarios", "Complete all 60 lesson checks", "Score at least 80%"],
+      Advanced: ["Analyze assumptions and limitations", "Complete a professional case study", "Pass the final examination"],
+      Professional: ["Complete the final project", "Defend methods and evidence", "Submit a server-verified assessment"],
+    },
   };
 }
 

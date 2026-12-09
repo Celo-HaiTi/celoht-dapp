@@ -12,6 +12,7 @@ export type BackendCourse = { id: string; title: string; description: string | n
 export type BackendProgressRecord = { lesson_id: string; completed: boolean; completed_at: string | null };
 export type BackendAcademyEnrollment = { courseId: string; enrolledAt: string; status: "active" | "completed" | "suspended" };
 export type BackendAssessmentAttempt = { attemptId: string; assessmentId: string; score: number; passed: boolean; submittedAt: string };
+export type BackendCertificate = { id: string; course_id: string; certificate_number: string; issued_at: string };
 export type BackendAgentApplication = { id: string; off_chain_kyc_status: string; on_chain_registry_status: string | null; created_at: string; updated_at: string };
 export type BackendReforestationProject = { id: string; title: string; description: string | null; location: string | null; financialContributionCount: number; verifiedTreesPlanted: number };
 export type BackendEvidence = { id: string; project_id: string; trees_verified: number | null; verified_at: string | null; created_at: string };
@@ -95,6 +96,14 @@ function isBackendCourse(value: unknown): value is BackendCourse {
 
 function isBackendProgressRecord(value: unknown): value is BackendProgressRecord {
   return isRecord(value) && isString(value.lesson_id) && typeof value.completed === "boolean" && isNullableString(value.completed_at);
+}
+
+function isBackendCertificate(value: unknown): value is BackendCertificate {
+  return isRecord(value)
+    && isString(value.id)
+    && isString(value.course_id)
+    && isString(value.certificate_number)
+    && isString(value.issued_at);
 }
 
 function isBackendAgentApplication(value: unknown): value is BackendAgentApplication {
@@ -304,6 +313,11 @@ export function submitBackendAssessment(assessmentId: string, answers: Array<{ q
   }, (value): value is BackendAssessmentAttempt => isRecord(value)
     && isString(value.attemptId) && isString(value.assessmentId)
     && typeof value.score === "number" && typeof value.passed === "boolean" && isString(value.submittedAt));
+}
+
+export function getBackendCertificates() {
+  return request<BackendCertificate[]>("/certificates", undefined,
+    (value): value is BackendCertificate[] => isArrayOf(value, isBackendCertificate));
 }
 
 export function submitBackendAgentApplication(applicationData: Record<string, unknown>) {
