@@ -42,6 +42,8 @@ export type Course = {
   curriculum: CourseChapter[];
   lessonOutlines: CourseLessonOutline[];
   practicalExercises: string[];
+  commonMistakes: string[];
+  riskConsiderations: string[];
   caseStudies: string[];
   homework: string[];
   knowledgeChecks: string[];
@@ -75,21 +77,6 @@ const slugify = (value: string) => value
   .replace(/[^a-z0-9]+/g, "-")
   .replace(/^-|-$/g, "");
 
-const chapterNames = [
-  "Foundations and academic scope",
-  "Core concepts and terminology",
-  "Historical context and institutional development",
-  "Frameworks and analytical models",
-  "Technical foundations",
-  "Applied examples and calculations",
-  "Risk, controls, and professional practice",
-  "Tools, systems, and implementation",
-  "Real-world case study",
-  "Common failures and mitigation",
-  "Advanced application and research",
-  "Synthesis, examination, and final project",
-];
-
 const lessonTypes: CourseLessonOutline["type"][] = [
   "reading",
   "reading",
@@ -98,44 +85,115 @@ const lessonTypes: CourseLessonOutline["type"][] = [
   "knowledge-check",
 ];
 
-function buildCurriculum(courseTitle: string): {
+const chapterThemesByProgram: Record<string, string[]> = {
+  Trading: ["Market participants and venue structure", "Order types, execution, and price discovery", "Liquidity, spreads, and market depth", "Chart evidence and trend context", "Strategy rules and signal validation", "Position sizing and loss limits", "Behavioral discipline and trade journals", "Broker, venue, and execution controls", "Scenario analysis across market regimes", "Backtesting bias and model failure", "Performance measurement and review", "Integrated trading plan and limitations"],
+  Cryptocurrency: ["Distributed ledgers and network roles", "Addresses, keys, and transaction flow", "Consensus, validation, and finality", "Protocol rules and asset issuance", "Wallets, custody, and signing", "Fees, transfers, and settlement", "Token design and governance", "Applications and ecosystem dependencies", "Network and counterparty risk", "Security incidents and failure patterns", "Primary-source research and verification", "Integrated protocol assessment and limitations"],
+  "Digital Finance and FinTech": ["Users, providers, and regulated services", "Accounts, balances, and ledger models", "Payment initiation and authorization", "Clearing, settlement, and reconciliation", "APIs, identity, and permissions", "Fraud controls and transaction monitoring", "Privacy, data retention, and consent", "Resilience, outages, and continuity", "Product economics and inclusion outcomes", "Operational failures and remediation", "Architecture evaluation and evidence", "End-to-end service design and limitations"],
+  "Virtual Cards and Digital Payments": ["Card ecosystem roles and responsibilities", "Card credentials and lifecycle states", "Authorization, capture, and clearing", "Network rules, fees, and settlement", "Authentication and transaction controls", "Disputes, refunds, and chargebacks", "Tokenization and credential protection", "Reconciliation and exception handling", "Fraud patterns and merchant scenarios", "Operational failures and recovery", "Control testing and evidence", "Integrated payment operations and limitations"],
+  "Financial Fraud and Ponzi Prevention": ["Fraud typologies and victim impact", "Claims, incentives, and promised returns", "Identity, licensing, and platform verification", "Payment paths and custody claims", "Evidence preservation and source quality", "Impersonation and social engineering", "Red flags, escalation, and safe reporting", "Transaction tracing boundaries", "Case reconstruction and competing explanations", "Investigation errors and personal safety", "Prevention controls and recovery options", "Evidence-based risk assessment and limitations"],
+  "Online Income and Digital Entrepreneurship": ["Customer problems and value propositions", "Offer design, scope, and delivery", "Pricing, costs, and contribution margin", "Marketing claims and disclosure duties", "Platforms, suppliers, and dependency", "Payments, records, and tax obligations", "Customer service, refunds, and fulfillment", "Cash planning and working capital", "Validation, metrics, and realistic growth", "Business failure modes and continuity", "Ethical operations and evidence", "Sustainable business plan and limitations"],
+  "Stock Market and Investment": ["Securities, issuers, and market structure", "Orders, execution, and ownership records", "Financial statements and issuer disclosures", "Valuation inputs and uncertainty", "Income, yield, and total return", "Interest rates, credit, and duration", "Diversification and concentration", "Costs, taxes, and account constraints", "Portfolio objectives and time horizon", "Market stress and behavioral errors", "Investment evidence and monitoring", "Integrated plan and suitability limitations"],
+  "Crypto Security": ["Threat models and security boundaries", "Key generation and authorization", "Backup, recovery, and access control", "Wallet design and signing flows", "Addresses, networks, and transaction review", "Approvals, permissions, and least privilege", "Device, browser, and application hygiene", "Detection, containment, and evidence", "Recovery choices and service escalation", "Incident case analysis", "Control testing and safe practice", "Personal security plan and limitations"],
+  "Financial Literacy": ["Income, expenses, and household priorities", "Cash-flow timing and record keeping", "Saving goals and emergency reserves", "Borrowing, interest, and repayment", "Credit terms and consumer rights", "Insurance, shocks, and resilience", "Financial choices and opportunity costs", "Fraud prevention and safe payments", "Family planning and shared decisions", "Common money-management pitfalls", "Action plans and progress review", "Integrated household decision plan and limitations"],
+  "DeFi and Blockchain": ["Protocol architecture and participants", "Smart-contract state and transaction flow", "Liquidity pools and market mechanisms", "Collateral, borrowing, and liquidation", "Oracles, bridges, and external dependencies", "Fees, incentives, and net yield", "Governance powers and execution", "Custody, permissions, and composability", "Protocol risk interactions and scenarios", "Exploit, depeg, and liquidity failures", "Monitoring, evidence, and due diligence", "Integrated risk assessment and limitations"],
+  "Financial Regulation and Compliance": ["Regulatory scope and jurisdiction", "Governance, accountability, and licensing", "Customer identification and due diligence", "Transaction monitoring and escalation", "Sanctions screening and match review", "Consumer protection and disclosures", "Records, privacy, and retention", "Control design and testing", "Investigations and reporting workflows", "Audit findings and remediation", "Program effectiveness and evidence", "Compliance operating plan and limitations"],
+  "Advanced Financial Analysis": ["Reporting context and source documents", "Revenue, margins, and earnings quality", "Liquidity, working capital, and cash flow", "Leverage, solvency, and capital structure", "Ratios, peers, and comparability", "Forecast drivers and operating assumptions", "Discounting, valuation, and sensitivity", "Macro scenarios and market exposures", "Stress testing and reverse stress", "Model risk and analytical bias", "Evidence, uncertainty, and conclusions", "Integrated analysis and limitations"],
+};
+const householdBudgetChapters = [
+  "Household budget foundations",
+  "Income and cash flow",
+  "Expense classification",
+  "Priorities and allocation",
+  "Savings and emergency reserves",
+  "Debt and repayment capacity",
+  "Planning and scenarios",
+  "Tracking and adjustment",
+  "Ethics and financial fairness",
+  "Tools and worksheet practice",
+  "Case studies and analysis",
+  "Final examination and project",
+];
+const householdBudgetLessons = [
+  "Concepts and definitions",
+  "Principles and theory",
+  "Worked application",
+  "Practical exercise",
+  "Knowledge check and reflection",
+];
+
+const lessonThemes = [
+  "Definitions, scope, and decision context",
+  "Mechanism, evidence, and key variables",
+  "Worked case with explicit assumptions",
+  "Applied exercise and verification",
+  "Misconceptions, risks, and knowledge check",
+];
+const programMistakes: Record<string, string[]> = {
+  Trading: ["Reading chart patterns as certain predictions instead of conditional evidence.", "Sizing a position before defining its invalidation point and maximum loss."],
+  Cryptocurrency: ["Confusing a token contract with a network's native asset.", "Treating a transaction confirmation or project claim as proof of safety or value."],
+  "Digital Finance and FinTech": ["Treating a displayed balance as reconciled funds without checking ledger and settlement states.", "Assuming a successful API response proves the underlying payment is final."],
+  "Virtual Cards and Digital Payments": ["Confusing authorization with capture or final settlement.", "Closing a reconciliation exception without tracing fees, refunds, and chargebacks."],
+  "Financial Fraud and Ponzi Prevention": ["Confronting a suspected fraud operator or sharing sensitive evidence publicly.", "Treating a logo, license claim, or on-chain record as independent proof of legitimacy."],
+  "Online Income and Digital Entrepreneurship": ["Forecasting revenue without returns, taxes, platform fees, and unpaid work.", "Making earnings or product claims without substantiation or required disclosure."],
+  "Stock Market and Investment": ["Comparing investments using headline returns while ignoring costs, risk, and time horizon.", "Treating diversification as protection against every market loss."],
+  "Crypto Security": ["Entering a recovery phrase into a website or sharing it with purported support.", "Approving a transaction without independently checking network, recipient, and permissions."],
+  "Financial Literacy": ["Planning from irregular income as though it were guaranteed.", "Leaving annual, medical, school, or other irregular costs out of a monthly plan."],
+  "DeFi and Blockchain": ["Treating displayed yield as net return without fees, liquidation, and token-price risk.", "Assuming audits, governance votes, or composability eliminate protocol risk."],
+  "Financial Regulation and Compliance": ["Applying a rule without checking the institution's activity and relevant jurisdiction.", "Closing an alert without documenting rationale, evidence, and escalation."],
+  "Advanced Financial Analysis": ["Treating accounting earnings as cash available without reconciling cash flows.", "Presenting valuation outputs without sensitivity, comparability, and model limits."],
+};
+const programRisks: Record<string, string[]> = {
+  Trading: ["Losses, volatility, leverage, liquidity gaps, and execution slippage can exceed assumptions.", "Historical performance and backtests do not guarantee future outcomes."],
+  Cryptocurrency: ["Key loss, irreversible transfers, protocol defects, custody failure, and market volatility can cause loss.", "Network, exchange, bridge, and token risks are separate and may interact."],
+  "Digital Finance and FinTech": ["Personal-data exposure, account takeover, payment fraud, outages, and third-party dependency require controls.", "Ledger and settlement errors can affect customer balances and reporting."],
+  "Virtual Cards and Digital Payments": ["Credential theft, unauthorized use, disputes, settlement delays, and processor outages can affect funds.", "Payment authorization does not guarantee capture, settlement, or a successful dispute outcome."],
+  "Financial Fraud and Ponzi Prevention": ["Investigation may expose learners to retaliation, doxxing, evidence loss, or recovery scams.", "Report through official channels; do not promise recovery or contact suspected operators."],
+  "Online Income and Digital Entrepreneurship": ["Revenue is uncertain and exposed to platform changes, supplier failures, refunds, tax obligations, and cash shortfalls.", "Comply with current local consumer, advertising, tax, and business rules."],
+  "Stock Market and Investment": ["Market, credit, liquidity, inflation, concentration, and behavioral risks can reduce capital.", "No example or historical result guarantees a return; individual suitability varies."],
+  "Crypto Security": ["Key compromise, malicious approvals, device compromise, address substitution, and irreversible transactions can cause loss.", "Recovery attempts are frequently targeted by impersonators; never disclose recovery secrets."],
+  "Financial Literacy": ["Income shocks, inflation, health costs, debt, and family obligations can make a budget obsolete.", "Avoid sharing account credentials or treating generalized examples as individualized advice."],
+  "DeFi and Blockchain": ["Smart-contract, oracle, governance, bridge, liquidity, liquidation, and depeg risks can compound.", "Displayed returns are variable and may not cover fees, losses, or protocol failures."],
+  "Financial Regulation and Compliance": ["Obligations vary by jurisdiction and business activity; privacy, false positives, and missed alerts are material risks.", "Escalation and reporting duties must be verified with current official rules and qualified counsel."],
+  "Advanced Financial Analysis": ["Accounting choices, stale data, model error, macro shocks, and correlated exposures can distort conclusions.", "Forecasts and valuation estimates are sensitive to assumptions and are not guarantees."],
+};
+
+function buildCurriculum(seed: Pick<CourseSeed, "id" | "title" | "program" | "tags">): {
   curriculum: CourseChapter[];
   lessonOutlines: CourseLessonOutline[];
   modules: string[];
   chapters: string[];
 } {
-  const courseSlug = slugify(courseTitle);
+  const courseSlug = slugify(seed.title);
   const curriculum: CourseChapter[] = [];
   const lessonOutlines: CourseLessonOutline[] = [];
   const modules: string[] = [];
   const chapters: string[] = [];
 
+  const chapterNames = seed.id === "financial-literacy-household-budget-design"
+    ? householdBudgetChapters
+    : chapterThemesByProgram[seed.program] ?? chapterThemesByProgram["Financial Literacy"];
   chapterNames.forEach((baseName, chapterIndex) => {
     const chapterId = `${courseSlug}-chapter-${chapterIndex + 1}`;
-    const title = `${chapterIndex + 1}. ${baseName}`;
+    const focus = seed.tags[chapterIndex % seed.tags.length] ?? seed.title;
+    const title = `${chapterIndex + 1}. ${baseName}: ${focus}`;
     chapters.push(title);
-    modules.push(baseName);
+    modules.push(title);
     const objectives = [
-      `Explain the major concepts introduced in ${baseName.toLowerCase()} for ${courseTitle}.`,
-      `Apply the chapter framework to a realistic ${courseTitle.toLowerCase()} scenario.`,
-      `Identify and evaluate the principal risks, assumptions, and controls.`,
+      `Explain how ${baseName.toLowerCase()} applies to ${seed.title} and distinguish its key terms.`,
+      `Apply ${focus} to a realistic ${seed.title.toLowerCase()} scenario using documented evidence.`,
+      `Identify limitations, common errors, and risks relevant to ${seed.title.toLowerCase()}.`,
     ];
     const lessonIds: string[] = [];
 
     lessonTypes.forEach((type, lessonIndex) => {
       const lessonId = `${chapterId}-lesson-${lessonIndex + 1}`;
       lessonIds.push(lessonId);
-      const lessonTitles = [
-        "Concepts and definitions",
-        "Evidence, principles, and analysis",
-        "Worked application",
-        "Practical exercise",
-        "Knowledge review",
-      ];
       lessonOutlines.push({
         id: lessonId,
         chapterId,
-        title: `${lessonIndex + 1}. ${lessonTitles[lessonIndex]}`,
+        title: seed.id === "financial-literacy-household-budget-design"
+          ? `${chapterIndex + 1}.${lessonIndex + 1} ${baseName} — ${householdBudgetLessons[lessonIndex]}`
+          : `${chapterIndex + 1}.${lessonIndex + 1} ${focus}: ${lessonThemes[lessonIndex]}`,
         type,
       });
     });
@@ -159,7 +217,8 @@ type CourseSeed = {
 };
 
 function createCourse(seed: CourseSeed): Course {
-  const generated = buildCurriculum(seed.title);
+  const generated = buildCurriculum(seed);
+  const primaryFocus = seed.tags.slice(0, 3).join(", ");
   const referencesByProgram: Record<string, string[]> = {
     Trading: ["BIS: Markets and market structure publications", "IOSCO: Investor protection and market conduct", "SEC: Investor education and market regulation", "FINRA: Investor education and broker-dealer guidance"],
     Cryptocurrency: ["Bitcoin: Official protocol documentation", "Ethereum: Official documentation", "Celo: Official documentation", "IOSCO: Crypto-asset recommendations"],
@@ -195,18 +254,18 @@ function createCourse(seed: CourseSeed): Course {
     schoolId: seed.schoolId,
     program: seed.program,
     summary: seed.summary,
-    description: `${seed.summary} This course combines theoretical foundations, structured examples, applied exercises, case studies, and assessment.`,
+    description: `${seed.summary} The curriculum examines ${primaryFocus}, develops practical analysis through hypothetical cases, and asks learners to document assumptions, evidence, and limitations.`,
     objectives: [
-      `Explain the foundational concepts used in ${seed.title.toLowerCase()}.`,
-      `Apply a structured framework to real-world ${seed.program.toLowerCase()} decisions.`,
-      `Assess risks, controls, limitations, and the quality of supporting evidence.`,
-      `Complete a practical project and satisfy the course examination requirements.`,
+      `Explain the concepts, mechanisms, and boundaries central to ${seed.title.toLowerCase()}.`,
+      `Apply ${primaryFocus} to structured, hypothetical ${seed.title.toLowerCase()} cases.`,
+      `Identify common errors, evaluate material risks, and verify claims against primary sources.`,
+      `Produce an evidence-based practical analysis that states assumptions and limitations.`,
     ],
     learningObjectives: [
-      "Define and explain core concepts from first principles.",
-      "Use relevant calculations and frameworks correctly.",
-      "Analyze realistic scenarios and document assumptions.",
-      "Produce a defensible practical deliverable.",
+      `Define the key terms and mechanisms in ${seed.title.toLowerCase()}.`,
+      `Apply methods for ${primaryFocus} to a documented example.`,
+      `Recognize common mistakes and explain how they affect ${seed.title.toLowerCase()}.`,
+      "Use official sources to support conclusions and clearly state uncertainty.",
     ],
     prerequisites: seed.level === "Beginner"
       ? ["No prior professional experience is required.", "Basic arithmetic and access to a connected device."]
@@ -219,9 +278,11 @@ function createCourse(seed: CourseSeed): Course {
     curriculum: generated.curriculum,
     lessonOutlines: generated.lessonOutlines,
     practicalExercises: [
-      "Complete a guided applied exercise using a hypothetical scenario.",
-      "Document assumptions, calculations, risks, and conclusions.",
-      "Compare at least two alternatives and justify the recommended action.",
+      `Create a concept map linking ${seed.tags[0]} to the main decisions in ${seed.title}.`,
+      `Work through a hypothetical ${seed.title.toLowerCase()} case; show inputs, method, result, and checks.`,
+      `Compare two alternatives involving ${seed.tags[1] ?? seed.title} and explain their trade-offs.`,
+      `Audit a sample claim about ${seed.title.toLowerCase()} against at least two official sources.`,
+      `Prepare a one-page risk register for ${seed.tags[2] ?? seed.title}, including a limitation and a mitigation.`,
     ],
     caseStudies: [
       "A non-identifying real-world scenario based on established academic and regulatory concepts.",
@@ -233,17 +294,18 @@ function createCourse(seed: CourseSeed): Course {
       "Complete the practical final project.",
     ],
     knowledgeChecks: [
-      "Multiple-choice concept checks.",
-      "Calculation and interpretation exercises where relevant.",
-      "Short-answer scenario analysis.",
+      `Explain a key mechanism in ${seed.title.toLowerCase()} in your own words.`,
+      `Interpret a worked ${seed.tags[0]} example and identify its assumptions.`,
+      `Choose a response to a hypothetical ${seed.title.toLowerCase()} risk and justify it with evidence.`,
     ],
     moduleExaminations: [
-      "One timed or untimed examination per required academic module.",
+      `Five-item assessment for each lesson, covering ${seed.tags[0]}, application, and risk.`,
+      `Cumulative chapter assessment using a new ${seed.title.toLowerCase()} scenario.`,
     ],
     finalExamination:
-      "A comprehensive examination covering foundations, applied analysis, risk controls, evidence quality, and professional judgment.",
+      `A comprehensive assessment of ${seed.title.toLowerCase()} concepts, methods, evidence, common mistakes, and risk limitations.`,
     finalProject:
-      "Prepare and defend a practical project that applies the course framework to a realistic, clearly documented scenario.",
+      `Prepare a documented ${seed.title.toLowerCase()} analysis using official sources, a hypothetical case, explicit assumptions, and a risk/limitations section.`,
     grading: [
       "Practical exercises: 25%",
       "Module examinations: 35%",
@@ -251,9 +313,9 @@ function createCourse(seed: CourseSeed): Course {
       "Final project: 15%",
     ],
     interactiveTools: [
-      "Chapter review checklist",
-      "Scenario analysis worksheet",
-      "Calculation and evidence audit worksheet",
+      `${seed.title} chapter review checklist`,
+      `${seed.tags[0]} scenario analysis worksheet`,
+      "Calculation, assumptions, and official-source audit worksheet",
     ],
     durationMinutes: seed.durationMinutes,
     estimatedReadingPages: 300,
@@ -261,7 +323,7 @@ function createCourse(seed: CourseSeed): Course {
     level: seed.level,
     academicLevels: ["Beginner", "Intermediate", "Advanced", "Professional"],
     tags: seed.tags,
-    certificateEligible: true,
+    certificateEligible: false,
     publicationStatus: "published",
     reviewStatus: "not_reviewed",
     translations: ["ht", "en", "es", "fr", "pt-BR"],
@@ -272,6 +334,17 @@ function createCourse(seed: CourseSeed): Course {
       "Institutional references must be selected and reviewed for every chapter before publication.",
     ],
     sourceLinks: sourceLinksByProgram[seed.program] ?? ["https://www.oecd.org/"],
+    commonMistakes: [
+      ...(programMistakes[seed.program] ?? []),
+      `Treating a claim about ${seed.title.toLowerCase()} as established fact without checking its source.`,
+      `Ignoring assumptions or confusing ${seed.tags[0]} with a complete explanation of the outcome.`,
+    ],
+    riskConsiderations: [
+      ...(programRisks[seed.program] ?? []),
+      `Outcomes involving ${seed.title.toLowerCase()} are uncertain; examples and calculations in this course are hypothetical, not forecasts or guarantees.`,
+      `Rules and protections relevant to ${seed.program.toLowerCase()} vary by jurisdiction; verify current local requirements with official authorities.`,
+      "This educational material is not individualized financial, legal, tax, investment, or security advice.",
+    ],
     levelRequirements: {
       Beginner: ["Understand definitions", "Complete foundational exercises", "Pass the introductory chapter checks"],
       Intermediate: ["Apply concepts to realistic scenarios", "Complete all 60 lesson checks", "Score at least 80%"],
@@ -295,17 +368,14 @@ const householdBudget = createCourse({
 householdBudget.description =
   "A written, applied course covering cash flow, fixed and variable costs, reserves, debt pressure, scenario planning, and budget review.";
 householdBudget.estimatedReadingPages = 300;
-householdBudget.modules = householdBudget.curriculum.flatMap((chapter) =>
-  chapter.lessonIds.map((lessonId) => lessonId),
-);
 householdBudget.objectives = [
   "Explain a household budget and distinguish income, essential spending, discretionary spending, and savings.",
   "Calculate a monthly surplus or shortfall and test it under changing assumptions.",
   "Create a prioritized allocation plan for essential needs, emergency reserves, debt, and goals.",
 ];
 householdBudget.publicationStatus = "published";
-householdBudget.reviewStatus = "editor_review";
-householdBudget.professionallyReviewedLanguages = ["ht", "en", "es", "fr", "pt-BR"];
+householdBudget.reviewStatus = "not_reviewed";
+householdBudget.professionallyReviewedLanguages = [];
 householdBudget.academicLevels = ["Beginner", "Intermediate", "Advanced", "Professional"];
 
 const catalog: CourseSeed[] = [

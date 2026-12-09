@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { courses } from "../courses.ts";
 import { buildLessonBlueprint } from "../lib/academy/lessons.ts";
 
 test("household budget lesson contains real educational material and required stages", () => {
@@ -17,7 +18,7 @@ test("household budget lesson contains real educational material and required st
 
   assert.equal(lesson.title, "Household Budget Design");
   assert.equal(lesson.stages.length, 60);
-  assert.equal(lesson.stages[0].title, "1.1 Concepts and definitions");
+  assert.equal(lesson.stages[0].title, "1.1 Household budget foundations — Concepts and definitions");
   assert.ok(lesson.stages[4].title.includes("Knowledge check"));
   assert.ok(lesson.stages[59].title.includes("Knowledge check"));
   assert.ok(lesson.summary.toLowerCase().includes("budget"));
@@ -60,6 +61,23 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
     assert.equal(lesson.stages.length, 60);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
   }
+});
+
+test("all 60 catalog courses generate distinct, substantive lessons with five assessments", () => {
+  const firstLessonSummaries = new Set();
+  for (const course of courses) {
+    const lesson = buildLessonBlueprint(course);
+    assert.equal(lesson.stages.length, 60, course.id);
+    assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
+    assert.ok(lesson.stages.every((stage) => stage.questions.length === 5), course.id);
+    assert.ok(lesson.stages.every((stage) => stage.commonMistakes?.length && stage.riskConsiderations?.length), course.id);
+    assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length && stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
+    assert.ok(lesson.stages.every((stage) => stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text))), course.id);
+    assert.ok(lesson.stages.every((stage) => stage.pages?.[4].paragraphs.some((text) => text.includes("https://"))), course.id);
+    assert.equal(lesson.stages[0].title, course.lessonOutlines[0].title);
+    firstLessonSummaries.add(lesson.stages[0].pages?.[0].paragraphs[0]);
+  }
+  assert.equal(firstLessonSummaries.size, courses.length);
 });
 
 test("Ethereum course provides verified account, gas, and security knowledge checks", () => {

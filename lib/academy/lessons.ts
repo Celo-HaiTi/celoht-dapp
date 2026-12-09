@@ -17,6 +17,9 @@ export type LessonStage = {
   pages?: LessonPage[];
   table?: { headers: string[]; rows: string[][] };
   example?: { title: string; content: string[] };
+  commonMistakes?: string[];
+  riskConsiderations?: string[];
+  sourceLinks?: string[];
   questions: LessonQuestion[];
 };
 
@@ -32,6 +35,7 @@ export type LessonBlueprint = {
   summary: string;
   stages: LessonStage[];
   passingScore: number;
+  sourceLinks?: string[];
 };
 
 const stageLabels = {
@@ -539,7 +543,7 @@ function buildHouseholdBudgetLesson(language: string): LessonStage[] {
       const lessonNumber = lessonIndex + 1;
       stages.push({
         id: `household-budget-chapter-${chapterNumber}-lesson-${lessonNumber}`,
-        title: `${chapterNumber}.${lessonNumber} ${lessonTitle}`,
+        title: `${chapterNumber}.${lessonNumber} ${chapterTitle} — ${lessonTitle}`,
         body: [
           `${copy.intro} ${chapterTitle} — ${lessonTitle}.`,
           `${identifyText} ${evidenceText}`,
@@ -887,7 +891,23 @@ const domainPacks: Record<string, DomainPack> = {
   },
 };
 
-function build60StageGenericLesson(courseTitle: string, language: string): LessonStage[] {
+type LessonCourseContext = Partial<{
+  id: string;
+  title: string;
+  summary: string;
+  program: string;
+  tags: string[];
+  modules: string[];
+  learningObjectives: string[];
+  curriculum: Array<{ number: number; title: string; objectives: string[]; lessonIds: string[] }>;
+  lessonOutlines: Array<{ id: string; chapterId: string; title: string; type: string }>;
+  practicalExercises: string[];
+  commonMistakes: string[];
+  riskConsiderations: string[];
+  sourceLinks: string[];
+}>;
+
+function build60StageGenericLesson(courseTitle: string, language: string, course: LessonCourseContext = {}): LessonStage[] {
   const normalized = normalizeLanguage(language);
   const chapterNamesByLanguage: Record<string, string[]> = {
     ht: ["Fondasyon ak tèm", "Konsèp esansyèl", "Istwa ak devlopman", "Modèl ak kad", "Fondasyon teknik", "Egzanp ak kalkil", "Risk ak kontwòl", "Zouti ak pwosesis", "Ka reyèl", "Erè ak koreksyon", "Aplikasyon avanse ak rechèch", "Sentèz, egzamen ak pwojè"],
@@ -913,7 +933,9 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
   const concept = inferTopicDefinition(courseTitle);
   const slug = slugify(courseTitle);
   const stages: LessonStage[] = [];
-  const chapters = chapterNamesByLanguage[normalized];
+  const chapters = course.curriculum?.length === 12
+    ? course.curriculum.map((chapter) => chapter.title.replace(/^\d+\.\s*/, ""))
+    : chapterNamesByLanguage[normalized];
   const lessons = lessonNamesByLanguage[normalized];
   const ethereumFocused = /ethereum|smart contract/i.test(courseTitle);
   const ethereumFacts: Record<string, string[]> = {
@@ -955,7 +977,21 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
   };
 
   const lowerCourseTitle = courseTitle.toLowerCase();
-  const domainKey =
+  const programDomain: Record<string, string> = {
+    Trading: "trading",
+    Cryptocurrency: "cryptocurrency",
+    "Digital Finance and FinTech": "fintech",
+    "Virtual Cards and Digital Payments": "payments",
+    "Financial Fraud and Ponzi Prevention": "fraud",
+    "Online Income and Digital Entrepreneurship": "income",
+    "Stock Market and Investment": "investment",
+    "Crypto Security": "security",
+    "Financial Literacy": "literacy",
+    "DeFi and Blockchain": "defi",
+    "Financial Regulation and Compliance": "compliance",
+    "Advanced Financial Analysis": "analysis",
+  };
+  const domainKey = programDomain[course.program ?? ""] ?? (
     lowerCourseTitle.includes("trading") || lowerCourseTitle.includes("price action") || lowerCourseTitle.includes("forex") || lowerCourseTitle.includes("commodity") || lowerCourseTitle.includes("technical analysis") || lowerCourseTitle.includes("fundamental market") ? "trading"
       : lowerCourseTitle.includes("crypto") || lowerCourseTitle.includes("bitcoin") || lowerCourseTitle.includes("ethereum") || lowerCourseTitle.includes("blockchain") || lowerCourseTitle.includes("token") || lowerCourseTitle.includes("stablecoin") || lowerCourseTitle.includes("bridge") || lowerCourseTitle.includes("exchange") ? "cryptocurrency"
       : lowerCourseTitle.includes("payment") || lowerCourseTitle.includes("card") || lowerCourseTitle.includes("payment rail") || lowerCourseTitle.includes("reconciliation") || lowerCourseTitle.includes("treasury") ? "payments"
@@ -967,167 +1003,217 @@ function build60StageGenericLesson(courseTitle: string, language: string): Lesso
       : lowerCourseTitle.includes("defi") || lowerCourseTitle.includes("lending") || lowerCourseTitle.includes("governance") || lowerCourseTitle.includes("risk engineering") ? "defi"
       : lowerCourseTitle.includes("compliance") || lowerCourseTitle.includes("regulation") || lowerCourseTitle.includes("risk and audit") ? "compliance"
       : lowerCourseTitle.includes("financial statement") || lowerCourseTitle.includes("capital market") || lowerCourseTitle.includes("financial analysis") ? "analysis"
-      : "fintech";
+      : "fintech");
   const pack = domainPacks[domainKey];
   const domainFacts = pack.facts.en;
+  const topicTags = course.tags?.length ? course.tags : [courseTitle];
+  const commonMistakes = course.commonMistakes?.length ? course.commonMistakes : [
+    `Treating an unverified claim about ${courseTitle} as established evidence.`,
+    `Applying a method without checking its assumptions or limits.`,
+    `Ignoring how changes in ${topicTags[0]} can alter the conclusion.`,
+  ];
+  const riskConsiderations = course.riskConsiderations?.length ? course.riskConsiderations : [
+    `Results involving ${courseTitle} are uncertain; examples are hypothetical, not forecasts or guarantees.`,
+    `Rules and protections vary by jurisdiction; verify current requirements with official authorities.`,
+    "This educational material is not individualized financial, legal, tax, investment, or security advice.",
+  ];
+  const defaultSources: Record<string, string[]> = {
+    trading: ["https://www.investor.gov/", "https://www.finra.org/investors", "https://www.iosco.org/"],
+    cryptocurrency: ["https://ethereum.org/developers/docs/", "https://developer.bitcoin.org/", "https://www.iosco.org/"],
+    fintech: ["https://www.bis.org/topic/fintech.htm", "https://www.imf.org/en/Topics/fintech", "https://www.worldbank.org/en/topic/financialsector"],
+    payments: ["https://www.bis.org/cpmi/paysys.htm", "https://www.worldbank.org/en/topic/paymentsystems", "https://www.iosco.org/"],
+    fraud: ["https://www.sec.gov/investor/alerts", "https://consumer.ftc.gov/scams", "https://www.finra.org/investors/insights"],
+    income: ["https://www.ftc.gov/business-guidance/advertising-marketing", "https://www.irs.gov/businesses", "https://www.oecd.org/entrepreneurship/"],
+    investment: ["https://www.sec.gov/investor/publications", "https://www.finra.org/investors", "https://www.iosco.org/"],
+    security: ["https://csrc.nist.gov/", "https://ethereum.org/en/security/", "https://owasp.org/"],
+    literacy: ["https://www.oecd.org/financial/education/", "https://www.worldbank.org/en/topic/financialsector", "https://www.consumerfinance.gov/consumer-tools/"],
+    defi: ["https://ethereum.org/developers/docs/", "https://docs.celo.org/", "https://www.fsb.org/"],
+    compliance: ["https://www.fatf-gafi.org/", "https://www.bis.org/bcbs/", "https://www.iosco.org/"],
+    analysis: ["https://www.ifrs.org/issued-standards/", "https://www.sec.gov/edgar.shtml", "https://www.imf.org/en/Data"],
+  };
+  const sourceLinks = course.sourceLinks?.length ? course.sourceLinks : defaultSources[domainKey];
 
   chapters.forEach((chapterTitle, chapterIndex) => {
     lessons.forEach((lessonTitle, lessonIndex) => {
+      const curriculumIndex = chapterIndex * 5 + lessonIndex;
+      const outline = course.lessonOutlines?.[curriculumIndex];
+      const subject = topicTags[curriculumIndex % topicTags.length];
+      const lessonTheme = outline?.title.replace(/^\d+\.\s*/, "") ?? lessonTitle;
       const pageNumber = chapterIndex * 5 + lessonIndex + 1;
-      const title = `${chapterIndex + 1}.${lessonIndex + 1} ${lessonTitle}`;
+      const title = outline?.title ?? `${chapterIndex + 1}.${lessonIndex + 1} ${lessonTitle}`;
+      const factIndex = curriculumIndex % domainFacts.length;
+      const primaryFact = ethereumFocused ? ethereumFacts[normalized][lessonIndex] : domainFacts[factIndex];
+      const source = sourceLinks[curriculumIndex % sourceLinks.length];
+      const exercise = course.practicalExercises?.[lessonIndex % (course.practicalExercises.length || 1)]
+        ?? `Apply ${subject} to a hypothetical ${courseTitle} case; record assumptions, evidence, result, and limitations.`;
+      const mistake = commonMistakes[curriculumIndex % commonMistakes.length];
+      const risk = riskConsiderations[curriculumIndex % riskConsiderations.length];
       const pages: LessonPage[] = Array.from({ length: 5 }, (_, pageIndex) => ({
         id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
-        title: `${chapterTitle} — ${instruction[normalized][lessonIndex]} Page ${pageIndex + 1}`,
-        paragraphs: ethereumFocused ? [
-          `${courseTitle}: ${chapterTitle}. ${lessonTitle}.`,
-          ethereumFacts[normalized][pageIndex],
-          `Verification requirement: distinguish established protocol behavior from a hypothetical application example. Confirm the network, contract address, source code, deployed bytecode, transaction receipt, and relevant official documentation before acting.`,
-        ] : [
-          `${courseTitle}: ${chapterTitle}. ${lessonTitle}.`,
-          domainFacts[(chapterIndex + lessonIndex + pageIndex) % domainFacts.length],
-          `Application check: identify assumptions, calculate or document the result, verify sources, and state one limitation. This example is educational and is not a forecast or a guarantee.`,
+        title: `${chapterTitle} — ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
+        paragraphs: [
+          `${courseTitle} — ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
+          pageIndex === 0
+            ? primaryFact
+            : pageIndex === 1
+              ? domainFacts[(factIndex + 1) % domainFacts.length]
+              : pageIndex === 2
+                ? ethereumFocused
+                  ? ethereumFacts[normalized][2]
+                  : `Worked case: A learner assessing ${subject} in a hypothetical ${courseTitle.toLowerCase()} situation first identifies the decision, records inputs and assumptions, applies the relevant method, then checks whether the evidence supports the conclusion.`
+                : pageIndex === 3
+                  ? `Common mistake: ${mistake} Risk to consider: ${risk}`
+                  : `Evidence check: compare the case with official primary-source guidance at ${source}. Confirm that the source covers the relevant jurisdiction, date, and context; do not treat an example as a forecast or guarantee.`,
+          pageIndex === 4
+            ? `Practice: ${exercise} Submit the reasoning, source consulted, one uncertainty, and what additional evidence could change the conclusion.`
+            : `Application prompt: identify the relevant ${subject} evidence, distinguish observed facts from assumptions, and explain what would invalidate the conclusion.`,
         ],
-        exercise: `${instruction[normalized][lessonIndex]} Record the assumptions, evidence, result, and one risk limitation.`,
+        exercise: pageIndex === 4
+          ? exercise
+          : `${instruction[normalized][lessonIndex]} Apply it specifically to ${subject} in ${courseTitle}; record one assumption and one limitation.`,
       }));
-      const ethereumQuestions: LessonQuestion[] = normalized === "en" ? [
+      const questionId = (number: number) => `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q${number}`;
+      const factNumber = factIndex % pack.questionPrompts.en.length;
+      const assessmentCopy: Record<string, {
+        prompt: string;
+        evidence: [string, string, string];
+        analysis: [string, string, string];
+        trueFalse: [string, string];
+        shortPrompt: string;
+        shortAnswer: string;
+        action: [string, string, string];
+      }> = {
+        ht: {
+          prompt: `Ki repons ki pi bon pou aplike ${lessonTheme.toLowerCase()} nan ${courseTitle}?`,
+          evidence: ["Yon sous ofisyèl ak sipozisyon dokimante", "Yon reklamasyon san sous ni dat", "Yon rezilta san kontèks"],
+          analysis: ["Vire analiz la ak prèv ak sipozisyon, epi di limit li", "Sipoze premye reklamasyon an konplè", "Igyore erè ak risk"],
+          trueFalse: [`Yon analiz sou ${courseTitle} dwe anrejistre sipozisyon ak risk anvan li konkli.`, "Analiz sa a pa bezwen limit."],
+          shortPrompt: `Bay yon varyab oswa kontwòl pou verifye lè w ap evalye ${subject}.`,
+          shortAnswer: subject.toLowerCase(),
+          action: ["Verifye prèv prensipal yo, teste sipozisyon yo, epi anons limit yo", "Sipoze premye reklamasyon an konplè", "Igyore revizyon an"],
+        },
+        en: {
+          prompt: `${pack.questionPrompts.en[factNumber]} Consider this ${courseTitle} lesson on ${lessonTheme}.`,
+          evidence: ["A current official source plus documented assumptions", "A claim with no source or date", "A single result without context"],
+          analysis: ["Check primary evidence, test assumptions, and state limitations", "Assume the first claim is complete", "Skip review because the example looks familiar"],
+          trueFalse: [`A sound ${courseTitle} analysis records assumptions and checks relevant risks before reaching a conclusion.`, "Examples and hypothetical cases require no limitations."],
+          shortPrompt: `Name one important variable or control to verify when evaluating ${subject} in this lesson.`,
+          shortAnswer: subject.toLowerCase(),
+          action: ["Check primary evidence, test assumptions, and state limitations", "Assume the first claim is complete", "Skip review because the example looks familiar"],
+        },
+        es: {
+          prompt: `${pack.questionPrompts.en[factNumber]} Considera esta lección de ${courseTitle} sobre ${lessonTheme}.`,
+          evidence: ["Una fuente oficial actual y supuestos documentados", "Una afirmación sin fuente ni fecha", "Un único resultado sin contexto"],
+          analysis: ["Verificar evidencia primaria, probar supuestos y declarar límites", "Suponer que la primera afirmación está completa", "Omitir la revisión porque el ejemplo parece familiar"],
+          trueFalse: [`Un análisis sólido de ${courseTitle} registra supuestos y riesgos antes de concluir.`, "Los ejemplos hipotéticos no requieren límites."],
+          shortPrompt: `Indica una variable o control importante para verificar al evaluar ${subject}.`,
+          shortAnswer: subject.toLowerCase(),
+          action: ["Verificar evidencia primaria, probar supuestos y declarar límites", "Suponer que la primera afirmación está completa", "Omitir la revisión"],
+        },
+        fr: {
+          prompt: `${pack.questionPrompts.en[factNumber]} Appliquez ceci à ${courseTitle} pour ${lessonTheme}.`,
+          evidence: ["Une source officielle actuelle et des hypothèses documentées", "Une affirmation sans source ni date", "Un seul résultat sans contexte"],
+          analysis: ["Vérifier les sources primaires, tester les hypothèses et annoncer les limites", "Supposer que la première affirmation est complète", "Ne pas revoir parce que l’exemple semble familier"],
+          trueFalse: [`Une analyse sérieuse de ${courseTitle} documente les hypothèses et les risques avant de conclure.`, "Les exemples hypothétiques n’ont pas besoin de limites."],
+          shortPrompt: `Nommez une variable ou un contrôle important à vérifier pour ${subject}.`,
+          shortAnswer: subject.toLowerCase(),
+          action: ["Vérifier les sources primaires, tester les hypothèses et annoncer les limites", "Supposer que la première affirmation est complète", "Ignorer la vérification"],
+        },
+        "pt-BR": {
+          prompt: `${pack.questionPrompts.en[factNumber]} Considere esta aula de ${courseTitle} sobre ${lessonTheme}.`,
+          evidence: ["Uma fonte oficial atual e hipóteses documentadas", "Uma afirmação sem fonte ou data", "Um único resultado sem contexto"],
+          analysis: ["Verificar evidências primárias, testar hipóteses e declarar limites", "Supor que a primeira afirmação está completa", "Ignorar a revisão porque o exemplo parece familiar"],
+          trueFalse: [`Uma análise sólida de ${courseTitle} registra hipóteses e riscos antes de concluir.`, "Exemplos hipotéticos não exigem limites."],
+          shortPrompt: `Informe uma variável ou controle importante a verificar ao avaliar ${subject}.`,
+          shortAnswer: subject.toLowerCase(),
+          action: ["Verificar evidências primárias, testar hipóteses e declarar limites", "Supor que a primeira afirmação está completa", "Pular a verificação"],
+        },
+      };
+      const localizedAssessment = assessmentCopy[normalized];
+      const questions: LessonQuestion[] = [
         {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
+          id: questionId(1),
           type: "multiple-choice",
-          prompt: "Which account type is controlled by a private key?",
-          options: ["Externally owned account", "Contract account", "Both are controlled only by bytecode"],
+          prompt: ethereumFocused
+            ? normalized === "ht" ? "Ki kalite kont yon kle prive kontwole?" : normalized === "es" ? "¿Qué tipo de cuenta controla una clave privada?" : normalized === "fr" ? "Quel type de compte est contrôlé par une clé privée ?" : normalized === "pt-BR" ? "Qual tipo de conta é controlado por uma chave privada?" : "Which account type is controlled by a private key?"
+            : localizedAssessment.prompt,
+          options: ethereumFocused
+            ? normalized === "ht" ? ["Kont ki posede deyò", "Kont kontrè", "Altiplikasyon bytecode"] : normalized === "es" ? ["Cuenta externa", "Cuenta de contrato", "Ambas solo por bytecode"] : normalized === "fr" ? ["Compte externe", "Compte de contrat", "Les deux seulement par bytecode"] : normalized === "pt-BR" ? ["Conta externa", "Conta de contrato", "Ambas somente por bytecode"] : ["Externally owned account", "Contract account", "Both are controlled only by bytecode"]
+            : normalized === "ht"
+              ? ["Tcheke sous ofisyèl la epi aplike metod la", localizedAssessment.evidence[1], localizedAssessment.evidence[2]]
+              : normalized === "es"
+                ? ["Verificar una fuente oficial y aplicar el método", localizedAssessment.evidence[1], localizedAssessment.evidence[2]]
+                : normalized === "fr"
+                  ? ["Vérifier une source officielle et appliquer la méthode", localizedAssessment.evidence[1], localizedAssessment.evidence[2]]
+                  : normalized === "pt-BR"
+                    ? ["Verificar uma fonte oficial e aplicar o método", localizedAssessment.evidence[1], localizedAssessment.evidence[2]]
+                    : [pack.correctAnswers.en[factNumber], localizedAssessment.evidence[1], localizedAssessment.evidence[2]],
           answer: 0,
-          explanation: "An externally owned account is controlled by a private key; a contract account is controlled by deployed contract bytecode.",
+          explanation: ethereumFocused
+            ? "An externally owned account is controlled by a private key; a contract account is controlled by deployed contract bytecode."
+            : pack.explanations.en[factNumber],
         },
         {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
+          id: questionId(2),
           type: "multiple-choice",
-          prompt: "What does gas measure in an Ethereum transaction?",
-          options: ["Execution resources and fee costs", "The balance of a contract", "A user's private key"],
+          prompt: normalized === "ht"
+            ? `Ki prèv pi itil pou aplike ${subject} nan ${lessonTheme.toLowerCase()}?`
+            : normalized === "es"
+              ? `¿Qué evidencia es más útil al aplicar ${subject} a ${lessonTheme.toLowerCase()}?`
+              : normalized === "fr"
+                ? `Quelle preuve est la plus utile pour appliquer ${subject} à ${lessonTheme.toLowerCase()} ?`
+                : normalized === "pt-BR"
+                  ? `Qual evidência é mais útil ao aplicar ${subject} a ${lessonTheme.toLowerCase()}?`
+                  : `Which evidence is most useful when applying ${subject} to ${lessonTheme.toLowerCase()}?`,
+          options: localizedAssessment.evidence,
           answer: 0,
-          explanation: "Gas is a unit of execution resource. A transaction specifies a gas limit and pays a fee determined by the selected fee mechanism.",
+          explanation: `Primary sources and explicit assumptions let learners evaluate ${subject} in context; they do not remove uncertainty.`,
         },
         {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
+          id: questionId(3),
           type: "true-false",
-          prompt: "A transaction may fail after consuming gas.",
+          prompt: localizedAssessment.trueFalse[0],
           answer: true,
-          explanation: "Failed execution can consume gas even though state changes made by the transaction are reverted.",
+          explanation: localizedAssessment.trueFalse[1],
         },
         {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
+          id: questionId(4),
           type: "short-answer",
-          prompt: "Name one thing to verify before interacting with a smart contract.",
-          answer: "address",
-          explanation: "At minimum verify the exact contract address and network; source code and deployed bytecode add further context.",
+          prompt: localizedAssessment.shortPrompt,
+          answer: localizedAssessment.shortAnswer,
+          explanation: localizedAssessment.shortPrompt,
         },
         {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
-          type: "true-false",
-          prompt: "A proxy pattern may make a deployed contract's behavior changeable by an authorized upgrade process.",
-          answer: true,
-          explanation: "Proxy patterns separate a stable address from implementation logic; upgrade authority is an important operational and security risk.",
-        },
-      ] : [
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
+          id: questionId(5),
           type: "multiple-choice",
-          prompt: ethereumFocused ? ethereumFacts[normalized][1] : concept.keyQuestion,
-          options: ethereumFocused ? ["Cuenta externa / externally owned account", "Dirección sin clave", "Hash arbitrario"] : [concept.definition, "Ignore evidence", "Skip verification"],
+          prompt: localizedAssessment.prompt,
+          options: localizedAssessment.action,
           answer: 0,
-          explanation: ethereumFocused ? ethereumFacts[normalized][1] : concept.whyItMatters,
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
-          type: "multiple-choice",
-          prompt: ethereumFocused ? ethereumFacts[normalized][2] : concept.keyQuestion,
-          options: ethereumFocused ? ["Execution resources", "Private key", "Wallet recovery phrase"] : [concept.definition, "Unverified claims", "Random assumptions"],
-          answer: 0,
-          explanation: ethereumFocused ? ethereumFacts[normalized][2] : concept.whyItMatters,
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
-          type: "true-false",
-          prompt: ethereumFocused ? ethereumFacts[normalized][3] : `The evidence and assumptions of ${courseTitle} must be documented.`,
-          answer: true,
-          explanation: ethereumFocused ? ethereumFacts[normalized][3] : concept.whyItMatters,
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
-          type: "short-answer",
-          prompt: ethereumFocused ? ethereumFacts[normalized][4] : `Name one key variable for ${courseTitle}.`,
-          answer: ethereumFocused ? "address" : "evidence",
-          explanation: ethereumFocused ? ethereumFacts[normalized][4] : concept.whyItMatters,
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
-          type: "true-false",
-          prompt: ethereumFocused ? "Proxy upgrade authority is a risk to review." : `A practical decision about ${courseTitle} should compare alternatives.`,
-          answer: true,
-          explanation: ethereumFocused ? ethereumFacts[normalized][3] : concept.whyItMatters,
-        },
-      ];
-      const genericQuestions: LessonQuestion[] = ethereumFocused ? ethereumQuestions : [
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q1`,
-          type: "multiple-choice",
-          prompt: pack.questionPrompts.en[(chapterIndex + lessonIndex) % pack.questionPrompts.en.length],
-          options: [
-            pack.correctAnswers.en[(chapterIndex + lessonIndex) % pack.correctAnswers.en.length],
-            "Skip analysis and use unverified claims",
-            "Ignore the assumptions and risks",
-          ],
-          answer: 0,
-          explanation: pack.explanations.en[(chapterIndex + lessonIndex) % pack.explanations.en.length],
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q2`,
-          type: "multiple-choice",
-          prompt: pack.questionPrompts.en[(chapterIndex + lessonIndex + 1) % pack.questionPrompts.en.length],
-          options: [
-            pack.correctAnswers.en[(chapterIndex + lessonIndex + 1) % pack.correctAnswers.en.length],
-            "A social-media claim",
-            "A past return without context",
-          ],
-          answer: 0,
-          explanation: pack.explanations.en[(chapterIndex + lessonIndex + 1) % pack.explanations.en.length],
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q3`,
-          type: "true-false",
-          prompt: `${pack.explanations.en[(chapterIndex + lessonIndex + 2) % pack.explanations.en.length]} This principle should guide a real ${courseTitle} decision.`,
-          answer: true,
-          explanation: pack.explanations.en[(chapterIndex + lessonIndex + 2) % pack.explanations.en.length],
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q4`,
-          type: "short-answer",
-          prompt: `Name one correct concept from this ${courseTitle} lesson.`,
-          answer: pack.correctAnswers.en[(chapterIndex + lessonIndex + 3) % pack.correctAnswers.en.length].split(",")[0].toLowerCase(),
-          explanation: pack.explanations.en[(chapterIndex + lessonIndex + 3) % pack.explanations.en.length],
-        },
-        {
-          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q5`,
-          type: "true-false",
-          prompt: `${domainFacts[(chapterIndex + lessonIndex + 4) % domainFacts.length]} This statement should be checked against primary sources.`,
-          answer: true,
-          explanation: "Educational examples demonstrate reasoning but are not forecasts or guaranteed outcomes.",
+          explanation: `A deliberate evidence check addresses this ${lessonTheme.toLowerCase()} error while keeping the result appropriately limited.`,
         },
       ];
       stages.push({
-        id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`,
+        id: outline?.id ?? `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`,
         title,
-        body: [`Lesson ${pageNumber}: ${chapterTitle} — ${lessonTitle}.`, concept.whyItMatters, concept.keyQuestion],
-        bullets: [instruction[normalized][lessonIndex], "Document assumptions.", "Compare alternatives.", "State limitations."],
+        body: [
+          `${pageNumber}. ${courseTitle}: ${chapterTitle} — ${lessonTheme}.`,
+          `${course.summary ?? concept.whyItMatters} This chapter develops ${subject} through definitions, mechanism, worked application, and evidence review.`,
+          `Key question: how should a learner evaluate ${lessonTheme.toLowerCase()} without overlooking ${risk.toLowerCase()}`,
+        ],
+        bullets: [instruction[normalized][lessonIndex], `Apply ${subject} to a hypothetical case.`, "Compare alternatives and document evidence.", "State the result's limitations."],
         pages,
-        questions: ethereumFocused ? ethereumQuestions : genericQuestions,
+        commonMistakes: [mistake, ...commonMistakes.filter((item) => item !== mistake).slice(0, 2)],
+        riskConsiderations: [risk],
+        sourceLinks,
+        questions,
       });
     });
   });
   return stages;
 }
 
-function buildGenericLesson(courseTitle: string, language: string): LessonStage[] {
-  return build60StageGenericLesson(courseTitle, language);
+function buildGenericLesson(courseTitle: string, language: string, course: LessonCourseContext): LessonStage[] {
+  return build60StageGenericLesson(courseTitle, language, course);
   const labels = stageLabels[normalizeLanguage(language)];
   if (language !== "en") return buildLocalizedGenericLesson(courseTitle, language, labels);
   const title = courseTitle || "Academic Course";
@@ -1303,7 +1389,7 @@ function slugify(value: string) {
 }
 
 export function buildLessonBlueprint(
-  course: Partial<{ id: string; title: string; summary: string; program: string; modules: string[]; learningObjectives: string[] }> = {},
+  course: LessonCourseContext = {},
   language = "en",
 ): LessonBlueprint {
   const titleByLanguage: Record<string, string> = {
@@ -1364,13 +1450,77 @@ export function buildLessonBlueprint(
   const summary = isHousehold ? summaryByLanguage[normalized] : (genericSummary[normalized] || course.summary || genericSummary.en);
 
   const stages = isHousehold
-    ? buildHouseholdBudgetLesson(language)
-    : buildGenericLesson(title, language);
+    ? buildHouseholdBudgetLesson(language).map((stage, index) => {
+      const chapter = Math.floor(index / 5);
+      const topic = course.curriculum?.[chapter]?.title ?? "household cash flow and essential costs";
+      const commonMistakes = course.commonMistakes ?? [
+        "Treating irregular expenses as if they never occur.",
+        "Budgeting without checking income timing and essential obligations.",
+      ];
+      const riskConsiderations = course.riskConsiderations ?? [
+        "Income shocks, price changes, health costs, and debt obligations can make a plan unrealistic.",
+        "This educational material is not individualized financial, legal, tax, or investment advice.",
+      ];
+      const sourceLinks = course.sourceLinks ?? ["https://www.consumerfinance.gov/consumer-tools/", "https://www.oecd.org/financial/education/"];
+      const additions: LessonQuestion[] = [
+        {
+          id: `${stage.id}-assessment-budget-priority`,
+          type: "multiple-choice",
+          prompt: `When planning ${topic.toLowerCase()}, what should be documented before assigning flexible spending?`,
+          options: ["Reliable income and essential obligations", "An expected investment return", "A spending target without evidence"],
+          answer: 0,
+          explanation: "A budget begins with realistic income and essential obligations; flexible allocations follow from that baseline.",
+        },
+        {
+          id: `${stage.id}-assessment-cash-flow`,
+          type: "true-false",
+          prompt: "A household should compare money expected in with costs due during the same period.",
+          answer: true,
+          explanation: "Matching timing of inflows and outflows helps identify a shortfall before bills become overdue.",
+        },
+        {
+          id: `${stage.id}-assessment-surplus`,
+          type: "short-answer",
+          prompt: "What is a monthly surplus after essential costs?",
+          answer: "income minus expenses",
+          explanation: "The amount remaining is calculated by subtracting expenses from income; categorize obligations and assumptions before interpreting it.",
+        },
+        {
+          id: `${stage.id}-assessment-resilience`,
+          type: "multiple-choice",
+          prompt: "Which review best tests whether a household plan can handle a shock?",
+          options: ["Model a realistic income or expense change and identify available reserves", "Assume every month will match the best month", "Remove irregular costs from the worksheet"],
+          answer: 0,
+          explanation: "A stress scenario makes uncertainty visible and helps a household plan reserves and priorities.",
+        },
+      ];
+      return {
+        ...stage,
+        pages: stage.pages?.map((page, pageIndex) => ({
+          ...page,
+          paragraphs: pageIndex === 3
+            ? [
+              ...page.paragraphs,
+              `Common mistakes: ${commonMistakes.slice(0, 2).join(" ")}`,
+              `Risk considerations: ${riskConsiderations.slice(0, 2).join(" ")}`,
+            ]
+            : pageIndex === 4
+              ? [...page.paragraphs, `Official sources for further study: ${sourceLinks.join(" | ")}`]
+              : page.paragraphs,
+        })),
+        questions: [...stage.questions, ...additions].slice(0, 5),
+        commonMistakes,
+        riskConsiderations,
+        sourceLinks,
+      };
+    })
+    : buildGenericLesson(title, language, course);
 
   return {
     title,
     summary,
     stages,
     passingScore: 80,
+    sourceLinks: course.sourceLinks,
   };
 }

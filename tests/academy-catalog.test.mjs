@@ -21,6 +21,8 @@ test("every course includes academic metadata and progression data", () => {
   assert.ok(Array.isArray(sample.learningObjectives));
   assert.ok(Array.isArray(sample.syllabus));
   assert.ok(Array.isArray(sample.practicalExercises));
+  assert.ok(Array.isArray(sample.commonMistakes));
+  assert.ok(Array.isArray(sample.riskConsiderations));
   assert.ok(sample.durationMinutes > 0);
   assert.ok(sample.schoolId);
   assert.ok(!Object.keys(sample).some((key) => key.toLowerCase().includes("video")));
@@ -40,7 +42,14 @@ test("catalog has 60 courses across 12 academies with twelve-chapter curricula",
     assert.ok(course.references.length >= 1);
     assert.equal(course.estimatedReadingPages, 300);
     assert.ok(course.sourceLinks.length >= 1);
+    assert.ok(course.sourceLinks.every((link) => /^https:\/\/[a-z0-9.-]+\//i.test(link)));
+    assert.ok(course.commonMistakes.length >= 3);
+    assert.ok(course.riskConsiderations.length >= 3);
+    assert.ok(course.curriculum.every((chapter) => chapter.title.length > 15));
+    assert.ok(course.lessonOutlines.every((lesson) => lesson.title.length > 30));
     assert.equal(course.publicationStatus, "published");
+    assert.equal(course.certificateEligible, false);
+    assert.deepEqual(course.professionallyReviewedLanguages, []);
   }
 });
 
