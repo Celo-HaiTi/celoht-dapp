@@ -25,6 +25,15 @@ export type CourseLessonOutline = {
   type: "reading" | "exercise" | "case-study" | "knowledge-check";
 };
 
+export type CourseAcademicReference = {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  accessedAt: string;
+  lessonIds: string[];
+};
+
 export type Course = {
   id: string;
   title: string;
@@ -66,6 +75,7 @@ export type Course = {
   localizedTitles: Partial<Record<CourseTranslationStatus, string>>;
   localizedSummaries: Partial<Record<CourseTranslationStatus, string>>;
   references: string[];
+  academicReferences: CourseAcademicReference[];
   sourceLinks: string[];
   levelRequirements: Record<CourseLevel, string[]>;
 };
@@ -324,15 +334,16 @@ function createCourse(seed: CourseSeed): Course {
     academicLevels: ["Beginner", "Intermediate", "Advanced", "Professional"],
     tags: seed.tags,
     certificateEligible: false,
-    publicationStatus: "published",
+    publicationStatus: "in_review",
     reviewStatus: "not_reviewed",
-    translations: ["ht", "en", "es", "fr", "pt-BR"],
+    translations: [],
     professionallyReviewedLanguages: [],
     localizedTitles: { en: seed.title },
     localizedSummaries: { en: seed.summary },
     references: referencesByProgram[seed.program] ?? [
       "Institutional references must be selected and reviewed for every chapter before publication.",
     ],
+    academicReferences: [],
     sourceLinks: sourceLinksByProgram[seed.program] ?? ["https://www.oecd.org/"],
     commonMistakes: [
       ...(programMistakes[seed.program] ?? []),
@@ -373,8 +384,9 @@ householdBudget.objectives = [
   "Calculate a monthly surplus or shortfall and test it under changing assumptions.",
   "Create a prioritized allocation plan for essential needs, emergency reserves, debt, and goals.",
 ];
-householdBudget.publicationStatus = "published";
+householdBudget.publicationStatus = "in_review";
 householdBudget.reviewStatus = "not_reviewed";
+householdBudget.translations = [];
 householdBudget.professionallyReviewedLanguages = [];
 householdBudget.academicLevels = ["Beginner", "Intermediate", "Advanced", "Professional"];
 

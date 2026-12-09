@@ -37,6 +37,29 @@ test("mobile navigation opens, dismisses with Escape, and follows a route", asyn
   await expect(page.getByRole("heading", { name: "Profile", exact: true })).toBeVisible();
 });
 
+test("Academy keeps courses available under review and persists lesson assessment progress", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/");
+  await expect(page.locator(".course-card")).toHaveCount(60);
+  await page.locator(".course-card").first().click();
+  await expect(page.getByText(/under development and editorial and academic review/i)).toBeVisible();
+
+  const correctOption = page.getByRole("radio").nth(3);
+  await correctOption.check();
+  await page.getByRole("button", { name: "Check answer" }).nth(1).click();
+  await expect(page.getByText(/Correct\./).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/under development and editorial and academic review/i)).toBeVisible();
+  await expect(page.getByRole("radio").nth(3)).toBeChecked();
+  await expect(page.getByText(/Correct\./).first()).toBeVisible();
+
+  const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(mobileWidth).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopWidth).toBeLessThanOrEqual(1440);
+});
+
 test("injected wallet connects and disconnects without signing a transaction", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));

@@ -20,14 +20,16 @@ function memoryStorage() {
 
 test("review workflow blocks publication until academic and five translation reviews pass", () => {
   const record = review.createReviewRecord("household-budget");
-  assert.equal(review.publicationGate(record).eligible, false);
+  assert.equal(review.publicationGate(record, false).eligible, false);
 
   record.academicStatus = "approved";
   for (const language of ["ht", "en", "fr", "es", "pt-BR"]) {
     record.languages[language].status = "approved";
   }
-  assert.equal(review.publicationGate(record).eligible, true);
-  assert.deepEqual(review.publicationGate(record).missing, []);
+  assert.equal(review.publicationGate(record, false).eligible, false);
+  assert.deepEqual(review.publicationGate(record, false).missing, ["content-quality"]);
+  assert.equal(review.publicationGate(record, true).eligible, true);
+  assert.deepEqual(review.publicationGate(record, true).missing, []);
 });
 
 test("review records persist in local review storage without pretending to be server records", () => {

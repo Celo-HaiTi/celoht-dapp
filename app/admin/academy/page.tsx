@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { courses } from "@/lib/data/courses";
 import { useI18n } from "@/lib/i18n/context";
@@ -13,6 +13,7 @@ import {
   type CourseReviewRecord,
   type TranslationReviewStatus,
 } from "@/lib/academy/review";
+import { ACADEMY_LANGUAGES, auditCourseContent } from "@/lib/academy/content-quality";
 import { getBackendProfile, isBackendConfigured, type BackendProfile } from "@/lib/backend";
 
 const languages: Language[] = ["ht", "en", "fr", "es", "pt-BR"];
@@ -23,6 +24,10 @@ export default function AcademyReviewPage() {
   const [record, setRecord] = useState<CourseReviewRecord>(() =>
     getReviewRecord(courses[0]?.id ?? ""),
   );
+  const contentAudit = useMemo(() => {
+    const course = courses.find((item) => item.id === selectedCourseId);
+    return course ? auditCourseContent(course) : undefined;
+  }, [selectedCourseId]);
   const [profile, setProfile] = useState<BackendProfile | null>(null);
   const [profileStatus, setProfileStatus] = useState(
     isBackendConfigured() ? "Checking administrator identity…" : t("review.backendRequired"),
@@ -45,7 +50,7 @@ export default function AcademyReviewPage() {
     return () => { active = false; };
   }, [t]);
 
-  const gate = publicationGate(record);
+  const gate = publicationGate(record, contentAudit?.publishable ?? false);
   const isAdmin = profile?.role === "admin";
 
   function selectCourse(courseId: string) {
@@ -213,6 +218,26 @@ export default function AcademyReviewPage() {
                     </div>
                   ))}
                 </div>
+              </section>
+
+              <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <h2 className="font-display text-xl font-semibold text-white">{t("review.contentAudit")}</h2>
+                <p className={`mt-3 text-sm ${contentAudit?.publishable ? "text-emerald-200" : "text-amber-200"}`}>
+                  {contentAudit?.publishable ? t("review.contentAuditPassed") : t("review.contentAuditFailed")}
+                </p>
+                {contentAudit && (
+                  <ul className="mt-4 space-y-2 text-xs leading-5 text-parchment-100/65">
+                    {ACADEMY_LANGUAGES.map((language) => {
+                      const result = contentAudit.languages[language];
+                      return (
+                        <li key={language}>
+                          {language}: {result.lessonsBelowMinimum}/{result.lessonCount} lessons below 800 words; {result.repeatedParagraphs} repeated paragraphs; {result.untranslatedParagraphs} unchanged English paragraphs.
+                        </li>
+                      );
+                    })}
+                    <li>Unmet checks: {contentAudit.issues.join(", ") || "none"}</li>
+                  </ul>
+                )}
               </section>
 
               <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">

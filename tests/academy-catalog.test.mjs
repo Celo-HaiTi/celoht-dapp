@@ -28,14 +28,15 @@ test("every course includes academic metadata and progression data", () => {
   assert.ok(!Object.keys(sample).some((key) => key.toLowerCase().includes("video")));
 });
 
-test("catalog has 60 courses across 12 academies with twelve-chapter curricula", () => {
+test("catalog keeps all courses available for review without claiming publication or completed translations", () => {
   assert.equal(courses.length, 60);
   assert.equal(academySchools.length, 12);
   assert.equal(academySchools.reduce((total, school) => total + school.courses.length, 0), 60);
   for (const course of courses) {
     assert.equal(course.curriculum.length, 12);
     assert.equal(course.lessonOutlines.length, 60);
-    assert.equal(course.translations.length, 5);
+    assert.deepEqual(course.translations, []);
+    assert.deepEqual(course.academicReferences, []);
     assert.ok(course.estimatedReadingPages > 0);
     assert.deepEqual(course.academicLevels, ["Beginner", "Intermediate", "Advanced", "Professional"]);
     assert.equal(Object.keys(course.levelRequirements).length, 4);
@@ -47,7 +48,8 @@ test("catalog has 60 courses across 12 academies with twelve-chapter curricula",
     assert.ok(course.riskConsiderations.length >= 3);
     assert.ok(course.curriculum.every((chapter) => chapter.title.length > 15));
     assert.ok(course.lessonOutlines.every((lesson) => lesson.title.length > 30));
-    assert.equal(course.publicationStatus, "published");
+    assert.equal(course.publicationStatus, "in_review");
+    assert.equal(course.reviewStatus, "not_reviewed");
     assert.equal(course.certificateEligible, false);
     assert.deepEqual(course.professionallyReviewedLanguages, []);
   }

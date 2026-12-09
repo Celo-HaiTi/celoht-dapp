@@ -6,15 +6,19 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
 import { courses } from "@/lib/data/courses";
 import {
+  getAssessmentProgress,
   getAcademyState,
   getActiveLesson,
   markCourseComplete,
   markLessonComplete,
+  saveAssessmentProgress,
   saveLessonNote,
   setActiveLesson,
   toggleLessonBookmark,
 } from "@/lib/academy/state";
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
+import { evaluateLessonAnswer } from "@/lib/academy/assessment";
+import { auditCourseContent } from "@/lib/academy/content-quality";
 import { enrollBackendCourse, isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
 import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catalog-i18n";
@@ -22,12 +26,39 @@ import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catal
 const progressCache = new Map<string, { raw: string; value: string[] }>();
 
 export default function CoursePageClient({ courseId }: { courseId: string }) {
+  const { address } = useAccount();
+  const studentId = address?.toLowerCase() ?? "guest";
+  return (
+    <CoursePageContent
+      key={`${courseId}:${studentId}`}
+      courseId={courseId}
+      address={address}
+      studentId={studentId}
+    />
+  );
+}
+
+function CoursePageContent({
+  courseId,
+  address,
+  studentId,
+}: {
+  courseId: string;
+  address?: string;
+  studentId: string;
+}) {
   const { language, t } = useI18n();
   const course = courses.find((item) => item.id === courseId);
-  const { address } = useAccount();
   const progress = useSyncExternalStore(subscribeProgress, () => readProgress(address), () => []);
   const lesson = useMemo(() => buildLessonBlueprint(course ?? {}, language), [course, language]);
-  const studentId = address?.toLowerCase() ?? "guest";
+  const publicationAudit = useMemo(
+    () => course?.publicationStatus === "published" ? auditCourseContent(course) : undefined,
+    [course],
+  );
+  const effectivelyPublished = course?.publicationStatus === "published" &&
+    course.reviewStatus === "approved" &&
+    publicationAudit?.publishable === true;
+  const underReview = course?.publicationStatus === "in_review" || (course?.publicationStatus === "published" && !effectivelyPublished);
   const [activeStage, setActiveStage] = useState(() => {
     if (!course) return 0;
     const activeLessonId = getActiveLesson(course.id, undefined, address?.toLowerCase() ?? "guest");
@@ -42,8 +73,12 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(course.id)) return;
     void enrollBackendCourse(course.id).catch(() => undefined);
   }, [course]);
-  const [answers, setAnswers] = useState<Record<string, string | number | boolean>>({});
-  const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>({});
+  const [answers, setAnswers] = useState<Record<string, string | number | boolean>>(() =>
+    getAssessmentProgress(courseId, undefined, studentId).answers,
+  );
+  const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>(() =>
+    getAssessmentProgress(courseId, undefined, studentId).results,
+  );
   const [statusMessage, setStatusMessage] = useState<string>("");
 
   if (!course) {
@@ -57,7 +92,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     );
   }
 
-  if (course.publicationStatus !== "published") {
+  if (course.publicationStatus !== "published" && course.publicationStatus !== "in_review") {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
         <p className="section-kicker">{t("course.contentUnavailable")}</p>
@@ -87,57 +122,34 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   const canSubmitFinal = allQuestions.length > 0 && answeredCount === allQuestions.length && score >= lesson.passingScore;
 
   function handleAnswer(question: LessonQuestion, value: string | number | boolean) {
-    setAnswers((previous) => ({ ...previous, [question.id]: value }));
-  }
-
-  function evaluateAnswer(question: LessonQuestion, value: string | number | boolean) {
-    if (question.type === "number") {
-      const isCorrect = Number(value) === Number(question.answer);
-      return {
-        correct: isCorrect,
-        feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
-      };
-    }
-
-    if (question.type === "true-false") {
-      const isCorrect = String(value).toLowerCase() === String(question.answer).toLowerCase();
-      return {
-        correct: isCorrect,
-        feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
-      };
-    }
-
-    if (question.type === "short-answer") {
-      const expected = String(question.answer).trim().toLowerCase();
-      const provided = String(value).trim().toLowerCase();
-      const isCorrect = expected.length > 0 && (provided.includes(expected) || expected.includes(provided));
-      return {
-        correct: isCorrect,
-        feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
-      };
-    }
-
-    const isCorrect = String(value) === String(question.answer);
-    return {
-      correct: isCorrect,
-      feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
-    };
+    const nextAnswers = { ...answers, [question.id]: value };
+    setAnswers(nextAnswers);
+    saveAssessmentProgress(courseId, nextAnswers, results, undefined, studentId);
   }
 
   function submitAnswer(question: LessonQuestion) {
     const value = answers[question.id];
-    if (value === undefined) {
+    if (value === undefined || value === "") {
       setStatusMessage(t("course.answerBeforeSubmit"));
       return;
     }
 
-    const result = evaluateAnswer(question, value);
-    setResults((previous) => ({ ...previous, [question.id]: result }));
+    const correct = evaluateLessonAnswer(question, value);
+    const result = {
+      correct,
+      feedback: correct
+        ? `${t("course.correct")}. ${question.explanation}`
+        : `${t("course.needsReview")}. ${question.explanation}`,
+    };
+    const nextResults = { ...results, [question.id]: result };
+    setResults(nextResults);
+    saveAssessmentProgress(courseId, answers, nextResults, undefined, studentId);
     setStatusMessage(result.correct ? t("course.answerRecorded") : result.feedback);
     if (result.correct) {
       const lessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
       markLessonComplete(selectedCourse.id, lessonId, undefined, studentId);
       setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
+      window.dispatchEvent(new Event("celoht-progress"));
       if (isBackendConfigured() && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(lessonId)) {
         void saveBackendProgress(lessonId, true).catch(() => undefined);
       }
@@ -185,10 +197,15 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     }
 
     try {
-      await submitBackendAssessment(courseId, allQuestions.map((question) => ({
+      const attempt = await submitBackendAssessment(courseId, allQuestions.map((question) => ({
         questionId: question.id,
         answer: answers[question.id],
       })));
+      saveAssessmentProgress(courseId, answers, results, undefined, studentId, attempt);
+      if (!attempt.passed) {
+        setStatusMessage(t("course.assessmentFailed"));
+        return;
+      }
       markCourseComplete(courseId, undefined, address?.toLowerCase() ?? "guest");
       window.dispatchEvent(new Event("celoht-progress"));
       setStatusMessage(t("course.assessmentSubmitted"));
@@ -205,6 +222,12 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
         <Link href="/learn" className="inline-flex items-center gap-2 text-sm text-parchment-100/60 hover:text-white">
           <ArrowLeft size={16} aria-hidden="true" /> {t("common.learn")}
         </Link>
+
+        {underReview && (
+          <div className="mt-6 rounded-xl border border-amber-300/25 bg-amber-300/[0.06] px-4 py-3 text-sm leading-6 text-amber-100" role="status">
+            {t("course.inReviewNotice")}
+          </div>
+        )}
 
         <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t("course.lesson")}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">{lesson.title}</h1>
@@ -445,7 +468,9 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                         <input
                           type={question.type === "number" ? "number" : "text"}
                           value={typeof selectedValue === "number" || typeof selectedValue === "string" ? selectedValue : ""}
-                          onChange={(event) => handleAnswer(question, question.type === "number" ? Number(event.target.value) : event.target.value)}
+                          onChange={(event) => handleAnswer(question, question.type === "number"
+                            ? event.target.value === "" ? "" : Number(event.target.value)
+                            : event.target.value)}
                           className="w-full rounded-lg border border-white/10 bg-navy-950 px-4 py-3 text-sm text-white placeholder:text-parchment-100/35 focus:border-gold-400/70 focus:outline-none"
                           placeholder={question.type === "number" ? t("course.enterNumber") : t("course.typeAnswer")}
                         />

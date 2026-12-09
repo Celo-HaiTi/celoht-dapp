@@ -1496,6 +1496,7 @@ export function buildLessonBlueprint(
       ];
       return {
         ...stage,
+        id: course.lessonOutlines?.[index]?.id ?? stage.id,
         pages: stage.pages?.map((page, pageIndex) => ({
           ...page,
           paragraphs: pageIndex === 3

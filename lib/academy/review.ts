@@ -70,7 +70,7 @@ export function saveReviewRecord(record: CourseReviewRecord, storage?: ReviewSto
   return record;
 }
 
-export function publicationGate(record: CourseReviewRecord): {
+export function publicationGate(record: CourseReviewRecord, contentQualityPassed = false): {
   eligible: boolean;
   missing: string[];
 } {
@@ -79,5 +79,6 @@ export function publicationGate(record: CourseReviewRecord): {
   for (const language of ["ht", "en", "fr", "es", "pt-BR"] as Language[]) {
     if (record.languages[language].status !== "approved") missing.push(`translation-${language}`);
   }
+  if (!contentQualityPassed) missing.push("content-quality");
   return { eligible: missing.length === 0, missing };
 }

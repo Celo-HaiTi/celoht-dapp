@@ -5,40 +5,45 @@ import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Award, BookOpenCheck, CheckCircle2, Clock3, Leaf, LockKeyhole, Users, WalletCards } from "lucide-react";
 import { academySchools, courses } from "@/lib/data/courses";
 import { getAcademyState } from "@/lib/academy/state";
-import { buildLessonBlueprint } from "@/lib/academy/lessons";
 import { localizedCourseSummary, localizedCourseTitle, localizedLevel } from "@/lib/academy/catalog-i18n";
 import { useI18n } from "@/lib/i18n/context";
 
 const levels = ["Beginner", "Intermediate", "Advanced", "Professional"] as const;
-const progressCache = new Map<string, { raw: string; value: string[] }>();
+type LearnProgress = {
+  completedCourseIds: string[];
+  completedLessonIds: Record<string, string[]>;
+};
+const emptyProgress: LearnProgress = { completedCourseIds: [], completedLessonIds: {} };
+const progressCache = new Map<string, { raw: string; value: LearnProgress }>();
 
 export default function LearnPage() {
   const { language, t } = useI18n();
-  const completed = useSyncExternalStore(subscribeProgress, readProgress, () => []);
-  const publishedCourses = courses.filter((course) => course.publicationStatus === "published");
-  const completedCourses = publishedCourses.filter((course) => completed.includes(course.id));
-  const currentCourse = publishedCourses.find((course) => !completed.includes(course.id));
-  const totalLessons = publishedCourses.reduce((sum, course) => sum + course.modules.length, 0);
-  const completedLessons = completedCourses.reduce((sum, course) => sum + course.modules.length, 0);
+  const progress = useSyncExternalStore(subscribeProgress, readProgress, () => emptyProgress);
+  const catalogCourses = courses.filter((course) => course.publicationStatus !== "archived");
+  const completedCourses = catalogCourses.filter((course) => progress.completedCourseIds.includes(course.id));
+  const currentCourse = catalogCourses.find((course) => !progress.completedCourseIds.includes(course.id));
+  const totalLessons = catalogCourses.reduce((sum, course) => sum + course.lessonOutlines.length, 0);
+  const completedLessons = catalogCourses.reduce((sum, course) => {
+    if (progress.completedCourseIds.includes(course.id)) return sum + course.lessonOutlines.length;
+    const completedIds = new Set(progress.completedLessonIds[course.id] ?? []);
+    return sum + course.lessonOutlines.filter((lesson) => completedIds.has(lesson.id)).length;
+  }, 0);
   const percent = totalLessons ? Math.round((completedLessons / totalLessons) * 100) : 0;
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("all");
 
-  const localizedCourses = publishedCourses.map((course) => {
-    const lesson = buildLessonBlueprint(course, language);
+  const localizedCourses = catalogCourses.map((course) => {
     return {
       course,
       title: localizedCourseTitle(course, language),
       summary: localizedCourseSummary(course, language),
-      lessonTitle: lesson.title,
-      lessonSummary: lesson.summary,
     };
   });
 
   const filteredCourses = localizedCourses.filter(({ course, title, summary }) => {
     const matchesSearch = `${title} ${summary}`.toLowerCase().includes(search.toLowerCase());
     return matchesSearch && (level === "all" || course.level.toLowerCase() === level);
-  }).map((item) => item.course);
+  });
 
   return (
     <div className="learn-shell min-h-[calc(100dvh-64px)] px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:py-8">
@@ -123,7 +128,7 @@ export default function LearnPage() {
 
             <div className="mt-5 space-y-8">
               {levels.map((levelTitle) => {
-                const levelCourses = filteredCourses.filter((course) => course.level === levelTitle);
+                const levelCourses = filteredCourses.filter((item) => item.course.level === levelTitle);
                 if (!levelCourses.length) return null;
 
                 return (
@@ -134,19 +139,26 @@ export default function LearnPage() {
                       <span className="text-xs text-parchment-100/42">{levelCourses.length} {levelCourses.length === 1 ? t("learn.course") : t("learn.courses")}</span>
                     </div>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                      {levelCourses.map((course) => (
+                      {levelCourses.map(({ course, title, summary }) => (
                         <CourseCard
                           key={course.id}
                           course={course}
-                          localizedTitle={localizedCourses.find((item) => item.course.id === course.id)?.title ?? course.title}
-                          localizedSummary={localizedCourses.find((item) => item.course.id === course.id)?.summary ?? course.summary}
-                          complete={completed.includes(course.id)}
+                          localizedTitle={title}
+                          localizedSummary={summary}
+                          complete={progress.completedCourseIds.includes(course.id)}
                           reviewLabel={t("learn.reviewCourse")}
                           openLabel={t("learn.openCourse")}
                           levelLabel={localizedLevel(course.level, language)}
                           lessonsLabel={t("learn.lessons")}
                           minutesLabel={t("learn.minutes")}
-                          reviewStatusLabel={course.reviewStatus === "approved" ? t("learn.reviewedEdition") : t("learn.reviewPending")}
+                          reviewStatusLabel={
+                            course.publicationStatus === "published" &&
+                            course.reviewStatus === "approved" &&
+                            course.translations.length === 5 &&
+                            course.professionallyReviewedLanguages.length === 5
+                              ? t("learn.reviewedEdition")
+                              : t("learn.reviewPending")
+                          }
                         />
                       ))}
                     </div>
@@ -235,7 +247,7 @@ function CourseCard({
       <p className="mt-2 min-h-10 text-sm leading-5 text-parchment-100/58">{localizedSummary}</p>
       <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.12em] text-gold-200/70">{reviewStatusLabel}</p>
       <div className="mt-5 flex items-center gap-4 text-xs text-parchment-100/45">
-        <span className="inline-flex items-center gap-1"><BookOpenCheck size={14} aria-hidden="true" />{course.modules.length} {lessonsLabel}</span>
+        <span className="inline-flex items-center gap-1"><BookOpenCheck size={14} aria-hidden="true" />{course.lessonOutlines.length} {lessonsLabel}</span>
         <span className="inline-flex items-center gap-1"><Clock3 size={14} aria-hidden="true" />{course.durationMinutes} {minutesLabel}</span>
       </div>
       <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-300">
@@ -284,7 +296,16 @@ function localizedSchoolDescription(id: string, language: string) {
 }
 
 function readProgress() {
-  return getAcademyState(undefined, "guest").completedCourseIds;
+  const state = getAcademyState(undefined, "guest");
+  const value = {
+    completedCourseIds: state.completedCourseIds,
+    completedLessonIds: state.completedLessonIds,
+  };
+  const raw = JSON.stringify(value);
+  const cached = progressCache.get("guest");
+  if (cached?.raw === raw) return cached.value;
+  progressCache.set("guest", { raw, value });
+  return value;
 }
 
 function subscribeProgress(onChange: () => void) {

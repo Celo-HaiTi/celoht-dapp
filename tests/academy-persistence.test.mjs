@@ -6,9 +6,12 @@ import {
   getAcademyState,
   getCertificateRecords,
   markCourseComplete,
+  studentKey,
   setActiveLesson,
   getActiveLesson,
   markLessonComplete,
+  getAssessmentProgress,
+  saveAssessmentProgress,
   toggleLessonBookmark,
   saveLessonNote,
 } from "../lib/academy/state.ts";
@@ -54,4 +57,52 @@ test("academy state persists lesson resume, completion, bookmarks, and notes", (
   assert.deepEqual(state.completedLessonIds["course-1"], ["chapter-1-lesson-1"]);
   assert.deepEqual(state.bookmarkedLessonIds["course-1"], ["chapter-1-lesson-2"]);
   assert.equal(state.lessonNotes["course-1"]["chapter-1-lesson-2"], "Review this calculation.");
+});
+
+test("academy state persists assessment answers, corrections, and authoritative final attempts", () => {
+  const storage = createMemoryStorage();
+  const progress = saveAssessmentProgress(
+    "course-1",
+    { question1: 1, question2: "answer", question3: true },
+    { question1: { correct: true, feedback: "Correct." } },
+    storage,
+    "student-4",
+    {
+      attemptId: "attempt-1",
+      assessmentId: "course-1",
+      score: 85,
+      passed: true,
+      submittedAt: "2025-01-01T00:00:00.000Z",
+    },
+  );
+
+  assert.equal(progress.results.question1.correct, true);
+  assert.equal(getAssessmentProgress("course-1", storage, "student-4").answers.question2, "answer");
+  assert.deepEqual(getAssessmentProgress("course-1", storage, "student-4").finalAttempt, {
+    attemptId: "attempt-1",
+    assessmentId: "course-1",
+    score: 85,
+    passed: true,
+    submittedAt: "2025-01-01T00:00:00.000Z",
+  });
+});
+
+test("legacy household lesson progress migrates to canonical catalog lesson ids", () => {
+  const storage = createMemoryStorage();
+  const courseId = "financial-literacy-household-budget-design";
+  const studentId = "student-5";
+  storage.setItem(studentKey(studentId), JSON.stringify({
+    studentId,
+    activeLessonIds: { [courseId]: "household-budget-chapter-2-lesson-3" },
+    completedLessonIds: { [courseId]: ["household-budget-chapter-2-lesson-3"] },
+    bookmarkedLessonIds: { [courseId]: ["household-budget-chapter-2-lesson-3"] },
+    lessonNotes: { [courseId]: { "household-budget-chapter-2-lesson-3": "Continue here." } },
+  }));
+
+  const expectedLessonId = courses[0].curriculum[1].lessonIds[2];
+  const state = getAcademyState(storage, studentId);
+  assert.equal(getActiveLesson(courseId, storage, studentId), expectedLessonId);
+  assert.deepEqual(state.completedLessonIds[courseId], [expectedLessonId]);
+  assert.deepEqual(state.bookmarkedLessonIds[courseId], [expectedLessonId]);
+  assert.equal(state.lessonNotes[courseId][expectedLessonId], "Continue here.");
 });
