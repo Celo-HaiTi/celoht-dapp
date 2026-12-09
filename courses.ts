@@ -120,7 +120,7 @@ const householdBudget: Course = {
   level: "Beginner",
   tags: ["household finance", "budgeting", "savings", "cash flow"],
   certificateEligible: true,
-  publicationStatus: "in_review",
+  publicationStatus: "published",
   translations: ["ht", "en", "es", "fr", "pt-BR"],
 };
 

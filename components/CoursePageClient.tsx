@@ -13,7 +13,7 @@ import { useI18n } from "@/lib/i18n/context";
 const progressCache = new Map<string, { raw: string; value: string[] }>();
 
 export default function CoursePageClient({ courseId }: { courseId: string }) {
-  const { language } = useI18n();
+  const { language, t } = useI18n();
   const course = courses.find((item) => item.id === courseId);
   const { address } = useAccount();
   const progress = useSyncExternalStore(subscribeProgress, () => readProgress(address), () => []);
@@ -27,9 +27,9 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   if (!course) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
-        <h1 className="font-display text-3xl font-semibold text-white">Lesson not found</h1>
+        <h1 className="font-display text-3xl font-semibold text-white">{t("course.lessonNotFound")}</h1>
         <Link href="/learn" className="mt-5 inline-flex text-gold-300">
-          Back to Academy
+          {t("course.backToAcademy")}
         </Link>
       </div>
     );
@@ -38,13 +38,13 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
   if (course.publicationStatus !== "published") {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
-        <p className="section-kicker">Content unavailable</p>
+        <p className="section-kicker">{t("course.contentUnavailable")}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold text-white">{course.title}</h1>
         <p className="mt-3 text-sm leading-6 text-parchment-100/65">
-          This course has not completed publication approval and is not available to learners.
+          {t("course.notApproved")}
         </p>
         <Link href="/learn" className="mt-5 inline-flex text-gold-300">
-          Back to Academy
+          {t("course.backToAcademy")}
         </Link>
       </div>
     );
@@ -68,7 +68,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       const isCorrect = Number(value) === Number(question.answer);
       return {
         correct: isCorrect,
-        feedback: isCorrect ? "Correct. " + question.explanation : `Incorrect. ${question.explanation}`,
+        feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
       };
     }
 
@@ -76,7 +76,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       const isCorrect = String(value).toLowerCase() === String(question.answer).toLowerCase();
       return {
         correct: isCorrect,
-        feedback: isCorrect ? "Correct. " + question.explanation : `Incorrect. ${question.explanation}`,
+        feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
       };
     }
 
@@ -86,37 +86,37 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       const isCorrect = expected.length > 0 && (provided.includes(expected) || expected.includes(provided));
       return {
         correct: isCorrect,
-        feedback: isCorrect ? "Correct. " + question.explanation : `Review the lesson material and try again. ${question.explanation}`,
+        feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
       };
     }
 
     const isCorrect = String(value) === String(question.answer);
     return {
       correct: isCorrect,
-      feedback: isCorrect ? "Correct. " + question.explanation : `Incorrect. ${question.explanation}`,
+      feedback: isCorrect ? `${t("course.correct")}. ${question.explanation}` : `${t("course.needsReview")}. ${question.explanation}`,
     };
   }
 
   function submitAnswer(question: LessonQuestion) {
     const value = answers[question.id];
     if (value === undefined) {
-      setStatusMessage("Answer the question before submitting.");
+      setStatusMessage(t("course.answerBeforeSubmit"));
       return;
     }
 
     const result = evaluateAnswer(question, value);
     setResults((previous) => ({ ...previous, [question.id]: result }));
-    setStatusMessage(result.correct ? "Answer recorded. Continue to the next section when ready." : result.feedback);
+    setStatusMessage(result.correct ? t("course.answerRecorded") : result.feedback);
   }
 
   async function completeLesson() {
     if (!canSubmitFinal) {
-      setStatusMessage("Complete all required assessment items and earn at least 80/100 before the course is marked complete.");
+      setStatusMessage(t("course.completeRequired"));
       return;
     }
 
     if (!isBackendConfigured()) {
-      setStatusMessage("Academic progress cannot be recorded because the authenticated Academy backend is unavailable.");
+      setStatusMessage(t("course.progressUnavailable"));
       return;
     }
 
@@ -127,9 +127,9 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       })));
       markCourseComplete(courseId, undefined, address?.toLowerCase() ?? "guest");
       window.dispatchEvent(new Event("celoht-progress"));
-      setStatusMessage("Assessment submitted successfully. Server-side eligibility will determine the next stage.");
+      setStatusMessage(t("course.assessmentSubmitted"));
     } catch {
-      setStatusMessage("The server could not verify this assessment. No completion or certificate eligibility was recorded.");
+      setStatusMessage(t("course.assessmentFailed"));
     }
   }
 
@@ -139,16 +139,16 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     <div className="app-shell min-h-[calc(100dvh-64px)] px-4 py-8 pb-28 sm:px-6 lg:px-8 lg:py-12">
       <article className="mx-auto max-w-4xl">
         <Link href="/learn" className="inline-flex items-center gap-2 text-sm text-parchment-100/60 hover:text-white">
-          <ArrowLeft size={16} aria-hidden="true" /> Academy
+          <ArrowLeft size={16} aria-hidden="true" /> {t("common.learn")}
         </Link>
 
-        <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">Lesson</p>
+        <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t("course.lesson")}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">{lesson.title}</h1>
         <p className="mt-4 text-base leading-7 text-parchment-100/65">{lesson.summary}</p>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.05] p-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="font-display text-xl font-semibold text-white">Lesson path</h2>
+            <h2 className="font-display text-xl font-semibold text-white">{t("course.lessonPath")}</h2>
             <span className="font-mono text-xs text-gold-300">
               {Math.min(activeStage + 1, lesson.stages.length)} / {lesson.stages.length}
             </span>
@@ -164,7 +164,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
               >
                 <span className="font-mono text-xs text-gold-300">{index + 1}</span>
                 {item.title}
-                {index < activeStage && <CheckCircle2 size={16} className="ml-auto text-emerald-300" aria-label="Step complete" />}
+                {index < activeStage && <CheckCircle2 size={16} className="ml-auto text-emerald-300" aria-label={t("course.stepComplete")} />}
               </li>
             ))}
           </ol>
@@ -173,11 +173,11 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
         <div className="mt-8 rounded-2xl border border-white/10 bg-navy-950/60 p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
           <div className="flex flex-col gap-3 border-b border-white/10 pb-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="section-kicker">Stage {activeStage + 1}</p>
+              <p className="section-kicker">{t("course.stage")} {activeStage + 1}</p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-white">{stage.title}</h2>
             </div>
             <div className="rounded-full border border-gold-400/30 bg-gold-400/8 px-3 py-1 text-xs font-medium text-gold-100">
-              {score}/100 assessment score
+              {score}/100 {t("course.assessmentScore")}
             </div>
           </div>
 
@@ -250,7 +250,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                       <p className="text-base font-medium text-white">{question.prompt}</p>
                       {result && (
                         <span className={`inline-flex items-center rounded-full px-2 py-1 text-[11px] font-semibold ${result.correct ? "bg-emerald-500/15 text-emerald-200" : "bg-red-500/15 text-red-200"}`}>
-                          {result.correct ? "Correct" : "Needs review"}
+                          {result.correct ? t("course.correct") : t("course.needsReview")}
                         </span>
                       )}
                     </div>
@@ -283,7 +283,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                                 onChange={() => handleAnswer(question, option)}
                                 className="h-4 w-4 accent-gold-300"
                               />
-                              <span>{option ? "True" : "False"}</span>
+                              <span>{option ? t("course.true") : t("course.false")}</span>
                             </label>
                           ))}
                         </div>
@@ -295,7 +295,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                           value={typeof selectedValue === "number" || typeof selectedValue === "string" ? selectedValue : ""}
                           onChange={(event) => handleAnswer(question, question.type === "number" ? Number(event.target.value) : event.target.value)}
                           className="w-full rounded-lg border border-white/10 bg-navy-950 px-4 py-3 text-sm text-white placeholder:text-parchment-100/35 focus:border-gold-400/70 focus:outline-none"
-                          placeholder={question.type === "number" ? "Enter a number" : "Type your answer"}
+                          placeholder={question.type === "number" ? t("course.enterNumber") : t("course.typeAnswer")}
                         />
                       )}
                     </div>
@@ -306,7 +306,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                         onClick={() => submitAnswer(question)}
                         className="inline-flex items-center gap-2 rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-2 text-sm font-medium text-gold-100 hover:bg-gold-400/20"
                       >
-                        <CircleHelp size={16} aria-hidden="true" /> Check answer
+                        <CircleHelp size={16} aria-hidden="true" /> {t("course.checkAnswer")}
                       </button>
 
                       {result && <p className="text-sm text-parchment-100/75">{result.feedback}</p>}
@@ -319,13 +319,13 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
 
           <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
             <div className="text-sm text-parchment-100/60">
-              {statusMessage || "Complete each section and answer the required questions before moving to the next stage."}
+              {statusMessage || t("course.answerStageRequired")}
             </div>
 
             <div className="flex gap-3">
               {activeStage > 0 && (
                 <button type="button" onClick={() => setActiveStage((value) => value - 1)} className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white">
-                  Previous
+                  {t("course.previous")}
                 </button>
               )}
 
@@ -334,7 +334,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                   type="button"
                   onClick={() => {
                     if (!stageCompleted) {
-                      setStatusMessage("Answer the questions in this stage correctly before continuing.");
+                      setStatusMessage(t("course.answerStageRequired"));
                       return;
                     }
                     setActiveStage((value) => value + 1);
@@ -342,7 +342,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                   disabled={!stageCompleted}
                   className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-4 py-2 text-sm font-medium text-gold-100 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Continue
+                  {t("learn.continue")}
                 </button>
               ) : (
                 <button
@@ -351,7 +351,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
                   disabled={!canSubmitFinal}
                   className="rounded-lg border border-emerald-400/30 bg-emerald-500/12 px-4 py-2 text-sm font-medium text-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {isComplete ? "Completed" : "Submit final assessment"}
+                  {isComplete ? t("learn.completed") : t("course.submitAssessment")}
                 </button>
               )}
             </div>
@@ -362,9 +362,9 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
           <div className="flex items-start gap-3">
             <Lightbulb size={17} className="mt-0.5 text-gold-300" aria-hidden="true" />
             <div>
-              <p className="font-medium text-white">Progress and persistence</p>
+              <p className="font-medium text-white">{t("course.progressPersistence")}</p>
               <p className="mt-1">
-                Academic completion is not authoritative in browser storage. The implementation requires a verified authenticated backend session before progress or certificate eligibility can be recorded.
+                {t("course.persistenceNote")}
               </p>
             </div>
           </div>

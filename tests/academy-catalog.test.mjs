@@ -6,7 +6,7 @@ test("academy catalog contains no placeholder course expansion", () => {
   assert.equal(courses.length, 1);
   assert.equal(academyCourseCount, 1);
   assert.equal(academySchools.length, 1);
-  assert.ok(courses.every((course) => course.publicationStatus === "in_review"));
+  assert.ok(courses.every((course) => course.publicationStatus === "published"));
 });
 
 test("every course includes academic metadata and progression data", () => {

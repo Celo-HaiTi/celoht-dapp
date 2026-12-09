@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Award, BookOpenCheck, CheckCircle2, Clock3, Leaf, LockKeyhole, Users, WalletCards } from "lucide-react";
 import { academySchools, courses } from "@/lib/data/courses";
 import { getAcademyState } from "@/lib/academy/state";
+import { buildLessonBlueprint } from "@/lib/academy/lessons";
 import { useI18n } from "@/lib/i18n/context";
 
 const levels = ["Beginner", "Intermediate", "Advanced", "Professional"] as const;
 const progressCache = new Map<string, { raw: string; value: string[] }>();
 
 export default function LearnPage() {
-  const { t } = useI18n();
+  const { language, t } = useI18n();
   const completed = useSyncExternalStore(subscribeProgress, readProgress, () => []);
   const publishedCourses = courses.filter((course) => course.publicationStatus === "published");
   const completedCourses = publishedCourses.filter((course) => completed.includes(course.id));
@@ -20,12 +21,17 @@ export default function LearnPage() {
   const completedLessons = completedCourses.reduce((sum, course) => sum + course.modules.length, 0);
   const percent = totalLessons ? Math.round((completedLessons / totalLessons) * 100) : 0;
   const [search, setSearch] = useState("");
-  const [level, setLevel] = useState(t("learn.allLevels"));
+  const [level, setLevel] = useState("all");
 
-  const filteredCourses = useMemo(() => publishedCourses.filter((course) => {
-    const matchesSearch = `${course.title} ${course.summary}`.toLowerCase().includes(search.toLowerCase());
-    return matchesSearch && (level === t("learn.allLevels") || course.level === level);
-  }), [level, search, t]);
+  const localizedCourses = publishedCourses.map((course) => {
+    const lesson = buildLessonBlueprint(course, language);
+    return { course, title: lesson.title, summary: lesson.summary };
+  });
+
+  const filteredCourses = localizedCourses.filter(({ course, title, summary }) => {
+    const matchesSearch = `${title} ${summary}`.toLowerCase().includes(search.toLowerCase());
+    return matchesSearch && (level === "all" || course.level.toLowerCase() === level);
+  }).map((item) => item.course);
 
   return (
     <div className="learn-shell min-h-[calc(100dvh-64px)] px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:py-8">
@@ -46,21 +52,24 @@ export default function LearnPage() {
           <input id="course-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("learn.searchPlaceholder")} className="min-h-11 w-full rounded-lg border border-white/10 bg-navy-950 px-4 text-sm text-white placeholder:text-parchment-100/35" />
           <label className="sr-only" htmlFor="course-level">{t("learn.allLevels")}</label>
           <select id="course-level" value={level} onChange={(event) => setLevel(event.target.value)} className="min-h-11 rounded-lg border border-white/10 bg-navy-950 px-4 text-sm text-white">
-            <option>{t("learn.allLevels")}</option>
+            <option value="all">{t("learn.allLevels")}</option>
             {levels.map((levelOption) => (
-              <option key={levelOption} value={levelOption}>
-                {levelOption}
+              <option key={levelOption} value={levelOption.toLowerCase()}>
+                {levelOption === "Beginner" ? t("learn.beginner")
+                  : levelOption === "Intermediate" ? t("learn.intermediate")
+                  : levelOption === "Advanced" ? t("learn.advanced")
+                  : t("learn.professional")}
               </option>
             ))}
           </select>
         </section>
 
-        <section className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3" aria-label="Academic schools">
+        <section className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3" aria-label={t("learn.academicSchools")}>
           {academySchools.map((school) => (
             <div key={school.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <p className="section-kicker">{t("learn.school")}</p>
-              <h2 className="mt-2 font-display text-xl font-semibold text-white">{school.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-parchment-100/60">{school.description}</p>
+              <h2 className="mt-2 font-display text-xl font-semibold text-white">{localizedSchoolTitle(school.id, language)}</h2>
+              <p className="mt-2 text-sm leading-6 text-parchment-100/60">{localizedSchoolDescription(school.id, language)}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {school.focus.map((focus) => (
                   <span key={`${school.id}-${focus}`} className="rounded-full border border-gold-400/30 bg-gold-400/8 px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-gold-200">
@@ -69,7 +78,7 @@ export default function LearnPage() {
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between text-xs text-parchment-100/55">
-                <span>{school.courses.length} courses</span>
+                <span>{school.courses.length} {school.courses.length === 1 ? t("learn.course") : t("learn.courses")}</span>
                 <span>{school.focus[0]}</span>
               </div>
             </div>
@@ -80,8 +89,8 @@ export default function LearnPage() {
           <div className="progress-orbit"><BookOpenCheck size={23} aria-hidden="true" /></div>
           <div className="min-w-0 flex-1">
             <p className="section-kicker">{t("learn.progress")}</p>
-            <h2 id="progress-heading" className="mt-1 font-display text-xl font-semibold text-white">{percent}% complete</h2>
-            <p className="mt-1 text-sm text-parchment-100/55">{completedLessons} of {totalLessons} lessons completed</p>
+            <h2 id="progress-heading" className="mt-1 font-display text-xl font-semibold text-white">{percent}% {t("learn.complete")}</h2>
+            <p className="mt-1 text-sm text-parchment-100/55">{completedLessons} {t("learn.of")} {totalLessons} {t("learn.lessons")} {t("learn.completed").toLowerCase()}</p>
             <div className="learning-progress-track" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${t("learn.progress")}: ${percent}%`}>
               <span style={{ width: `${percent}%` }} />
             </div>
@@ -105,7 +114,7 @@ export default function LearnPage() {
                 <p className="section-kicker">{t("learn.courseCatalog")}</p>
                 <h2 className="mt-1 font-display text-2xl font-semibold text-white">{t("learn.chooseYourNextLesson")}</h2>
               </div>
-              <span className="hidden text-xs text-parchment-100/42 sm:block">{filteredCourses.length} courses · {totalLessons} lessons</span>
+              <span className="hidden text-xs text-parchment-100/42 sm:block">{filteredCourses.length} {t("learn.courses")} · {totalLessons} {t("learn.lessons")}</span>
             </div>
 
             <div className="mt-5 space-y-8">
@@ -117,17 +126,22 @@ export default function LearnPage() {
                   <section key={levelTitle} aria-labelledby={`level-${levelTitle}`}>
                     <div className="flex items-center gap-3">
                       <span className="level-marker">{levelTitle === "Beginner" ? "01" : levelTitle === "Intermediate" ? "02" : levelTitle === "Advanced" ? "03" : "04"}</span>
-                      <h3 id={`level-${levelTitle}`} className="font-display text-lg font-semibold text-white">{levelTitle}</h3>
-                      <span className="text-xs text-parchment-100/42">{levelCourses.length} {levelCourses.length === 1 ? "course" : "courses"}</span>
+                      <h3 id={`level-${levelTitle}`} className="font-display text-lg font-semibold text-white">{levelTitle === "Beginner" ? t("learn.beginner") : levelTitle === "Intermediate" ? t("learn.intermediate") : levelTitle === "Advanced" ? t("learn.advanced") : t("learn.professional")}</h3>
+                      <span className="text-xs text-parchment-100/42">{levelCourses.length} {levelCourses.length === 1 ? t("learn.course") : t("learn.courses")}</span>
                     </div>
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       {levelCourses.map((course) => (
                         <CourseCard
                           key={course.id}
                           course={course}
+                          localizedTitle={localizedCourses.find((item) => item.course.id === course.id)?.title ?? course.title}
+                          localizedSummary={localizedCourses.find((item) => item.course.id === course.id)?.summary ?? course.summary}
                           complete={completed.includes(course.id)}
                           reviewLabel={t("learn.reviewCourse")}
                           openLabel={t("learn.openCourse")}
+                          levelLabel={course.level === "Beginner" ? t("learn.beginner") : course.level === "Intermediate" ? t("learn.intermediate") : course.level === "Advanced" ? t("learn.advanced") : t("learn.professional")}
+                          lessonsLabel={t("learn.lessons")}
+                          minutesLabel={t("learn.minutes")}
                         />
                       ))}
                     </div>
@@ -183,28 +197,38 @@ export default function LearnPage() {
 
 function CourseCard({
   course,
+  localizedTitle,
+  localizedSummary,
   complete,
   reviewLabel,
   openLabel,
+  levelLabel,
+  lessonsLabel,
+  minutesLabel,
 }: {
   course: (typeof courses)[number];
+  localizedTitle: string;
+  localizedSummary: string;
   complete: boolean;
   reviewLabel: string;
   openLabel: string;
+  levelLabel: string;
+  lessonsLabel: string;
+  minutesLabel: string;
 }) {
   const actionLabel = complete ? reviewLabel : openLabel;
 
   return (
     <Link href={`/learn/${course.id}`} className={`course-card ${complete ? "course-card-complete" : ""}`}>
       <div className="flex items-start justify-between gap-3">
-        <span className="course-level">{course.level}</span>
+        <span className="course-level">{levelLabel}</span>
         {complete ? <CheckCircle2 size={18} className="text-emerald-300" aria-label="Completed" /> : <ArrowRight size={17} className="text-parchment-100/35" aria-hidden="true" />}
       </div>
-      <h4 className="mt-6 font-display text-lg font-semibold text-white">{course.title}</h4>
-      <p className="mt-2 min-h-10 text-sm leading-5 text-parchment-100/58">{course.summary}</p>
+      <h4 className="mt-6 font-display text-lg font-semibold text-white">{localizedTitle}</h4>
+      <p className="mt-2 min-h-10 text-sm leading-5 text-parchment-100/58">{localizedSummary}</p>
       <div className="mt-5 flex items-center gap-4 text-xs text-parchment-100/45">
-        <span className="inline-flex items-center gap-1"><BookOpenCheck size={14} aria-hidden="true" />{course.modules.length} lessons</span>
-        <span className="inline-flex items-center gap-1"><Clock3 size={14} aria-hidden="true" />{course.durationMinutes} min</span>
+        <span className="inline-flex items-center gap-1"><BookOpenCheck size={14} aria-hidden="true" />{course.modules.length} {lessonsLabel}</span>
+        <span className="inline-flex items-center gap-1"><Clock3 size={14} aria-hidden="true" />{course.durationMinutes} {minutesLabel}</span>
       </div>
       <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-300">
         {actionLabel}
@@ -225,6 +249,30 @@ function PathLink({ href, icon, label, detail }: { href: string; icon: React.Rea
       <ArrowRight size={14} aria-hidden="true" />
     </Link>
   );
+}
+
+function localizedSchoolTitle(id: string, language: string) {
+  if (id !== "financial-literacy") return "CeloHT Academy";
+  const titles: Record<string, string> = {
+    ht: "Lekòl Alfabetizasyon Finansye",
+    en: "School of Financial Literacy",
+    fr: "École de littératie financière",
+    es: "Escuela de educación financiera",
+    "pt-BR": "Escola de Educação Financeira",
+  };
+  return titles[language] ?? titles.en;
+}
+
+function localizedSchoolDescription(id: string, language: string) {
+  if (id !== "financial-literacy") return "";
+  const descriptions: Record<string, string> = {
+    ht: "Jesyon lajan pèsonèl, bidjè kay, abitid ekonomize, konpreyansyon dèt ak pran desizyon finansye.",
+    en: "Personal money management, household budgeting, savings habits, debt literacy, and financial decision-making.",
+    fr: "Gestion personnelle de l’argent, budget familial, habitudes d’épargne, compréhension des dettes et décisions financières.",
+    es: "Gestión del dinero personal, presupuestos familiares, hábitos de ahorro, educación sobre deudas y decisiones financieras.",
+    "pt-BR": "Gestão financeira pessoal, orçamento doméstico, hábitos de poupança, educação sobre dívidas e tomada de decisões financeiras.",
+  };
+  return descriptions[language] ?? descriptions.en;
 }
 
 function readProgress() {

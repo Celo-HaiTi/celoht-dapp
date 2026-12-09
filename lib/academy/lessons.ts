@@ -73,8 +73,142 @@ function normalizeLanguage(language?: string): keyof typeof stageLabels {
   return language && language in stageLabels ? (language as keyof typeof stageLabels) : "en";
 }
 
+function buildLocalizedHouseholdBudgetLesson(language: string, labels: (typeof stageLabels)[keyof typeof stageLabels]): LessonStage[] {
+  const copy = {
+    ht: {
+      intro: ["Yon bidjè kay se yon plan ki fè resous antre jwenn ak bezwen depans ak ekonomize yon kay.", "Bidjè ede fanmi bay depans obligatwa yo priyorite epi prepare pou chanjman ak imprevizyon.", "Objektif la se pa depanse mwens san rezon; se alòkasyon lajan an ak entansyon pou li pwoteje bezwen esansyèl, ekonomize ak obligaasyon."],
+      concepts: ["Revni kay la gen ladan salè, lavi biznis, sipò ak lòt antre ki fyab. Kòmanse avèk sa ki regilye ak sa ki varyab.", "Depans fiks chanje ti kras chak mwa; depans varyab chanje selon itilizasyon. Depans irregilye gen ladan materyèl lekòl, sante ak antretyen.", "Depans esansyèl gen lojman, manje, transpò, swen sante ak edikasyon. Ekonomize ak dèt dwe jere kòm priyorite."],
+      examples: ["Yon kay resevwa 1 500 dola chak mwa. Depans yo se 450 dola pou lojman, 300 dola manje, 120 dola transpò, 100 dola sèvis, 150 dola edikasyon ak 180 dola lòt. Total se 1 300 dola, konsa 200 dola rete.", "Lojman reprezante 30% nan revni an. Si kay la redwi lòt depans pa 50 dola, sipli a monte a 250 dola."],
+      exercises: ["Kreye yon mini bidjè pou yon kay ak yon sitiyasyon pwiske. Lis tout revni ak depans obligatwa anvan atik opsyonèl.", "Konpare yon kay ki genyen 2 200 dola revni ak 1 650 dola depans obligatwa. Rès 550 dola dwe bay ekonomize, dèt ak depans fleksib."],
+      reflection: ["Refleksyon ede verifye si bidjè a reyalis epi si li pwoteje priyorite kay la.", "Yon bon bidjè adapte li lè pri oswa revni chanje; li pa yon lis rigid.", "Li dwe pwoteje bezwen esansyèl, kreye yon kousen sekirite epi kenbe dèt anba kontwòl."],
+      completion: ["Pou konplete leson an, reponn kesyon yo epi genyen omwen 80%.", "Ou dwe konnen diferans ant depans fiks ak varyab, kalkile sipli a epi li dèt ak rezilyans."],
+      q1: "Ki deklarasyon ki pi byen defini yon bidjè kay?",
+      o1: ["Yon dosye tranzaksyon pase sèlman", "Yon plan pou revni, depans ak ekonomize sou yon peryòd", "Yon orè peman dèt"],
+      e1: "Yon bidjè kay se yon plan pou laveni ki aliman revni ak bezwen esansyèl, ekonomize ak fleksibilite.",
+      q2: "Ki kategori ki pi byen koresponn ak lwaye?",
+      o2: ["Depans varyab", "Depans fiks", "Depans opsyonèl"],
+      e2: "Lwaye se nòmalman yon depans fiks paske kantite a pa varye anpil chak mwa.",
+      q3: "Konbyen se total depans chak mwa nan egzanp ki anwo a?",
+      e3: "Total la se 450 + 300 + 120 + 100 + 150 + 180 = 1 300.",
+      q4: "Ki depans ki dwe jwenn priyorite an premye?",
+      o4: ["Divètisman", "Ekonomize irjans ak bezwen esansyèl", "Atik liksye"],
+      e4: "Finanse bezwen esansyèl ak ekonomize irjans pwoteje kay la kont chòk finansye.",
+      q5: "Poukisa yon fon irjans enpòtan pou yon kay?",
+      e5: "Yon fon irjans pwoteje kay la kont depans inatandi ak pèt revni san fòse li antre nan dèt.",
+      q6: "Yon kay touche 1 500 dola epi depanse 1 300 dola. Konbyen rete pou ekonomize oswa lòt objektif?",
+      e6: "Kantite ki rete a se 1 500 - 1 300 = 200.",
+      q7: "Si lwaye se 450 dola sou revni 1 500 dola, ki pousantaj revni a pase nan lwaye?",
+      e7: "450 ÷ 1 500 = 0.30, kidonk kay la pase 30% nan revni li sou lwaye.",
+      q8: "Yon kay dwe bay depans esansyèl priyorite sou depans opsyonèl.",
+      e8: "Sa a se yon prensip debaz nan bidjè kay efikas paske bezwen esansyèl dwe pwoteje an premye.",
+    },
+    es: {
+      intro: ["Un presupuesto familiar es un plan que relaciona los ingresos esperados con los gastos y ahorros de una familia.", "El presupuesto ayuda a decidir qué debe pagarse primero, qué puede posponerse y cuánto proteger para el futuro.", "El objetivo no es gastar menos por sí mismo, sino asignar el dinero con intención para cubrir necesidades, crear ahorros y gestionar obligaciones."],
+      concepts: ["Los ingresos incluyen salarios, negocios, apoyos y otros ingresos fiables. Comience identificando qué es regular y qué es variable.", "Los gastos fijos cambian poco cada mes. Los variables dependen del consumo y los irregulares incluyen salud, educación y mantenimiento.", "Los gastos esenciales cubren vivienda, alimentos, transporte, salud y educación. Los ahorros y pagos de deuda deben planificarse."],
+      examples: ["Una familia recibe 1.500 dólares al mes. Sus gastos son 450 dólares de vivienda, 300 de alimentos, 120 de transporte, 100 de servicios, 150 de educación y 180 de otros gastos. El total es 1.300 dólares y quedan 200.", "La vivienda representa el 30% del ingreso. Si se reducen otros gastos en 50 dólares, el excedente llega a 250 dólares."],
+      exercises: ["Cree un presupuesto familiar con un ingreso y gastos de ejemplo. Liste primero los gastos obligatorios y luego los opcionales.", "Compare una familia con 2.200 dólares de ingreso y 1.650 dólares de costos obligatorios. Los 550 dólares restantes deben distribuirse entre ahorros, deuda y gasto flexible."],
+      reflection: ["La reflexión permite comprobar si el presupuesto es realista y protege las prioridades familiares.", "Un buen presupuesto se adapta cuando cambian los ingresos o aparecen nuevos costos.", "Debe proteger necesidades esenciales, crear una reserva y mantener la deuda bajo control."],
+      completion: ["Para completar la lección, responda las preguntas requeridas y obtenga al menos 80%.", "Debe distinguir gastos fijos y variables, calcular el excedente y relacionar el presupuesto con la resiliencia y el control de deuda."],
+      q1: "¿Qué afirmación define mejor un presupuesto familiar?",
+      o1: ["Solo un registro de transacciones pasadas", "Un plan de ingresos, gastos y ahorro", "Un calendario de pagos de deuda"],
+      e1: "Un presupuesto familiar es un plan que relaciona los ingresos con los gastos esenciales, el ahorro y la flexibilidad.",
+      q2: "¿Qué categoría corresponde mejor al alquiler?",
+      o2: ["Gasto variable", "Gasto fijo", "Gasto discrecional"],
+      e2: "El alquiler suele ser un gasto fijo porque la cantidad cambia poco de un mes a otro.",
+      q3: "¿Cuál es el gasto mensual total del ejemplo anterior?",
+      e3: "El total es 450 + 300 + 120 + 100 + 150 + 180 = 1.300.",
+      q4: "¿Qué gasto debe priorizarse primero?",
+      o4: ["Entretenimiento", "Ahorro de emergencia y necesidades esenciales", "Artículos de lujo"],
+      e4: "Cubrir necesidades esenciales y crear ahorros protege a la familia frente a choques financieros.",
+      q5: "¿Por qué importa un fondo de emergencia?",
+      e5: "Protege a la familia de costos inesperados y pérdidas de ingresos sin generar deudas repentinas.",
+      q6: "Una familia gana 1.500 dólares y gasta 1.300. ¿Cuánto queda para ahorrar u otros objetivos?",
+      e6: "El monto restante es 1.500 - 1.300 = 200.",
+      q7: "Si el alquiler es 450 dólares sobre un ingreso de 1.500, ¿qué porcentaje se destina al alquiler?",
+      e7: "450 ÷ 1.500 = 0,30, por lo que el 30% del ingreso se destina a vivienda.",
+      q8: "La familia debe priorizar el gasto esencial antes que el gasto discrecional.",
+      e8: "Este principio protege primero las necesidades esenciales.",
+    },
+    fr: {
+      intro: ["Un budget familial est un plan qui met en relation les revenus attendus avec les dépenses et l’épargne d’un foyer.", "Il aide une famille à décider ce qui doit être payé en premier, ce qui peut attendre et quelle somme protéger pour l’avenir.", "Le but n’est pas de dépenser moins sans raison, mais d’affecter l’argent avec intention pour couvrir les besoins essentiels, épargner et gérer les obligations."],
+      concepts: ["Les revenus comprennent les salaires, les revenus professionnels, les aides et les autres entrées fiables. Commencez par distinguer les revenus réguliers des revenus variables.", "Les dépenses fixes changent peu chaque mois. Les dépenses variables suivent la consommation et les dépenses irrégulières comprennent la santé, l’éducation et l’entretien.", "Les besoins essentiels couvrent le logement, l’alimentation, le transport, la santé et l’éducation. L’épargne et la dette doivent être planifiées."],
+      examples: ["Un foyer reçoit 1 500 dollars par mois. Les dépenses prévues sont 450 dollars de logement, 300 d’alimentation, 120 de transport, 100 de services, 150 d’éducation et 180 autres. Le total est 1 300 dollars, avec 200 dollars restants.", "Le logement représente 30 % du revenu. Si les autres dépenses diminuent de 50 dollars, l’excédent atteint 250 dollars."],
+      exercises: ["Créez un mini-budget familial à partir d’un revenu et de dépenses fournis. Listez les dépenses obligatoires avant les achats optionnels.", "Comparez un foyer avec 2 200 dollars de revenu et 1 650 dollars de coûts obligatoires. Les 550 dollars restants doivent être répartis entre épargne, dette et dépenses flexibles."],
+      reflection: ["La réflexion vérifie que le budget est réaliste et conforme aux priorités du foyer.", "Un bon budget s’adapte lorsque les revenus ou les coûts changent.", "Il protège les besoins essentiels, crée une réserve et maintient la dette sous contrôle."],
+      completion: ["Pour terminer la leçon, répondez aux questions exigées et obtenez au moins 80 %.", "Vous devez distinguer les coûts fixes et variables, calculer l’excédent et relier le budget à la résilience et à la gestion de la dette."],
+      q1: "Quelle affirmation définit le mieux un budget familial ?",
+      o1: ["Un simple historique de transactions", "Un plan de revenu, de dépenses et d’épargne", "Un calendrier de remboursement de dette"],
+      e1: "Un budget familial est un plan qui relie les revenus aux dépenses essentielles, à l’épargne et à la flexibilité.",
+      q2: "Quelle catégorie correspond le mieux au loyer ?",
+      o2: ["Dépense variable", "Dépense fixe", "Dépense discrétionnaire"],
+      e2: "Le loyer est généralement une dépense fixe, car son montant varie peu d’un mois à l’autre.",
+      q3: "Quel est le total des dépenses mensuelles dans l’exemple ci-dessus ?",
+      e3: "Le total est 450 + 300 + 120 + 100 + 150 + 180 = 1 300.",
+      q4: "Quelle dépense doit généralement être priorisée en premier ?",
+      o4: ["Divertissement", "Épargne d’urgence et besoins essentiels", "Articles de luxe"],
+      e4: "Financer les besoins essentiels et l’épargne d’urgence protège le foyer des chocs financiers.",
+      q5: "Pourquoi une réserve d’urgence est-elle importante ?",
+      e5: "Elle protège le foyer des coûts imprévus et des pertes de revenu sans forcer un recours soudain à la dette.",
+      q6: "Un foyer gagne 1 500 dollars et dépense 1 300 dollars. Quel montant reste-t-il pour l’épargne ou les objectifs ?",
+      e6: "Le montant restant est 1 500 - 1 300 = 200.",
+      q7: "Si le loyer est de 450 dollars sur un revenu de 1 500 dollars, quel pourcentage du revenu est consacré au loyer ?",
+      e7: "450 ÷ 1 500 = 0,30, donc 30 % du revenu est consacré au logement.",
+      q8: "Un foyer doit prioriser les dépenses essentielles avant les dépenses discrétionnaires.",
+      e8: "Ce principe protège les besoins essentiels en premier.",
+    },
+    "pt-BR": {
+      intro: ["Um orçamento doméstico é um plano que relaciona a renda esperada às necessidades de gastos e poupança de uma família.", "Ele ajuda a decidir o que deve ser pago primeiro, o que pode esperar e quanto deve ser protegido para o futuro.", "O objetivo não é gastar menos sem razão, mas distribuir o dinheiro de modo consciente para cobrir necessidades essenciais, poupar e cumprir obrigações."],
+      concepts: ["A renda familiar inclui salários, renda empresarial, ajuda e outras entradas confiáveis. Comece identificando o que é regular e o que é variável.", "Gastos fixos mudam pouco por mês. Gastos variáveis mudam conforme o consumo e gastos irregulares incluem saúde, escola e manutenção.", "Gastos essenciais incluem moradia, alimentação, transporte, saúde e educação. Poupança e dívidas devem ser planejadas."],
+      examples: ["Uma família recebe R$ 1.500 por mês. Os gastos são R$ 450 de moradia, R$ 300 de alimentos, R$ 120 de transporte, R$ 100 de contas, R$ 150 de educação e R$ 180 outros. O total é R$ 1.300 e restam R$ 200.", "A moradia representa 30% da renda. Se outros gastos forem reduzidos em R$ 50, o excedente passa a R$ 250."],
+      exercises: ["Crie um orçamento doméstico com uma renda e despesas de exemplo. Liste primeiro todas as despesas obrigatórias.", "Compare uma família com renda de R$ 2.200 e custos obrigatórios de R$ 1.650. Os R$ 550 restantes devem ser distribuídos entre poupança, dívidas e gastos flexíveis."],
+      reflection: ["A reflexão confirma se o orçamento é realista e protege as prioridades da família.", "Um bom orçamento se adapta quando a renda ou os custos mudam.", "Ele protege necessidades essenciais, cria uma reserva e mantém a dívida sob controle."],
+      completion: ["Para concluir a aula, responda às perguntas exigidas e obtenha pelo menos 80%.", "Você deve distinguir custos fixos e variáveis, calcular o excedente e relacionar o orçamento à resiliência e ao controle de dívidas."],
+      q1: "Qual afirmação define melhor um orçamento doméstico?",
+      o1: ["Somente um registro de transações antigas", "Um plano de renda, gastos e poupança", "Um cronograma de pagamento de dívidas"],
+      e1: "Um orçamento doméstico é um plano que relaciona renda a gastos essenciais, poupança e flexibilidade.",
+      q2: "Qual categoria corresponde melhor ao aluguel?",
+      o2: ["Gasto variável", "Gasto fixo", "Gasto discricionário"],
+      e2: "O aluguel costuma ser um gasto fixo porque o valor muda pouco de um mês para outro.",
+      q3: "Qual é o total das despesas mensais no exemplo anterior?",
+      e3: "O total é 450 + 300 + 120 + 100 + 150 + 180 = 1.300.",
+      q4: "Qual gasto deve ser priorizado primeiro?",
+      o4: ["Entretenimento", "Reserva de emergência e necessidades essenciais", "Itens de luxo"],
+      e4: "Financiar necessidades essenciais e uma reserva protege a família contra choques financeiros.",
+      q5: "Por que uma reserva de emergência é importante?",
+      e5: "Ela protege a família de custos inesperados e perda de renda sem exigir dívidas repentinas.",
+      q6: "Uma família recebe R$ 1.500 e gasta R$ 1.300. Quanto sobra para poupança ou outros objetivos?",
+      e6: "O valor restante é 1.500 - 1.300 = 200.",
+      q7: "Se o aluguel é R$ 450 sobre uma renda de R$ 1.500, qual percentual da renda vai para o aluguel?",
+      e7: "450 ÷ 1.500 = 0,30, portanto 30% da renda é destinada à moradia.",
+      q8: "Uma família deve priorizar gastos essenciais antes dos gastos discricionários.",
+      e8: "Esse princípio protege primeiro as necessidades essenciais.",
+    },
+  } as const;
+  const c = copy[normalizeLanguage(language) as keyof typeof copy];
+  const tableByLanguage: Record<string, { headers: string[]; rows: string[][] }> = {
+    ht: { headers:["Kategori","Definisyon","Egzanp"], rows:[["Depans fiks","Montan regilye","Lwaye oswa lekòl"],["Depans varyab","Chanje selon itilizasyon","Manje oswa transpò"],["Depans irregilye","Fet detanzantan","Sante oswa materyèl lekòl"],["Depans opsyonèl","Depans pa obligatwa","Amizman oswa kado"]] },
+    es: { headers:["Categoría","Definición","Ejemplo"], rows:[["Gasto fijo","Cantidad regular","Alquiler o matrícula"],["Gasto variable","Cambia con el uso","Alimentos o transporte"],["Gasto irregular","Ocurre ocasionalmente","Gasto médico o escolar"],["Gasto discrecional","Gasto opcional","Entretenimiento o regalos"]] },
+    fr: { headers:["Catégorie","Définition","Exemple"], rows:[["Dépense fixe","Montant régulier","Loyer ou scolarité"],["Dépense variable","Change selon l’usage","Alimentation ou transport"],["Dépense irrégulière","Survient parfois","Frais médicaux ou scolaires"],["Dépense discrétionnaire","Dépense facultative","Divertissement ou cadeaux"]] },
+    "pt-BR": { headers:["Categoria","Definição","Exemplo"], rows:[["Gasto fixo","Valor regular","Aluguel ou mensalidade"],["Gasto variável","Muda conforme o uso","Alimentação ou transporte"],["Gasto irregular","Ocorre ocasionalmente","Despesa médica ou escolar"],["Gasto discricionário","Gasto opcional","Entretenimento ou presentes"]] },
+  };
+  const table = tableByLanguage[normalizeLanguage(language)] ?? tableByLanguage.ht;
+  return [
+    { id:"academic-introduction", title:labels.introduction, body:[...c.intro], questions:[{id:"budget-definition",type:"multiple-choice",prompt:c.q1,options:[...c.o1],answer:1,explanation:c.e1}] },
+    { id:"core-concepts", title:labels.concepts, body:[...c.concepts], table, questions:[{id:"expense-classification",type:"multiple-choice",prompt:c.q2,options:[...c.o2],answer:1,explanation:c.e2}] },
+    { id:"worked-examples", title:labels.examples, body:[...c.examples], questions:[{id:"budget-calculation",type:"number",prompt:c.q3,answer:1300,explanation:c.e3}] },
+    { id:"practical-exercises", title:labels.exercises, body:[...c.exercises], questions:[{id:"budget-priority",type:"multiple-choice",prompt:c.q4,options:[...c.o4],answer:1,explanation:c.e4}] },
+    { id:"assessment-and-reflection", title:labels.reflection, body:[...c.reflection], questions:[{id:"emergency-fund",type:"short-answer",prompt:c.q5,answer:"emergency fund",explanation:c.e5}] },
+    { id:"knowledge-check-and-completion", title:labels.completion, body:[...c.completion], questions:[
+      {id:"household-surplus",type:"number",prompt:c.q6,answer:200,explanation:c.e6},
+      {id:"rent-share",type:"number",prompt:c.q7,answer:30,explanation:c.e7},
+      {id:"budget-true-false",type:"true-false",prompt:c.q8,answer:true,explanation:c.e8},
+    ] },
+  ];
+}
+
 function buildHouseholdBudgetLesson(language: string): LessonStage[] {
   const labels = stageLabels[normalizeLanguage(language)];
+  if (language !== "en") return buildLocalizedHouseholdBudgetLesson(language, labels);
 
   return [
     {
@@ -366,8 +500,31 @@ function inferTopicDefinition(title: string): {
   };
 }
 
+function buildLocalizedGenericLesson(courseTitle: string, language: string, labels: (typeof stageLabels)[keyof typeof stageLabels]): LessonStage[] {
+  const copy = {
+    ht: {
+      title:"Kou akademik", intro:"Sèvi ak yon definisyon klè, yon kontèks desizyon ak prèv anvan w pran yon desizyon.", concepts:"Idantifye varyab yo, reskonsablite yo, kontra yo ak konsekans yo.", examples:"Anrezime pwoblèm nan, aplike konsèp la, epi eksplike rezilta a.", exercises:"Aplike konesans ou nan yon sitiyasyon reyalis epi pran not sou chak sipozisyon.", reflection:"Konpare altènativ yo epi jistifye chwa ou ak prèv.", completion:"Pou konplete, eksplike, aplike epi defann konsèp la.", q:"Kisa ki pi byen demontre konpreyansyon yon sijè?", o:["Wè tit la sèlman","Explike ak aplike l avèk prèv","Devine repons yo"], e:"Konpreyansyon veritab egzije ekspozisyon, aplikasyon ak jistifikasyon.", a:"Konpreyansyon gen ladan definisyon, aplikasyon ak jistifikasyon avèk prèv.",
+    },
+    es: { title:"Curso académico", intro:"Use una definición clara, un contexto de decisión y evidencia antes de actuar.", concepts:"Identifique las variables, restricciones, consecuencias y criterios.", examples:"Resuma el problema, aplique el concepto y explique el resultado.", exercises:"Aplique el conocimiento a una situación real y registre cada supuesto.", reflection:"Compare alternativas y justifique su elección con evidencia.", completion:"Para completar, explique, aplique y defienda el concepto.", q:"¿Qué demuestra mejor la comprensión de un tema?", o:["Ver solo el título","Explicar y aplicar con evidencia","Adivinar las respuestas"], e:"La comprensión real exige explicación, aplicación y justificación.", a:"La comprensión incluye definición, aplicación y justificación basada en evidencia." },
+    fr: { title:"Cours académique", intro:"Utilisez une définition claire, un contexte de décision et des preuves avant d’agir.", concepts:"Identifiez les variables, contraintes, conséquences et critères.", examples:"Résumez le problème, appliquez le concept et expliquez le résultat.", exercises:"Appliquez vos connaissances à une situation réelle et notez chaque hypothèse.", reflection:"Comparez les alternatives et justifiez votre choix avec des preuves.", completion:"Pour terminer, expliquez, appliquez et défendez le concept.", q:"Qu’est-ce qui démontre le mieux la compréhension d’un sujet ?", o:["Voir uniquement le titre","Expliquer et appliquer avec des preuves","Deviner les réponses"], e:"Une vraie compréhension exige explication, application et justification.", a:"Comprendre inclut la définition, l’application et une justification fondée sur des preuves." },
+    "pt-BR": { title:"Curso acadêmico", intro:"Use uma definição clara, contexto de decisão e evidências antes de agir.", concepts:"Identifique variáveis, restrições, consequências e critérios.", examples:"Resuma o problema, aplique o conceito e explique o resultado.", exercises:"Aplique o conhecimento em uma situação real e registre cada hipótese.", reflection:"Compare alternativas e justifique sua escolha com evidências.", completion:"Para concluir, explique, aplique e defenda o conceito.", q:"O que demonstra melhor a compreensão de um tema?", o:["Ver apenas o título","Explicar e aplicar com evidências","Adivinhar respostas"], e:"A compreensão real exige explicação, aplicação e justificativa.", a:"Compreender inclui definição, aplicação e justificativa baseada em evidências." },
+  } as const;
+  const c = copy[normalizeLanguage(language) as keyof typeof copy];
+  const title = courseTitle || c.title;
+  const slug = slugify(title);
+  return [
+    {id:"academic-introduction", title:labels.introduction, body:[`${title}. ${c.intro}`], questions:[{id:`${slug}-intro`,type:"multiple-choice",prompt:c.q,options:[...c.o],answer:1,explanation:c.e}]},
+    {id:"core-concepts", title:labels.concepts, body:[c.concepts], bullets:[c.reflection,c.examples,c.exercises], questions:[{id:`${slug}-concepts`,type:"true-false",prompt:c.concepts,answer:true,explanation:c.e}]},
+    {id:"worked-examples", title:labels.examples, body:[c.examples], questions:[{id:`${slug}-example`,type:"multiple-choice",prompt:c.q,options:[...c.o],answer:1,explanation:c.e}]},
+    {id:"practical-exercises", title:labels.exercises, body:[c.exercises], questions:[{id:`${slug}-exercise`,type:"short-answer",prompt:c.exercises,answer:c.a,explanation:c.e}]},
+    {id:"assessment-and-reflection", title:labels.reflection, body:[c.reflection], questions:[{id:`${slug}-reflection`,type:"short-answer",prompt:c.reflection,answer:c.a,explanation:c.e}]},
+    {id:"knowledge-check-and-completion", title:labels.completion, body:[c.completion], questions:[{id:`${slug}-final`,type:"multiple-choice",prompt:c.q,options:[...c.o],answer:1,explanation:c.e}]},
+  ];
+}
+
 function buildGenericLesson(courseTitle: string, language: string): LessonStage[] {
   const labels = stageLabels[normalizeLanguage(language)];
+  if (language !== "en") return buildLocalizedGenericLesson(courseTitle, language, labels);
   const title = courseTitle || "Academic Course";
   const concept = inferTopicDefinition(title);
 
@@ -544,10 +701,24 @@ export function buildLessonBlueprint(
   course: Partial<{ id: string; title: string; summary: string; program: string; modules: string[]; learningObjectives: string[] }> = {},
   language = "en",
 ): LessonBlueprint {
-  const title = course.title || "Academic Lesson";
-  const summary =
-    course.summary ||
-    `Develop practical understanding of ${title.toLowerCase()} through structured academic analysis and applied exercises.`;
+  const titleByLanguage: Record<string, string> = {
+    ht: "Desen Bidjè Kay",
+    en: "Household Budget Design",
+    es: "Diseño de presupuesto familiar",
+    fr: "Conception du budget familial",
+    "pt-BR": "Elaboração do orçamento familiar",
+  };
+  const summaryByLanguage: Record<string, string> = {
+    ht: "Bati yon bidjè kay reyalis, bay depans esansyèl yo priyorite, pwoteje ekonomize epi pran desizyon ki solid.",
+    en: "Build a realistic household budget, prioritize essential costs, protect savings, and make resilient decisions.",
+    es: "Crea un presupuesto familiar realista, prioriza los gastos esenciales, protege el ahorro y toma decisiones resilientes.",
+    fr: "Construisez un budget familial réaliste, priorisez les dépenses essentielles, protégez l’épargne et prenez des décisions durables.",
+    "pt-BR": "Crie um orçamento doméstico realista, priorize custos essenciais, proteja a poupança e tome decisões resilientes.",
+  };
+  const normalized = normalizeLanguage(language);
+  const isHousehold = (course.title ?? "").toLowerCase().includes("household budget");
+  const title = isHousehold ? titleByLanguage[normalized] : (course.title || "Academic Lesson");
+  const summary = isHousehold ? summaryByLanguage[normalized] : (course.summary || `Develop practical understanding of ${title.toLowerCase()} through structured academic analysis and applied exercises.`);
 
   const stages = title.toLowerCase().includes("household budget")
     ? buildHouseholdBudgetLesson(language)

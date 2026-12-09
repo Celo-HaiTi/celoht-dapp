@@ -25,3 +25,25 @@ test("household budget lesson contains real educational material and required st
   assert.ok(!lesson.stages.some((stage) => stage.body.some((text) => text.includes("This lesson explains a practical idea in clear language."))));
   assert.ok(lesson.stages.some((stage) => stage.questions.length > 0));
 });
+
+test("household budget lesson is localized in all supported languages", () => {
+  const course = {
+    title: "Household Budget Design",
+    summary: "Build a realistic household budget.",
+  };
+  const expectedTitles = {
+    ht: "Desen Bidjè Kay",
+    en: "Household Budget Design",
+    es: "Diseño de presupuesto familiar",
+    fr: "Conception du budget familial",
+    "pt-BR": "Elaboração do orçamento familiar",
+  };
+
+  for (const [language, title] of Object.entries(expectedTitles)) {
+    const lesson = buildLessonBlueprint(course, language);
+    assert.equal(lesson.title, title);
+    assert.equal(lesson.stages.length, 6);
+    assert.ok(lesson.stages.every((stage) => stage.body.length > 0));
+    assert.ok(lesson.stages.every((stage) => stage.questions.length >= 1 || stage.id === "knowledge-check-and-completion"));
+  }
+});
