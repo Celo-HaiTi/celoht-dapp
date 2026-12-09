@@ -1,1 +1,3 @@
-export { default } from "../../page (5)";
+import AcademyRouteRedirect from "@/components/AcademyRouteRedirect";
+
+export default AcademyRouteRedirect;

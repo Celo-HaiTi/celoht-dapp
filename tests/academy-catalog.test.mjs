@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { academySchools, courses, academyCourseCount } from "../courses.ts";
-import { localizedCourseTitle, localizedCourseSummary, localizedLevel } from "../lib/academy/catalog-i18n.ts";
+import {
+  localizedCategoryTitle,
+  localizedCourseTitle,
+  localizedCourseSummary,
+  localizedLevel,
+} from "../lib/academy/catalog-i18n.ts";
 
 test("academy catalog contains no placeholder course expansion", () => {
   assert.equal(courses.length, 60);
@@ -62,5 +67,15 @@ test("catalog titles and summaries localize across all five supported languages"
       assert.ok(localizedCourseSummary(course, language).length > 0);
       assert.ok(localizedLevel(course.level, language).length > 0);
     }
+  }
+});
+
+test("every existing catalog category has a localized label in all five languages", () => {
+  for (const school of academySchools) {
+    const labels = ["ht", "en", "es", "fr", "pt-BR"].map((language) =>
+      localizedCategoryTitle(school.id, language),
+    );
+    assert.ok(labels.every((label) => label.length > 0));
+    assert.ok(labels.every((label) => label !== school.id));
   }
 });

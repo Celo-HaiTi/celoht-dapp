@@ -22,6 +22,7 @@ import { auditCourseContent } from "@/lib/academy/content-quality";
 import { enrollBackendCourse, isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
 import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catalog-i18n";
+import AcademyLanguageSelector from "@/components/AcademyLanguageSelector";
 
 const progressCache = new Map<string, { raw: string; value: string[] }>();
 
@@ -67,6 +68,25 @@ function CoursePageContent({
   });
   const [activePage, setActivePage] = useState(0);
   const [readPages, setReadPages] = useState<string[]>([]);
+  const [readingProgress, setReadingProgress] = useState(0);
+
+  useEffect(() => {
+    function updateReadingProgress() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const nextProgress = scrollableHeight > 0
+        ? Math.min(100, Math.round((window.scrollY / scrollableHeight) * 100))
+        : 100;
+      setReadingProgress((current) => current === nextProgress ? current : nextProgress);
+    }
+
+    updateReadingProgress();
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    window.addEventListener("resize", updateReadingProgress);
+    return () => {
+      window.removeEventListener("scroll", updateReadingProgress);
+      window.removeEventListener("resize", updateReadingProgress);
+    };
+  }, [activePage, activeStage, language]);
 
   useEffect(() => {
     if (!course || !isBackendConfigured()) return;
@@ -219,19 +239,40 @@ function CoursePageContent({
   return (
     <div className="app-shell min-h-[calc(100dvh-64px)] px-4 py-8 pb-28 sm:px-6 lg:px-8 lg:py-12">
       <article className="mx-auto max-w-4xl">
-        <Link href="/learn" className="inline-flex items-center gap-2 text-sm text-parchment-100/60 hover:text-white">
-          <ArrowLeft size={16} aria-hidden="true" /> {t("common.learn")}
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link href="/learn" className="inline-flex min-h-11 items-center gap-2 text-sm text-parchment-100/60 hover:text-white">
+            <ArrowLeft size={16} aria-hidden="true" /> {t("common.learn")}
+          </Link>
+          <AcademyLanguageSelector />
+        </div>
 
         {underReview && (
           <div className="mt-6 rounded-xl border border-amber-300/25 bg-amber-300/[0.06] px-4 py-3 text-sm leading-6 text-amber-100" role="status">
             {t("course.inReviewNotice")}
           </div>
         )}
+        {(!course.translations.includes(language) || !course.professionallyReviewedLanguages.includes(language)) && (
+          <div className="mt-3 rounded-xl border border-gold-300/20 bg-gold-300/[0.04] px-4 py-3 text-sm leading-6 text-parchment-100/75" role="status">
+            {t("course.translationIncompleteNotice")}
+          </div>
+        )}
 
         <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t("course.lesson")}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">{lesson.title}</h1>
         <p className="mt-4 text-base leading-7 text-parchment-100/65">{lesson.summary}</p>
+        <div className="course-reading-progress mt-5">
+          <div
+            className="course-reading-progress-track"
+            role="progressbar"
+            aria-valuenow={readingProgress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${t("course.readingProgress")}: ${readingProgress}%`}
+          >
+            <span style={{ width: `${readingProgress}%` }} />
+          </div>
+          <span>{t("course.readingProgress")} · {readingProgress}%</span>
+        </div>
         <div className="mt-5 flex flex-wrap gap-2">
           {selectedCourse.academicLevels.map((level) => (
             <span
@@ -265,6 +306,7 @@ function CoursePageContent({
                     <button
                       type="button"
                       onClick={() => goToStage(index)}
+                      aria-current={index === activeStage ? "step" : undefined}
                       className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm ${
                         index === activeStage ? "border-gold-500/40 text-white" : "border-white/10 text-parchment-100/55"
                       }`}
@@ -287,6 +329,7 @@ function CoursePageContent({
                 key={chapter.number}
                 type="button"
                 onClick={() => openCurriculumLesson(chapterIndex, 0)}
+                aria-pressed={chapterIndex === Math.floor(activeStage / 5)}
                 className={`rounded-lg border px-3 py-3 text-left text-sm ${
                   chapterIndex === Math.floor(activeStage / 5)
                     ? "border-gold-400/50 bg-gold-400/10 text-white"
@@ -375,7 +418,7 @@ function CoursePageContent({
             )}
 
             {stage.table && (
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.02]">
+              <div className="overflow-x-auto rounded-xl border border-white/10 bg-white/[0.02]">
                 <table className="min-w-full text-left text-sm">
                   <thead className="bg-white/[0.04] text-gold-200">
                     <tr>
@@ -536,7 +579,7 @@ function CoursePageContent({
         </div>
 
         <div className="mt-6 rounded-xl border border-gold-400/20 bg-gold-400/5 p-5">
-          <p className="section-kicker">Institutional references</p>
+          <p className="section-kicker">{t("course.references")}</p>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-parchment-100/70">
             {selectedCourse.references.map((reference) => (
               <li key={reference} className="flex gap-2">
@@ -555,7 +598,7 @@ function CoursePageContent({
                   rel="noreferrer"
                   className="rounded-full border border-gold-400/25 px-3 py-1.5 text-xs text-gold-200 hover:border-gold-300"
                 >
-                  Official source
+                  {t("course.officialSource")}
                 </a>
               ))}
             </div>

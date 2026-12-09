@@ -82,6 +82,97 @@ const summaryByTopic: Record<string, Record<AcademyLanguage, string>> = {
   },
 };
 
+const categoryTitles: Record<string, Record<AcademyLanguage, string>> = {
+  trading: {
+    ht: "Mache ak komès",
+    en: "Markets and Trading",
+    es: "Mercados y trading",
+    fr: "Marchés et trading",
+    "pt-BR": "Mercados e trading",
+  },
+  cryptocurrency: {
+    ht: "Blockchain ak kriptomonnen",
+    en: "Blockchain and Cryptocurrency",
+    es: "Blockchain y criptomonedas",
+    fr: "Blockchain et cryptomonnaies",
+    "pt-BR": "Blockchain e criptomoedas",
+  },
+  fintech: {
+    ht: "Bank dijital ak fintech",
+    en: "Digital Banking and FinTech",
+    es: "Banca digital y tecnología financiera",
+    fr: "Banque numérique et fintech",
+    "pt-BR": "Bancos digitais e fintech",
+  },
+  payments: {
+    ht: "Rezo kat ak peman",
+    en: "Card Networks and Payments",
+    es: "Redes de tarjetas y pagos",
+    fr: "Réseaux de cartes et paiements",
+    "pt-BR": "Redes de cartões e pagamentos",
+  },
+  fraud: {
+    ht: "Prevansyon fwod ak sekirite finansye",
+    en: "Fraud Prevention and Financial Security",
+    es: "Prevención del fraude y seguridad financiera",
+    fr: "Prévention de la fraude et sécurité financière",
+    "pt-BR": "Prevenção a fraudes e segurança financeira",
+  },
+  income: {
+    ht: "Antreprenarya dijital",
+    en: "Digital Entrepreneurship",
+    es: "Emprendimiento digital",
+    fr: "Entrepreneuriat numérique",
+    "pt-BR": "Empreendedorismo digital",
+  },
+  investment: {
+    ht: "Mache aksyon ak envestisman",
+    en: "Stock Markets and Investing",
+    es: "Mercados de valores e inversión",
+    fr: "Marchés boursiers et investissement",
+    "pt-BR": "Mercado de ações e investimentos",
+  },
+  security: {
+    ht: "Sekirite byen dijital",
+    en: "Digital Asset Security",
+    es: "Seguridad de activos digitales",
+    fr: "Sécurité des actifs numériques",
+    "pt-BR": "Segurança de ativos digitais",
+  },
+  "financial-literacy": {
+    ht: "Finans pèsonèl",
+    en: "Personal Finance",
+    es: "Finanzas personales",
+    fr: "Finances personnelles",
+    "pt-BR": "Finanças pessoais",
+  },
+  defi: {
+    ht: "DeFi ak blockchain",
+    en: "DeFi and Blockchain",
+    es: "DeFi y blockchain",
+    fr: "DeFi et blockchain",
+    "pt-BR": "DeFi e blockchain",
+  },
+  compliance: {
+    ht: "Règleman finansye ak konfòmite",
+    en: "Financial Regulation and Compliance",
+    es: "Regulación financiera y cumplimiento",
+    fr: "Réglementation financière et conformité",
+    "pt-BR": "Regulação financeira e conformidade",
+  },
+  analysis: {
+    ht: "Analiz finansye avanse",
+    en: "Advanced Financial Analysis",
+    es: "Análisis financiero avanzado",
+    fr: "Analyse financière avancée",
+    "pt-BR": "Análise financeira avançada",
+  },
+};
+
+export function localizedCategoryTitle(schoolId: string, language: AcademyLanguage): string {
+  return categoryTitles[schoolId]?.[language] ?? categoryTitles[schoolId]?.en ?? schoolId;
+}
+
 export function localizedCourseTitle(course: Course, language: AcademyLanguage): string {
   if (course.localizedTitles?.[language]) return course.localizedTitles[language]!;
   const override = titleTranslations[course.id]?.[language];
