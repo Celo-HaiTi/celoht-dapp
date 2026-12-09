@@ -95,7 +95,7 @@ test("generated lesson pages retain draft or review status until editorial appro
   const generatedCourse = courses.find((course) => course.id === "trading-risk-management");
   assert.ok(generatedCourse);
   const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
-  assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "in_review"), true);
+  assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "academic_review_pending"), true);
   assert.ok(generatedLesson.stages.slice(1).every((stage) =>
     stage.pages?.length === 5 &&
     stage.pages.every((page) => page.editorialStatus === "draft"),
@@ -106,33 +106,50 @@ test("generated lesson pages retain draft or review status until editorial appro
   const householdLesson = buildLessonBlueprint(householdCourse, "en");
   assert.ok(householdLesson.stages.every((stage) =>
     stage.pages?.length === 5 &&
-    stage.pages.every((page) => page.editorialStatus === "in_review"),
+    stage.pages.every((page) => page.editorialStatus === "draft"),
   ));
 });
 
-test("authored trading lesson is complete, cited, and not reused for other languages", () => {
+test("authored trading lesson is complete, cited, and localized without English fallback", () => {
   const course = courses.find((item) => item.id === "trading-risk-management");
   assert.ok(course);
-  const english = buildLessonBlueprint(course, "en");
-  const authored = english.stages[0];
-  assert.equal(authored.id, "trading-risk-and-position-sizing-chapter-1-lesson-1");
-  assert.equal(authored.pages?.length, 5);
-  assert.equal(authored.questions.length, 10);
-  assert.ok(authored.questions.every((question) => question.explanation.trim().length > 0));
-  assert.ok(authored.questions.every((question) => evaluateLessonAnswer(question, question.answer)));
-  assert.equal(evaluateLessonAnswer(authored.questions[0], authored.questions[0].options?.[1] ?? ""), false);
-  assert.ok(authored.pages?.every((page) =>
-    page.editorialStatus === "in_review" &&
-    page.exercise?.trim() &&
-    page.references?.some((reference) => reference.url === "https://www.finra.org/investors/insights/frequent-intraday-trading"),
-  ));
+  const editions = new Map(["ht", "en", "es", "fr", "pt-BR"].map((language) => [
+    language,
+    buildLessonBlueprint(course, language).stages[0],
+  ]));
+  const english = editions.get("en");
+  assert.ok(english);
+  assert.equal(english.id, "trading-risk-and-position-sizing-chapter-1-lesson-1");
 
-  const translated = buildLessonBlueprint(course, "ht").stages[0];
-  assert.ok(translated.pages?.every((page) => !page.id.endsWith("-en")));
-  assert.ok(translated.questions.every((question) => !question.id.includes("-authored-")));
-  assert.ok(!translated.pages?.some((page) =>
-    page.paragraphs.some((paragraph) => paragraph.includes("FINRA cautions that frequent trading")),
-  ));
+  for (const [language, lesson] of editions) {
+    assert.equal(lesson.pages?.length, 5, language);
+    assert.equal(lesson.questions.length, 10, language);
+    assert.ok(lesson.questions.every((question) => question.explanation.trim().length > 0), language);
+    assert.ok(lesson.questions.every((question) => evaluateLessonAnswer(question, question.answer)), language);
+    assert.ok(lesson.pages?.every((page) =>
+      page.editorialStatus === "academic_review_pending" &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) =>
+        reference.url === "https://www.finra.org/investors/insights/frequent-intraday-trading" &&
+        reference.publishedAt === "2026-06-04",
+      ),
+    ), language);
+    if (language !== "en") {
+      assert.notEqual(lesson.pages?.[0].title, english.pages?.[0].title, language);
+    }
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const translated = editions.get(language);
+    assert.ok(translated);
+    assert.notEqual(translated.questions[0].prompt, english.questions[0].prompt, language);
+    assert.ok(!translated.pages?.some((page) =>
+      page.paragraphs.some((paragraph) =>
+        paragraph === english.pages?.[0].paragraphs[0] ||
+        paragraph === english.pages?.[0].paragraphs[1],
+      ),
+    ), language);
+  }
 });
 
 test("Ethereum course provides verified account, gas, and security knowledge checks", () => {

@@ -12,10 +12,10 @@ This change adds a catalog-wide content audit and publication gate. It does **no
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 1 English lesson; 0 of 3,600 in each other language |
+| Lessons meeting the 800-word minimum | 1 of 3,600 in each of the five languages |
 | Courses with complete, structured academic references | 0 of 60 |
 
-The authored English lesson has five pages meeting the 400-word page threshold; the other 17,995 English pages and all 18,000 pages per other language remain below it. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds unchanged paragraphs in Haitian Creole (50,398), Spanish (50,038), French (50,038), and Brazilian Portuguese (50,038). These are exact-text matches, not a language-detection score.
+The first authored lesson now has five pages meeting the 400-word page threshold in each language; the remaining 17,995 pages per language are below it. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds unchanged paragraphs in Haitian Creole (50,398), Spanish (50,038), French (50,038), and Brazilian Portuguese (50,038). These are exact-text matches, not a language-detection score.
 
 ## Changes made
 
@@ -33,11 +33,11 @@ The authored English lesson has five pages meeting the 400-word page threshold; 
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,599 of 3,600 English lessons and all 3,600 lessons in each other language are below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,599 of 3,600 lessons in each language are below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** one lesson has a FINRA source; the remaining lessons and all course-level translation editions have not been researched and reviewed to the required standard. No professional reviews or translations were fabricated to fill the gaps.
+- **Academic research and translation review:** the first lesson has a verified FINRA source and authored text in all five languages, each marked `in_review`; the non-English editions have not received professional translation review. The remaining lessons still need topic-specific research and translation.
 
 ## Backend boundary
 
@@ -152,11 +152,11 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 
 ### Current lesson-authoring progress and remaining blockers
 
-- **Research-backed lesson bodies authored in this increment:** 1 English lesson for Trading Risk Management, with five substantive pages, 10 explained assessment questions, and a lesson-level FINRA reference. It is explicitly marked `in_review`; this is not professional academic approval.
+- **Research-backed lesson bodies authored in this increment:** 1 Trading Risk Management lesson in five languages, with five substantive pages and 10 explained assessment questions per language, plus a verified lesson-level FINRA reference. Every edition is explicitly marked `in_review`; this is not professional academic or translation approval.
 - **Published courses:** 0 of 60. All 60 remain in review; the publication gate was not relaxed.
-- **Lesson outputs:** 3,600 per language. The authored English lesson meets the current page word threshold and has an example and mapped reference. The other 3,599 English lessons and all 3,600 lessons in each other language remain below the 800-word lesson threshold; incomplete lessons remain blocked.
-- **Five language editions:** no course is declared complete or professionally reviewed in any language. Structural parity is checked, but untranslated and generated text remains blocked.
-- **Academic research and translation review:** research for the single authored lesson used FINRA's investor guidance. The remaining lessons and all non-English authored editions have not been researched and reviewed to the required standard. No professional reviews or translations were fabricated to fill the gaps.
+- **Lesson outputs:** 3,600 per language. The authored lesson meets the current page threshold and includes examples, exercises, mapped citations, and 10 explained questions in each language. The other 3,599 lessons per language remain below the 800-word lesson threshold; incomplete lessons remain blocked.
+- **Five language editions:** no course is declared complete or professionally reviewed in any language. One lesson has authored Haitian Creole, English, Spanish, French, and Brazilian Portuguese editions with structural parity; the remaining content remains untranslated, generated, or under review.
+- **Academic research and translation review:** research for the first lesson used FINRA's investor guidance. The remaining lessons still need topic-specific research and localization. The authored non-English editions are not represented as professionally reviewed.
 
 ### Structured lesson increment verification
 
@@ -164,10 +164,29 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 - `npm run typecheck` — passed.
 - `npm test` — 66 tests passed.
 - `npm run build` — passed; all 60 course routes were statically generated.
-- `npm run test:e2e` — 6 browser tests passed, including authored lesson citation rendering, locale separation, five-page navigation, French lesson labels, bookmark persistence after reload, and mobile/desktop overflow checks.
+- `npm run test:e2e` — 6 browser tests passed, including authored lesson citation rendering, all five localized lesson editions, locale separation, five-page navigation, bookmark persistence after reload, and mobile/desktop overflow checks.
 
 ### Current branch delivery status
 
-- Branch: `feature/academy-content-authoring`.
-- The prior curriculum increment was pushed as commit `3333bd8`; this lesson-engine follow-up has additional uncommitted changes.
-- No pull request has been created for this branch, and this follow-up is not deployed.
+- The prior curriculum and English lesson increments are merged into `main` and deployed.
+- The current multilingual lesson increment is on `feature/academy-multilingual-content`; it is not yet committed or deployed.
+
+## Editorial status and learner progress integrity update
+
+- Added the five page-level editorial states: Draft, Research completed, Academic review pending, Academically reviewed, and Published. The active page displays its real status in all five interface languages; generated Household Budget material remains Draft, and the researched Trading Risk editions remain Academic review pending.
+- Persisted read-page IDs in the existing browser Academy state. A lesson is now recorded complete only after every page is marked read and every lesson question has a currently correct answer. Changing an answer clears its previous result, and course completion continues to require the existing backend assessment response to report `passed`.
+- The existing catalog remains the source of truth; no course IDs or backend contracts were changed. These local progress and editorial metadata features do not create authoritative server-side reviewer records.
+
+### Latest verification
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 68 tests passed.
+- `npm run build` — passed; 93 routes generated, including all 60 course routes.
+- `npm run test:e2e` — 6 Chromium tests passed, including localized page-status display, lesson persistence, all five authored locales, and mobile/desktop layout checks.
+
+### Work still incomplete
+
+- This is not a catalog-wide completion: 1 of 3,600 lesson IDs currently has authored content in all five languages; the other 3,599 remain incomplete. No course is academically reviewed or published based on this work.
+- Academic and translation review for the authored lesson is still pending. The current review workflow remains local and cannot establish verified server-side approval.
+- The new page-read data is persisted in browser localStorage, not a server database. There is no documented backend contract for syncing this field.

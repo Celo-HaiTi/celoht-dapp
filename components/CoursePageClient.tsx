@@ -9,15 +9,17 @@ import {
   getAssessmentProgress,
   getAcademyState,
   getActiveLesson,
+  getReadPageIds,
   markCourseComplete,
   markLessonComplete,
+  markLessonPageRead,
   saveAssessmentProgress,
   saveLessonNote,
   setActiveLesson,
   toggleLessonBookmark,
 } from "@/lib/academy/state";
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
-import { evaluateLessonAnswer } from "@/lib/academy/assessment";
+import { evaluateLessonAnswer, lessonRequirementsMet } from "@/lib/academy/assessment";
 import { auditCourseContent } from "@/lib/academy/content-quality";
 import { enrollBackendCourse, isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
@@ -67,7 +69,7 @@ function CoursePageContent({
     return index >= 0 ? index : 0;
   });
   const [activePage, setActivePage] = useState(0);
-  const [readPages, setReadPages] = useState<string[]>([]);
+  const [readPages, setReadPages] = useState<string[]>(() => getReadPageIds(courseId, undefined, studentId));
   const [readingProgress, setReadingProgress] = useState(0);
   const [bookmarkedLessonIds, setBookmarkedLessonIds] = useState(
     () => getAcademyState(undefined, studentId).bookmarkedLessonIds[courseId] ?? [],
@@ -143,16 +145,23 @@ function CoursePageContent({
   const answeredCount = allQuestions.filter((question) => question.id in answers).length;
   const isComplete = progress.includes(courseId);
   const activeStageQuestions = lesson.stages[activeStage]?.questions ?? [];
+  const activeStagePages = lesson.stages[activeStage]?.pages ?? [];
   const stagePage = lesson.stages[activeStage]?.pages?.[activePage];
-  const stageCompleted =
-    (lesson.stages[activeStage]?.pages ? !!stagePage && readPages.includes(stagePage.id) : true) &&
-    (activeStageQuestions.length === 0 || activeStageQuestions.every((question) => results[question.id]?.correct));
+  const stageCompleted = lessonRequirementsMet(
+    activeStagePages.map((page) => page.id),
+    activeStageQuestions.map((question) => question.id),
+    readPages,
+    results,
+  );
   const canSubmitFinal = allQuestions.length > 0 && answeredCount === allQuestions.length && score >= lesson.passingScore;
 
   function handleAnswer(question: LessonQuestion, value: string | number | boolean) {
     const nextAnswers = { ...answers, [question.id]: value };
+    const nextResults = { ...results };
+    delete nextResults[question.id];
     setAnswers(nextAnswers);
-    saveAssessmentProgress(courseId, nextAnswers, results, undefined, studentId);
+    setResults(nextResults);
+    saveAssessmentProgress(courseId, nextAnswers, nextResults, undefined, studentId);
   }
 
   function submitAnswer(question: LessonQuestion) {
@@ -173,14 +182,31 @@ function CoursePageContent({
     setResults(nextResults);
     saveAssessmentProgress(courseId, answers, nextResults, undefined, studentId);
     setStatusMessage(result.correct ? t("course.answerRecorded") : result.feedback);
-    if (result.correct) {
-      const lessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
-      markLessonComplete(selectedCourse.id, lessonId, undefined, studentId);
-      setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
-      window.dispatchEvent(new Event("celoht-progress"));
-      if (isBackendConfigured() && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(lessonId)) {
-        void saveBackendProgress(lessonId, true).catch(() => undefined);
-      }
+    completeActiveLessonIfReady(readPages, nextResults);
+  }
+
+  function completeActiveLessonIfReady(
+    completedPageIds: string[],
+    completedQuestionResults: Record<string, { correct: boolean; feedback: string }>,
+  ) {
+    const activeLesson = lesson.stages[activeStage];
+    if (!activeLesson?.pages?.length || activeLesson.questions.length === 0) return;
+    if (!lessonRequirementsMet(
+      activeLesson.pages.map((page) => page.id),
+      activeLesson.questions.map((question) => question.id),
+      completedPageIds,
+      completedQuestionResults,
+    )) return;
+
+    const lessonId = activeLesson.id;
+    const alreadyCompleted = getAcademyState(undefined, studentId).completedLessonIds[selectedCourse.id] ?? [];
+    if (alreadyCompleted.includes(lessonId)) return;
+
+    markLessonComplete(selectedCourse.id, lessonId, undefined, studentId);
+    setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
+    window.dispatchEvent(new Event("celoht-progress"));
+    if (isBackendConfigured() && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(lessonId)) {
+      void saveBackendProgress(lessonId, true).catch(() => undefined);
     }
   }
 
@@ -202,7 +228,9 @@ function CoursePageContent({
 
   function markPageRead() {
     if (!stagePage) return;
-    setReadPages((previous) => previous.includes(stagePage.id) ? previous : [...previous, stagePage.id]);
+    const nextReadPages = markLessonPageRead(selectedCourse.id, stagePage.id, undefined, studentId);
+    setReadPages(nextReadPages);
+    completeActiveLessonIfReady(nextReadPages, results);
   }
 
   function toggleBookmark(lessonId: string) {
@@ -243,6 +271,20 @@ function CoursePageContent({
   }
 
   const stage = lesson.stages[activeStage];
+  const pageStatusMessage = (() => {
+    switch (stagePage?.editorialStatus ?? "draft") {
+      case "research_completed":
+        return t("course.pageStatusResearchCompleted");
+      case "academic_review_pending":
+        return t("course.pageStatusReviewPending");
+      case "academically_reviewed":
+        return t("course.pageStatusAcademicallyReviewed");
+      case "published":
+        return t("course.pageStatusPublished");
+      case "draft":
+        return t("course.pageStatusDraft");
+    }
+  })();
 
   return (
     <div className="app-shell min-h-[calc(100dvh-64px)] px-4 py-8 pb-28 sm:px-6 lg:px-8 lg:py-12">
@@ -392,9 +434,7 @@ function CoursePageContent({
                 <h3 id="lesson-page-heading" className="lesson-page-title mt-5 font-display text-2xl font-semibold text-white sm:text-3xl">
                   {stage.pages[activePage]?.title}
                 </h3>
-                {stage.pages[activePage]?.editorialStatus !== "approved" && (
-                  <p className="lesson-draft-notice mt-4" role="status">{t("course.pageReviewNotice")}</p>
-                )}
+                <p className="lesson-draft-notice mt-4" role="status">{pageStatusMessage}</p>
                 {stage.pages[activePage]?.learningObjectives && stage.pages[activePage].learningObjectives!.length > 0 && (
                   <section className="lesson-objectives mt-6" aria-labelledby="lesson-objectives-heading">
                     <h4 id="lesson-objectives-heading" className="lesson-block-label">{t("course.learningObjectives")}</h4>

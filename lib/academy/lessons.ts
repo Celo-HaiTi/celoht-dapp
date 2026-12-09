@@ -11,7 +11,12 @@ export type LessonQuestion = {
   explanation: string;
 };
 
-export type LessonEditorialStatus = "draft" | "in_review" | "approved";
+export type LessonEditorialStatus =
+  | "draft"
+  | "research_completed"
+  | "academic_review_pending"
+  | "academically_reviewed"
+  | "published";
 
 export type LessonReference = {
   id: string;
@@ -1557,7 +1562,7 @@ export function buildLessonBlueprint(
       };
     })
     : buildGenericLesson(title, language, course);
-  const editorialStatus: LessonEditorialStatus = isHousehold ? "in_review" : "draft";
+  const editorialStatus: LessonEditorialStatus = "draft";
   const stagesWithEditorialStatus = stages.map((stage) => {
     const authoredLesson = course.id
       ? getAuthoredLesson(course.id, stage.id, normalized)

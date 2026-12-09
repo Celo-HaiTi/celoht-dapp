@@ -40,3 +40,15 @@ export function evaluateLessonAnswer(question: LessonQuestion, value: string | n
   }
   return typeof question.answer === "string" && value === question.answer;
 }
+
+export function lessonRequirementsMet(
+  pageIds: readonly string[],
+  questionIds: readonly string[],
+  readPageIds: readonly string[],
+  results: Record<string, { correct: boolean } | undefined>,
+) {
+  return pageIds.length > 0 &&
+    questionIds.length > 0 &&
+    pageIds.every((pageId) => readPageIds.includes(pageId)) &&
+    questionIds.every((questionId) => results[questionId]?.correct === true);
+}

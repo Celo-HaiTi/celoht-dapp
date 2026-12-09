@@ -34,6 +34,7 @@ export type AcademyState = {
   certificateRecords: AcademyCertificateRecord[];
   activeLessonIds: Record<string, string>;
   completedLessonIds: Record<string, string[]>;
+  readPageIds: Record<string, string[]>;
   bookmarkedLessonIds: Record<string, string[]>;
   lessonNotes: Record<string, Record<string, string>>;
   assessmentProgress: Record<string, AcademyAssessmentProgress>;
@@ -54,6 +55,7 @@ function sameAcademyState(left: AcademyState, right: AcademyState) {
     left.completedCourseIds.every((courseId, index) => courseId === right.completedCourseIds[index]) &&
     JSON.stringify(left.activeLessonIds) === JSON.stringify(right.activeLessonIds) &&
     JSON.stringify(left.completedLessonIds) === JSON.stringify(right.completedLessonIds) &&
+    JSON.stringify(left.readPageIds) === JSON.stringify(right.readPageIds) &&
     JSON.stringify(left.bookmarkedLessonIds) === JSON.stringify(right.bookmarkedLessonIds) &&
     JSON.stringify(left.lessonNotes) === JSON.stringify(right.lessonNotes) &&
     JSON.stringify(left.assessmentProgress) === JSON.stringify(right.assessmentProgress) &&
@@ -109,6 +111,7 @@ const defaultState = (studentId = "guest"): AcademyState => ({
   certificateRecords: [],
   activeLessonIds: {},
   completedLessonIds: {},
+  readPageIds: {},
   bookmarkedLessonIds: {},
   lessonNotes: {},
   assessmentProgress: {},
@@ -182,6 +185,16 @@ function normalizeLessonIdLists(value: unknown): Record<string, string[]> {
   ]));
 }
 
+function normalizeReadPageIds(value: unknown): Record<string, string[]> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter((entry) =>
+    Array.isArray(entry[1]),
+  ).map(([courseId, pageIds]) => [
+    courseId,
+    [...new Set((pageIds as unknown[]).filter((pageId): pageId is string => typeof pageId === "string"))],
+  ]));
+}
+
 function normalizeLessonNotes(value: unknown): Record<string, Record<string, string>> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter((entry) =>
@@ -217,6 +230,7 @@ export function getAcademyState(storage?: StorageLike, studentId = "guest"): Aca
       certificateRecords: Array.isArray(parsed.certificateRecords) ? parsed.certificateRecords.filter((record): record is AcademyCertificateRecord => !!record && typeof record.courseId === "string" && typeof record.id === "string") : [],
       activeLessonIds: normalizeActiveLessonIds(parsed.activeLessonIds),
       completedLessonIds: normalizeLessonIdLists(parsed.completedLessonIds),
+      readPageIds: normalizeReadPageIds(parsed.readPageIds),
       bookmarkedLessonIds: normalizeLessonIdLists(parsed.bookmarkedLessonIds),
       lessonNotes: normalizeLessonNotes(parsed.lessonNotes),
       assessmentProgress: normalizeAssessmentProgress(parsed.assessmentProgress),
@@ -327,6 +341,24 @@ export function markLessonComplete(courseId: string, lessonId: string, storage?:
     },
   }, storage);
   return true;
+}
+
+export function getReadPageIds(courseId: string, storage?: StorageLike, studentId = "guest") {
+  return getAcademyState(storage, studentId).readPageIds[courseId] ?? [];
+}
+
+export function markLessonPageRead(courseId: string, pageId: string, storage?: StorageLike, studentId = "guest") {
+  if (!courseId || !pageId) return getReadPageIds(courseId, storage, studentId);
+  const state = getAcademyState(storage, studentId);
+  const readPageIds = state.readPageIds[courseId] ?? [];
+  if (readPageIds.includes(pageId)) return readPageIds;
+
+  const next = [...readPageIds, pageId];
+  writeAcademyState({
+    ...state,
+    readPageIds: { ...state.readPageIds, [courseId]: next },
+  }, storage);
+  return next;
 }
 
 export function toggleLessonBookmark(courseId: string, lessonId: string, storage?: StorageLike, studentId = "guest") {
