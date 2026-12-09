@@ -1,35 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, CircleHelp, Lightbulb, PlayCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, CircleHelp, Lightbulb } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
 import { courses } from "@/lib/data/courses";
 import { getAcademyState, markCourseComplete } from "@/lib/academy/state";
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
-import { isBackendConfigured, saveBackendProgress } from "@/lib/backend";
+import { isBackendConfigured, submitBackendAssessment } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
-
-type LessonRecord = { id: string; title: string; summary: string };
-
-const extraLessons: Record<string, LessonRecord> = {
-  "digital-payments": {
-    id: "digital-payments",
-    title: "Digital payments",
-    summary: "Understand payment rails, transaction records, and risk-aware approval decisions.",
-  },
-  "web3-safety": {
-    id: "web3-safety",
-    title: "Web3 safety",
-    summary: "Protect your wallet, data, and approvals using safe digital practices.",
-  },
-};
 
 const progressCache = new Map<string, { raw: string; value: string[] }>();
 
 export default function CoursePageClient({ courseId }: { courseId: string }) {
   const { language } = useI18n();
-  const course = courses.find((item) => item.id === courseId) ?? extraLessons[courseId];
+  const course = courses.find((item) => item.id === courseId);
   const { address } = useAccount();
   const progress = useSyncExternalStore(subscribeProgress, () => readProgress(address), () => []);
   const lesson = useMemo(() => buildLessonBlueprint(course ?? {}, language), [course, language]);
@@ -43,6 +28,21 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
         <h1 className="font-display text-3xl font-semibold text-white">Lesson not found</h1>
+        <Link href="/learn" className="mt-5 inline-flex text-gold-300">
+          Back to Academy
+        </Link>
+      </div>
+    );
+  }
+
+  if (course.publicationStatus !== "published") {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <p className="section-kicker">Content unavailable</p>
+        <h1 className="mt-3 font-display text-3xl font-semibold text-white">{course.title}</h1>
+        <p className="mt-3 text-sm leading-6 text-parchment-100/65">
+          This course has not completed publication approval and is not available to learners.
+        </p>
         <Link href="/learn" className="mt-5 inline-flex text-gold-300">
           Back to Academy
         </Link>
@@ -115,17 +115,21 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
       return;
     }
 
+    if (!isBackendConfigured()) {
+      setStatusMessage("Academic progress cannot be recorded because the authenticated Academy backend is unavailable.");
+      return;
+    }
+
     try {
-      if (isBackendConfigured()) {
-        await saveBackendProgress(courseId, true).catch(() => undefined);
-      }
+      await submitBackendAssessment(courseId, allQuestions.map((question) => ({
+        questionId: question.id,
+        answer: answers[question.id],
+      })));
       markCourseComplete(courseId, undefined, address?.toLowerCase() ?? "guest");
       window.dispatchEvent(new Event("celoht-progress"));
-      setStatusMessage("Assessment submitted successfully. The next lesson is now unlocked.");
+      setStatusMessage("Assessment submitted successfully. Server-side eligibility will determine the next stage.");
     } catch {
-      markCourseComplete(courseId, undefined, address?.toLowerCase() ?? "guest");
-      window.dispatchEvent(new Event("celoht-progress"));
-      setStatusMessage("Assessment submitted locally because the backend is not configured for this learner session.");
+      setStatusMessage("The server could not verify this assessment. No completion or certificate eligibility was recorded.");
     }
   }
 
@@ -164,12 +168,6 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
               </li>
             ))}
           </ol>
-        </div>
-
-        <div className="mt-6 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-4 text-sm leading-6 text-cyan-100">
-          <button type="button" className="flex w-full items-center gap-3 text-left font-semibold" onClick={() => setActiveStage((value) => Math.min(value + 1, lesson.stages.length - 1))}>
-            <PlayCircle size={18} aria-hidden="true" /> Practice mode
-          </button>
         </div>
 
         <div className="mt-8 rounded-2xl border border-white/10 bg-navy-950/60 p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
@@ -366,7 +364,7 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
             <div>
               <p className="font-medium text-white">Progress and persistence</p>
               <p className="mt-1">
-                Progress is saved locally on this device when no authenticated backend session is active. If the CeloHT backend is configured and the learner is authenticated, completion is synced there as well.
+                Academic completion is not authoritative in browser storage. The implementation requires a verified authenticated backend session before progress or certificate eligibility can be recorded.
               </p>
             </div>
           </div>

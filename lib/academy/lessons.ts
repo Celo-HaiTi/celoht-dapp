@@ -59,6 +59,14 @@ const stageLabels = {
     reflection: "Évaluation et réflexion",
     completion: "Vérification des connaissances et achèvement",
   },
+  "pt-BR": {
+    introduction: "Introducao academica",
+    concepts: "Conceitos essenciais",
+    examples: "Exemplos resolvidos",
+    exercises: "Exercicios praticos",
+    reflection: "Avaliacao e reflexao",
+    completion: "Verificacao de conhecimento e conclusao",
+  },
 } as const;
 
 function normalizeLanguage(language?: string): keyof typeof stageLabels {

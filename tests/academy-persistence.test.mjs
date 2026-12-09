@@ -9,7 +9,7 @@ import {
 } from "../lib/academy/state.ts";
 import { courses } from "../courses.ts";
 
-test("academy state can enroll, track completion, and issue certificate records", () => {
+test("academy state can enroll and track completion without creating unverified certificates", () => {
   const targetCourse = courses.find((course) => course.schoolId === "financial-literacy") ?? courses[0];
   const storage = createMemoryStorage();
   const enrolled = enrollCourse(targetCourse.id, storage, "student-1");
@@ -23,7 +23,7 @@ test("academy state can enroll, track completion, and issue certificate records"
 
   const state = getAcademyState(storage, "student-1");
   assert.ok(state.completedCourseIds.includes(targetCourse.id));
-  assert.ok(getCertificateRecords(storage, "student-1").some((record) => record.courseId === targetCourse.id));
+  assert.equal(getCertificateRecords(storage, "student-1").length, 0);
 });
 
 test("academy state snapshots are stable for external-store subscriptions", () => {

@@ -1,4 +1,4 @@
-export const supportedLanguages = ["ht", "en", "fr", "es"] as const;
+export const supportedLanguages = ["ht", "en", "fr", "es", "pt-BR"] as const;
 
 export type Language = (typeof supportedLanguages)[number];
 
@@ -103,6 +103,7 @@ export type TranslationKey =
   | "language.en"
   | "language.fr"
   | "language.es"
+  | "language.pt-BR"
   | "wallet.connect"
   | "wallet.balance"
   | "wallet.send"

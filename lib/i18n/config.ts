@@ -12,6 +12,7 @@ export const languageLabels: Record<Language, string> = {
   en: "English",
   fr: "Français",
   es: "Español",
+  "pt-BR": "Português (Brasil)",
 };
 
 export const isLanguage = runtime.isLanguage as (value: unknown) => value is Language;

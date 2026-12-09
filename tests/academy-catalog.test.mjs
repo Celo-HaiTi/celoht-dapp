@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { academySchools, courses, academyCourseCount } from "../courses.ts";
 
-test("academy catalog has all required faculties and launch catalog size", () => {
-  assert.equal(academySchools.length, 15);
-  assert.equal(courses.length, 150);
-  assert.equal(academyCourseCount, 150);
-  assert.ok(academySchools.every((school) => school.courses.length >= 10));
+test("academy catalog contains no placeholder course expansion", () => {
+  assert.equal(courses.length, 1);
+  assert.equal(academyCourseCount, 1);
+  assert.equal(academySchools.length, 1);
+  assert.ok(courses.every((course) => course.publicationStatus === "in_review"));
 });
 
 test("every course includes academic metadata and progression data", () => {
