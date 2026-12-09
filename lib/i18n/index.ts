@@ -2,9 +2,10 @@ import { en } from "./translations/en";
 import { es } from "./translations/es";
 import { fr } from "./translations/fr";
 import { ht } from "./translations/ht";
+import { ptBR } from "./translations/pt-BR";
 import type { Language, TranslationDictionary, TranslationKey, TranslationValues } from "./types";
 
-export const translations: Record<Language, TranslationDictionary> = { ht, en, fr, es };
+export const translations: Record<Language, TranslationDictionary> = { ht, en, fr, es, "pt-BR": ptBR };
 
 export function translate(language: Language, key: TranslationKey, values?: TranslationValues): string {
   const value = translations[language][key] ?? translations.ht[key];

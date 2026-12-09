@@ -1,6 +1,6 @@
 import type { Language } from "./types";
 
-const localeMap: Record<Language, string> = { ht: "ht-HT", en: "en-US", fr: "fr-FR", es: "es-ES" };
+const localeMap: Record<Language, string> = { ht: "ht-HT", en: "en-US", fr: "fr-FR", es: "es-ES", "pt-BR": "pt-BR" };
 
 export function localeFor(language: Language) {
   return localeMap[language];

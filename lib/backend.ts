@@ -10,6 +10,8 @@ export type BackendError = {
 export type BackendProfile = { profileId: string; walletAddress: string; role: string; displayName: string | null; avatarUrl: string | null };
 export type BackendCourse = { id: string; title: string; description: string | null; created_at: string };
 export type BackendProgressRecord = { lesson_id: string; completed: boolean; completed_at: string | null };
+export type BackendAcademyEnrollment = { courseId: string; enrolledAt: string; status: "active" | "completed" | "suspended" };
+export type BackendAssessmentAttempt = { attemptId: string; assessmentId: string; score: number; passed: boolean; submittedAt: string };
 export type BackendAgentApplication = { id: string; off_chain_kyc_status: string; on_chain_registry_status: string | null; created_at: string; updated_at: string };
 export type BackendReforestationProject = { id: string; title: string; description: string | null; location: string | null; financialContributionCount: number; verifiedTreesPlanted: number };
 export type BackendEvidence = { id: string; project_id: string; trees_verified: number | null; verified_at: string | null; created_at: string };
@@ -284,6 +286,24 @@ export function saveBackendProgress(lessonId: string, completed: boolean) {
     method: "POST",
     body: JSON.stringify({ lessonId, completed }),
   }, isBackendProgressRecord);
+}
+
+export function enrollBackendCourse(courseId: string) {
+  return request<BackendAcademyEnrollment>("/academy/enrollments", {
+    method: "POST",
+    body: JSON.stringify({ courseId }),
+  }, (value): value is BackendAcademyEnrollment => isRecord(value)
+    && isString(value.courseId) && isString(value.enrolledAt)
+    && (value.status === "active" || value.status === "completed" || value.status === "suspended"));
+}
+
+export function submitBackendAssessment(assessmentId: string, answers: Array<{ questionId: string; answer: unknown }>) {
+  return request<BackendAssessmentAttempt>("/academy/assessments/submit", {
+    method: "POST",
+    body: JSON.stringify({ assessmentId, answers }),
+  }, (value): value is BackendAssessmentAttempt => isRecord(value)
+    && isString(value.attemptId) && isString(value.assessmentId)
+    && typeof value.score === "number" && typeof value.passed === "boolean" && isString(value.submittedAt));
 }
 
 export function submitBackendAgentApplication(applicationData: Record<string, unknown>) {

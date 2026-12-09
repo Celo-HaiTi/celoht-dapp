@@ -13,15 +13,16 @@ const progressCache = new Map<string, { raw: string; value: string[] }>();
 export default function LearnPage() {
   const { t } = useI18n();
   const completed = useSyncExternalStore(subscribeProgress, readProgress, () => []);
-  const completedCourses = courses.filter((course) => completed.includes(course.id));
-  const currentCourse = courses.find((course) => !completed.includes(course.id));
-  const totalLessons = courses.reduce((sum, course) => sum + course.modules.length, 0);
+  const publishedCourses = courses.filter((course) => course.publicationStatus === "published");
+  const completedCourses = publishedCourses.filter((course) => completed.includes(course.id));
+  const currentCourse = publishedCourses.find((course) => !completed.includes(course.id));
+  const totalLessons = publishedCourses.reduce((sum, course) => sum + course.modules.length, 0);
   const completedLessons = completedCourses.reduce((sum, course) => sum + course.modules.length, 0);
   const percent = totalLessons ? Math.round((completedLessons / totalLessons) * 100) : 0;
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState(t("learn.allLevels"));
 
-  const filteredCourses = useMemo(() => courses.filter((course) => {
+  const filteredCourses = useMemo(() => publishedCourses.filter((course) => {
     const matchesSearch = `${course.title} ${course.summary}`.toLowerCase().includes(search.toLowerCase());
     return matchesSearch && (level === t("learn.allLevels") || course.level === level);
   }), [level, search, t]);

@@ -24,6 +24,7 @@ test("validates supported language values", () => {
   assert.equal(isLanguage("en"), true);
   assert.equal(isLanguage("fr"), true);
   assert.equal(isLanguage("es"), true);
+  assert.equal(isLanguage("pt-BR"), true);
   assert.equal(isLanguage("de"), false);
   assert.equal(isLanguage("English"), false);
 });
@@ -33,6 +34,7 @@ test("maps browser locale variants", () => {
   assert.equal(languageFromLocale("en-US"), "en");
   assert.equal(languageFromLocale("fr-CA"), "fr");
   assert.equal(languageFromLocale("es-DO"), "es");
+  assert.equal(languageFromLocale("pt-BR"), "pt-BR");
 });
 
 test("stored language has priority over browser locale", () => {

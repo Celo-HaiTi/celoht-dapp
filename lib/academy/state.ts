@@ -170,16 +170,7 @@ export function markCourseComplete(courseId: string, storage?: StorageLike, stud
     studentId: studentId.toLowerCase(),
     enrolledCourseIds: [...new Set([...state.enrolledCourseIds, courseId])],
     completedCourseIds: [...new Set([...state.completedCourseIds, courseId])],
-    certificateRecords: [
-      ...state.certificateRecords.filter((record) => record.courseId !== courseId),
-      {
-        id: `certificate-${courseId}-${studentId.toLowerCase()}`,
-        courseId,
-        title: course.title,
-        studentId: studentId.toLowerCase(),
-        issuedAt: new Date().toISOString(),
-      },
-    ],
+    certificateRecords: state.certificateRecords,
   };
 
   writeAcademyState(nextState, storage);
