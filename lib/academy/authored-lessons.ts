@@ -53,6 +53,21 @@ import { authoredHouseholdDebtPrinciplesLesson } from "./authored-household-debt
 import { authoredHouseholdDebtWorkedApplicationLesson } from "./authored-household-debt-worked-application.ts";
 import { authoredHouseholdDebtPracticalExerciseLesson } from "./authored-household-debt-practical-exercise.ts";
 import { authoredHouseholdDebtKnowledgeCheckLesson } from "./authored-household-debt-knowledge-check.ts";
+import { authoredHouseholdPlanningScenariosLesson } from "./authored-household-planning-scenarios.ts";
+import { authoredHouseholdScenarioPrinciplesLesson } from "./authored-household-scenario-principles.ts";
+import { authoredHouseholdScenarioWorkedApplicationLesson } from "./authored-household-scenario-worked-application.ts";
+import { authoredHouseholdScenarioPracticalExerciseLesson } from "./authored-household-scenario-practical-exercise.ts";
+import { authoredHouseholdScenarioKnowledgeCheckLesson } from "./authored-household-scenario-knowledge-check.ts";
+import { authoredHouseholdTrackingFoundationsLesson } from "./authored-household-tracking-foundations.ts";
+import { authoredHouseholdTrackingPrinciplesLesson } from "./authored-household-tracking-principles.ts";
+import { authoredHouseholdTrackingWorkedApplicationLesson } from "./authored-household-tracking-worked-application.ts";
+import { authoredHouseholdTrackingPracticalExerciseLesson } from "./authored-household-tracking-practical-exercise.ts";
+import { authoredHouseholdTrackingKnowledgeCheckLesson } from "./authored-household-tracking-knowledge-check.ts";
+import { authoredHouseholdFairnessFoundationsLesson } from "./authored-household-fairness-foundations.ts";
+import { authoredHouseholdFairnessPrinciplesLesson } from "./authored-household-fairness-principles.ts";
+import { authoredHouseholdFairnessWorkedApplicationLesson } from "./authored-household-fairness-worked-application.ts";
+import { authoredHouseholdFairnessPracticalExerciseLesson } from "./authored-household-fairness-practical-exercise.ts";
+import { authoredHouseholdFairnessKnowledgeCheckLesson } from "./authored-household-fairness-knowledge-check.ts";
 import {
   authoredHouseholdBudgetPrinciplesEsLesson,
   authoredHouseholdBudgetPrinciplesFrLesson,
@@ -377,6 +392,21 @@ const authoredLessons = new Map(
     authoredHouseholdDebtWorkedApplicationLesson,
     authoredHouseholdDebtPracticalExerciseLesson,
     authoredHouseholdDebtKnowledgeCheckLesson,
+    authoredHouseholdPlanningScenariosLesson,
+    authoredHouseholdScenarioPrinciplesLesson,
+    authoredHouseholdScenarioWorkedApplicationLesson,
+    authoredHouseholdScenarioPracticalExerciseLesson,
+    authoredHouseholdScenarioKnowledgeCheckLesson,
+    authoredHouseholdTrackingFoundationsLesson,
+    authoredHouseholdTrackingPrinciplesLesson,
+    authoredHouseholdTrackingWorkedApplicationLesson,
+    authoredHouseholdTrackingPracticalExerciseLesson,
+    authoredHouseholdTrackingKnowledgeCheckLesson,
+    authoredHouseholdFairnessFoundationsLesson,
+    authoredHouseholdFairnessPrinciplesLesson,
+    authoredHouseholdFairnessWorkedApplicationLesson,
+    authoredHouseholdFairnessPracticalExerciseLesson,
+    authoredHouseholdFairnessKnowledgeCheckLesson,
     authoredHouseholdBudgetPrinciplesHtLesson,
     authoredHouseholdBudgetPrinciplesEsLesson,
     authoredHouseholdBudgetPrinciplesFrLesson,
