@@ -1571,31 +1571,29 @@ export function buildLessonBlueprint(
         pages: authoredLesson.pages,
         questions: authoredLesson.questions,
       }
-      : isHousehold
-        ? stage
-        : {
-          ...stage,
-          body: [],
-          bullets: undefined,
-          table: undefined,
-          example: undefined,
-          commonMistakes: undefined,
-          riskConsiderations: undefined,
-          pages: stage.pages?.map((page) => ({
-            ...page,
-            paragraphs: [],
-            exercise: undefined,
-            learningObjectives: [],
-            definitions: [],
-            formulas: [],
-            examples: [],
-            tables: [],
-            supplementary: [],
-            references: [],
-          })),
-          questions: [],
-        };
-    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson || isHousehold
+      : {
+        ...stage,
+        body: [],
+        bullets: undefined,
+        table: undefined,
+        example: undefined,
+        commonMistakes: undefined,
+        riskConsiderations: undefined,
+        pages: stage.pages?.map((page) => ({
+          ...page,
+          paragraphs: [],
+          exercise: undefined,
+          learningObjectives: [],
+          definitions: [],
+          formulas: [],
+          examples: [],
+          tables: [],
+          supplementary: [],
+          references: [],
+        })),
+        questions: [],
+      };
+    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson
       ? "authored"
       : "generated";
     return {

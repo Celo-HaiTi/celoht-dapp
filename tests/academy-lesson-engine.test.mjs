@@ -5,15 +5,8 @@ import { evaluateLessonAnswer } from "../lib/academy/assessment.ts";
 import { buildLessonBlueprint } from "../lib/academy/lessons.ts";
 
 test("household budget lesson contains real educational material and required stages", () => {
-  const course = {
-    id: "financial-literacy-household-budget-design",
-    title: "Household Budget Design",
-    summary: "Plan monthly income, allocate spending, and build a resilient household budget.",
-    schoolId: "financial-literacy",
-    program: "Financial Literacy",
-    modules: ["Academic introduction", "Core concepts", "Worked examples", "Practical exercises", "Assessment and reflection"],
-    learningObjectives: ["Understand income and expense planning", "Apply the 50/30/20 rule"],
-  };
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
 
   const lesson = buildLessonBlueprint(course);
 
@@ -23,18 +16,24 @@ test("household budget lesson contains real educational material and required st
   assert.ok(lesson.stages[4].title.includes("Knowledge check"));
   assert.ok(lesson.stages[59].title.includes("Knowledge check"));
   assert.ok(lesson.summary.toLowerCase().includes("budget"));
-  assert.ok(lesson.stages.some((stage) => stage.body.some((text) => text.toLowerCase().includes("income"))));
+  assert.equal(lesson.stages[0].contentOrigin, "authored");
+  assert.ok(lesson.stages[0].pages?.some((page) =>
+    page.paragraphs.some((text) => text.toLowerCase().includes("income")),
+  ));
   assert.ok(!lesson.stages.some((stage) => stage.body.some((text) => text.includes("This lesson explains a practical idea in clear language."))));
-  assert.ok(lesson.stages.some((stage) => stage.questions.length > 0));
+  assert.equal(lesson.stages[0].questions.length, 10);
+  assert.ok(lesson.stages.slice(1).every((stage) =>
+    stage.contentOrigin === "generated" &&
+    stage.questions.length === 0 &&
+    stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
+  ));
   assert.equal(lesson.stages.length, 60);
   assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
 });
 
 test("household budget lesson is localized in all supported languages", () => {
-  const course = {
-    title: "Household Budget Design",
-    summary: "Build a realistic household budget.",
-  };
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
   const expectedTitles = {
     ht: "Desen Bidjè Kay",
     en: "Household Budget Design",
@@ -47,8 +46,15 @@ test("household budget lesson is localized in all supported languages", () => {
     const lesson = buildLessonBlueprint(course, language);
     assert.equal(lesson.title, title);
     assert.equal(lesson.stages.length, 60);
-    assert.ok(lesson.stages.every((stage) => stage.body.length > 0));
-    assert.ok(lesson.stages.every((stage) => stage.questions.length >= 1 || stage.id === "knowledge-check-and-completion"));
+    assert.equal(lesson.stages[0].contentOrigin, "authored", language);
+    assert.equal(lesson.stages[0].questions.length, 10, language);
+    assert.ok(lesson.stages[0].pages?.every((page) => page.paragraphs.length > 0), language);
+    assert.ok(lesson.stages.slice(1).every((stage) =>
+      stage.contentOrigin === "generated" &&
+      stage.body.length === 0 &&
+      stage.questions.length === 0 &&
+      stage.pages?.every((page) => page.paragraphs.length === 0),
+    ), language);
   }
 });
 
@@ -67,6 +73,7 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
 test("catalog blueprints keep authored content and withhold unauthored template lessons", () => {
   const firstLessonTitles = new Set();
   const authoredResearchLessons = new Set([
+    "household-budget-design-chapter-1-lesson-1",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
@@ -142,10 +149,20 @@ test("generated lesson pages retain draft or review status until editorial appro
   const householdCourse = courses.find((course) => course.id === "financial-literacy-household-budget-design");
   assert.ok(householdCourse);
   const householdLesson = buildLessonBlueprint(householdCourse, "en");
-  assert.ok(householdLesson.stages.every((stage) =>
-    stage.contentOrigin === "authored" &&
+  assert.ok(householdLesson.stages[0].contentOrigin === "authored");
+  assert.ok(householdLesson.stages[0].pages?.every((page) =>
+    page.editorialStatus === "research_completed",
+  ));
+  assert.ok(householdLesson.stages.slice(1).every((stage) =>
+    stage.contentOrigin === "generated" &&
     stage.pages?.length === 5 &&
-    stage.pages.every((page) => page.editorialStatus === "draft"),
+    stage.questions.length === 0 &&
+    stage.pages.every((page) =>
+      page.editorialStatus === "draft" &&
+      page.paragraphs.length === 0 &&
+      !page.exercise &&
+      page.references?.length === 0,
+    ),
   ));
 });
 
@@ -271,6 +288,38 @@ test("Virtual Card Operations first lesson has complete substantive editions in 
   assert.ok(english.pages?.[0].paragraphs.some((paragraph) =>
     paragraph.includes("credential") && paragraph.includes("payment rail"),
   ));
+
+  for (const [language, lesson] of editions) {
+    assert.ok(lesson, language);
+    assert.equal(lesson.contentOrigin, "authored", language);
+    assert.equal(lesson.pages?.length, 5, language);
+    assert.equal(lesson.questions.length, 10, language);
+    assert.ok(lesson.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ), language);
+    assert.ok(lesson.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.url.startsWith("https://")),
+    ), language);
+    if (language !== "en") {
+      assert.notEqual(lesson.pages?.[0].title, english.pages?.[0].title, language);
+      assert.notEqual(lesson.pages?.[0].paragraphs[0], english.pages?.[0].paragraphs[0], language);
+      assert.notEqual(lesson.questions[0].prompt, english.questions[0].prompt, language);
+    }
+  }
+});
+
+test("Household Budget Design first lesson has a cited, substantive edition in all five languages", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-1-lesson-1";
+  const editions = new Map(["ht", "en", "es", "fr", "pt-BR"].map((language) => [
+    language,
+    buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId),
+  ]));
+  const english = editions.get("en");
+  assert.ok(english);
 
   for (const [language, lesson] of editions) {
     assert.ok(lesson, language);
