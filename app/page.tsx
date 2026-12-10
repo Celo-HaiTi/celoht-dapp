@@ -38,10 +38,10 @@ export default function HomePage() {
   const usdmAmount = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals) : "—";
 
   const modules = [
-    { label: t("common.learn"), eyebrow: t("common.learn"), description: t("overview.moduleLearnDescription"), href: "/learn", icon: GraduationCap, action: t("overview.openLearn"), tone: "gold" },
-    { label: t("common.finance"), eyebrow: t("common.wallet"), description: t("overview.moduleFinanceDescription"), href: "/wallet", icon: WalletCards, action: t("common.open"), tone: "cyan" },
-    { label: t("common.agents"), eyebrow: t("common.agents"), description: t("overview.moduleAgentsDescription"), href: "/agents", icon: Users, action: t("common.agents"), tone: "green" },
-    { label: t("common.reforest"), eyebrow: t("common.reforest"), description: t("overview.moduleReforestDescription"), href: "/reforestation", icon: Leaf, action: t("common.reforest"), tone: "green" },
+    { label: t("common.learn"), description: t("overview.moduleLearnDescription"), href: "/learn", icon: GraduationCap, tone: "gold" },
+    { label: t("common.finance"), description: t("overview.moduleFinanceDescription"), href: "/wallet", icon: WalletCards, tone: "cyan" },
+    { label: t("common.agents"), description: t("overview.moduleAgentsDescription"), href: "/agents", icon: Users, tone: "green" },
+    { label: t("common.reforest"), description: t("overview.moduleReforestDescription"), href: "/reforestation", icon: Leaf, tone: "green" },
   ] as const;
 
   return (
@@ -83,9 +83,9 @@ export default function HomePage() {
         </header>
 
         <section className="mt-7" aria-labelledby="actions-heading">
-          <div className="flex items-end justify-between gap-4"><div><p className="section-kicker">{t("overview.nextMove")}</p><h2 id="actions-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("overview.exploreCeloht")}</h2></div><span className="hidden text-xs text-parchment-100/40 sm:block">{t("common.open")}</span></div>
+          <div><p className="section-kicker">{t("overview.nextMove")}</p><h2 id="actions-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("overview.exploreCeloht")}</h2></div>
           <div className="module-collection mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-12">
-            {modules.map(({ label, eyebrow, description, href, icon: Icon, action, tone }, index) => (
+            {modules.map(({ label, description, href, icon: Icon, tone }, index) => (
               <Link
                 key={href}
                 href={href}
@@ -94,10 +94,8 @@ export default function HomePage() {
                 onPointerLeave={resetModuleCardPointer}
               >
                 <div className="flex items-start justify-between"><span className="module-icon"><Icon size={21} aria-hidden="true" /></span><ArrowUpRight size={17} className="text-parchment-100/35 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></div>
-                <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.18em] text-parchment-100/42">{eyebrow}</p>
-                <h3 className="mt-1 font-display text-xl font-semibold text-white">{label}</h3>
+                <h3 className="mt-7 font-display text-xl font-semibold text-white">{label}</h3>
                 <p className="mt-2 min-h-12 text-sm leading-5 text-parchment-100/60">{description}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-gold-300">{action}<ArrowUpRight size={14} aria-hidden="true" /></span>
               </Link>
             ))}
           </div>
@@ -111,7 +109,7 @@ export default function HomePage() {
           <section className="workspace-panel" aria-labelledby="progress-heading"><div className="flex items-start justify-between gap-3"><div><p className="section-kicker">{t("common.learn")}</p><h2 id="progress-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("learn.progress")}</h2></div><BookOpen className="text-gold-300" size={22} aria-hidden="true" /></div><p className="mt-4 text-sm leading-6 text-parchment-100/60">{t("overview.coursesAvailable", { count: courses.length })}</p><div className="mt-6 border-t border-white/10 pt-5"><div className="flex items-center justify-between gap-4"><span className="text-xs text-parchment-100/48">{t("learn.progress")}</span><span className="font-mono text-xs text-parchment-100/65">{t("overview.progressComplete", { completed: completedCourses.length, total: courses.length })}</span></div><div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gold-500 transition-[width]" style={{ width: `${courses.length ? completedCourses.filter((courseId) => courses.some((course) => course.id === courseId)).length / courses.length * 100 : 0}%` }} /></div><Link href="/learn" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-300">{t("overview.openLearn")} <ArrowUpRight size={15} aria-hidden="true" /></Link></div></section>
         </div>
 
-        <section className="workspace-panel mt-5" aria-labelledby="activity-heading"><div className="flex items-start justify-between gap-4"><div><p className="section-kicker">{t("overview.activity")}</p><h2 id="activity-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("overview.noActivity")}</h2></div><Link href="/wallet/activity" className="text-xs font-semibold text-gold-300">{t("overview.viewAll")}</Link></div><div className="mt-5 flex flex-col items-start gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/5 text-parchment-100/45"><Activity size={18} aria-hidden="true" /></div><div><p className="text-sm font-medium text-parchment-100/75">{t("overview.noActivity")}</p><p className="mt-1 text-xs leading-5 text-parchment-100/45">{t("overview.noActivityDescription")}</p></div></div></section>
+        <section className="workspace-panel mt-5" aria-labelledby="activity-heading"><div className="flex items-start justify-between gap-4"><div><p className="section-kicker">{t("overview.activity")}</p><h2 id="activity-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("overview.noActivity")}</h2></div><Link href="/wallet/activity" className="text-xs font-semibold text-gold-300">{t("overview.viewAll")}</Link></div><div className="mt-5 flex flex-col items-start gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/5 text-parchment-100/45"><Activity size={18} aria-hidden="true" /></div><div><p className="text-xs leading-5 text-parchment-100/55">{t("overview.noActivityDescription")}</p></div></div></section>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-parchment-100/40"><span className="inline-flex items-center gap-2"><MapPin size={14} aria-hidden="true" /> {t("overview.communityFirst")}</span><Link href="/trust" className="inline-flex items-center gap-2 transition hover:text-gold-300"><ShieldCheck size={14} aria-hidden="true" /> {t("overview.trustCenter")}</Link></div>
       </div>
@@ -137,16 +135,12 @@ function trackModuleCardPointer(event: React.PointerEvent<HTMLAnchorElement>) {
 
   card.style.setProperty("--card-pointer-x", `${(x * 100).toFixed(1)}%`);
   card.style.setProperty("--card-pointer-y", `${(y * 100).toFixed(1)}%`);
-  card.style.setProperty("--card-rotate-x", `${((0.5 - y) * 4).toFixed(2)}deg`);
-  card.style.setProperty("--card-rotate-y", `${((x - 0.5) * 4).toFixed(2)}deg`);
 }
 
 function resetModuleCardPointer(event: React.PointerEvent<HTMLAnchorElement>) {
   const card = event.currentTarget;
   card.style.removeProperty("--card-pointer-x");
   card.style.removeProperty("--card-pointer-y");
-  card.style.removeProperty("--card-rotate-x");
-  card.style.removeProperty("--card-rotate-y");
 }
 
 function readProgress(address?: string): string[] {
