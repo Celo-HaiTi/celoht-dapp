@@ -12,7 +12,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 19 : 5;
+    const authoredLessons = language === "en" ? 30 : 5;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesBelowMinimum, 18000 - authoredLessons * 5);
@@ -78,7 +78,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.ok(householdBudgetAudit);
   assert.equal(householdBudgetAudit.publishable, false);
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredHouseholdLessons = language === "en" ? 12 : 2;
+    const authoredHouseholdLessons = language === "en" ? 23 : 2;
     assert.equal(householdBudgetAudit.languages[language].lessonsBelowMinimum, 60 - authoredHouseholdLessons, language);
     assert.equal(householdBudgetAudit.languages[language].pagesBelowMinimum, 300 - authoredHouseholdLessons * 5, language);
     assert.equal(householdBudgetAudit.languages[language].lessonsMissingExamples, 60 - authoredHouseholdLessons, language);

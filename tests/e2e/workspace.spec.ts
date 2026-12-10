@@ -285,7 +285,39 @@ test("Household Budget Design shows the complete first lesson in five languages 
   }
 
   await languageSelector.selectOption("en");
-  await page.getByRole("button", { name: /^13\s/ }).click();
+  await page.getByRole("button", { name: /^14\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Read the case and set the limits of the exercise");
+  await expect(page.getByText("Case B: source records for one week")).toBeVisible();
+  await page.getByRole("button", { name: /^15\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Read the assessment case and identify what is known");
+  await expect(page.getByText("What is the correct split of the $74 itemized grocery receipt?")).toBeVisible();
+  await page.getByRole("button", { name: "04 Priorities and allocation" }).click();
+  await page.getByRole("button", { name: /^16\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Define priorities, resources, and the decision period");
+  await expect(page.getByText("What is the best first step before evaluating the fictional allocation?")).toBeVisible();
+  await page.getByRole("button", { name: /^17\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Understand the logic of a household allocation decision");
+  await expect(page.getByText("What best describes a household priority?")).toBeVisible();
+  await page.getByRole("button", { name: /^18\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Establish the case and confirm the planning assumptions");
+  await expect(page.getByText("What is the total planned allocation in the baseline?")).toBeVisible();
+  await page.getByRole("button", { name: /^19\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Set the exercise objective and record the case");
+  await expect(page.getByText("Case F: monthly resources and proposed uses")).toBeVisible();
+  await page.getByRole("button", { name: /^20\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Read the assessment case and define its boundaries");
+  await expect(page.getByText("Case G: assessment inputs")).toBeVisible();
+  await page.getByRole("button", { name: "05 Savings and emergency reserves" }).click();
+  await page.getByRole("button", { name: /^21\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Define savings, goals, and reserves");
+  await expect(page.getByText("Savings-related terms")).toBeVisible();
+  await page.getByRole("button", { name: /^22\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Use purpose, evidence, and timing to design a savings plan");
+  await expect(page.getByText("Purpose-first plan design")).toBeVisible();
+  await page.getByRole("button", { name: /^23\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Set up the two-goal case and record the evidence");
+  await expect(page.getByText("Case K: goals and starting information")).toBeVisible();
+  await page.getByRole("button", { name: /^24\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 
