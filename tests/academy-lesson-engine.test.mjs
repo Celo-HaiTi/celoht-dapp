@@ -71,18 +71,26 @@ test("all 60 catalog courses generate distinct, substantive lessons with five as
     assert.equal(lesson.stages.length, 60, course.id);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.questions.length === (stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ? 10 : 5),
+      stage.questions.length === (
+        stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
+        stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
+          ? 10
+          : 5
+      ),
     ), course.id);
     assert.ok(lesson.stages.every((stage) => stage.commonMistakes?.length && stage.riskConsiderations?.length), course.id);
     assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length && stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
+      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
+      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
         ? stage.pages?.[3].examples?.length === 1
         : stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text)),
     ), course.id);
     assert.ok(lesson.stages.every((stage) =>
       stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
         ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
+        : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
+          ? stage.pages?.[4].references?.some((reference) => reference.url === "https://www.finra.org/investors/insights/margin-calls")
         : stage.pages?.[4].paragraphs.some((text) => text.includes("https://")),
     ), course.id);
     assert.equal(lesson.stages[0].title, course.lessonOutlines[0].title);
@@ -96,7 +104,8 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(generatedCourse);
   const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
   assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "academic_review_pending"), true);
-  assert.ok(generatedLesson.stages.slice(1).every((stage) =>
+  assert.equal(generatedLesson.stages[1].pages?.every((page) => page.editorialStatus === "research_completed"), true);
+  assert.ok(generatedLesson.stages.slice(2).every((stage) =>
     stage.pages?.length === 5 &&
     stage.pages.every((page) => page.editorialStatus === "draft"),
   ));
@@ -149,6 +158,50 @@ test("authored trading lesson is complete, cited, and localized without English 
         paragraph === english.pages?.[0].paragraphs[1],
       ),
     ), language);
+  }
+});
+
+test("researched margin-call lesson has substantive source-mapped editions in all five languages", () => {
+  const course = courses.find((item) => item.id === "trading-risk-management");
+  assert.ok(course);
+  const localizedOpenings = {
+    ht: ["Ekite kont lan, garanti ak limit antretyen", "Yon kont sou maj mete byen kliyan an ansanm"],
+    en: ["Account equity, collateral, and the maintenance threshold", "A margin account combines customer assets"],
+    es: ["Capital de la cuenta, garantía y umbral de mantenimiento", "Una cuenta de margen combina activos del cliente"],
+    fr: ["Capitaux du compte, garantie et seuil de maintien", "Un compte sur marge associe les actifs du client"],
+    "pt-BR": ["Patrimônio da conta, garantia e margem de manutenção", "Uma conta de margem combina ativos do cliente"],
+  };
+  const editions = new Map(Object.entries(localizedOpenings).map(([language]) => {
+    const lesson = buildLessonBlueprint(course, language).stages.find((stage) =>
+      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2",
+    );
+    assert.ok(lesson, language);
+    return [language, lesson];
+  }));
+  const english = editions.get("en");
+  assert.ok(english);
+
+  for (const [language, lesson] of editions) {
+    const [title, opening] = localizedOpenings[language];
+    assert.equal(lesson.pages?.length, 5, language);
+    assert.equal(lesson.questions.length, 10, language);
+    assert.equal(lesson.pages?.[0].title, title);
+    assert.ok(lesson.pages?.[0].paragraphs[0].startsWith(opening), language);
+    assert.ok(lesson.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ), language);
+    assert.ok(lesson.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.references?.some((reference) =>
+        reference.title === "Know What Triggers a Margin Call" &&
+        reference.url === "https://www.finra.org/investors/insights/margin-calls" &&
+        reference.publishedAt === "2026-06-04",
+      ),
+    ), language);
+    if (language !== "en") {
+      assert.notEqual(lesson.pages?.[0].title, english.pages?.[0].title, language);
+      assert.notEqual(lesson.questions[0].prompt, english.questions[0].prompt, language);
+    }
   }
 });
 

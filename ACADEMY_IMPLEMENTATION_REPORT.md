@@ -12,15 +12,16 @@ This change adds a catalog-wide content audit and publication gate. It does **no
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 1 of 3,600 in each of the five languages |
+| Lessons meeting the 800-word minimum | 2 of 3,600 in each of the five languages |
 | Courses with complete, structured academic references | 0 of 60 |
 
-The first authored lesson now has five pages meeting the 400-word page threshold in each language; the remaining 17,995 pages per language are below it. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. A comparison against the English blueprint finds unchanged paragraphs in Haitian Creole (50,398), Spanish (50,038), French (50,038), and Brazilian Portuguese (50,038). These are exact-text matches, not a language-detection score.
+Two authored lessons now have five pages meeting the 400-word page threshold in each language. The audit therefore finds 17,990 pages below threshold in each language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
 - Added a reusable content-quality audit for curriculum relationships, lesson word counts, repeated and generated text, untranslated paragraph matches, language review metadata, assessment explanations, and structured source references.
 - Added structured academic-reference metadata (title, publisher, URL, access date, and lesson coverage). Existing broad reference labels and source links do not satisfy this standard.
+- Added a researched, five-page margin-call lesson in English, Haitian Creole, Spanish, French, and Brazilian Portuguese, with a verified FINRA source, worked calculations, exercises, and 10 explained questions per edition. It is marked Research completed; academic and professional translation review remain pending.
 - Changed all 60 catalog records to `in_review` and cleared their complete-translation declarations. The courses remain in the catalog and their routes remain accessible, with an explicit under-development notice.
 - Connected the administrator review gate to the content audit; human review selections alone cannot make incomplete material publishable.
 - Corrected the Household Budget lesson IDs to match its catalog outlines and migrate existing local progress, bookmarks, and notes to the canonical IDs.
@@ -33,11 +34,11 @@ The first authored lesson now has five pages meeting the 400-word page threshold
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,599 of 3,600 lessons in each language are below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,598 lesson IDs per language remain below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** the first lesson has a verified FINRA source and authored text in all five languages, each marked `in_review`; the non-English editions have not received professional translation review. The remaining lessons still need topic-specific research and translation.
+- **Academic research and translation review:** two lessons have topic-specific FINRA references and authored editions in all five languages; both remain pending academic review, and all professional translation reviews remain incomplete.
 
 ## Backend boundary
 
@@ -152,10 +153,10 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 
 ### Current lesson-authoring progress and remaining blockers
 
-- **Research-backed lesson bodies authored in this increment:** 1 Trading Risk Management lesson in five languages, with five substantive pages and 10 explained assessment questions per language, plus a verified lesson-level FINRA reference. Every edition is explicitly marked `in_review`; this is not professional academic or translation approval.
+- **Research-backed lesson bodies authored in the previous increments:** 2 Trading Risk Management lessons in five languages, with five substantive pages and 10 explained assessment questions per language, plus lesson-level FINRA references. Every edition is awaiting academic review; this is not professional academic or translation approval.
 - **Published courses:** 0 of 60. All 60 remain in review; the publication gate was not relaxed.
-- **Lesson outputs:** 3,600 per language. The authored lesson meets the current page threshold and includes examples, exercises, mapped citations, and 10 explained questions in each language. The other 3,599 lessons per language remain below the 800-word lesson threshold; incomplete lessons remain blocked.
-- **Five language editions:** no course is declared complete or professionally reviewed in any language. One lesson has authored Haitian Creole, English, Spanish, French, and Brazilian Portuguese editions with structural parity; the remaining content remains untranslated, generated, or under review.
+- **Lesson outputs:** 3,600 per language. Two lesson IDs meet the content threshold in each language; 3,598 lessons per language remain below threshold.
+- **Five language editions:** no course is declared complete or professionally reviewed in any language. Two lessons have authored Haitian Creole, English, Spanish, French, and Brazilian Portuguese editions with matching lesson structure; the remaining content remains untranslated, generated, or under review.
 - **Academic research and translation review:** research for the first lesson used FINRA's investor guidance. The remaining lessons still need topic-specific research and localization. The authored non-English editions are not represented as professionally reviewed.
 
 ### Structured lesson increment verification
@@ -169,7 +170,8 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 ### Current branch delivery status
 
 - The prior curriculum and English lesson increments are merged into `main` and deployed.
-- The current multilingual lesson increment is on `feature/academy-multilingual-content`; it is not yet committed or deployed.
+- The five-language lesson and learner-progress increment was merged by PR #4 and deployed successfully.
+- A follow-on content batch is being authored on `feature/academy-content-batch-2`; it is not committed, pushed, or deployed.
 
 ## Editorial status and learner progress integrity update
 
@@ -185,8 +187,25 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 - `npm run build` — passed; 93 routes generated, including all 60 course routes.
 - `npm run test:e2e` — 6 Chromium tests passed, including localized page-status display, lesson persistence, all five authored locales, and mobile/desktop layout checks.
 
+## Follow-on content batch
+
+- Researched the next Trading Risk lesson using FINRA's “Know What Triggers a Margin Call,” published June 4, 2026. The English edition has five substantive pages, lesson objectives, definitions, a bounded equity/maintenance calculation, case work, exercises, and 10 answer-explained questions.
+- All five English pages meet the current 400-word threshold. The edition is marked `research_completed`, not academically reviewed.
+- Added Haitian Creole, Spanish, French, and Brazilian Portuguese editions, each with five substantive pages, source mapping, exercises, and 10 explained questions. The lesson remains pending academic and professional translation review; the course remains unpublished.
+- Updated audit totals: 2 of 3,600 lessons per language meet the 800-word threshold. This does not complete the catalog-wide translation or academic content.
+- The user's initial 1,000-lesson target remains in progress; this batch does not satisfy that target.
+
+### Follow-on batch verification
+
+- `npm test` — 69 tests passed, including five-language lesson structure and assessment-answer checks.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run build` — passed; 93 routes generated.
+- `npm run test:e2e` — 6 Chromium tests passed; the researched lesson rendered in all five locales, and mobile/desktop overflow checks passed.
+
 ### Work still incomplete
 
-- This is not a catalog-wide completion: 1 of 3,600 lesson IDs currently has authored content in all five languages; the other 3,599 remain incomplete. No course is academically reviewed or published based on this work.
+- This is not a catalog-wide completion: 2 of 3,600 lesson IDs have authored content in all five languages; no course is academically reviewed or published based on this work.
+- The user set an initial target of 1,000 lesson IDs. That target is not complete; remaining lessons must be researched, authored, translated, and checked in batches.
 - Academic and translation review for the authored lesson is still pending. The current review workflow remains local and cannot establish verified server-side approval.
 - The new page-read data is persisted in browser localStorage, not a server database. There is no documented backend contract for syncing this field.
