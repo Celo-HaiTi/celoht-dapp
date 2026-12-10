@@ -2,7 +2,7 @@
 
 ## Status
 
-This change adds a catalog-wide content audit and publication gate. It does **not** complete the requested academic authoring or professional translation work. The existing catalog remains intact and its courses are explicitly marked `in_review` rather than being represented as finished.
+This report tracks the catalog-wide content audit, publication gate, and subsequent lesson-authoring batches. It does **not** complete the requested academic authoring or professional translation work. The existing catalog remains intact and its courses are explicitly marked `in_review` rather than being represented as finished.
 
 | Measure | Audit result |
 |---|---:|
@@ -12,16 +12,17 @@ This change adds a catalog-wide content audit and publication gate. It does **no
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 2 of 3,600 in each of the five languages |
+| Lessons meeting the 800-word minimum | 19 of 3,600 in English; 4 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Two authored lessons now have five pages meeting the 400-word page threshold in each language. The audit therefore finds 17,990 pages below threshold in each language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Nineteen English lessons and four lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,905 pages below threshold in English and 17,980 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
 - Added a reusable content-quality audit for curriculum relationships, lesson word counts, repeated and generated text, untranslated paragraph matches, language review metadata, assessment explanations, and structured source references.
 - Added structured academic-reference metadata (title, publisher, URL, access date, and lesson coverage). Existing broad reference labels and source links do not satisfy this standard.
 - Added a researched, five-page margin-call lesson in English, Haitian Creole, Spanish, French, and Brazilian Portuguese, with a verified FINRA source, worked calculations, exercises, and 10 explained questions per edition. It is marked Research completed; academic and professional translation review remain pending.
+- Added English-only authored editions for Household Budget Design chapter 1 lessons 2–5, chapter 2 lessons 1–5, and chapter 3 lessons 1–2, alongside the five-language chapter 1 lesson 1. The English editions include budget principles, worked applications, practical exercises, an integrated knowledge check, and cash-flow instruction; the other four editions remain unauthored.
 - Changed all 60 catalog records to `in_review` and cleared their complete-translation declarations. The courses remain in the catalog and their routes remain accessible, with an explicit under-development notice.
 - Connected the administrator review gate to the content audit; human review selections alone cannot make incomplete material publishable.
 - Corrected the Household Budget lesson IDs to match its catalog outlines and migrate existing local progress, bookmarks, and notes to the canonical IDs.
@@ -34,11 +35,11 @@ Two authored lessons now have five pages meeting the 400-word page threshold in 
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,598 lesson IDs per language remain below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,581 English lesson IDs and 3,596 lesson IDs in each other language remain below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** two lessons have topic-specific FINRA references and authored editions in all five languages; both remain pending academic review, and all professional translation reviews remain incomplete.
+- **Academic research and translation review:** nineteen English lesson IDs have authored content, and four of those also have authored editions in each additional language. No lesson is academically reviewed, and professional translation review remains incomplete.
 
 ## Backend boundary
 
@@ -153,11 +154,11 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 
 ### Current lesson-authoring progress and remaining blockers
 
-- **Research-backed lesson bodies authored in the previous increments:** 2 Trading Risk Management lessons in five languages, with five substantive pages and 10 explained assessment questions per language, plus lesson-level FINRA references. Every edition is awaiting academic review; this is not professional academic or translation approval.
+- **Research-backed authored lessons:** 19 English lesson IDs meet the current content threshold; 4 of those have editions in all five languages. The rest of the catalog remains unauthored or untranslated, and authored content is not thereby academically or professionally approved.
 - **Published courses:** 0 of 60. All 60 remain in review; the publication gate was not relaxed.
-- **Lesson outputs:** 3,600 per language. Two lesson IDs meet the content threshold in each language; 3,598 lessons per language remain below threshold.
+- **Lesson outputs:** 3,600 per language. Nineteen English lesson IDs and four lesson IDs in each other language meet the content threshold; 3,581 English and 3,596 lessons per other language remain below threshold.
 - **Five language editions:** no course is declared complete or professionally reviewed in any language. Two lessons have authored Haitian Creole, English, Spanish, French, and Brazilian Portuguese editions with matching lesson structure; the remaining content remains untranslated, generated, or under review.
-- **Academic research and translation review:** research for the first lesson used FINRA's investor guidance. The remaining lessons still need topic-specific research and localization. The authored non-English editions are not represented as professionally reviewed.
+- **Academic research and translation review:** each authored lesson has topic-specific sources, but all still need academic review. The four non-English editions remain authored but not professionally reviewed; other lesson IDs remain untranslated.
 
 ### Structured lesson increment verification
 
@@ -248,3 +249,140 @@ The lesson pages cite relevant official material: [EU Regulation 2015/751](https
 - `ACADEMY_IMPLEMENTATION_REPORT.md`
 
 This increment has not been committed, pushed, merged, or deployed.
+
+## English-first household budget batch
+
+- Added the second lesson in **Household Budget Design, Chapter 1: Principles and theory**. Its five pages cover budgeting as a constrained decision model, household priorities, allocation methods, cash-flow timing, and reviewing a plan as evidence changes.
+- The lesson contains more than 400 words of substantive prose on each page, structured definitions, worked examples and tables, an exercise on every page, and 10 answer-explained questions.
+- Research uses the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), including its official [spending tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf) and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf), plus the FDIC's [Money Smart program](https://www.fdic.gov/consumer-resource-center/money-smart). The lesson distinguishes US source materials from local rules and avoids presenting percentage allocations as universal advice.
+- Only the English edition is authored. Haitian Creole, Spanish, French, and Brazilian Portuguese remain withheld rather than presented as completed translations. The English pages are marked `research_completed`; no academic review, professional translation review, or publication is claimed.
+- The catalog audit now reports 9 of 3,600 English lessons and 4 of 3,600 in each other language meeting the 800-word threshold. All 60 courses remain unpublished and the review gate is unchanged.
+
+### Batch verification
+
+- `npm test` — 77 tests passed, including the five-page word-count check, ten explained answers, source mapping, and untranslated-edition safeguards.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- This batch has not been committed, pushed, merged, or deployed.
+
+## English-first household budget batch: practical exercise
+
+- Added the fourth lesson in **Household Budget Design, Chapter 1: Practical exercise**. It guides learners through a fictional cash-flow challenge, baseline arithmetic, scenario comparison, an action worksheet, and peer review.
+- Each page meets the 400-word prose threshold and includes a learner exercise. The lesson has worked examples, a running-balance formula, tables, references, and 10 explained questions.
+- Research is mapped to the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), including its official [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf), and the FDIC's [Money Smart program](https://www.fdic.gov/consumer-resource-center/money-smart). Scenarios are fictional, and potential provider changes are treated as unverified until confirmed.
+- Only the English edition is authored; the other four language editions remain withheld. Pages are marked `research_completed`, not academically reviewed or published.
+- Current audit totals: 11 of 3,600 English lesson IDs and 4 of 3,600 in each other language meet the 800-word target. This is still a small batch, not completion of the 3,600 English lessons.
+
+### Batch verification
+
+- `npm test` — 79 tests passed, including per-page word counts, scenario arithmetic, 10 explained answers, citations, and untranslated-edition safeguards.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- This batch has not been committed, pushed, merged, or deployed.
+
+## Tracking work in groups of 500 lesson IDs
+
+- Group boundaries follow catalog order, then each course's `lessonOutlines` order. Group 1 covers IDs 1–500: the 60 Household Budget Design lessons, all 60 lessons in each of the next seven courses, and the first 20 lessons in Fundamental Market Analysis.
+- Fourteen IDs in Group 1 currently meet the English lesson-content thresholds: Household Budget Design chapter 1 lessons 1–5, chapter 2 lessons 1–5, chapter 3 lessons 1–2, and Trading Risk and Position Sizing chapter 1 lessons 1–2. **486 of the first 500 remain to be authored in English.**
+- Overall, 19 of 3,600 English lessons currently meet the audit's content thresholds; four lessons have authored editions in each additional language. No lesson or course is thereby considered academically approved or published.
+- A group of 500 is the tracking unit, not a claim that one response can responsibly supply 500 researched lessons. At the five-page, 400-word-per-page standard, that group requires at least one million words before assessments and source notes. Work will proceed in smaller authoring increments while keeping the 500-ID group boundaries and quality gate intact; pause for review at ID 500 before starting Group 2.
+
+## English-first household budget batch: chapter 1 knowledge check
+
+- Added the fifth lesson in **Household Budget Design, Chapter 1: Knowledge check and reflection**. It integrates case interpretation, period totals, date-based balances, scenario testing, evidence review, and a bounded written conclusion.
+- All five pages meet the 400-word prose threshold and include an exercise. The lesson has worked calculations, structured definitions, tables, references, and 10 explained questions.
+- Research is mapped to the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/) and the FDIC's [Money Smart program](https://www.fdic.gov/consumer-resource-center/money-smart). ChatGPT assisted with synthesis and drafting; it is not treated as an authoritative source, and claims are tied to the cited materials.
+- Only the English edition is authored. The other four language editions remain withheld; the lesson is marked `research_completed`, not academically reviewed or published.
+- The first five lesson IDs of Household Budget Design chapter 1 and the first lesson in chapter 2 now have English editions. Group 1 remains **8/500 complete**, with 492 lesson IDs pending in English.
+
+### Batch verification
+
+- `npm test` — 80 tests passed, including per-page word counts, scenario calculations, 10 explained answers, citations, and untranslated-edition safeguards.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- This batch has not been committed, pushed, merged, or deployed.
+
+## English-first Household Budget Design: income and cash flow
+
+- Added the next catalog lesson, **Chapter 2, lesson 1: Income and cash flow**. It distinguishes income from dated cash flow, records source and confidence, explains pay-frequency averages, and walks through a dated household example.
+- The English edition has five pages above the 400-word prose threshold, exercises on each page, structured definitions, a formula and worked example, and 10 explained questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), its [income and benefits tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_income_benefits_tool_2018-11_ADA.pdf), and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf). ChatGPT assisted with synthesis; official references and current household records remain the evidence, not AI output.
+- Only the English edition is authored. The other four languages remain withheld; this researched draft is not academically reviewed or published.
+- Progress: 13 of 3,600 English lessons meet content thresholds; Group 1 is 8/500 complete. The user-requested review pause remains set at ID 500.
+
+### Batch verification
+
+- `npm test` — 81 tests passed, including per-page word counts, cash-flow calculations, 10 explained answers, citations, and untranslated-edition safeguards.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- This batch has not been committed, pushed, merged, or deployed.
+
+## English-first household budget batch: worked application
+
+- Added the third lesson in **Household Budget Design, Chapter 1: Worked application**. Learners build a fictional monthly budget from inputs, classify amounts and their frequency, reconcile totals, calculate a dated running balance, and write a bounded conclusion.
+- Each page meets the 400-word prose threshold and includes exercises; the lesson also has definitions, formulas, tables, worked examples, and 10 explained questions.
+- Research is mapped to the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), including its official [spending tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf) and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf), and the FDIC's [Money Smart program](https://www.fdic.gov/consumer-resource-center/money-smart). Amounts are explicitly fictional and the lesson does not promise provider arrangements or give individualized advice.
+- Only the English edition is authored; the other four language editions remain withheld. Pages are marked `research_completed`, not academically reviewed or published.
+- Current audit totals: 10 of 3,600 English lesson IDs and 4 of 3,600 in each other language meet the 800-word target. This is still a small batch, not completion of the 3,600 English lessons.
+
+### Batch verification
+
+- `npm test` — 78 tests passed, including per-page word counts, calculation checks, 10 explained answers, citations, and untranslated-edition safeguards.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- This batch has not been committed, pushed, merged, or deployed.
+
+## English-first Household Budget Design: cash-flow calendar
+
+- Added the next catalog lesson, **Chapter 2, lesson 2: Principles and theory**, focused on turning income and bills into a dated cash-flow calendar.
+- The five English pages cover period totals versus dated balances, event sourcing and confidence, running-balance reconciliation, uncertainty scenarios, and responsible review. Each page includes an exercise; the lesson includes worked calculations, structured definitions, and 10 explained questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), its [bill calendar](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_bill_calendar_tool_2018-11_ADA.pdf), and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf). These are educational resources, not authority for an individual's account terms, benefit rules, or payment processing.
+- Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
+- Progress: 14 of 3,600 English lessons meet content thresholds; Group 1 is 9/500 complete, with 491 lesson IDs pending. The review pause remains set at ID 500.
+- Validation: `npm test` (82 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.
+- This batch has not been committed, pushed, merged, or deployed.
+
+## English-first Household Budget Design: cash-flow worked application
+
+- Added the next catalog lesson, **Chapter 2, lesson 3: Worked application**, using a fictional household with three dated income events and seven planned outflows.
+- The five English pages guide learners through case scope, evidence labels, event classification, a reconciled baseline, delayed- and lower-income scenarios, and a bounded conclusion. Each page has an exercise; the lesson includes worked calculations, structured definitions, and 10 explained questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), its [income and benefits tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_income_benefits_tool_2018-11_ADA.pdf), [bill calendar](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_bill_calendar_tool_2018-11_ADA.pdf), and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf). Scenarios are conditional arithmetic, not forecasts or account guarantees.
+- Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
+- Progress: 15 of 3,600 English lessons meet content thresholds; Group 1 is 10/500 complete, with 490 lesson IDs pending. The review pause remains set at ID 500.
+- Validation: `npm test` (83 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.
+
+## English-first Household Budget Design: cash-flow practical exercise
+
+- Added the next catalog lesson, **Chapter 2, lesson 4: Practical exercise**, with a fictional 27-day account schedule, two paychecks, variable income, and dated costs.
+- The five English pages guide learners through scope and evidence, building an event worksheet, calculating and reconciling the baseline, testing delayed and missing income, and writing a privacy-aware conclusion. Every page includes an exercise; the lesson includes 10 explained questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), its [income and benefits tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_income_benefits_tool_2018-11_ADA.pdf), [bill calendar](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_bill_calendar_tool_2018-11_ADA.pdf), and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf). The examples are conditional calculations, not forecasts or account guarantees.
+- Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
+- Progress: 17 of 3,600 English lessons meet content thresholds; Group 1 is 12/500 complete, with 488 lesson IDs pending. The review pause remains set at ID 500.
+- Validation: `npm test` (84 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.
+
+## English-first Household Budget Design: cash-flow knowledge check
+
+- Added the next catalog lesson, **Chapter 2, lesson 5: Knowledge check and reflection**, with a new fictional case integrating dates, sources, running balances, and uncertainty.
+- The five English pages assess scope, baseline arithmetic, evidence quality, scenario reasoning, and responsible reflection. Each page includes an exercise, with structured calculations and 10 explained assessment questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), its [income and benefits tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_income_benefits_tool_2018-11_ADA.pdf), [bill calendar](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_bill_calendar_tool_2018-11_ADA.pdf), and [cash-flow budget tool](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf). The case is fictional and the calculations do not promise an account outcome.
+- Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
+- Progress: 17 of 3,600 English lessons meet content thresholds; Group 1 is 12/500 complete, with 488 lesson IDs pending. The review pause remains set at ID 500.
+- Validation: `npm test` (85 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.
+
+## English-first Household Budget Design: expense classification
+
+- Added the next catalog lesson, **Chapter 3, lesson 1: Concepts and definitions**, about classifying expenses by purpose, timing, variability, and household context.
+- The five English pages distinguish fixed, variable, periodic, and irregular costs; explain monthly averages versus actual due dates; and address evidence, privacy, and nonjudgmental use. Each page includes an exercise, with definitions, examples, calculations, and 10 explained questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/), its [spending tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf), and [bill calendar](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_bill_calendar_tool_2018-11_ADA.pdf). These are educational tools, not universal rules for household priorities.
+- Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
+- Progress: 19 of 3,600 English lessons meet content thresholds; Group 1 is 14/500 complete, with 486 lesson IDs pending. The review pause remains set at ID 500.
+- Validation: `npm test` (86 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.
+
+## English-first Household Budget Design: expense-classification principles
+
+- Added the next catalog lesson, **Chapter 3, lesson 2: Principles and theory**, on designing consistent classification rules for expense records.
+- The five English pages cover purpose, scope, units of analysis, multi-label and single-category approaches, reconciliation, comparability over time, context, privacy, and limits. Each page includes an exercise, with examples and 10 explained assessment questions.
+- Research cites the CFPB's [Your Money, Your Goals toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/) and [spending tracker](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf). The tool provides structure for recording expenses; category rules are selected for the learner's question and context.
+- Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
+- Progress: 19 of 3,600 English lessons meet content thresholds; Group 1 is 14/500 complete, with 486 lesson IDs pending. The review pause remains set at ID 500.
+- Validation: `npm test` (87 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.

@@ -22,7 +22,7 @@ test("household budget lesson contains real educational material and required st
   ));
   assert.ok(!lesson.stages.some((stage) => stage.body.some((text) => text.includes("This lesson explains a practical idea in clear language."))));
   assert.equal(lesson.stages[0].questions.length, 10);
-  assert.ok(lesson.stages.slice(1).every((stage) =>
+  assert.ok(lesson.stages.slice(12).every((stage) =>
     stage.contentOrigin === "generated" &&
     stage.questions.length === 0 &&
     stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
@@ -49,12 +49,68 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.equal(lesson.stages[0].contentOrigin, "authored", language);
     assert.equal(lesson.stages[0].questions.length, 10, language);
     assert.ok(lesson.stages[0].pages?.every((page) => page.paragraphs.length > 0), language);
-    assert.ok(lesson.stages.slice(1).every((stage) =>
+    const unauthoredStages = lesson.stages.slice(language === "en" ? 12 : 1);
+    assert.ok(unauthoredStages.every((stage) =>
       stage.contentOrigin === "generated" &&
       stage.body.length === 0 &&
       stage.questions.length === 0 &&
       stage.pages?.every((page) => page.paragraphs.length === 0),
     ), language);
+    assert.equal(
+      lesson.stages[1].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[2].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[3].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[4].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[5].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[6].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[7].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[8].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[9].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[10].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
+    assert.equal(
+      lesson.stages[11].contentOrigin,
+      language === "en" ? "authored" : "generated",
+      language,
+    );
   }
 });
 
@@ -74,6 +130,17 @@ test("catalog blueprints keep authored content and withhold unauthored template 
   const firstLessonTitles = new Set();
   const authoredResearchLessons = new Set([
     "household-budget-design-chapter-1-lesson-1",
+    "household-budget-design-chapter-1-lesson-2",
+    "household-budget-design-chapter-1-lesson-3",
+    "household-budget-design-chapter-1-lesson-4",
+    "household-budget-design-chapter-1-lesson-5",
+    "household-budget-design-chapter-2-lesson-1",
+    "household-budget-design-chapter-2-lesson-2",
+    "household-budget-design-chapter-2-lesson-3",
+    "household-budget-design-chapter-2-lesson-4",
+    "household-budget-design-chapter-2-lesson-5",
+    "household-budget-design-chapter-3-lesson-1",
+    "household-budget-design-chapter-3-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
@@ -153,7 +220,12 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(householdLesson.stages[0].pages?.every((page) =>
     page.editorialStatus === "research_completed",
   ));
-  assert.ok(householdLesson.stages.slice(1).every((stage) =>
+  assert.equal(householdLesson.stages[1].contentOrigin, "authored");
+  assert.equal(householdLesson.stages[2].contentOrigin, "authored");
+  assert.equal(householdLesson.stages[3].contentOrigin, "authored");
+  assert.equal(householdLesson.stages[4].contentOrigin, "authored");
+  assert.equal(householdLesson.stages[5].contentOrigin, "authored");
+  assert.ok(householdLesson.stages.slice(12).every((stage) =>
     stage.contentOrigin === "generated" &&
     stage.pages?.length === 5 &&
     stage.questions.length === 0 &&
@@ -339,6 +411,402 @@ test("Household Budget Design first lesson has a cited, substantive edition in a
       assert.notEqual(lesson.pages?.[0].paragraphs[0], english.pages?.[0].paragraphs[0], language);
       assert.notEqual(lesson.questions[0].prompt, english.questions[0].prompt, language);
     }
+  }
+});
+
+test("Household Budget Design principles lesson is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-1-lesson-2";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Your Money, Your Goals toolkit" &&
+      reference.url === "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design worked application is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-1-lesson-3";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Your Money, Your Goals toolkit" &&
+      reference.url === "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design practical exercise is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-1-lesson-4";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Your Money, Your Goals toolkit" &&
+      reference.url === "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design knowledge check is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-1-lesson-5";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Your Money, Your Goals toolkit" &&
+      reference.url === "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design income and cash-flow lesson is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-2-lesson-1";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Income and benefits tracker" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_income_benefits_tool_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design cash-flow calendar lesson is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-2-lesson-2";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Bill calendar" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_bill_calendar_tool_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design cash-flow worked application is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-2-lesson-3";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Creating a cash flow budget" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design cash-flow practical exercise is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-2-lesson-4";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Creating a cash flow budget" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design cash-flow knowledge check is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-2-lesson-5";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Creating a cash flow budget" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design expense-classification lesson is researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-3-lesson-1";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Spending tracker" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
+  }
+});
+
+test("Household Budget Design expense-classification principles are researched and authored in English only", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+  const lessonId = "household-budget-design-chapter-3-lesson-2";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) =>
+      reference.title === "Spending tracker" &&
+      reference.url === "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf",
+    ),
+  ));
+  for (const [index, page] of english.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
+  }
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
+    assert.ok(untranslated, language);
+    assert.equal(untranslated.contentOrigin, "generated", language);
+    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.pages?.every((page) =>
+      page.paragraphs.length === 0 && page.references?.length === 0,
+    ), language);
   }
 });
 

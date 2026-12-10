@@ -12,7 +12,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 8 : 4;
+    const authoredLessons = language === "en" ? 19 : 4;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesBelowMinimum, 18000 - authoredLessons * 5);
@@ -42,7 +42,8 @@ test("content audit checks all catalog courses and blocks incomplete publication
     for (const [language, result] of Object.entries(audit.languages)) {
       assert.equal(
         result.translationStructureComplete,
-        audit.courseId !== "payments-card-fundamentals" || language === "en",
+        !["payments-card-fundamentals", "financial-literacy-household-budget-design"].includes(audit.courseId) ||
+          language === "en",
         audit.courseId,
       );
     }
@@ -77,12 +78,17 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.ok(householdBudgetAudit);
   assert.equal(householdBudgetAudit.publishable, false);
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    assert.equal(householdBudgetAudit.languages[language].lessonsBelowMinimum, 59, language);
-    assert.equal(householdBudgetAudit.languages[language].pagesBelowMinimum, 295, language);
-    assert.equal(householdBudgetAudit.languages[language].lessonsMissingExamples, 59, language);
-    assert.equal(householdBudgetAudit.languages[language].lessonsBelowAssessmentMinimum, 59, language);
-    assert.equal(householdBudgetAudit.languages[language].lessonsMissingReferences, 59, language);
-    assert.equal(householdBudgetAudit.languages[language].translationStructureComplete, true, language);
+    const authoredHouseholdLessons = language === "en" ? 12 : 1;
+    assert.equal(householdBudgetAudit.languages[language].lessonsBelowMinimum, 60 - authoredHouseholdLessons, language);
+    assert.equal(householdBudgetAudit.languages[language].pagesBelowMinimum, 300 - authoredHouseholdLessons * 5, language);
+    assert.equal(householdBudgetAudit.languages[language].lessonsMissingExamples, 60 - authoredHouseholdLessons, language);
+    assert.equal(householdBudgetAudit.languages[language].lessonsBelowAssessmentMinimum, 60 - authoredHouseholdLessons, language);
+    assert.equal(householdBudgetAudit.languages[language].lessonsMissingReferences, 60 - authoredHouseholdLessons, language);
+    assert.equal(
+      householdBudgetAudit.languages[language].translationStructureComplete,
+      language === "en",
+      language,
+    );
   }
   assert.equal(report.courseAudits.filter((audit) =>
     audit.issues.includes("generated-template-content"),

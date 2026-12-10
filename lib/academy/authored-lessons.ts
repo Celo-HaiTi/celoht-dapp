@@ -9,7 +9,20 @@ import { authoredVirtualCardOperationsEsLesson } from "./authored-virtual-card-o
 import { authoredVirtualCardOperationsFrLesson } from "./authored-virtual-card-operations-fr.ts";
 import { authoredVirtualCardOperationsHtLesson } from "./authored-virtual-card-operations-ht.ts";
 import { authoredVirtualCardOperationsPtBrLesson } from "./authored-virtual-card-operations-pt-BR.ts";
-import { authoredHouseholdBudgetDesignLesson } from "./authored-household-budget-design.ts";
+import {
+  authoredHouseholdBudgetDesignLesson,
+  authoredHouseholdCashFlowCalendarLesson,
+  authoredHouseholdCashFlowKnowledgeCheckLesson,
+  authoredHouseholdCashFlowPracticalExerciseLesson,
+  authoredHouseholdCashFlowWorkedApplicationLesson,
+  authoredHouseholdExpenseClassificationLesson,
+  authoredHouseholdExpenseClassificationPrinciplesLesson,
+  authoredHouseholdIncomeCashFlowLesson,
+  authoredHouseholdBudgetKnowledgeCheckLesson,
+  authoredHouseholdBudgetPrinciplesLesson,
+  authoredHouseholdBudgetPracticalExerciseLesson,
+  authoredHouseholdBudgetWorkedApplicationLesson,
+} from "./authored-household-budget-design.ts";
 import { authoredHouseholdBudgetDesignEsLesson } from "./authored-household-budget-design-es.ts";
 import { authoredHouseholdBudgetDesignFrLesson } from "./authored-household-budget-design-fr.ts";
 import { authoredHouseholdBudgetDesignHtLesson } from "./authored-household-budget-design-ht.ts";
@@ -291,6 +304,17 @@ const authoredLessons = new Map(
     authoredVirtualCardOperationsFrLesson,
     authoredVirtualCardOperationsPtBrLesson,
     authoredHouseholdBudgetDesignLesson,
+    authoredHouseholdCashFlowCalendarLesson,
+    authoredHouseholdCashFlowKnowledgeCheckLesson,
+    authoredHouseholdCashFlowPracticalExerciseLesson,
+    authoredHouseholdCashFlowWorkedApplicationLesson,
+    authoredHouseholdExpenseClassificationLesson,
+    authoredHouseholdExpenseClassificationPrinciplesLesson,
+    authoredHouseholdIncomeCashFlowLesson,
+    authoredHouseholdBudgetKnowledgeCheckLesson,
+    authoredHouseholdBudgetPrinciplesLesson,
+    authoredHouseholdBudgetWorkedApplicationLesson,
+    authoredHouseholdBudgetPracticalExerciseLesson,
     authoredHouseholdBudgetDesignHtLesson,
     authoredHouseholdBudgetDesignEsLesson,
     authoredHouseholdBudgetDesignFrLesson,
