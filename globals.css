@@ -2621,6 +2621,146 @@ textarea:focus,
   }
 }
 
+.workspace-panel,
+.module-card,
+.premium-card,
+.course-card,
+.activity-card,
+.activity-empty,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.identity-panel,
+.agent-onboarding,
+.agent-empty,
+.agent-list-status,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel,
+.portfolio-panel,
+.wallet-panel,
+.quick-actions,
+.dashboard-status-card,
+.dashboard-destination,
+.help-card,
+.action-card {
+  transform-origin: center;
+  transition:
+    transform 320ms var(--celoht-ease),
+    border-color 280ms var(--celoht-ease),
+    background-color 280ms var(--celoht-ease),
+    box-shadow 360ms var(--celoht-ease);
+  animation: celoht-card-arrival 620ms var(--celoht-ease) both;
+}
+
+.workspace-panel:nth-child(2),
+.premium-card:nth-child(2),
+.course-card:nth-child(2),
+.dashboard-status-card:nth-child(2),
+.dashboard-destination:nth-child(2),
+.action-card:nth-child(2),
+.module-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.workspace-panel:nth-child(3),
+.premium-card:nth-child(3),
+.course-card:nth-child(3),
+.dashboard-status-card:nth-child(3),
+.dashboard-destination:nth-child(3),
+.action-card:nth-child(3),
+.module-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.premium-card:nth-child(4),
+.course-card:nth-child(4),
+.dashboard-destination:nth-child(4),
+.action-card:nth-child(4),
+.module-card:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.premium-card:nth-child(5),
+.course-card:nth-child(5),
+.dashboard-destination:nth-child(5),
+.action-card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .workspace-panel:hover,
+  .premium-card:hover,
+  .course-card:hover,
+  .activity-card:hover,
+  .activity-empty:hover,
+  .profile-panel:hover,
+  .security-panel:hover,
+  .settings-panel:hover,
+  .identity-panel:hover,
+  .agent-onboarding:hover,
+  .agent-empty:hover,
+  .agent-list-status:hover,
+  .learning-progress:hover,
+  .reforest-workspace:hover,
+  .trust-panel:hover,
+  .surface-panel:hover,
+  .portfolio-panel:hover,
+  .wallet-panel:hover,
+  .quick-actions:hover,
+  .dashboard-status-card:hover,
+  .dashboard-destination:hover,
+  .help-card:hover,
+  .action-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .dashboard-status-card:hover,
+  .dashboard-destination:hover,
+  .action-card:hover,
+  .course-card:hover,
+  .activity-card:hover {
+    box-shadow:
+      0 1.5rem 3.5rem rgba(1, 5, 12, 0.24),
+      0 0 1.5rem rgba(248, 220, 143, 0.045);
+  }
+
+  .dashboard-status-card:hover svg,
+  .dashboard-destination:hover svg,
+  .action-card:hover svg,
+  .course-card:hover .academy-course-art svg,
+  .activity-card:hover svg {
+    color: #f8dc8f;
+    transform: translateY(-1px);
+  }
+}
+
+.dashboard-status-card svg,
+.dashboard-destination svg,
+.action-card svg,
+.course-card svg,
+.activity-card svg {
+  transition:
+    transform 280ms var(--celoht-ease),
+    color 280ms var(--celoht-ease);
+}
+
+@keyframes celoht-card-arrival {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.004);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-sidebar > a:first-child { transition: none; }
   .module-card,
