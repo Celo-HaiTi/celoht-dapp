@@ -27,6 +27,12 @@ import { authoredHouseholdBudgetDesignEsLesson } from "./authored-household-budg
 import { authoredHouseholdBudgetDesignFrLesson } from "./authored-household-budget-design-fr.ts";
 import { authoredHouseholdBudgetDesignHtLesson } from "./authored-household-budget-design-ht.ts";
 import { authoredHouseholdBudgetDesignPtBrLesson } from "./authored-household-budget-design-pt-BR.ts";
+import {
+  authoredHouseholdExpenseClassificationPrinciplesEsLesson,
+  authoredHouseholdExpenseClassificationPrinciplesFrLesson,
+  authoredHouseholdExpenseClassificationPrinciplesHtLesson,
+  authoredHouseholdExpenseClassificationPrinciplesPtBrLesson,
+} from "./authored-household-expense-classification-principles-translations.ts";
 
 type AuthoredLesson = {
   courseId: string;
@@ -310,6 +316,10 @@ const authoredLessons = new Map(
     authoredHouseholdCashFlowWorkedApplicationLesson,
     authoredHouseholdExpenseClassificationLesson,
     authoredHouseholdExpenseClassificationPrinciplesLesson,
+    authoredHouseholdExpenseClassificationPrinciplesHtLesson,
+    authoredHouseholdExpenseClassificationPrinciplesEsLesson,
+    authoredHouseholdExpenseClassificationPrinciplesFrLesson,
+    authoredHouseholdExpenseClassificationPrinciplesPtBrLesson,
     authoredHouseholdIncomeCashFlowLesson,
     authoredHouseholdBudgetKnowledgeCheckLesson,
     authoredHouseholdBudgetPrinciplesLesson,

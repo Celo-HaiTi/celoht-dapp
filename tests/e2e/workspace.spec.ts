@@ -269,8 +269,22 @@ test("Household Budget Design shows the complete first lesson in five languages 
     }
   }
 
-  await languageSelector.selectOption("en");
+  const classificationTitles = {
+    ht: "Konstwi yon sistèm klasifikasyon dapre objektif li",
+    en: "Design a classification system around its purpose",
+    es: "Diseñar un sistema de clasificación según su propósito",
+    fr: "Concevoir un système de classement en fonction de son objectif",
+    "pt-BR": "Elabore um sistema de classificação de acordo com sua finalidade",
+  };
   await page.getByRole("button", { name: "03 Expense classification" }).click();
+  await page.getByRole("button", { name: /^12\s3\.2/ }).click();
+  for (const [language, title] of Object.entries(classificationTitles)) {
+    await languageSelector.selectOption(language);
+    await expect(page.locator(".lesson-page-title")).toHaveText(title);
+    await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+  }
+
+  await languageSelector.selectOption("en");
   await page.getByRole("button", { name: /^13\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);

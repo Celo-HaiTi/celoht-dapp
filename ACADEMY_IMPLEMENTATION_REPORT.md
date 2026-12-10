@@ -12,17 +12,17 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 19 of 3,600 in English; 4 of 3,600 in each other language |
+| Lessons meeting the 800-word minimum | 19 of 3,600 in English; 5 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Nineteen English lessons and four lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,905 pages below threshold in English and 17,980 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Nineteen English lessons and five lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,905 pages below threshold in English and 17,975 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
 - Added a reusable content-quality audit for curriculum relationships, lesson word counts, repeated and generated text, untranslated paragraph matches, language review metadata, assessment explanations, and structured source references.
 - Added structured academic-reference metadata (title, publisher, URL, access date, and lesson coverage). Existing broad reference labels and source links do not satisfy this standard.
 - Added a researched, five-page margin-call lesson in English, Haitian Creole, Spanish, French, and Brazilian Portuguese, with a verified FINRA source, worked calculations, exercises, and 10 explained questions per edition. It is marked Research completed; academic and professional translation review remain pending.
-- Added English-only authored editions for Household Budget Design chapter 1 lessons 2–5, chapter 2 lessons 1–5, and chapter 3 lessons 1–2, alongside the five-language chapter 1 lesson 1. The English editions include budget principles, worked applications, practical exercises, an integrated knowledge check, and cash-flow instruction; the other four editions remain unauthored.
+- Added authored editions for Household Budget Design chapter 1 lessons 2–5, chapter 2 lessons 1–5, and chapter 3 lessons 1–2, alongside five-language editions of chapter 1 lesson 1 and chapter 3 lesson 2. The editions include budget principles, worked applications, practical exercises, an integrated knowledge check, cash-flow instruction, and expense-classification principles; remaining lesson editions are still unauthored.
 - Changed all 60 catalog records to `in_review` and cleared their complete-translation declarations. The courses remain in the catalog and their routes remain accessible, with an explicit under-development notice.
 - Connected the administrator review gate to the content audit; human review selections alone cannot make incomplete material publishable.
 - Corrected the Household Budget lesson IDs to match its catalog outlines and migrate existing local progress, bookmarks, and notes to the canonical IDs.
@@ -154,11 +154,11 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 
 ### Current lesson-authoring progress and remaining blockers
 
-- **Research-backed authored lessons:** 19 English lesson IDs meet the current content threshold; 4 of those have editions in all five languages. The rest of the catalog remains unauthored or untranslated, and authored content is not thereby academically or professionally approved.
+- **Research-backed authored lessons:** 19 English lesson IDs meet the current content threshold; 5 of those have editions in all five languages. The rest of the catalog remains unauthored or untranslated, and authored content is not thereby academically or professionally approved.
 - **Published courses:** 0 of 60. All 60 remain in review; the publication gate was not relaxed.
-- **Lesson outputs:** 3,600 per language. Nineteen English lesson IDs and four lesson IDs in each other language meet the content threshold; 3,581 English and 3,596 lessons per other language remain below threshold.
-- **Five language editions:** no course is declared complete or professionally reviewed in any language. Two lessons have authored Haitian Creole, English, Spanish, French, and Brazilian Portuguese editions with matching lesson structure; the remaining content remains untranslated, generated, or under review.
-- **Academic research and translation review:** each authored lesson has topic-specific sources, but all still need academic review. The four non-English editions remain authored but not professionally reviewed; other lesson IDs remain untranslated.
+- **Lesson outputs:** 3,600 per language. Nineteen English lesson IDs and five lesson IDs in each other language meet the content threshold; 3,581 English and 3,595 lessons per other language remain below threshold.
+- **Five language editions:** no course is declared complete or professionally reviewed in any language. Three lessons have authored Haitian Creole, English, Spanish, French, and Brazilian Portuguese editions with matching lesson structure; the remaining content remains untranslated, generated, or under review.
+- **Academic research and translation review:** each authored lesson has topic-specific sources, but all still need academic review. All authored non-English editions remain pending professional translation review; other lesson IDs remain untranslated.
 
 ### Structured lesson increment verification
 
@@ -284,7 +284,7 @@ This increment has not been committed, pushed, merged, or deployed.
 
 - Group boundaries follow catalog order, then each course's `lessonOutlines` order. Group 1 covers IDs 1–500: the 60 Household Budget Design lessons, all 60 lessons in each of the next seven courses, and the first 20 lessons in Fundamental Market Analysis.
 - Fourteen IDs in Group 1 currently meet the English lesson-content thresholds: Household Budget Design chapter 1 lessons 1–5, chapter 2 lessons 1–5, chapter 3 lessons 1–2, and Trading Risk and Position Sizing chapter 1 lessons 1–2. **486 of the first 500 remain to be authored in English.**
-- Overall, 19 of 3,600 English lessons currently meet the audit's content thresholds; four lessons have authored editions in each additional language. No lesson or course is thereby considered academically approved or published.
+- Overall, 19 of 3,600 English lessons currently meet the audit's content thresholds; five lessons have authored editions in each additional language. No lesson or course is thereby considered academically approved or published.
 - A group of 500 is the tracking unit, not a claim that one response can responsibly supply 500 researched lessons. At the five-page, 400-word-per-page standard, that group requires at least one million words before assessments and source notes. Work will proceed in smaller authoring increments while keeping the 500-ID group boundaries and quality gate intact; pause for review at ID 500 before starting Group 2.
 
 ## English-first household budget batch: chapter 1 knowledge check
@@ -386,3 +386,11 @@ This increment has not been committed, pushed, merged, or deployed.
 - Only the English edition is authored. The other four editions remain withheld; this draft is marked `research_completed`, not academically reviewed or published.
 - Progress: 19 of 3,600 English lessons meet content thresholds; Group 1 is 14/500 complete, with 486 lesson IDs pending. The review pause remains set at ID 500.
 - Validation: `npm test` (87 tests), `npm run lint`, `npm run typecheck`, and `git diff --check` passed.
+
+## Five-language edition: expense-classification principles
+
+- Added Haitian Creole, Spanish, French, and Brazilian Portuguese editions of Chapter 3, lesson 2. Together with the English edition, all five supported languages now have the complete lesson.
+- Each edition includes five substantive pages, localized objectives and exercises, translated examples, tables, definitions, and ten explained questions. The CFPB source references remain traceable in every language.
+- The editions remain marked `research_completed`; academic review and professional translation review are still required. This does not mark the lesson or course as published.
+- Progress: 19 of 3,600 English lessons and 5 of 3,600 lessons in each other language meet content thresholds. Group 1 remains 14/500 complete, with 486 English lesson IDs pending; the review pause remains set at ID 500.
+- Validation: `npm test` (87 tests), `npm run lint`, `npm run typecheck`, `npm run build`, `git diff --check`, and the focused five-language Academy browser test passed.
