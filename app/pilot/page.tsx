@@ -73,10 +73,10 @@ export default function PilotPage() {
     }
     void getBackendCourses()
       .then((result) => { if (active) setCourses(result.map((course) => ({ id: course.id, title: course.title, summary: course.description ?? "" }))); })
-      .catch((cause) => { if (active) setStatus(cause instanceof Error ? cause.message : translationRef.current("pilot.coursesLoadFailed")); });
+      .catch(() => { if (active) setStatus(translationRef.current("pilot.coursesLoadFailed")); });
     void getBackendReforestation()
       .then((result) => { if (active) setProjects(result); })
-      .catch((cause) => { if (active) setStatus(cause instanceof Error ? cause.message : translationRef.current("pilot.projectsLoadFailed")); });
+      .catch(() => { if (active) setStatus(translationRef.current("pilot.projectsLoadFailed")); });
     if (address) void getBackendTransactions(address)
       .then((result) => { if (active) setTransactions(result); })
       .catch(() => { if (active) setTransactions([]); });
@@ -97,7 +97,7 @@ export default function PilotPage() {
             setAgentApplication(null);
             setAgentLoadError(undefined);
           } else {
-            setAgentLoadError(applicationResult.reason instanceof Error ? applicationResult.reason.message : translationRef.current("pilot.applicationLoadFailed"));
+            setAgentLoadError(translationRef.current("pilot.applicationLoadFailed"));
           }
           if (progressResult.status === "fulfilled") setProgress(progressResult.value);
         })
@@ -130,11 +130,11 @@ export default function PilotPage() {
         setAgentApplication(null);
         setAgentLoadError(undefined);
       } else {
-        setAgentLoadError(applicationResult.reason instanceof Error ? applicationResult.reason.message : t("pilot.applicationLoadFailed"));
+        setAgentLoadError(t("pilot.applicationLoadFailed"));
       }
       if (progressResult.status === "fulfilled") setProgress(progressResult.value);
-    } catch (error) {
-      setAuthError(error instanceof Error ? error.message : t("pilot.loginFailed"));
+    } catch {
+      setAuthError(t("pilot.loginFailed"));
     }
   }
 
@@ -157,11 +157,11 @@ export default function PilotPage() {
       try {
         setAgentApplication(await getBackendAgentApplication());
         setAgentLoadError(undefined);
-      } catch (cause) {
-        setAgentLoadError(cause instanceof Error ? cause.message : t("pilot.applicationStatusUnavailable", { reason: t("common.unavailable") }));
+      } catch {
+        setAgentLoadError(t("pilot.applicationLoadFailed"));
       }
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : t("pilot.applicationFailed"));
+    } catch {
+      setStatus(t("pilot.applicationFailed"));
     } finally {
       setSubmittingAgent(false);
     }

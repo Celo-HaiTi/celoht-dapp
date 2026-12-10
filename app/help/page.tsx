@@ -26,7 +26,7 @@ export default function HelpPage() {
               <CardTitle>{t("help.walletSupport")}</CardTitle>
             </CardHeader>
             <CardDescription>
-              {t("help.walletDescription")} Celo Sepolia · chain ID 11142220.
+              {t("help.networkRequirement")}
             </CardDescription>
             <Link className="help-link mt-5" href="/wallet">{t("help.openFinance")}</Link>
           </Card>

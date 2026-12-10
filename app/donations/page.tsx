@@ -154,12 +154,8 @@ export default function DonationsPage() {
           args: [parsedAmount],
         }),
       );
-    } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : t("errors.tryAgain"),
-      );
+    } catch {
+      setError(t("donation.failed"));
     }
   }
 
@@ -240,9 +236,7 @@ export default function DonationsPage() {
               <ShieldAlert size={18} aria-hidden="true" />
               <CardTitle>{t("donation.switchSepolia")}</CardTitle>
             </CardHeader>
-            <CardDescription>
-              This deployed CeloHT integration is available on Celo Sepolia.
-            </CardDescription>
+            <CardDescription>{t("donation.networkRequirement")}</CardDescription>
             <Button
               className="mt-4"
               onClick={() => switchChain({ chainId: celoSepolia.id })}

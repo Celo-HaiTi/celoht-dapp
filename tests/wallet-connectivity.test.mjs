@@ -134,10 +134,10 @@ test("Wagmi WalletConnect initialization is conditional and Sepolia-only", () =>
 test("wallet UI exposes three provider choices and Sepolia-only switching", () => {
   const modal = readFileSync(new URL("../ConnectWalletButton.tsx", import.meta.url), "utf8");
   assert.match(modal, />WalletConnect</);
-  assert.match(modal, />Valora App</);
+  assert.match(modal, />Valora</);
   assert.match(modal, />MiniPay</);
   assert.match(modal, /chainId: celoSepolia\.id/);
-  assert.match(modal, /NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID/);
+  assert.match(modal, /walletConnectProjectIdConfig\.error/);
   assert.doesNotMatch(modal, /Switch to Celo\"/);
 });
 

@@ -97,7 +97,7 @@ export default function AcademyReviewPage() {
     <div className="app-shell min-h-[calc(100dvh-64px)] px-4 py-8 pb-28 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-          <p className="section-kicker">CeloHT Academy · {t("review.eyebrow")}</p>
+          <p className="section-kicker">{t("learn.academyName")} · {t("review.eyebrow")}</p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-white">{t("review.title")}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-parchment-100/65">{t("review.description")}</p>
           <p className="mt-3 text-xs font-medium text-gold-200" role="status">{profileStatus}</p>

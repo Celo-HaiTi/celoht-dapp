@@ -95,8 +95,72 @@ test("pilot interface copy is translated instead of falling back to English", ()
   }
 });
 
+test("wallet connection copy is translated instead of falling back to English", () => {
+  const languages = ["ht", "en", "fr", "es", "pt-BR"];
+  const fileFor = (language) => language === "pt-BR" ? "pt-BR" : language;
+  const entries = Object.fromEntries(languages.map((language) => {
+    const source = readFileSync(new URL(`../lib/i18n/translations/${fileFor(language)}.ts`, import.meta.url), "utf8");
+    const dictionary = Object.fromEntries([...source.matchAll(/^  "([^"]+)": "([^"]*)",?$/gm)].map((match) => [match[1], match[2]]));
+    return [language, dictionary];
+  }));
+  const walletKeys = [
+    "wallet.openDetails",
+    "wallet.disconnecting",
+    "wallet.disconnectWallet",
+    "wallet.connectedThrough",
+    "wallet.supportedNetworkOnly",
+    "wallet.unsupportedNetworkMessage",
+    "wallet.networkSwitchRejected",
+    "wallet.connectionExpired",
+    "wallet.sessionNotApproved",
+    "wallet.projectOriginCheck",
+    "wallet.miniPayUnavailable",
+    "wallet.miniPayConnectorUnavailable",
+    "wallet.browserConnectorUnavailable",
+    "wallet.copyAddressFailed",
+    "wallet.connectedWalletLabel",
+    "wallet.connecting",
+    "wallet.approvalPrompt",
+    "wallet.walletConnectDescription",
+    "wallet.walletConnectUnavailable",
+    "wallet.invalidProjectId",
+    "wallet.projectIdConflict",
+    "wallet.projectIdRequired",
+    "wallet.valoraConfiguration",
+    "wallet.valoraDisclaimer",
+    "wallet.miniPayInAppDescription",
+    "wallet.miniPayOpenDescription",
+    "wallet.browserWallet",
+    "wallet.browserWalletDescription",
+    "wallet.connectionStatus",
+    "wallet.statusDisconnected",
+    "wallet.statusConnecting",
+    "wallet.statusConnected",
+    "wallet.statusWrongNetwork",
+    "wallet.statusReconnecting",
+    "wallet.statusDisconnecting",
+    "wallet.statusError",
+    "wallet.celoForGas",
+  ];
+
+  for (const language of languages.filter((code) => code !== "en")) {
+    for (const key of walletKeys) {
+      assert.notEqual(entries[language][key], entries.en[key], `${language} has untranslated wallet copy for ${key}`);
+    }
+  }
+});
+
 test("key localized routes contain no known English-only UI literals", () => {
   const paths = [
+    "ConnectWalletButton.tsx",
+    "Breadcrumbs.tsx",
+    "BalanceDisplay.tsx",
+    "Skeleton.tsx",
+    "Dialog.tsx",
+    "not-found.tsx",
+    "app/donations/page.tsx",
+    "app/learn/page.tsx",
+    "app/settings/page.tsx",
     "app/certificates/page.tsx",
     "app/exchange/page.tsx",
     "app/trust/page.tsx",
@@ -140,6 +204,26 @@ test("key localized routes contain no known English-only UI literals", () => {
     "Unknown network",
     "Celo network",
     "Operational",
+    "Open wallet details",
+    "Disconnect wallet",
+    "Connected through",
+    "This wallet is on an unsupported network",
+    "Switching...",
+    "The connection request expired",
+    "Unable to copy the address",
+    "Connected wallet",
+    "Wallet approvals happen in your selected wallet",
+    "Scan a QR code or choose a compatible mobile wallet",
+    "Connection status:",
+    "CELO (for gas)",
+    "aria-label=\"Breadcrumb\"",
+    "aria-label=\"Loading\"",
+    "USDm unavailable on this network",
+    "This page isn’t on-chain either",
+    "Back to dashboard",
+    "Visit Help Center",
+    "CeloHT Academy",
+    "CeloHT dApp",
   ];
   for (const path of paths) {
     const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");

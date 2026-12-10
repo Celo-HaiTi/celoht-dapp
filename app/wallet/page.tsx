@@ -220,7 +220,7 @@ export default function WalletPage() {
               <div className="wallet-panel w-full max-w-md p-4 backdrop-blur-sm">
                 <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white/40">
                   <span>{t("common.wallet")}</span>
-                  <span>{networkConfig?.network === "mainnet" ? "Mainnet" : "Testnet"}</span>
+                  <span>{networkConfig?.network === "mainnet" ? t("wallet.networkMainnet") : t("wallet.networkTestnet")}</span>
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-white/[0.02] p-3">
                   <div className="min-w-0">
@@ -361,18 +361,18 @@ export default function WalletPage() {
                         </div>
                         <div className="mt-2 flex items-center justify-between text-xs text-white/55">
                           <span>{t("common.network")}</span>
-                          <span>{networkConfig?.name ?? "Celo"}</span>
+                          <span>{networkConfig?.name ?? t("navigation.celoNetwork")}</span>
                         </div>
                       </div>
 
                       {amountValid && enoughBalance && estimatedFee !== undefined && !hasEnoughGas ? <p className="text-xs text-[#f9d77d]" role="alert">{t("wallet.insufficientGas")}</p> : null}
-                      {txError ? <p className="text-xs text-[#f9d77d]" role="alert">{txError.message}</p> : null}
+                      {txError ? <p className="text-xs text-[#f9d77d]" role="alert">{t("wallet.failedTitle")}</p> : null}
                       <button type="button" disabled={!canSend} onClick={() => setReviewing(true)} className="w-full rounded-2xl bg-[#f5c842] px-4 py-3 text-sm font-semibold text-[#08131f] transition hover:bg-[#f8dc8f] disabled:cursor-not-allowed disabled:opacity-40">
                         {isSendingCelo || isSendingUsdm ? t("wallet.awaitingApproval") : t("wallet.reviewSend")}
                       </button>
                       {reviewing ? <div className="rounded-2xl border border-[#f8dc8f]/30 bg-black/20 p-4" role="group" aria-label={t("wallet.reviewTransfer")}>
                         <h3 className="text-sm font-semibold text-white">{t("wallet.confirmTransfer")}</h3>
-                        <p className="mt-3 break-all text-xs text-white/65">{amount} {asset} to {recipient}</p>
+                        <p className="mt-3 break-all text-xs text-white/65">{amount} {asset} {t("wallet.toRecipient")} {recipient}</p>
                         <p className="mt-2 text-xs text-white/65">{t("wallet.estimatedFee")}: {feeDisplay ?? t("common.unavailable")}</p>
                         <div className="mt-4 flex gap-3">
                           <button type="button" className="wallet-secondary flex-1" onClick={() => setReviewing(false)}>{t("common.cancel")}</button>

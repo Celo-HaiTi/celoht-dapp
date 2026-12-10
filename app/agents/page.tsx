@@ -131,10 +131,8 @@ export default function AgentsPage() {
           }),
         );
       }
-    } catch (cause) {
-      setError(
-        cause instanceof Error ? cause.message         : t("agents.registrationFailed"),
-      );
+    } catch {
+      setError(t("agents.transactionFailed"));
     }
   }
 

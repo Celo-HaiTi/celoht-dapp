@@ -4,12 +4,14 @@ import { formatUnits } from "viem";
 import { useAccount, useBalance } from "wagmi";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useUsdmBalance } from "@/lib/web3/useUsdmBalance";
+import { useI18n } from "@/lib/i18n/context";
 
 /**
  * Displays the connected wallet's native CELO balance (used for gas) and,
  * when a USDm token address is provided, its USDm balance.
  */
 export function BalanceDisplay({ usdmAddress }: { usdmAddress?: `0x${string}` }) {
+  const { t } = useI18n();
   const { address, isConnected } = useAccount();
 
   const celoBalance = useBalance({ address, query: { enabled: isConnected } });
@@ -18,7 +20,7 @@ export function BalanceDisplay({ usdmAddress }: { usdmAddress?: `0x${string}` })
   if (!isConnected) {
     return (
       <p className="text-ink-soft dark:text-parchment-100/70 text-sm">
-        Connect your wallet to see your CELO and USDm balances.
+        {t("wallet.continueTitle")}
       </p>
     );
   }
@@ -27,7 +29,7 @@ export function BalanceDisplay({ usdmAddress }: { usdmAddress?: `0x${string}` })
     <dl className="grid grid-cols-2 gap-4">
       <div className="border-navy-700/15 dark:border-parchment-100/10 rounded-xl border p-4">
         <dt className="text-ink-soft dark:text-parchment-100/50 text-xs tracking-wide uppercase">
-          CELO (for gas)
+          {t("wallet.celoForGas")}
         </dt>
         {celoBalance.isLoading ? (
           <Skeleton className="mt-2 h-7 w-24" />
@@ -43,7 +45,7 @@ export function BalanceDisplay({ usdmAddress }: { usdmAddress?: `0x${string}` })
         </dt>
         {!usdmAddress ? (
           <dd className="text-ink-soft dark:text-parchment-100/60 mt-1 text-sm">
-            USDm unavailable on this network
+            {t("common.unavailable")}
           </dd>
         ) : usdmBalance.isLoading ? (
           <Skeleton className="mt-2 h-7 w-24" />

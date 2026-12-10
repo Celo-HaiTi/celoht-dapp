@@ -132,7 +132,7 @@ export default function LearnPage() {
       <div className="mx-auto max-w-7xl">
         <header className="academy-hero">
           <div className="academy-hero-copy">
-            <p className="section-kicker">CeloHT Academy</p>
+            <p className="section-kicker">{t("learn.academyName")}</p>
             <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t("learn.title")}
             </h1>
