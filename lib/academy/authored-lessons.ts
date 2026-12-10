@@ -5,6 +5,10 @@ import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
 import { authoredPaymentsCardFundamentalsLessons } from "./authored-payments-card-fundamentals.ts";
 import { authoredVirtualCardOperationsLesson } from "./authored-virtual-card-operations.ts";
+import { authoredVirtualCardOperationsEsLesson } from "./authored-virtual-card-operations-es.ts";
+import { authoredVirtualCardOperationsFrLesson } from "./authored-virtual-card-operations-fr.ts";
+import { authoredVirtualCardOperationsHtLesson } from "./authored-virtual-card-operations-ht.ts";
+import { authoredVirtualCardOperationsPtBrLesson } from "./authored-virtual-card-operations-pt-BR.ts";
 
 type AuthoredLesson = {
   courseId: string;
@@ -277,6 +281,10 @@ const authoredLessons = new Map(
     ...authoredTradingMarginCallTranslations,
     ...authoredPaymentsCardFundamentalsLessons,
     authoredVirtualCardOperationsLesson,
+    authoredVirtualCardOperationsHtLesson,
+    authoredVirtualCardOperationsEsLesson,
+    authoredVirtualCardOperationsFrLesson,
+    authoredVirtualCardOperationsPtBrLesson,
   ].map((lesson) => [
     `${lesson.courseId}:${lesson.lessonId}:${lesson.language}`,
     lesson,

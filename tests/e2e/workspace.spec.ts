@@ -192,15 +192,13 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
   await expect(page.getByRole("navigation", { name: "Lesson page navigation" }).getByRole("button")).toHaveCount(5);
 
   const languageSelector = page.locator(".academy-language-selector select");
-  const pendingEditions = [
-    ["ht", "Leson sa a poko gen kontni edikatif ki baze sou rechèch espesifik pou sijè a."],
-    ["es", "Esta lección todavía no tiene contenido investigado específicamente para su tema."],
-    ["fr", "Cette leçon ne dispose pas encore d’un contenu recherché spécifiquement pour son sujet."],
-    ["pt-BR", "Esta aula ainda não possui conteúdo pesquisado especificamente para o tema."],
-  ] as const;
-  for (const [language, notice] of pendingEditions) {
+  const englishPageTitle = "A virtual card is a credential, not a separate payment network";
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
     await languageSelector.selectOption(language);
-    await expect(page.getByText(notice, { exact: false }).first()).toBeVisible();
+    await expect(page.locator(".lesson-page-title")).not.toHaveText(englishPageTitle);
+    await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+    await expect(page.locator(".lesson-page-navigation button")).toHaveCount(5);
+    await expect(page.getByText(/This lesson does not yet have lesson-specific researched content/i)).toHaveCount(0);
     await expect(page.getByText(/Application prompt:/i)).toHaveCount(0);
   }
 

@@ -12,7 +12,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 7 : 2;
+    const authoredLessons = language === "en" ? 7 : 3;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesBelowMinimum, 18000 - authoredLessons * 5);
@@ -46,7 +46,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
     for (const [language, result] of Object.entries(audit.languages)) {
       assert.equal(
         result.translationStructureComplete,
-        !["payments-card-fundamentals", "payments-virtual-cards"].includes(audit.courseId) || language === "en",
+        audit.courseId !== "payments-card-fundamentals" || language === "en",
         audit.courseId,
       );
     }
@@ -64,6 +64,17 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 58);
   assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 58);
   assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 58);
+  const virtualCardAudit = report.courseAudits.find((audit) => audit.courseId === "payments-virtual-cards");
+  assert.ok(virtualCardAudit);
+  assert.equal(virtualCardAudit.publishable, false);
+  for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+    assert.equal(virtualCardAudit.languages[language].lessonsBelowMinimum, 59, language);
+    assert.equal(virtualCardAudit.languages[language].pagesBelowMinimum, 295, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsMissingExamples, 59, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsBelowAssessmentMinimum, 59, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsMissingReferences, 59, language);
+    assert.equal(virtualCardAudit.languages[language].translationStructureComplete, true, language);
+  }
   assert.equal(report.courseAudits.filter((audit) =>
     audit.issues.includes("generated-template-content"),
   ).length, 0);

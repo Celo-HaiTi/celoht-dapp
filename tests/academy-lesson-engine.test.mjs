@@ -258,34 +258,39 @@ test("Card Networks and Issuing Fundamentals authors the first four cited lesson
   }
 });
 
-test("Virtual Card Operations has one substantive, cited English lesson and withholds untranslated editions", () => {
+test("Virtual Card Operations first lesson has complete substantive editions in all five languages", () => {
   const course = courses.find((item) => item.id === "payments-virtual-cards");
   assert.ok(course);
   const lessonId = "virtual-card-operations-chapter-1-lesson-1";
-  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  const editions = new Map(["ht", "en", "es", "fr", "pt-BR"].map((language) => [
+    language,
+    buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId),
+  ]));
+  const english = editions.get("en");
   assert.ok(english);
-  assert.equal(english.contentOrigin, "authored");
-  assert.equal(english.pages?.length, 5);
-  assert.equal(english.questions.length, 10);
-  assert.ok(english.questions.every((question) =>
-    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
-  ));
-  assert.ok(english.pages?.every((page) =>
-    page.editorialStatus === "research_completed" &&
-    page.exercise?.trim() &&
-    page.references?.some((reference) => reference.url.startsWith("https://")),
-  ));
   assert.ok(english.pages?.[0].paragraphs.some((paragraph) =>
     paragraph.includes("credential") && paragraph.includes("payment rail"),
   ));
 
-  const french = buildLessonBlueprint(course, "fr").stages.find((stage) => stage.id === lessonId);
-  assert.ok(french);
-  assert.equal(french.contentOrigin, "generated");
-  assert.equal(french.questions.length, 0);
-  assert.ok(french.pages?.every((page) =>
-    page.paragraphs.length === 0 && page.exercise === undefined && page.references?.length === 0,
-  ));
+  for (const [language, lesson] of editions) {
+    assert.ok(lesson, language);
+    assert.equal(lesson.contentOrigin, "authored", language);
+    assert.equal(lesson.pages?.length, 5, language);
+    assert.equal(lesson.questions.length, 10, language);
+    assert.ok(lesson.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ), language);
+    assert.ok(lesson.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.url.startsWith("https://")),
+    ), language);
+    if (language !== "en") {
+      assert.notEqual(lesson.pages?.[0].title, english.pages?.[0].title, language);
+      assert.notEqual(lesson.pages?.[0].paragraphs[0], english.pages?.[0].paragraphs[0], language);
+      assert.notEqual(lesson.questions[0].prompt, english.questions[0].prompt, language);
+    }
+  }
 });
 
 test("unauthored Ethereum lessons are withheld rather than presented as researched material", () => {
