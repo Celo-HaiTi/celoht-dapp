@@ -49,6 +49,7 @@ import {
   authoredHouseholdDebtFoundationsLesson,
   authoredHouseholdSavingsKnowledgeCheckLesson,
 } from "./authored-household-debt-foundations.ts";
+import { authoredHouseholdDebtPrinciplesLesson } from "./authored-household-debt-principles.ts";
 import {
   authoredHouseholdBudgetPrinciplesEsLesson,
   authoredHouseholdBudgetPrinciplesFrLesson,
@@ -369,6 +370,7 @@ const authoredLessons = new Map(
     authoredHouseholdSavingsPracticalExerciseLesson,
     authoredHouseholdSavingsKnowledgeCheckLesson,
     authoredHouseholdDebtFoundationsLesson,
+    authoredHouseholdDebtPrinciplesLesson,
     authoredHouseholdBudgetPrinciplesHtLesson,
     authoredHouseholdBudgetPrinciplesEsLesson,
     authoredHouseholdBudgetPrinciplesFrLesson,

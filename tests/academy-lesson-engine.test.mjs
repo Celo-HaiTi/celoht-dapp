@@ -25,7 +25,7 @@ test("household budget lesson contains real educational material and required st
   assert.equal(lesson.stages[23].contentOrigin, "authored");
   assert.equal(lesson.stages[24].contentOrigin, "authored");
   assert.equal(lesson.stages[25].contentOrigin, "authored");
-  assert.ok(lesson.stages.slice(26).every((stage) =>
+  assert.ok(lesson.stages.slice(27).every((stage) =>
     stage.contentOrigin === "generated" &&
     stage.questions.length === 0 &&
     stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
@@ -54,7 +54,7 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.ok(lesson.stages[0].pages?.every((page) => page.paragraphs.length > 0), language);
     const unauthoredStages = lesson.stages.filter((_, index) =>
       language === "en"
-        ? index >= 26
+        ? index >= 27
         : index !== 0 &&
           index !== 1 &&
           index !== 11 &&
@@ -175,6 +175,7 @@ test("catalog blueprints keep authored content and withhold unauthored template 
     "household-budget-design-chapter-5-lesson-4",
     "household-budget-design-chapter-5-lesson-5",
     "household-budget-design-chapter-6-lesson-1",
+    "household-budget-design-chapter-6-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
@@ -266,7 +267,7 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(householdLesson.stages[25].pages?.every((page) =>
     page.editorialStatus === "research_completed",
   ));
-  assert.ok(householdLesson.stages.slice(26).every((stage) =>
+  assert.ok(householdLesson.stages.slice(27).every((stage) =>
     stage.contentOrigin === "generated" &&
     stage.pages?.length === 5 &&
     stage.questions.length === 0 &&
