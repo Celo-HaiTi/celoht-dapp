@@ -53,6 +53,10 @@ export default function HomePage() {
             <p className="section-kicker">{t("overview.eyebrow")}</p>
             <h1 id="hero-heading" className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">{t("overview.heroTitle")}</h1>
             <p className="mt-5 max-w-xl text-sm leading-6 text-parchment-100/68 sm:text-base">{t("overview.heroDescription")}</p>
+            <div className="hero-actions">
+              <Link href="/learn" className="hero-primary-action">{t("overview.openLearn")}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link href="/wallet" className="hero-secondary-action">{t("common.finance")}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
             <div className="mt-6 flex items-center gap-2 text-xs text-parchment-100/42"><span className={`status-dot ${isConnected ? "status-dot-live" : ""}`} />{isConnected && address ? t("overview.connectedWallet", { address: shortenAddress(address) }) : t("overview.walletDisconnected")}</div>
           </div>
           <div className="hero-brief" aria-label="Wallet status">
