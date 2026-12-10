@@ -28,9 +28,9 @@ test("Pilot Center uses supported official API helpers without local browser fet
   }
   assert.doesNotMatch(page, /\/api\/pilot/);
   assert.doesNotMatch(page, /fetch\(/);
-  assert.match(page, /Lesson details, enrollment, and quizzes are not exposed/);
-  assert.match(page, /Cash-in\/cash-out simulation endpoints are not available/);
-  assert.match(page, /Planting submissions are unavailable/);
+  assert.match(page, /pilot\.lessonLimitationDetail/);
+  assert.match(page, /pilot\.serviceSimulationUnavailable/);
+  assert.match(page, /pilot\.plantingUnavailable/);
 });
 
 test("governance page reads only proposals from the verified Celo Sepolia backend deployment", () => {

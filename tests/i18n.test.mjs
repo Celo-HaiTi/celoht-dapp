@@ -78,6 +78,23 @@ test("dictionary exports contain no duplicate keys", () => {
   }
 });
 
+test("pilot interface copy is translated instead of falling back to English", () => {
+  const languages = ["ht", "en", "fr", "es", "pt-BR"];
+  const fileFor = (language) => language === "pt-BR" ? "pt-BR" : language;
+  const entries = Object.fromEntries(languages.map((language) => {
+    const source = readFileSync(new URL(`../lib/i18n/translations/${fileFor(language)}.ts`, import.meta.url), "utf8");
+    const dictionary = Object.fromEntries([...source.matchAll(/^  "([^"]+)": "([^"]*)",?$/gm)].map((match) => [match[1], match[2]]));
+    return [language, dictionary];
+  }));
+  const pilotKeys = Object.keys(entries.en).filter((key) => key.startsWith("pilot."));
+
+  for (const language of languages.filter((code) => code !== "en")) {
+    for (const key of pilotKeys) {
+      assert.notEqual(entries[language][key], entries.en[key], `${language} has untranslated pilot copy for ${key}`);
+    }
+  }
+});
+
 test("key localized routes contain no known English-only UI literals", () => {
   const paths = [
     "app/certificates/page.tsx",
@@ -90,6 +107,12 @@ test("key localized routes contain no known English-only UI literals", () => {
     "app/agents/page.tsx",
     "page (7).tsx",
     "page (3).tsx",
+    "app/pilot/page.tsx",
+    "app/admin/academy/page.tsx",
+    "app/trust/page.tsx",
+    "app/reforestation/page.tsx",
+    "app/settings/page.tsx",
+    "app/wallet/activity/page.tsx",
   ];
   const forbidden = [
     "Testnet wallet",
@@ -101,6 +124,22 @@ test("key localized routes contain no known English-only UI literals", () => {
     "On-chain eligibility",
     "Trust Center",
     "Exchange unavailable",
+    "Pilot operations",
+    "Controlled pilot authentication",
+    "Published course catalog",
+    "Sign in securely",
+    "No published courses are available",
+    "Open Celo Sepolia contribution flow",
+    "No indexed transactions were returned",
+    "Review operations",
+    "Checking administrator identity",
+    "Back to Academy",
+    "Agent registration and status",
+    "View explorer",
+    "Léogâne Watershed Pilot",
+    "Unknown network",
+    "Celo network",
+    "Operational",
   ];
   for (const path of paths) {
     const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");

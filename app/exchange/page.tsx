@@ -28,7 +28,7 @@ export default function ExchangePage() {
               <Banknote size={18} aria-hidden="true" />
               <CardTitle>{t("exchange.status")}</CardTitle>
             </CardHeader>
-            <CardDescription>Unavailable until an official exchange integration provides live quotes and receipt-confirmed transactions.</CardDescription>
+            <CardDescription>{t("exchange.description")}</CardDescription>
             <div className="mt-5 rounded-xl border border-navy-700/15 p-4 text-sm dark:border-parchment-100/10">
               <p className="font-medium">{t("exchange.notConfigured")}</p>
               <p className="mt-2 text-ink-soft dark:text-parchment-100/60">{isConnected ? t("exchange.connected") : t("exchange.connect")}</p>

@@ -8,16 +8,15 @@ import { getExplorerUrlForChain } from "@/lib/network/config";
 import { useWalletChainId } from "@/lib/web3/useWalletChainId";
 import { useI18n } from "@/lib/i18n/context";
 
-const contracts: { name: ContractName; purpose: string }[] = [
-  { name: "CeloHTAgentRegistry", purpose: "Agent registration and status" },
-  { name: "CeloHTServicePayments", purpose: "Agent-mediated USDm payments" },
-  { name: "CeloHTEducation", purpose: "Certificate eligibility and issuance" },
-  { name: "CeloHTReforestation", purpose: "USDm donation records" },
-  { name: "CeloHTGovernance", purpose: "One-wallet-one-vote governance" },
-];
-
 export default function TrustCenterPage() {
   const { t } = useI18n();
+  const contracts: { name: ContractName; purpose: string }[] = [
+    { name: "CeloHTAgentRegistry", purpose: t("trust.agentRegistryPurpose") },
+    { name: "CeloHTServicePayments", purpose: t("trust.servicePaymentsPurpose") },
+    { name: "CeloHTEducation", purpose: t("trust.educationPurpose") },
+    { name: "CeloHTReforestation", purpose: t("trust.reforestationPurpose") },
+    { name: "CeloHTGovernance", purpose: t("trust.governancePurpose") },
+  ];
   const { chain, isConnected } = useAccount();
   const chainId = useWalletChainId();
   const block = useBlockNumber({ watch: false, query: { enabled: isConnected } });

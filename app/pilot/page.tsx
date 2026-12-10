@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAccount, useSignMessage } from "wagmi";
 import { PageHero } from "@/components/PageHero";
@@ -29,6 +29,7 @@ import {
   type BackendReforestationProject,
   type BackendTransaction,
 } from "@/lib/backend";
+import { useI18n } from "@/lib/i18n/context";
 import { useWalletChainId } from "@/lib/web3/useWalletChainId";
 
 type Session = { walletAddress: string };
@@ -44,6 +45,8 @@ type Course = {
 
 export default function PilotPage() {
   const { address, isConnected } = useAccount();
+  const { t } = useI18n();
+  const translationRef = useRef(t);
   const chainId = useWalletChainId();
   const { signMessageAsync } = useSignMessage();
   const [session, setSession] = useState<Session | null>(null);
@@ -60,16 +63,20 @@ export default function PilotPage() {
   const authenticated = Boolean(session && isConnected && address && session.walletAddress.toLowerCase() === address.toLowerCase());
 
   useEffect(() => {
+    translationRef.current = t;
+  }, [t]);
+
+  useEffect(() => {
     let active = true;
     if (!isBackendConfigured()) {
       return () => { active = false; };
     }
     void getBackendCourses()
       .then((result) => { if (active) setCourses(result.map((course) => ({ id: course.id, title: course.title, summary: course.description ?? "" }))); })
-      .catch((cause) => { if (active) setStatus(cause instanceof Error ? cause.message : "Unable to load courses."); });
+      .catch((cause) => { if (active) setStatus(cause instanceof Error ? cause.message : translationRef.current("pilot.coursesLoadFailed")); });
     void getBackendReforestation()
       .then((result) => { if (active) setProjects(result); })
-      .catch((cause) => { if (active) setStatus(cause instanceof Error ? cause.message : "Unable to load projects."); });
+      .catch((cause) => { if (active) setStatus(cause instanceof Error ? cause.message : translationRef.current("pilot.projectsLoadFailed")); });
     if (address) void getBackendTransactions(address)
       .then((result) => { if (active) setTransactions(result); })
       .catch(() => { if (active) setTransactions([]); });
@@ -90,7 +97,7 @@ export default function PilotPage() {
             setAgentApplication(null);
             setAgentLoadError(undefined);
           } else {
-            setAgentLoadError(applicationResult.reason instanceof Error ? applicationResult.reason.message : "Unable to load agent application.");
+            setAgentLoadError(applicationResult.reason instanceof Error ? applicationResult.reason.message : translationRef.current("pilot.applicationLoadFailed"));
           }
           if (progressResult.status === "fulfilled") setProgress(progressResult.value);
         })
@@ -101,7 +108,7 @@ export default function PilotPage() {
 
   async function login() {
     if (!address || !isConnected || chainId !== 11142220) {
-      setAuthError("Connect a wallet on Celo Sepolia (11142220) before signing in.");
+      setAuthError(t("pilot.walletSepoliaRequired"));
       return;
     }
     setAuthError(undefined);
@@ -110,7 +117,7 @@ export default function PilotPage() {
       const signature = await signMessageAsync({ message: nonce.message });
       await verifyWalletSignature(address, nonce.nonce, signature);
       const result = await getBackendProfile();
-      if (result.walletAddress.toLowerCase() !== address.toLowerCase()) throw new Error("Backend session wallet does not match the connected wallet.");
+      if (result.walletAddress.toLowerCase() !== address.toLowerCase()) throw new Error(t("pilot.walletMismatch"));
       setSession(result);
       const [applicationResult, progressResult] = await Promise.allSettled([
         getBackendAgentApplication(),
@@ -123,11 +130,11 @@ export default function PilotPage() {
         setAgentApplication(null);
         setAgentLoadError(undefined);
       } else {
-        setAgentLoadError(applicationResult.reason instanceof Error ? applicationResult.reason.message : "Unable to load agent application.");
+        setAgentLoadError(applicationResult.reason instanceof Error ? applicationResult.reason.message : t("pilot.applicationLoadFailed"));
       }
       if (progressResult.status === "fulfilled") setProgress(progressResult.value);
     } catch (error) {
-      setAuthError(error instanceof Error ? error.message : "Login failed");
+      setAuthError(error instanceof Error ? error.message : t("pilot.loginFailed"));
     }
   }
 
@@ -144,19 +151,17 @@ export default function PilotPage() {
         location: String(form.get("location") ?? "").trim(),
         community: String(form.get("community") ?? "").trim(),
       });
-      setStatus(
-        "Agent application submitted for review. Identity verification is not assumed.",
-      );
+      setStatus(`${t("pilot.agentApplicationSubmitted")} ${t("pilot.identityNotAssumed")}`);
       setAgentApplicationSubmitted(true);
       formElement.reset();
       try {
         setAgentApplication(await getBackendAgentApplication());
         setAgentLoadError(undefined);
       } catch (cause) {
-        setAgentLoadError(cause instanceof Error ? cause.message : "Application status is unavailable.");
+        setAgentLoadError(cause instanceof Error ? cause.message : t("pilot.applicationStatusUnavailable", { reason: t("common.unavailable") }));
       }
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Application failed");
+      setStatus(error instanceof Error ? error.message : t("pilot.applicationFailed"));
     } finally {
       setSubmittingAgent(false);
     }
@@ -165,30 +170,30 @@ export default function PilotPage() {
   return (
     <>
       <PageHero
-        eyebrow="Celo Sepolia · Pilot Center"
-        title="Pilot operations"
-        lead="This GitHub Pages app reads and writes through the official CeloHT backend. Records appear only when that service is configured and confirms the request."
+        eyebrow={t("pilot.pageEyebrow")}
+        title={t("pilot.title")}
+        lead={t("pilot.pageLead")}
       />
       <Section>
         <Card className="max-w-3xl">
           <CardHeader>
-            <CardTitle>Controlled pilot authentication</CardTitle>
+            <CardTitle>{t("pilot.authentication")}</CardTitle>
           </CardHeader>
           <CardDescription>
             {!isBackendConfigured()
-              ? "The official backend is not configured in this GitHub Pages build."
+              ? t("pilot.backendUnavailable")
               : authenticated
-              ? `Signed in with wallet ${session?.walletAddress.slice(0, 8)}…`
+              ? t("pilot.signedInWallet", { address: session?.walletAddress.slice(0, 8) ?? "" })
               : isConnected
-                ? "Sign a nonce to create a pilot session."
-                : "Connect a Celo Sepolia wallet first."}
+                ? t("pilot.signNonce")
+                : t("pilot.connectSepolia")}
           </CardDescription>
           {!authenticated && isConnected && (
             <Button className="mt-5" onClick={login} disabled={chainId !== 11142220}>
-              Sign in securely
+              {t("pilot.signIn")}
             </Button>
           )}
-          {isConnected && chainId !== 11142220 ? <p className="mt-3 text-sm text-amber-200" role="alert">Switch to Celo Sepolia, chain ID 11142220.</p> : null}
+          {isConnected && chainId !== 11142220 ? <p className="mt-3 text-sm text-amber-200" role="alert">{t("pilot.switchNetwork")}</p> : null}
           {authError && (
             <p className="mt-3 text-sm text-red-300" role="alert">
               {authError}
@@ -203,7 +208,7 @@ export default function PilotPage() {
           </p>
         </Section>
       )}
-      <Section eyebrow="Education" title="Published course catalog">
+      <Section eyebrow={t("common.learn")} title={t("pilot.publishedCourses")}>
         <div className="grid gap-4 lg:grid-cols-2">
           {courses.map((course) => (
             <Card key={course.id}>
@@ -211,76 +216,76 @@ export default function PilotPage() {
                 <CardTitle>{course.title}</CardTitle>
               </CardHeader>
               <CardDescription>{course.summary}</CardDescription>
-              <p className="mt-3 text-xs text-parchment-100/55">Published course</p>
+              <p className="mt-3 text-xs text-parchment-100/55">{t("pilot.coursePublished")}</p>
             </Card>
           ))}
         </div>
         {courses.length === 0 && (
           <p className="text-sm text-parchment-100/55">
-            No published courses are available from the official backend.
+            {t("pilot.noCourses")}
           </p>
         )}
-        <p className="mt-4 text-sm text-parchment-100/55">Lesson details, enrollment, and quizzes are not exposed by the current backend API, so this page does not claim course completion.</p>
-        {session ? <p className="mt-2 text-xs text-parchment-100/45">Saved lesson progress records: {progress.length}</p> : null}
+        <p className="mt-4 text-sm text-parchment-100/55">{t("pilot.lessonLimitationDetail")}</p>
+        {session ? <p className="mt-2 text-xs text-parchment-100/45">{t("pilot.savedProgress", { count: progress.length })}</p> : null}
       </Section>
       {authenticated && (
         <>
-          <Section eyebrow="Agent Network" title="Application">
+          <Section eyebrow={t("agentPilot.network")} title={t("pilot.application")}>
             <Card className="max-w-2xl">
-              {agentLoadError ? <CardDescription role="alert">Application status unavailable: {agentLoadError}</CardDescription> : agentApplication ? <CardDescription>Application on file. Off-chain review: {agentApplication.off_chain_kyc_status}. Registry: {agentApplication.on_chain_registry_status}. This status is supplied by the backend and is not inferred here.</CardDescription> : agentApplicationSubmitted ? <CardDescription>Your application was submitted. The backend has not returned its review status yet.</CardDescription> : <form className="space-y-3" onSubmit={submitAgent}>
+              {agentLoadError ? <CardDescription role="alert">{t("pilot.applicationStatusUnavailable", { reason: agentLoadError })}</CardDescription> : agentApplication ? <CardDescription>{t("pilot.applicationOnFile", { review: agentApplication.off_chain_kyc_status ?? t("common.unavailable"), registry: agentApplication.on_chain_registry_status ?? t("common.unavailable") })} {t("pilot.statusProvidedByBackend")}</CardDescription> : agentApplicationSubmitted ? <CardDescription>{t("pilot.applicationReviewPending")}</CardDescription> : <form className="space-y-3" onSubmit={submitAgent}>
                 <input
                   name="fullName"
                   required
-                  placeholder="Full name"
+                  placeholder={t("pilot.fullName")}
                   className="w-full rounded-lg border border-white/10 bg-white/5 p-3"
                 />
                 <input
                   name="contact"
                   required
-                  placeholder="Email or phone"
+                  placeholder={t("pilot.emailPhone")}
                   className="w-full rounded-lg border border-white/10 bg-white/5 p-3"
                 />
                 <input
                   name="location"
                   required
-                  placeholder="Location"
+                  placeholder={t("pilot.location")}
                   className="w-full rounded-lg border border-white/10 bg-white/5 p-3"
                 />
                 <input
                   name="community"
                   required
-                  placeholder="Community"
+                  placeholder={t("pilot.community")}
                   className="w-full rounded-lg border border-white/10 bg-white/5 p-3"
                 />
-                <Button type="submit" disabled={submittingAgent}>{submittingAgent ? "Submitting…" : "Submit application"}</Button>
+                <Button type="submit" disabled={submittingAgent}>{submittingAgent ? t("pilot.submitting") : t("pilot.submit")}</Button>
               </form>}
             </Card>
           </Section>
-          <Section eyebrow="Agent Network" title="Service simulations">
-            <p className="text-sm text-parchment-100/55">Cash-in/cash-out simulation endpoints are not available in the official backend. No service record is created here.</p>
+          <Section eyebrow={t("agentPilot.network")} title={t("pilot.serviceSimulations")}>
+            <p className="text-sm text-parchment-100/55">{t("pilot.serviceSimulationUnavailable")} {t("pilot.noServiceRecord")}</p>
           </Section>
-          <Section eyebrow="Reforestation" title="Published projects and verified records">
+          <Section eyebrow={t("common.reforest")} title={t("pilot.projects")}>
             {projects.length ? (
               <div className="grid gap-4 lg:grid-cols-2">
                 {projects.map((project) => (
                   <Card key={project.id}>
                     <CardHeader><CardTitle>{project.title}</CardTitle></CardHeader>
-                    <CardDescription>{project.description || "No project description provided."}</CardDescription>
-                    <p className="mt-3 text-sm text-parchment-100/60">Location: {project.location || "Not provided"}</p>
-                    <p className="mt-2 text-sm text-parchment-100/60">Contribution records: {project.financialContributionCount} · Verified trees: {project.verifiedTreesPlanted}</p>
+                    <CardDescription>{project.description || t("pilot.projectDescriptionMissing")}</CardDescription>
+                    <p className="mt-3 text-sm text-parchment-100/60">{t("pilot.projectLocation", { location: project.location || t("pilot.notProvided") })}</p>
+                    <p className="mt-2 text-sm text-parchment-100/60">{t("pilot.contributionRecords", { count: project.financialContributionCount })} · {t("pilot.verifiedTrees", { count: project.verifiedTreesPlanted })}</p>
                   </Card>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-parchment-100/55">No published projects are available from the official backend.</p>
+              <p className="text-sm text-parchment-100/55">{t("pilot.noProjects")}</p>
             )}
             <div className="mt-5 flex flex-wrap gap-4">
-              <Link href="/donations" className="text-sm font-semibold text-gold-300">Open Celo Sepolia contribution flow</Link>
-              <p className="text-sm text-parchment-100/55">Planting submissions are unavailable until the backend exposes an evidence workflow.</p>
+              <Link href="/donations" className="text-sm font-semibold text-gold-300">{t("pilot.openContribution")}</Link>
+              <p className="text-sm text-parchment-100/55">{t("pilot.plantingUnavailable")}</p>
             </div>
           </Section>
-          <Section eyebrow="Activity" title="Indexed wallet history">
-            {transactions.length ? <div className="space-y-3">{transactions.map((transaction) => <Card key={transaction.id}><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-medium text-white">{transaction.event_name}</p><a className="mt-1 block break-all font-mono text-xs text-parchment-100/50 underline" href={`https://celo-sepolia.blockscout.com/tx/${transaction.transaction_hash}`} target="_blank" rel="noreferrer">{transaction.transaction_hash}</a></div><span className="text-xs text-parchment-100/60">{transaction.confirmed ? "Confirmed" : "Unconfirmed"} · block {transaction.block_number}</span></div></Card>)}</div> : <p className="text-sm text-parchment-100/55">No indexed transactions were returned for this wallet.</p>}
+          <Section eyebrow={t("pilot.activity")} title={t("pilot.indexedHistory")}>
+            {transactions.length ? <div className="space-y-3">{transactions.map((transaction) => <Card key={transaction.id}><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-medium text-white">{transaction.event_name}</p><a className="mt-1 block break-all font-mono text-xs text-parchment-100/50 underline" href={`https://celo-sepolia.blockscout.com/tx/${transaction.transaction_hash}`} target="_blank" rel="noreferrer">{transaction.transaction_hash}</a></div><span className="text-xs text-parchment-100/60">{transaction.confirmed ? t("pilot.transactionConfirmed") : t("pilot.transactionUnconfirmed")} · {t("pilot.block", { number: transaction.block_number })}</span></div></Card>)}</div> : <p className="text-sm text-parchment-100/55">{t("pilot.noTransactionsForWallet")}</p>}
           </Section>
         </>
       )}

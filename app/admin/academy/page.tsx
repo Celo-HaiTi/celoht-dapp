@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { courses } from "@/lib/data/courses";
 import { useI18n } from "@/lib/i18n/context";
+import { languageLabels } from "@/lib/i18n/config";
 import type { Language } from "@/lib/i18n/types";
 import {
   getReviewRecord,
@@ -30,7 +31,7 @@ export default function AcademyReviewPage() {
   }, [selectedCourseId]);
   const [profile, setProfile] = useState<BackendProfile | null>(null);
   const [profileStatus, setProfileStatus] = useState(
-    isBackendConfigured() ? "Checking administrator identity…" : t("review.backendRequired"),
+    isBackendConfigured() ? t("review.checkingIdentity") : t("review.backendRequired"),
   );
   const [saved, setSaved] = useState(false);
 
@@ -41,7 +42,7 @@ export default function AcademyReviewPage() {
       .then((value) => {
         if (active) {
           setProfile(value);
-          setProfileStatus(value.role === "admin" ? "Administrator identity verified" : "Administrator role required");
+          setProfileStatus(value.role === "admin" ? t("review.identityVerified") : t("review.roleRequired"));
         }
       })
       .catch(() => {
@@ -52,6 +53,12 @@ export default function AcademyReviewPage() {
 
   const gate = publicationGate(record, contentAudit?.publishable ?? false);
   const isAdmin = profile?.role === "admin";
+  const missingReviewLabels = gate.missing.map((item) => {
+    if (item === "academic-review") return t("review.academic");
+    if (item === "content-quality") return t("review.contentAudit");
+    const language = languages.find((code) => item === `translation-${code}`);
+    return language ? `${t("review.translations")} (${languageLabels[language]})` : item;
+  });
 
   function selectCourse(courseId: string) {
     setSelectedCourseId(courseId);
@@ -90,7 +97,7 @@ export default function AcademyReviewPage() {
     <div className="app-shell min-h-[calc(100dvh-64px)] px-4 py-8 pb-28 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-          <p className="section-kicker">CeloHT Academy · Review operations</p>
+          <p className="section-kicker">CeloHT Academy · {t("review.eyebrow")}</p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-white">{t("review.title")}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-parchment-100/65">{t("review.description")}</p>
           <p className="mt-3 text-xs font-medium text-gold-200" role="status">{profileStatus}</p>
@@ -107,7 +114,7 @@ export default function AcademyReviewPage() {
         ) : (
           <div className="mt-6 grid gap-5 lg:grid-cols-[280px_1fr]">
             <aside className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-              <label htmlFor="review-course" className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">Course</label>
+              <label htmlFor="review-course" className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300">{t("review.course")}</label>
               <select
                 id="review-course"
                 value={selectedCourseId}
@@ -118,13 +125,13 @@ export default function AcademyReviewPage() {
                   <option key={course.id} value={course.id}>{course.title}</option>
                 ))}
               </select>
-              <p className="mt-3 text-xs text-parchment-100/50">{courses.length} courses</p>
+              <p className="mt-3 text-xs text-parchment-100/50">{courses.length} {t("learn.courses").toLowerCase()}</p>
             </aside>
 
             <main className="space-y-5">
               <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <h2 className="font-display text-xl font-semibold text-white">{t("review.academic")}</h2>
-                <label htmlFor="academic-status" className="mt-4 block text-sm text-parchment-100/65">Status</label>
+                <label htmlFor="academic-status" className="mt-4 block text-sm text-parchment-100/65">{t("review.status")}</label>
                 <select
                   id="academic-status"
                   value={record.academicStatus}
@@ -157,7 +164,7 @@ export default function AcademyReviewPage() {
                 <div className="mt-4 space-y-4">
                   {languages.map((language) => (
                     <div key={language} className="rounded-xl border border-white/10 p-4">
-                      <p className="font-mono text-xs text-gold-300">{language}</p>
+                      <p className="text-xs text-gold-300">{languageLabels[language]}</p>
                       <div className="mt-3 grid gap-3 md:grid-cols-2">
                         <label className="text-sm text-parchment-100/65">
                           {t("review.translator")}
@@ -189,7 +196,7 @@ export default function AcademyReviewPage() {
                         </label>
                       </div>
                       <label className="mt-3 block text-sm text-parchment-100/65">
-                        Status
+                        {t("review.status")}
                         <select
                           value={record.languages[language].status}
                           onChange={(event) => updateLanguageStatus(language, event.target.value as TranslationReviewStatus)}
@@ -231,11 +238,11 @@ export default function AcademyReviewPage() {
                       const result = contentAudit.languages[language];
                       return (
                         <li key={language}>
-                          {language}: {result.lessonsBelowMinimum}/{result.lessonCount} lessons below 800 words; {result.repeatedParagraphs} repeated paragraphs; {result.untranslatedParagraphs} unchanged English paragraphs.
+                          {t("review.auditLine", { language: languageLabels[language], below: result.lessonsBelowMinimum, count: result.lessonCount, repeated: result.repeatedParagraphs, untranslated: result.untranslatedParagraphs })}
                         </li>
                       );
                     })}
-                    <li>Unmet checks: {contentAudit.issues.join(", ") || "none"}</li>
+                    <li>{t("review.unmetChecks")}: {contentAudit.issues.join(", ") || t("review.none")}</li>
                   </ul>
                 )}
               </section>
@@ -246,7 +253,7 @@ export default function AcademyReviewPage() {
                   <p className="mt-3 text-sm text-emerald-200">{t("review.ready")}</p>
                 ) : (
                   <p className="mt-3 text-sm text-amber-200">
-                    {t("review.blocked")}: {gate.missing.join(", ")}
+                    {t("review.blocked")}: {missingReviewLabels.join(", ")}
                   </p>
                 )}
                 <div className="mt-4 flex gap-3">
@@ -260,7 +267,7 @@ export default function AcademyReviewPage() {
           </div>
         )}
 
-        <Link href="/learn" className="mt-6 inline-flex text-sm text-gold-300">Back to Academy</Link>
+        <Link href="/learn" className="mt-6 inline-flex text-sm text-gold-300">{t("review.backToAcademy")}</Link>
       </div>
     </div>
   );

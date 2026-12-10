@@ -178,7 +178,7 @@ export default function WalletPage() {
     setReviewing(false);
   };
 
-  const statusLabel = !isConnected ? t("wallet.disconnected") : wrongNetwork ? t("wallet.wrongNetworkTitle") : networkConfig?.name ?? "Celo";
+  const statusLabel = !isConnected ? t("wallet.disconnected") : wrongNetwork ? t("wallet.wrongNetworkTitle") : networkConfig?.name ?? t("navigation.celoNetwork");
   const assetBalanceDisplay = selectedBalance ? formatTokenAmount(selectedBalance.value, selectedBalance.decimals ?? 18, 2) : "—";
   const usdmDisplay = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals ?? 18, 2) : "—";
   const celoDisplay = celoBalance.data ? formatTokenAmount(celoBalance.data.value, celoBalance.data.decimals ?? 18, 2) : celoBalance.isLoading ? t("common.loading") : t("common.unavailable");
@@ -212,7 +212,7 @@ export default function WalletPage() {
               </div>
               <div className="flex items-center gap-2 rounded-full border border-[#4dd39b]/25 bg-[#4dd39b]/10 px-3 py-1.5 text-xs text-[#abefc8]">
                 <span className="h-2 w-2 rounded-full bg-[#4dd39b]" />
-                {networkConfig?.name ?? "Celo network"}
+                {networkConfig?.name ?? t("navigation.celoNetwork")}
               </div>
             </div>
 
@@ -317,7 +317,7 @@ export default function WalletPage() {
                       </div>
                       <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
                         <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">{t("wallet.walletAddress")}</div>
-                        <div className="mt-2 break-all font-mono text-sm text-white">{address ?? "Unavailable"}</div>
+                        <div className="mt-2 break-all font-mono text-sm text-white">{address ?? t("common.unavailable")}</div>
                       </div>
                       <div className="flex gap-3">
                         <button type="button" onClick={handleCopy} className="flex-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-[#f8dc8f]/35 hover:bg-white/10" disabled={!address}>
@@ -365,7 +365,7 @@ export default function WalletPage() {
                         </div>
                       </div>
 
-                      {amountValid && enoughBalance && estimatedFee !== undefined && !hasEnoughGas ? <p className="text-xs text-[#f9d77d]" role="alert">Insufficient CELO to cover the estimated network fee.</p> : null}
+                      {amountValid && enoughBalance && estimatedFee !== undefined && !hasEnoughGas ? <p className="text-xs text-[#f9d77d]" role="alert">{t("wallet.insufficientGas")}</p> : null}
                       {txError ? <p className="text-xs text-[#f9d77d]" role="alert">{txError.message}</p> : null}
                       <button type="button" disabled={!canSend} onClick={() => setReviewing(true)} className="w-full rounded-2xl bg-[#f5c842] px-4 py-3 text-sm font-semibold text-[#08131f] transition hover:bg-[#f8dc8f] disabled:cursor-not-allowed disabled:opacity-40">
                         {isSendingCelo || isSendingUsdm ? t("wallet.awaitingApproval") : t("wallet.reviewSend")}

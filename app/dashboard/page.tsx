@@ -24,7 +24,7 @@ export default function DashboardPage() {
   const registeredAgentId = agentId.data as bigint | undefined;
   const supportedNetwork = chainId === celoSepolia.id;
   const networkLabel = isConnected
-    ? `${chain?.name ?? "Unknown network"} · ${chainId}`
+    ? `${chain?.name ?? t("common.unavailable")} · ${chainId}`
     : t("common.notConnected");
   const networkDescription = !isConnected
     ? t("dashboard.networkConfigured")
@@ -43,7 +43,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Dashboard" }]} />
+      <Breadcrumbs items={[{ label: t("dashboard.title") }]} />
       <PageHero
         eyebrow={t("dashboard.title")}
         title={isConnected ? t("dashboard.welcome") : t("dashboard.connectStart")}

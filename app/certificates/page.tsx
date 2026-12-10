@@ -12,7 +12,7 @@ import { getBackendCertificates, isBackendConfigured, type BackendCertificate } 
 import { useI18n } from "@/lib/i18n/context";
 
 export default function CertificatesPage() {
-  const { t } = useI18n();
+  const { language, t } = useI18n();
   const { address, isConnected } = useAccount();
   const chainId = useWalletChainId();
   const deployed = isContractDeployed(chainId, "CeloHTEducation");
@@ -67,7 +67,7 @@ export default function CertificatesPage() {
                     <span className="text-[10px] uppercase tracking-[0.2em] text-gold-300">{t("certificates.serverIssued")}</span>
                   </div>
                   <p className="mt-2 text-sm text-parchment-100/60">
-                    {new Date(record.issued_at).toLocaleDateString()} · {t("certificates.course")} {record.course_id}
+                    {new Date(record.issued_at).toLocaleDateString(language)} · {t("certificates.course")} {record.course_id}
                   </p>
                 </div>
               ))}

@@ -76,10 +76,10 @@ export function Header() {
         {isConnected && !networkReady && <span className="sidebar-network-warning">{t("settings.wrongNetwork")}</span>}
       </div>
     </aside>
-    {menuOpen && <button type="button" className="mobile-menu-backdrop lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close navigation" />}
+    {menuOpen && <button type="button" className="mobile-menu-backdrop lg:hidden" onClick={() => setMenuOpen(false)} aria-label={t("common.close")} />}
     <header className="app-header sticky top-0 z-40 border-b border-white/10 bg-navy-950/90 backdrop-blur-xl lg:ml-64">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="header-brand flex min-w-0 shrink items-center gap-2.5 rounded-lg text-white" aria-label="CeloHT home">
+        <Link href="/" className="header-brand flex min-w-0 shrink items-center gap-2.5 rounded-lg text-white" aria-label={t("navigation.overview")}>
           <Image src={logoSrc} alt="CeloHT" width={30} height={30} priority className="brand-logo lg:hidden" />
           <span className="header-brand-copy"><span className="block font-display text-lg font-semibold tracking-tight">CeloHT</span><span className="header-brand-tagline block text-[9px] uppercase tracking-[0.18em] text-parchment-100/40">{t("navigation.brandFinance")}</span></span>
         </Link>
@@ -104,7 +104,7 @@ export function Header() {
           </label>
           <div className="shrink-0"><ConnectWalletButton /></div>
           <div className="hidden shrink-0 sm:block"><BackendAuthButton /></div>
-          <button type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((value) => !value)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white lg:hidden"><span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>{menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
+          <button type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((value) => !value)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white lg:hidden"><span className="sr-only">{menuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}</span>{menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}</button>
         </div>
       </div>
 

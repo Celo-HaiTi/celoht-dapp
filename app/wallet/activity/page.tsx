@@ -37,7 +37,7 @@ export default function ActivityPage() {
   return <div className="activity-shell min-h-[calc(100dvh-64px)] px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:py-8"><div className="mx-auto max-w-7xl">
     <header className="activity-header"><div><p className="section-kicker">CeloHT · {t("common.wallet")}</p><h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t("activity.title")}</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-parchment-100/60">{t("activity.description")}</p></div><div className="flex items-center gap-2"><button type="button" onClick={refresh} className="activity-refresh" disabled={refreshing} aria-label={t("common.refresh")}><RefreshCw size={16} className={refreshing ? "animate-spin" : ""} aria-hidden="true" /><span className="hidden sm:inline">{t("common.refresh")}</span></button>{!isConnected && <ConnectWalletButton />}</div></header>
     {wrongNetwork && <section className="activity-alert" role="alert"><ShieldAlert size={18} aria-hidden="true" /><div><h2 className="font-semibold text-white">{t("activity.unsupportedNetwork")}</h2><p className="mt-1 text-sm text-parchment-100/60">{t("wallet.wrongNetwork")}</p></div><button type="button" className="activity-secondary" onClick={() => switchChain({ chainId: celoSepolia.id })} disabled={isSwitching}>{isSwitching ? t("settings.switching") : t("settings.switchToCelo")}</button></section>}
-    <section className="activity-overview mt-7" aria-label={t("activity.title")}><OverviewItem icon={<WalletCards size={18} />} label={t("common.wallet")} value={isConnected && address ? shortenAddress(address) : t("common.notConnected")} /><OverviewItem icon={<Activity size={18} />} label={t("common.network")} value={!isConnected ? t("common.notConnected") : wrongNetwork ? t("common.unavailable") : chain?.name ?? "Celo"} /><OverviewItem icon={<History size={18} />} label={t("activity.indexedEvents")} value={t("common.unavailable")} /></section>
+    <section className="activity-overview mt-7" aria-label={t("activity.title")}><OverviewItem icon={<WalletCards size={18} />} label={t("common.wallet")} value={isConnected && address ? shortenAddress(address) : t("common.notConnected")} /><OverviewItem icon={<Activity size={18} />} label={t("common.network")} value={!isConnected ? t("common.notConnected") : wrongNetwork ? t("common.unavailable") : chain?.name ?? t("navigation.celoNetwork")} /><OverviewItem icon={<History size={18} />} label={t("activity.indexedEvents")} value={t("common.unavailable")} /></section>
     {!isConnected ? <EmptyState icon={<WalletCards size={20} />} title={t("activity.connectToView")} description={t("activity.description")} action={<ConnectWalletButton />} /> : wrongNetwork ? <EmptyState icon={<ShieldAlert size={20} />} title={t("activity.unsupportedNetwork")} description={t("wallet.wrongNetwork")} /> : <><section className="activity-controls mt-7" aria-label={t("activity.filter")}><div className="flex items-center gap-2"><Filter size={16} className="text-gold-300" aria-hidden="true" /><span className="text-xs font-semibold uppercase tracking-[0.16em] text-parchment-100/45">{t("activity.filter")}</span></div><div className="activity-filters" role="group" aria-label={t("activity.filter")}>{filters.map((item) => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)} className={`activity-filter ${filter === item ? "activity-filter-active" : ""}`}>{filterLabels[item]}</button>)}</div><label className="activity-search"><span className="sr-only">{t("activity.search")}</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("activity.search")} /></label></section>{visibleActivity.length === 0 ? <EmptyState icon={<Clock3 size={20} />} title={t("activity.noActivity")} description={t("activity.description")} /> : <div className="activity-list" aria-live="polite">{visibleActivity.map((item) => <ActivityCard key={item.hash} item={item} onSelect={setSelected} language={language} />)}</div>}</>}
     {selected && <ActivityDetails item={selected} onClose={() => setSelected(null)} />}
   </div></div>;
@@ -50,7 +50,7 @@ function OverviewItem({ icon, label, value }: { icon: React.ReactNode; label: st
 function ActivityCard({ item, onSelect, language }: { item: ActivityItem; onSelect: (item: ActivityItem) => void; language: Language }) {
   const { t } = useI18n();
   const outgoing = item.type === "sent" || item.type === "donation" || item.type === "agent" || item.type === "reforestation";
-  const typeLabel = item.type === "sent" ? t("wallet.send") : item.type === "received" ? t("wallet.receive") : item.type === "donation" ? t("footer.impact") : item.type === "agent" ? t("common.agents") : item.type === "reforestation" ? t("common.reforest") : item.type;
+  const typeLabel = item.type === "sent" ? t("wallet.send") : item.type === "received" ? t("wallet.receive") : item.type === "donation" ? t("footer.impact") : item.type === "agent" ? t("common.agents") : item.type === "reforestation" ? t("common.reforest") : item.type === "swap" ? t("activity.swap") : item.type === "contract" ? t("activity.contract") : item.type;
   const statusLabel = item.status === "pending" ? t("wallet.pending") : item.status === "confirmed" ? t("wallet.confirmed") : t("wallet.failed");
   return <button type="button" className="activity-card" onClick={() => onSelect(item)}><span className={`activity-type-icon activity-type-${item.type}`}>{outgoing ? <ArrowUpRight size={17} aria-hidden="true" /> : <ArrowDownLeft size={17} aria-hidden="true" />}</span><span className="activity-card-main"><strong>{typeLabel}</strong><small>{item.asset} · {formatLocalizedDate(item.timestamp, language)}</small></span><span className="activity-card-amount"><strong>{outgoing ? "-" : "+"}{item.amount} {item.asset}</strong><small className={`activity-status activity-status-${item.status}`}>{statusLabel}</small></span></button>;
 }
@@ -62,8 +62,8 @@ function ActivityDetails({
   item: ActivityItem;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
-  const typeLabel = item.type === "sent" ? t("wallet.send") : item.type === "received" ? t("wallet.receive") : item.type === "donation" ? t("footer.impact") : item.type === "agent" ? t("common.agents") : item.type === "reforestation" ? t("common.reforest") : item.type;
+  const { language, t } = useI18n();
+  const typeLabel = item.type === "sent" ? t("wallet.send") : item.type === "received" ? t("wallet.receive") : item.type === "donation" ? t("footer.impact") : item.type === "agent" ? t("common.agents") : item.type === "reforestation" ? t("common.reforest") : item.type === "swap" ? t("activity.swap") : item.type === "contract" ? t("activity.contract") : item.type;
   const statusLabel = item.status === "pending" ? t("wallet.pending") : item.status === "confirmed" ? t("wallet.confirmed") : t("wallet.failed");
   const [copied, setCopied] = useState(false);
   async function copyHash() {
@@ -116,7 +116,7 @@ function ActivityDetails({
           <DetailLine label={t("activity.gasFee")} value={item.gasFee ?? t("common.unavailable")} />
           <DetailLine
             label={t("activity.timestamp")}
-            value={new Date(item.timestamp).toLocaleString()}
+            value={formatLocalizedDate(item.timestamp, language)}
           />
         </div>
         <div className="mt-6 border-t border-white/10 pt-5">
@@ -139,7 +139,7 @@ function ActivityDetails({
               target="_blank"
               rel="noreferrer"
             >
-              View explorer <ExternalLink size={14} aria-hidden="true" />
+              {t("activity.viewExplorer")} <ExternalLink size={14} aria-hidden="true" />
             </a>
           </div>
         </div>
