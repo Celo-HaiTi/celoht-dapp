@@ -1,5 +1,49 @@
 # CeloHT Academy Content Audit and Implementation Report
 
+## Verified audit — 2026-12-10
+
+The following values were produced directly from the current repository on 2026-12-10:
+
+| Measure | Verified result |
+|---|---:|
+| Courses | 60 |
+| Educational categories | 12 |
+| Chapters per course | 12 |
+| Lesson outlines per course | 60 |
+| Unique lesson positions per language | 3,600 |
+| Localized lesson positions across five languages | 18,000 |
+| Courses passing the content publication audit | 0 of 60 |
+| Courses professionally reviewed | 0 of 60 |
+| Courses with complete translation declarations | 0 of 60 per language |
+| English lessons meeting the 800-word minimum | 30 |
+| Lessons meeting the 800-word minimum in each other language | 5 |
+| English lessons below the 800-word minimum | 3,570 |
+| Lessons below the 800-word minimum in each other language | 3,595 |
+| English pages below the 400-word page minimum | 17,850 |
+| Pages below the 400-word page minimum in each other language | 17,975 |
+
+The 30 English lesson IDs and 5 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,570 English positions and 3,595 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+
+### Verified technical state
+
+- `npm test`: 99 tests passed on the final baseline.
+- `npm run lint`: passed.
+- `npm run typecheck`: passed.
+- `npm run build`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
+- Legacy `/education` and `/education/courses` routes forward to the canonical `/learn` catalog.
+- All 60 catalog records remain `in_review`.
+- The current UI clearly labels incomplete translations and pending lesson content.
+- Learner answers and local progress use browser storage; backend API contracts exist for enrollment, progress, and server-scored assessment submission, but there is no academy database migration or RLS implementation in this repository.
+- The review workspace stores draft review identities and statuses in browser localStorage. It is not an authoritative server review or publication system.
+- No Supabase schema, migration, or service-role configuration is present in this repository.
+
+### Security and operational blockers
+
+- Authoritative cross-device learner progress cannot be verified without an implemented and tested backend/database schema.
+- User-level progress and assessment isolation depend on server authentication and RLS or equivalent authorization that is not implemented in this repository.
+- Reviewer identities and publication approvals require server-side records and authorization; localStorage review records are draft-only.
+- No lesson or course should be marked `PUBLISHED`, certified, or accredited until content audit, academic review, translation review, and server-backed publication approval are independently verified.
+
 ## Status
 
 This report tracks the catalog-wide content audit, publication gate, and subsequent lesson-authoring batches. It does **not** complete the requested academic authoring or professional translation work. The existing catalog remains intact and its courses are explicitly marked `in_review` rather than being represented as finished.
@@ -35,11 +79,11 @@ Thirty English lessons and five lessons in each other language have five pages m
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,581 English lesson IDs and 3,596 lesson IDs in each other language remain below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,570 English lesson IDs and 3,595 lesson IDs in each other language remain below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** nineteen English lesson IDs have authored content, and four of those also have authored editions in each additional language. No lesson is academically reviewed, and professional translation review remains incomplete.
+- **Academic research and translation review:** thirty English lesson IDs meet the current content threshold and five lesson IDs in each additional language have authored editions. No lesson is academically reviewed, and professional translation review remains incomplete.
 
 ## Backend boundary
 
