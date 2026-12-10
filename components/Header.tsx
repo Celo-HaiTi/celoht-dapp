@@ -52,6 +52,7 @@ export function Header() {
     Overview: t("navigation.overview"), Learn: t("navigation.learn"), Finance: t("navigation.finance"),
     Agents: t("navigation.agents"), Reforest: t("navigation.reforest"), Activity: t("navigation.activity"),
     Profile: t("navigation.profile"), Settings: t("navigation.settings"), "Trust Center": t("navigation.trustCenter"),
+    Governance: t("navigation.governance"), "Pilot Workspace": t("navigation.pilot"),
   };
   const renderNavItem = ({ label, href, icon: Icon }: NavItem) => <li key={href}><Link href={href} aria-current={isActive(href) ? "page" : undefined} onClick={() => setMenuOpen(false)} className={`sidebar-nav-link ${isActive(href) ? "sidebar-nav-link-active" : ""}`}><Icon size={17} strokeWidth={isActive(href) ? 2.3 : 1.8} aria-hidden="true" /><span>{labels[label] ?? label}</span></Link></li>;
 

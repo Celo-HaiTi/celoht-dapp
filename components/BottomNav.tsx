@@ -16,7 +16,7 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   const { t } = useI18n();
-  const labels = { Wallet: t("common.wallet"), Learn: t("common.learn"), Agent: t("common.agents"), Governance: "Governance", Reforest: t("common.reforest") };
+  const labels = { Wallet: t("common.wallet"), Learn: t("common.learn"), Agent: t("common.agents"), Governance: t("navigation.governance"), Reforest: t("common.reforest") };
 
   return (
     <nav aria-label={t("navigation.mobile")} className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-950/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl lg:hidden">
