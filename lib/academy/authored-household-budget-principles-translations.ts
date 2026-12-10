@@ -1,0 +1,1128 @@
+import type { CourseTranslationStatus } from "../../courses";
+import type { LessonPage, LessonQuestion } from "./lessons.ts";
+
+const courseId = "financial-literacy-household-budget-design";
+const lessonId = "household-budget-design-chapter-1-lesson-2";
+const toolkit = {
+  id: "cfpb-your-money-your-goals-toolkit",
+  title: "Your Money, Your Goals toolkit",
+  publisher: "Consumer Financial Protection Bureau",
+  url: "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+  accessedAt: "2026-12-10",
+};
+const spendingTracker = {
+  id: "cfpb-spending-tracker",
+  title: "Spending tracker",
+  publisher: "Consumer Financial Protection Bureau",
+  url: "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_spending_tracker_2018-11_ADA.pdf",
+  accessedAt: "2026-12-10",
+};
+const cashFlowBudget = {
+  id: "cfpb-creating-cash-flow-budget",
+  title: "Creating a cash flow budget",
+  publisher: "Consumer Financial Protection Bureau",
+  url: "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf",
+  accessedAt: "2026-12-10",
+};
+const moneySmart = {
+  id: "fdic-money-smart",
+  title: "Money Smart",
+  publisher: "Federal Deposit Insurance Corporation",
+  url: "https://www.fdic.gov/consumer-resource-center/money-smart",
+  accessedAt: "2026-12-10",
+};
+
+type TranslatedLanguage = Exclude<CourseTranslationStatus, "en">;
+type LessonPages = [LessonPage, LessonPage, LessonPage, LessonPage, LessonPage];
+
+function createTranslation(
+  language: TranslatedLanguage,
+  pages: LessonPages,
+  questions: Omit<LessonQuestion, "id">[],
+) {
+  return {
+    courseId,
+    lessonId,
+    language,
+    pages: pages.map((page, index) => ({
+      ...page,
+      id: `${lessonId}-authored-page-${index + 1}-${language}`,
+    })) as LessonPages,
+    questions: questions.map((question, index) => ({
+      ...question,
+      id: `${lessonId}-authored-${language}-q${index + 1}`,
+    })),
+  };
+}
+
+export const authoredHouseholdBudgetPrinciplesHtLesson = createTranslation(
+  "ht",
+  [
+    {
+      id: "",
+      title: "Bidjè se yon modèl desizyon ki gen limit",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Eksplike kijan yon bidjè tradui resous limite an chwa ki gen dat.",
+        "Fè diferans ant yon kad planifikasyon ak yon règ depans ki ta valab pou tout moun.",
+        "Idantifye sipozisyon ak konpwomi ki enfliyanse fason lajan an separe.",
+      ],
+      paragraphs: [
+        "Yon bidjè se yon modèl pou pran desizyon lè resous yo limite. Kantite lajan ki disponib, moman li rive ak nivo sètitid sou li gen limit; pandanstan, bòdwo, bezwen, objektif ak preferans konpetisyon pou menm resous yo. Bidjè a fè chwa sa yo vizib pou moun nan kay la ka pale sou priyorite anvan yo angaje lajan an. Li pa kreye revni, li pa retire ensètitid, epi li pa deside sa yon kay dwe bay valè. Yon plan serye note sa ki konnen, make sa ki estimasyon, epi montre ki desizyon ki depann de enfòmasyon ki poko konplè.",
+        "Premye prensip la se defini peryòd desizyon an ak resous ki disponib pandan peryòd sa a. Pou yon plan lajan kach, sa vle di anjeneral lajan moun espere resevwa apre dediksyon yo ak balans kòmansman an, pa yon limit kredi oswa yon pwomès ki poko konfime. Yon plan pi long ka mete depans anyèl yo ladan l, men li dwe montre ki dat montan sa yo ap nesesè. Zouti CFPB Your Money, Your Goals la separe swivi revni ak bòdwo, desizyon sou depans ak bidjè koule lajan kach. Separasyon sa a itil: total la ka sanble balanse sou papye pandan dat yo toujou pa mache.",
+        "Dezyèm prensip la se separe yon objektif ak prèv. Yon objektif di sa kay la ta renmen mete sou kote oswa depanse; yon resi, yon bòdwo resan, yon fich pey oswa yon balans kont ede etabli sa ki te pase oswa sa ki prevwa. Okenn nan dokiman sa yo pa pwouve pwochen peryòd la ap menm jan. Kidonk, bidjè a ta dwe konsève sous, dat ak nivo konfyans pou chif enpòtan yo. Si dènye bòdwo kouran an se $140 men itilizasyon an chanje selon sezon, montan sa a se prèv pou yon peryòd, epi se sèlman yon estimasyon pou yon lòt.",
+        "Twazyèm prensip la se rann konpwomi yo klè. Bay yon objektif $50 anplis vle di menm $50 la pa disponib pou yon lòt objektif, sof si revni oswa lòt resous chanje. Sa se pri opòtinite a: valè pi bon lòt chwa yo abandone lè moun sèvi ak resous limite pou yon desizyon. Konsèp la pa vle di tout chwa ka mezire an lajan ni yon kay dwe diminye tout depans. Li ede esplike poukisa yon plan bezwen priyorite ak poukisa sa yon moun prefere ka fè konpetisyon ak bezwen yon lòt moun oswa obligasyon kay la pataje.",
+        "Finalman, evalye yon bidjè dapre si lòt moun ka verifye sipozisyon ak kalkil li yo, pa dapre si li sanble ak yon modèl popilè. Kay yo pa gen menm mache lojman, responsablite fanmi, depans sante, règ avantaj sosyal, lajan oswa orè revni. Zouti CFPB yo se materyèl edikatif, se pa yon fòmil fiks pou separe lajan; materyèl ameriken yo ka pa koresponn ak enstitisyon kote w ap viv la. Pou règ ki depann de yon peyi oswa yon zòn, verifye sous ofisyèl lokal yo. Yon bidjè itil rete pwovizwa: se yon zouti desizyon pou ajiste lè sikonstans oswa prèv chanje.",
+      ],
+      definitions: [
+        { term: "Kontrent", explanation: "Yon limit sou kantite, moman, sètitid oswa itilizasyon resous ki disponib pou yon desizyon." },
+        { term: "Pri opòtinite", explanation: "Pi bon lòt chwa yon moun abandone lè li bay resous limite yo yon itilizasyon." },
+        { term: "Alokasyon", explanation: "Yon desizyon ki dokimante pou bay resous ki disponib yo yon kategori, yon bòdwo, yon rezèv oswa yon objektif." },
+      ],
+      tables: [{
+        title: "Yon modèl planifikasyon ki ka verifye",
+        headers: ["Kesyon", "Sa pou note nan bidjè a", "Poukisa sa enpòtan"],
+        rows: [
+          ["Ki peryòd n ap planifye?", "Dat yo ak balans kòmansman an", "Yon total pa mwa ka kache yon mank lajan pou kèk jou."],
+          ["Ki resous ki disponib?", "Kantite, sous, dat ak nivo konfyans", "Lajan yo espere, sa ki ensèten ak lajan prete pa menm bagay."],
+          ["Ki sa k ap konpetisyon pou resous yo?", "Bòdwo, depans fleksib, rezèv ak objektif", "Konpwomi yo parèt anvan lajan an angaje."],
+        ],
+      }],
+      exercise: "Chwazi yon peryòd planifikasyon imajinè. Ekri twa limit sou resous ak twa itilizasyon lajan k ap konpetisyon. Pou chak chif, presize si li obsève, konfime oswa estime.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Priyorite se desizyon, se pa etikèt inivèsèl",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Separe obligasyon ki gen dat limit ak depans ki ka ajiste san jije moun.",
+        "Konpare chwa bidjè selon konsekans, moman ak priyorite kay la.",
+        "Dekri kijan desizyon pataje ak depans ensèten enfliyanse alokasyon yo.",
+      ],
+      paragraphs: [
+        "Yon bidjè bezwen yon fason pou konpare itilizasyon lajan, men non kategori yo dwe ede analiz la, pa klase moun. Obligasyon se angajman ki gen konsekans oswa dat limit, tankou lwaye, sèvis piblik, peman dèt minimòm oswa frè obligatwa. Gen depans fleksib ki ka chanje nan kantite oswa nan dat, men sa pa vle di yo pa enpòtan. Manje, transpò, swen pou timoun, medikaman ak kominikasyon ka gen pati ki nesesè ak pati ki ka ajiste. Mete etikèt “dezi” sou yon depans pa esplike tout wòl li nan lavi yon kay.",
+        "Yon verifikasyon priyorite itil poze kat kesyon: Kisa k ap pase si peman sa anreta oswa diminye? Ki dat desizyon an dwe pran? Èske gen yon dosye resan ki soutni montan an? Ki lòt chwa ki vrèman posib? Kesyon sa yo bay plis enfòmasyon pase yon klasman fiks pou tout kay. Pa egzanp, transpò serye ka nesesè pou yon moun rive travay, tandiske yon lòt kay ka sèvi ak yon opsyon ki koute mwens. Bidjè a dwe note rezon an ak prèv la san li pa deklare repons lan inivèsèl.",
+        "Zouti CFPB yo mete yon kalandriye bòdwo, yon swivi depans ak yon resous pou bay bòdwo priyorite ansanm ak lòt zouti pou jere mwa a. Yo sijere yon bon sekans analiz: idantifye kantite ak dat yo an premye, separe angajman ak chwa apre sa, epi egzamine sa ki ka ajiste. Yon swivi ka montre modèl, men yon modèl pa vle di gaspiyaj otomatikman. Anvan w pwopoze koupe yon depans, mande si li soutni sante, sekirite, travay, swen oswa yon objektif deklare, epi verifye si yon ranplasman pi bon mache vrèman aksesib.",
+        "Bidjè yon kay pataje pote kesyon sou patisipasyon, konsantman ak kontwòl. Moun ki pote revni an pa sèl moun yon desizyon afekte; yon moun k ap fè travay swen san salè gen bezwen tou ki dwe antre nan plan an. Pale sou kiyès ki peye chak bòdwo, kiyès ki gen aksè ak lajan an, epi ki enfòmasyon ki ka pataje san danje. Pa kopye modpas kont oswa lòt done sansib nan yon fich leson. Si gen kontrent, abi oswa danje imedya, yon aktivite bidjè pa ranplase sipò prive ki soti nan moun ki kalifye.",
+        "Priyorite ka chanje lè reyalite yo chanje. Yon kay ka pwoteje lwaye ak medikaman nan yon peryòd, epi revize ekonomi oswa objektif depans lib apre orè travay la chanje. Objektif la se pa deklare kèk kategori bon pou toutan epi lòt yo iresponsab. Se rann konsekans ak konpwomi yo konprann, sitou lè lajan ki disponib pa sifi pou tout itilizasyon ki te planifye. Si lwa lokal, avantaj sosyal, rekouvreman dèt oswa aksyon kreyansye enfliyanse konsekans yo, verifye otorite lokal ajou oswa mande yon konseye kalifye olye w sipoze yon egzanp ameriken aplike.",
+      ],
+      definitions: [
+        { term: "Obligasyon", explanation: "Yon peman oswa responsablite ki gen angajman, konsekans oswa dat limit pou konprann anvan yo separe lajan fleksib." },
+        { term: "Depans fleksib", explanation: "Yon depans kantite, dat oswa founisè li ka ajiste; enpòtans li toujou depann de sitiyasyon kay la." },
+        { term: "Revizyon priyorite", explanation: "Yon konparezon konsekans, dat, prèv ak lòt opsyon reyalis anvan yo bay fon limite yo yon itilizasyon." },
+      ],
+      examples: [{
+        title: "Konpare de chanjman depans imajinè",
+        illustrative: true,
+        steps: [
+          "Yon kay ap reflechi sou diminye depans transpò chak mwa a $40.",
+          "Li verifye dènye bòdwo a, dat limit la ak si opsyon ki pi bon mache a disponib sou wout travay la.",
+          "Li note efè posib sou prezans nan travay, sekirite ak lòt responsablite kay la.",
+          "Li konpare efè sa yo ak lòt itilizasyon $40 la olye li rele depans lan gaspiyaj san egzamen.",
+        ],
+        conclusion: "Bidjè a dokimante konpwomi an ak prèv la; se kay la ki deside ki rezilta ki pi enpòtan.",
+      }],
+      exercise: "Pou yon kay imajinè ki gen twa bòdwo k ap konpetisyon ak yon objektif ekonomi, ekri yon revizyon priyorite sou konsekans, dat limit, prèv ak lòt chwa ki disponib. Pa klase moun ki nan senaryo a.",
+      references: [toolkit, spendingTracker],
+    },
+    {
+      id: "",
+      title: "Metòd alokasyon yo se zouti, se pa kòmandman",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Konpare plan pa kategori, alokasyon baz zewo ak règ pousantaj kòm zouti diferan.",
+        "Kalkile yon alokasyon epi verifye si chak montan konte yon sèl fwa.",
+        "Idantifye lè yon modèl kache vrè kontrent kay la.",
+      ],
+      paragraphs: [
+        "Yon metòd alokasyon se yon fason pou òganize yon desizyon, se pa yon règ ki pwouve desizyon an bon. Yon plan pa kategori bay itilizasyon ak kantite yo prevwa, epi konpare yo ak resous ki disponib. Yon metòd baz zewo bay chak dola revni planifye yon itilizasyon, tankou rezèv; rès la vin zewo. Zewo sa a se rezilta yon kalkil, se pa lòd pou depanse tout lajan an. Yon gid pousantaj bay pati sib pou kategori jeneral. Chak metòd ka ede kèk moun wè konpwomi yo, men chak bezwen bon enfòmasyon ak yon peryòd ki mache ak koule lajan kay la.",
+        "Imajine yon kay ki gen $3,000 lajan nèt pa mwa. Li note $1,800 obligasyon fiks, $400 nesesite ki ka varye, $200 peman dèt minimòm, $100 pou yon rezèv depans peryodik, $200 pou yon objektif li chwazi ak $300 pou lòt itilizasyon fleksib. Total la se $3,000. Nan sans etwat la, sa se yon alokasyon baz zewo paske chak dola planifye gen yon travay. Men sa pa pwouve $400 ap sifi pou nesesite yo ni rezèv $100 la ap kouvri yon bòdwo anyèl; prèv ak revizyon pita nesesè pou montan sa yo.",
+        "Yon règ pousantaj ka fè konparezon rapid, men li ka pwodui yon sib ki twonpe. Si lojman pou kont li koute 55 pousan revni nèt nan yon mache lokal, yon modèl ki prevwa yon pati pi ba pa kreye yon kay pi bon mache. Si depans nesesè yo depase pousantaj yo sijere, kalkil la montre yon kontrent, se pa yon echèk pèsonèl. Okontrè, yon sipli ki parèt la ka soti nan depans iregilye, frè dèt oswa èd fanmi yo bliye. Pousantaj dekri pwopòsyon; yo pa pwouve abòdabilite, bon jan chwa oswa kondisyon mache lokal la.",
+        "Yon plan pa kategori fasil pou ajiste lè revni varye oswa obligasyon yo pa antre nan etikèt estanda. Yon kad pousantaj ka itil pou yon premye estimasyon, tandiske yon fich baz zewo ka fè yon rès ki poko asiyen parèt. Yon kay ka konbine metòd yo, men li pa dwe melanje yo yon fason ki kache doub konte. Pa egzanp, si kontribisyon ekonomi an deja antre kòm alokasyon, pa trete menm lajan an ankò kòm lajan ki disponib pou depans lib. Presize si kategori yo se sib, limit maksimòm oswa mwayèn obsève.",
+        "Sèvi ak metòd ki reponn kesyon w ap poze a. Pou verifye si tout itilizasyon planifye parèt, make montan yo epi rekonsilye total la. Pou konpare chay pwopòsyonèl, divize montan kategori a pa revni ki disponib la. Pou wè si plan an posib, egzamine total ak dat yo epi teste sa ki ensèten. Okenn metòd sa yo pa deside valè yon kay oswa ranplase konsèy finansye, taks, legal oswa avantaj sosyal. Zouti CFPB yo bay fich ak gid pou reflechi; yo pa preskri yon sèl separasyon bidjè pou tout moun.",
+      ],
+      formulas: [{
+        expression: "Pati kategori (%) = montan kategori planifye ÷ revni ki disponib × 100",
+        explanation: "Rapò sa a dekri pati kategori a dapre enfòmasyon yo bay; li pa di si montan an apwopriye oswa abòdab.",
+        variables: [
+          { symbol: "montan kategori planifye", meaning: "Montan yo bay yon kategori pou peryòd ki defini a." },
+          { symbol: "revni ki disponib", meaning: "Resous nèt yo mete nan plan an pou menm peryòd la." },
+        ],
+        workedCalculation: "$1,800 ÷ $3,000 × 100 = 60% pou kategori obligasyon imajinè a; sa dekri egzanp lan, se pa yon sib.",
+      }],
+      tables: [{
+        title: "Sa chak metòd ka di ak sa li pa ka di",
+        headers: ["Metòd", "Kesyon li itil pou poze", "Limit"],
+        rows: [
+          ["Plan pa kategori", "Ki itilizasyon ak montan ki planifye?", "Yon lis ki sanble konplè ka toujou sèvi ak estimasyon fèb."],
+          ["Alokasyon baz zewo", "Èske chak dola planifye bay yon itilizasyon yon sèl fwa?", "Rès zewo pa pwouve montan yo bon oswa sifi."],
+          ["Gid pousantaj", "Ki pati nan revni yon kategori reprezante?", "Yon pousantaj sib pa ka chanje pri lokal oswa obligasyon."],
+        ],
+      }],
+      exercise: "Sèvi ak egzanp $3,000 lan pou kalkile pati obligasyon yo. Apre sa, bese revni nèt la a $2,700 san chanje obligasyon yo; esplike sa nouvo rapò a montre ak sa li pa ka deside.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Dat ak depans iregilye chanje plan an",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Fè diferans ant yon sipli pou peryòd la ak lajan ki disponib yon dat presi.",
+        "Sèvi ak yon sekans koule lajan kach ki gen dat pou jwenn yon mank kout tèm.",
+        "Planifye depans peryodik san pran yon estimasyon pou ekonomi ki deja fèt.",
+      ],
+      paragraphs: [
+        "Total yon bidjè reponn si lajan ki antre depase lajan ki soti pandan yon peryòd. Yon orè koule lajan kach mande ki dat chak montan antre oswa dwe soti. Toude fason enpòtan paske lajan poko disponib anvan li rive. Yon kay ka gen balans pozitif nan fen mwa epi toujou manke lajan anvan jou peman. Zouti CFPB pou bidjè koule lajan kach ak kalandriye bòdwo fèt pou swiv dat ansanm ak montan. Ekri balans kòmansman an, depo yo espere, dat limit bòdwo yo ak acha planifye yo nan lòd dat, epi mete ajou sekans lan lè kantite oswa dat chanje.",
+        "Nan yon egzanp imajinè, yon kay kòmanse mwa a ak $600, li espere $2,300 depo nèt epi li prevwa $2,100 depans. Kalkil senp pou peryòd la se $600 + $2,300 − $2,100 = $800 nan fen mwa a. Men sipoze lwaye $1,000 la dwe peye premye jou a epi premye chèk $1,200 la rive senkyèm jou a. Balans premye jou a ta negatif $400 anvan lòt depans. Rezilta pozitif nan fen mwa a pa rezoud mank premye jou a epi li pa prèv tout bòdwo ka peye alè.",
+        "Orè a fè ensètitid parèt tou. Yon depo ka rive pi ta pase sa yo te espere; montan kouran ka chanje; yon avantaj sosyal ka gen kondisyon renouvèlman; oswa dat bòdwo a ka deplase. Make dat konfime yo apa ak estimasyon yo epi teste yon reta posib oswa yon senaryo revni pi ba. Yon limit kredi pa yon depo revni; yon prè oswa dekouvè bankè ka pote frè ak kondisyon ranbousman. Si egzanp lan sèvi ak dèt pou jere diferans dat la, idantifye sa kòm yon lòt desizyon finansman epi verifye kontra ak règ pwoteksyon lokal yo.",
+        "Depans iregilye bezwen planifikasyon paske yo retounen men yo pa parèt chak mwa. Egzanp gen depans lekòl, asirans anyèl, kouran sezonye, swen sante ak reparasyon. Yon kay ka estime yon depans k ap vini, separe montan an sou plizyè peryòd epi note yon sib pou rezèv. Si yon estimasyon anyèl se $1,200, divize pa 12 bay $100 pa mwa kòm mwayèn planifikasyon; sa pa vle di $100 deja ekonomize ni bòdwo a ap egzakteman $1,200. Swiv dat limit reyèl la, balans aktyèl rezèv la ak prèv ki soutni estimasyon an.",
+        "Revizyon dat yo espesyalman enpòtan lè revni sezonye, travay endepandan, peman chak semèn oswa revni ki varye. Sèvi ak yon senaryo pridan ki make klèman, pa yon previzyon ki pran pòz se verite sèten. Lè plan an montre yon mank, pwochen etap yo depann de kay la ak opsyon lokal yo: verifye montan ak dat, mande founisè sèvis yo si gen aranjman, deplase depans diskresyonè oswa chèche èd kalifye. Leson an pa rekòmande yon pwodwi ni garanti yon founisè ap chanje kondisyon. Objektif la se fè mank lan parèt ase bonè pou pran yon desizyon enfòme.",
+      ],
+      definitions: [
+        { term: "Balans peryòd", explanation: "Resous ki disponib nan kòmansman an plis lajan k ap antre mwens depans planifye pandan yon peryòd defini." },
+        { term: "Balans koule lajan kach ak dat", explanation: "Montan ki rete apre yo fin aplike chak antre ak chak sòti nan lòd dat yo." },
+        { term: "Rezèv pou depans peryodik", explanation: "Montan yo mete sou kote pou yon depans ki pa fèt souvan; yon estimasyon pa menm ak lajan ki deja kenbe." },
+      ],
+      examples: [{
+        title: "Sipli nan fen mwa ak mank nan kòmansman mwa",
+        illustrative: true,
+        steps: [
+          "Balans kòmansman: $600; depo yo espere: $2,300; depans chak mwa: $2,100.",
+          "Kalkil fen mwa: $600 + $2,300 − $2,100 = $800 dapre sipozisyon yo.",
+          "Lwaye $1,000 la dwe premye jou a, anvan premye depo $1,200 lan senkyèm jou a.",
+          "Balans premye jou a: $600 − $1,000 = −$400, san lòt depans premye jou.",
+          "Note diferans dat la epi verifye dat yo; pa trete sipli fen mwa a tankou lajan ki disponib premye jou a.",
+        ],
+        conclusion: "Total peryòd ak orè ki gen dat reponn kesyon diferan; verifye yo ansanm.",
+      }],
+      exercise: "Fè sekans ki gen dat pou egzanp lan. Ajoute bòdwo kouran $150 uityèm jou a ak dezyèm depo $1,100 ventyèm jou a. Jwenn pi ba balans lan epi note yon sipozisyon pou verifye.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Revize plan an lè prèv yo chanje",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Konpare montan planifye ak rezilta obsève san pran diferans lan pou echèk.",
+        "Teste kijan yon chanjman nan sipozisyon enfliyanse priyorite ak koule lajan kach.",
+        "Dokimante yon sik revizyon pratik ak limit konklizyon an.",
+      ],
+      paragraphs: [
+        "Yon bidjè itil sèlman si li ka adapte ak prèv. Nan fen entèval yo chwazi a, konpare montan planifye ak montan reyèl selon kategori ak dat. Diferans ant plan an ak sa ki obsève se yon siyal pou egzamine, se pa jijman moral. Yon bòdwo makèt ki pi wo ka soti nan pri, kantite moun nan kay la, yon evènman espesyal oswa yon ansyen estimasyon ki te twò ba. Yon montan ki pi ba ka vle di bòdwo a rive pi ta, se pa nesesèman li disparèt. Note eksplikasyon prèv yo soutni epi make kòz enkoni yo kòm enkoni.",
+        "Revize sous chak chanjman enpòtan. Yon fakti resan ka ranplase yon ansyen estimasyon; fich pey ka klarifye revni nèt; yon swivi depans ka montre yon modèl ki merite diskisyon. Zouti CFPB Your Money, Your Goals yo ede swiv revni ak bòdwo, depans, objektif ak koule lajan kach. Sèvi ak yo kòm kesyon estriktire, pa kòm prèv tout sitiyasyon kouvri. Pwoteje vi prive: egzèsis ka sèvi ak chif imajinè, epi fich ki gen enfòmasyon reyèl dwe konsève epi pataje avèk prekosyon.",
+        "Analiz senaryo mande kijan plan an reyaji si yon sipozisyon chanje. Pa egzanp, bese depo kay imajinè a espere yo pa $200 oswa retade youn pandan sèt jou, epi rekalkile balans peryòd la ansanm ak pi ba balans ki gen dat. Idantifye chwa ki chanje, obligasyon ki rete ak enfòmasyon ki manke. Yon senaryo pa previzyon, epi li pa dwe chwazi sèlman paske li bay yon rezilta ki fè moun alèz. Tès yon ka ki mwens favorab men ki posib ede montre nan ki pwen plan an depann de revni oswa depans ki ensèten.",
+        "Sik revizyon an dwe kout ase pou pran chanjman enpòtan yo men reyalis pou moun ka kontinye fè li. Yon kay ka tcheke dat limit chak semèn, revize estimasyon kategori yo chak mwa epi egzamine depans anyèl lè nouvo bòdwo rive. Frekans ki apwopriye a depann de jan sitiyasyon an varye. Chwazi yon dat presi pou revizyon epi note kiyès k ap patisipe, ki dosye ki nesesè ak sa k ap fè yo mete plan an ajou pi bonè, tankou chanjman nan lè travay oswa yon nouvo bòdwo regilye. Objektif la se pa veye tout acha san rete; se soutni desizyon ak nivo detay ki itil.",
+        "Fini ak yon konklizyon ki limite ak sa prèv yo pèmèt: sa dosye yo montre, sipozisyon ki rete, kalkil ki fèt ak limit ki ka chanje rezilta a. Si plan an pa balanse, ekri mank lan olye w kache l ak revni ki poko konfime oswa efase yon depans nesesè. Selon pwoblèm nan, pale ak yon konseye finansye lokal kalifye, biwo avantaj sosyal, otorite pwoteksyon konsomatè oswa konseye legal. Leson sa a pa konsèy finansye, taks oswa legal pou yon moun an patikilye; sous gouvènman ameriken yo pa dwe pran pou règ yon lòt peyi.",
+      ],
+      tables: [{
+        title: "Etap pou yon revizyon chak mwa",
+        headers: ["Etap", "Prèv oswa aksyon", "Sa pou anrejistre"],
+        rows: [
+          ["Konpare", "Montan planifye ak bòdwo ak dosye resan", "Montan ak dat chak diferans"],
+          ["Esplike", "Verifye si pri, dat, itilizasyon oswa revni chanje", "Rezon prèv soutni oswa kesyon ki poko rezoud"],
+          ["Rekalkile", "Mete total peryòd ak balans ki gen dat yo ajou", "Nouvo rezilta ak sipozisyon"],
+          ["Deside", "Chwazi ajisteman reyalis oswa chèche èd kalifye", "Desizyon, moun ki responsab ak pwochen dat revizyon"],
+        ],
+      }],
+      exercise: "Kreye yon bidjè imajinè pou yon mwa, epi teste yon diminisyon revni $200 ak reta sèt jou pou yon depo. Bay nouvo balans peryòd la, pi ba balans ki gen dat, yon konpwomi priyorite ak yon limit analiz la.",
+      references: [toolkit, spendingTracker, cashFlowBudget, moneySmart],
+    },
+  ] as LessonPages,
+  [
+    {
+      type: "multiple-choice",
+      prompt: "Ki pi gwo objektif yon bidjè kay kòm modèl desizyon?",
+      options: [
+        "Fè limit resous, dat ak konpwomi yo parèt klè",
+        "Garanti revni an ap rive jan yo prevwa",
+        "Pwouve tout kay dwe sèvi ak menm pousantaj yo",
+        "Jije si depans yon moun bon oswa move moralman",
+      ],
+      answer: "Fè limit resous, dat ak konpwomi yo parèt klè",
+      explanation: "Bidjè a òganize desizyon ak resous limite ak sipozisyon; li pa garanti rezilta ni jije moun.",
+    },
+    {
+      type: "true-false",
+      prompt: "Yo dwe konte limit kredi kòm revni nèt nan bidjè yon kay.",
+      answer: false,
+      explanation: "Limit kredi se kapasite pou prete, se pa revni yo resevwa; sèvi avè l kreye yon lòt obligasyon ki gen kondisyon.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Poukisa yon kay ta dwe note sous ak dat yon chif enpòtan nan bidjè a?",
+      options: [
+        "Pou montre si chif la obsève, konfime oswa estime",
+        "Pou fè montan an rete egzak pou toutan",
+        "Pou evite janm revize bidjè a ankò",
+        "Pou pwouve tout estimasyon garanti",
+      ],
+      answer: "Pou montre si chif la obsève, konfime oswa estime",
+      explanation: "Sous ak dat ede yon moun evalye limit ak fyab enfòmasyon an, epi wè ki lè nouvo prèv ka nesesè.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Nan desizyon bidjè, kisa pri opòtinite vle di?",
+      answer: "Pi bon lòt chwa yon moun abandone lè li bay resous yo yon itilizasyon.",
+      explanation: "Lè resous limite, bay lajan an yon objektif ka vle di abandone yon lòt itilizasyon; konsèp la rann konpwomi yo klè.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Yon kay gen balans pozitif nan fen mwa, men lwaye dwe peye anvan jou peman. Ki zouti ki montre pwoblèm sa pi byen?",
+      options: [
+        "Yon sekans koule lajan kach ki gen dat",
+        "Yon estimasyon nòt kredi",
+        "Yon gid pousantaj pou kont li",
+        "Yon lis objektif anyèl san dat",
+      ],
+      answer: "Yon sekans koule lajan kach ki gen dat",
+      explanation: "Yon sekans pa dat montre kilè lajan antre ak soti, epi li ka revele mank kout tèm total peryòd la te kache.",
+    },
+    {
+      type: "number",
+      prompt: "Yon kay imajinè gen $3,000 revni pa mwa ki disponib ak $1,800 obligasyon planifye. Ki pousantaj obligasyon yo reprezante?",
+      answer: 60,
+      explanation: "$1,800 ÷ $3,000 × 100 = 60%. Sa dekri egzanp lan; se pa yon sib inivèsèl.",
+    },
+    {
+      type: "true-false",
+      prompt: "Yon rès zewo nan bidjè baz zewo pwouve montan chak kategori sifi.",
+      answer: false,
+      explanation: "Rès zewo montre yo bay chak dola planifye yon itilizasyon; li pa valide si montan yo egzak oswa sifizan.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Kisa divize yon estimasyon anyèl $1,200 pa 12 bay?",
+      options: [
+        "Yon mwayèn planifikasyon $100 pa mwa, se pa prèv rezèv la egziste",
+        "Yon bòdwo ki dwe rive chak mwa",
+        "Yon garanti depans anyèl la ap $1,200",
+        "Yon balans kont $100",
+      ],
+      answer: "Yon mwayèn planifikasyon $100 pa mwa, se pa prèv rezèv la egziste",
+      explanation: "Divizyon an separe yon estimasyon sou plizyè peryòd; ekonomi reyèl ak dat limit la dwe swiv apa.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Bay yon bagay pou konpare pandan revizyon bidjè epi esplike sa yon diferans vle di.",
+      answer: "Konpare montan planifye ak montan reyèl; diferans lan se varyasyon yo dwe egzamine, pa yon echèk.",
+      explanation: "Diferans lan ka soti nan pri, dat, itilizasyon oswa yon estimasyon ki te twò ba. Se prèv ki dwe gide eksplikasyon an.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Ki deklarasyon sou gid pousantaj bidjè ki pi egzak?",
+      options: [
+        "Li ka dekri pati yon kategori, men li pa anile obligasyon reyèl ni pri lokal",
+        "Li garanti tout kay ka peye menm pati pou lojman",
+        "Li pwouve depans ki depase sib la iresponsab",
+        "Li retire nesesite pou verifye dat peman yo",
+      ],
+      answer: "Li ka dekri pati yon kategori, men li pa anile obligasyon reyèl ni pri lokal",
+      explanation: "Yon pousantaj se yon zouti konparezon, se pa yon règ abòdabilite inivèsèl ni ranplasman prèv sou kay la.",
+    },
+  ],
+);
+
+export const authoredHouseholdBudgetPrinciplesEsLesson = createTranslation(
+  "es",
+  [
+    {
+      id: "",
+      title: "Un presupuesto es un modelo de decisión con restricciones",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Explicar cómo un presupuesto familiar convierte recursos limitados en decisiones con fechas.",
+        "Distinguir un marco de planificación de una regla universal de gasto.",
+        "Identificar los supuestos y las compensaciones que influyen en una asignación.",
+      ],
+      paragraphs: [
+        "Un presupuesto es un modelo para tomar decisiones bajo restricciones. Los recursos de un hogar son limitados en cantidad, oportunidad y certeza, mientras que las facturas, necesidades, metas y preferencias compiten por ellos. El presupuesto hace visibles esas decisiones para que las personas puedan conversar sobre prioridades antes de comprometer el dinero. No crea ingresos, no elimina la incertidumbre ni determina qué debe valorar un hogar. Un plan sólido registra lo que se sabe, identifica las estimaciones y muestra qué decisiones dependen de información incompleta.",
+        "El primer principio es definir el período de decisión y los recursos disponibles durante ese período. En un plan de efectivo, esto suele significar el dinero neto que se espera recibir y un saldo inicial, no un límite de crédito ni una promesa sin confirmar. Un plan de más largo plazo puede incluir costos anuales previstos, pero debe indicar cuándo vencen. El conjunto de herramientas Your Money, Your Goals de CFPB separa el seguimiento de ingresos y facturas, las decisiones de gasto y la elaboración de un presupuesto de flujo de efectivo. Esa separación ayuda: un total puede cuadrar en el papel mientras las fechas no funcionan.",
+        "El segundo principio es distinguir una meta de la evidencia. Una meta expresa lo que el hogar intenta reservar o gastar; un recibo, una factura vigente, un comprobante de pago o un saldo de cuenta ayudan a establecer lo ocurrido o lo previsto. Ninguno demuestra que el próximo período será igual. Por eso, el presupuesto debe conservar la fuente, la fecha y el nivel de confianza de las cifras importantes. Si la factura reciente de electricidad fue de $140, pero el consumo cambia según la estación, esa cifra es evidencia de un período y solo una estimación para otro.",
+        "El tercer principio es hacer explícitas las compensaciones. Asignar $50 adicionales a un propósito significa que esos mismos $50 no están disponibles para otro, salvo que cambien los ingresos o los recursos. Ese es el costo de oportunidad: el valor de la mejor alternativa siguiente que se deja de lado al asignar recursos limitados. El concepto no implica que toda decisión pueda reducirse al dinero ni que un hogar deba minimizar todos sus gastos. Ayuda a explicar por qué un plan necesita prioridades y cómo la preferencia de una persona puede competir con las necesidades de otro integrante o con obligaciones compartidas.",
+        "Por último, evalúe un presupuesto según si sus supuestos y cálculos pueden revisarse, no según si se parece a una plantilla popular. Los hogares afrontan distintos mercados de vivienda, responsabilidades familiares, gastos de salud, reglas de beneficios, monedas y calendarios de ingresos. Las herramientas de CFPB son recursos educativos, no una fórmula fija de distribución, y sus materiales de Estados Unidos quizá no correspondan a instituciones locales de otros países. Para normas específicas de una jurisdicción, consulte fuentes oficiales locales. Un presupuesto útil sigue siendo provisional: es una ayuda para decidir que se revisa cuando cambian las circunstancias o la evidencia.",
+      ],
+      definitions: [
+        { term: "Restricción", explanation: "Límite en la cantidad, el momento, la certeza o el uso permitido de los recursos disponibles para una decisión." },
+        { term: "Costo de oportunidad", explanation: "La mejor alternativa siguiente que se abandona al asignar recursos limitados a una opción." },
+        { term: "Asignación", explanation: "Decisión documentada de destinar recursos disponibles a una categoría, factura, reserva o meta." },
+      ],
+      tables: [{
+        title: "Un modelo de planificación que puede revisarse",
+        headers: ["Pregunta", "Registro en el presupuesto", "Por qué importa"],
+        rows: [
+          ["¿Qué período se planifica?", "Fechas y saldo inicial", "Un total mensual puede ocultar una falta de efectivo a corto plazo."],
+          ["¿Qué recursos están disponibles?", "Monto, fuente, fecha y nivel de confianza", "El dinero esperado, el incierto y el prestado no son intercambiables."],
+          ["¿Qué compite por los recursos?", "Facturas, costos flexibles, reservas y metas", "Las compensaciones se ven antes de comprometer el dinero."],
+        ],
+      }],
+      exercise: "Elija un período ficticio de planificación. Anote tres restricciones de recursos y tres usos del dinero que compiten entre sí. Para cada cifra, indique si fue observada, confirmada o estimada.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Las prioridades son decisiones, no etiquetas universales",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Separar obligaciones con vencimiento de gastos ajustables sin juzgar a las personas.",
+        "Comparar decisiones presupuestarias por sus consecuencias, fechas y prioridades del hogar.",
+        "Describir cómo las decisiones compartidas y los costos inciertos influyen en las asignaciones.",
+      ],
+      paragraphs: [
+        "Un presupuesto necesita una forma de comparar usos del dinero, pero las etiquetas de categoría deben ayudar al análisis, no clasificar a las personas. Las obligaciones son compromisos con consecuencias o vencimientos, como el alquiler, los servicios públicos, un pago mínimo de deuda o una tarifa requerida. Algunos costos flexibles pueden cambiar de monto o fecha, aunque eso no los vuelve insignificantes. Alimentación, transporte, cuidado, medicamentos y comunicación pueden incluir componentes necesarios y ajustables. Etiquetar un gasto como “deseo” no explica por completo su función en un hogar real.",
+        "Una revisión práctica de prioridades plantea cuatro preguntas: ¿Qué ocurre si este pago se retrasa o reduce? ¿Cuándo vence la decisión? ¿Hay un registro vigente que respalde el monto? ¿Qué alternativas son realmente accesibles? Estas preguntas informan más que aplicar la misma clasificación fija a todos los hogares. Por ejemplo, un transporte confiable puede ser esencial para que una persona llegue al trabajo, mientras que otro hogar puede usar una opción menos costosa. El presupuesto debe registrar el motivo y la evidencia sin afirmar que la respuesta es universal.",
+        "El conjunto de herramientas de CFPB incluye un calendario de facturas, un registro de gastos y un recurso para priorizar pagos, junto con materiales para administrar el mes. Sugieren una secuencia útil: primero identificar montos y fechas; luego distinguir compromisos de opciones; y, por último, examinar qué puede ajustarse. Un registro puede mostrar patrones, pero un patrón no es automáticamente un desperdicio. Antes de proponer un recorte, pregunte si el gasto contribuye a la salud, la seguridad, el trabajo, el cuidado o una meta declarada, y si existe una alternativa más barata que sea verdaderamente accesible.",
+        "Los presupuestos compartidos plantean cuestiones de participación, consentimiento y control. Quien aporta ingresos no es necesariamente la única persona afectada, y las necesidades de quien realiza tareas de cuidado no remuneradas también pertenecen al plan. Conversen sobre quién paga cada factura, quién puede acceder al dinero y qué información es seguro compartir. No copien credenciales ni datos personales sensibles en una hoja de ejercicios. Si hay coerción, abuso o peligro inmediato, una actividad presupuestaria no sustituye el apoyo privado de una persona calificada.",
+        "Las prioridades pueden cambiar cuando cambian los hechos. Un hogar puede proteger el alquiler y los medicamentos en un período y revisar metas de ahorro o gastos discrecionales después de un cambio de horario laboral. El objetivo no es declarar que ciertas categorías son siempre virtuosas y otras irresponsables. Se trata de comprender consecuencias y compensaciones, sobre todo cuando el dinero disponible no alcanza para todos los usos previstos. Si las leyes locales, los beneficios, el cobro de deudas o los recursos de acreedores afectan las consecuencias, consulte autoridades locales vigentes o asesores calificados; no suponga que un ejemplo estadounidense se aplica.",
+      ],
+      definitions: [
+        { term: "Obligación", explanation: "Pago o responsabilidad con un compromiso, consecuencia o vencimiento que conviene comprender antes de asignar fondos flexibles." },
+        { term: "Costo flexible", explanation: "Costo cuyo monto, fecha o proveedor puede ajustarse; su importancia depende de las circunstancias del hogar." },
+        { term: "Revisión de prioridades", explanation: "Comparación de consecuencias, fechas, evidencia y alternativas realistas antes de asignar fondos limitados." },
+      ],
+      examples: [{
+        title: "Comparar dos cambios de costos ficticios",
+        illustrative: true,
+        steps: [
+          "Un hogar considera reducir $40 de su costo mensual de transporte.",
+          "Revisa la factura vigente, el vencimiento y si la opción más barata funciona para la ruta al trabajo.",
+          "Identifica posibles efectos sobre la asistencia laboral, la seguridad y otras responsabilidades.",
+          "Compara esos efectos con el uso alternativo de los $40, en vez de llamar al gasto un desperdicio por defecto.",
+        ],
+        conclusion: "El presupuesto registra la compensación y la evidencia; el hogar decide qué resultado importa más.",
+      }],
+      exercise: "Para un hogar ficticio con tres facturas que compiten y una meta de ahorro, redacte una revisión con consecuencias, vencimientos, evidencia y alternativas disponibles. No clasifique a las personas del caso.",
+      references: [toolkit, spendingTracker],
+    },
+    {
+      id: "",
+      title: "Los métodos de asignación son herramientas, no órdenes",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Comparar un plan por categorías, una asignación de base cero y una regla porcentual como herramientas distintas.",
+        "Calcular una asignación y comprobar que cada monto se contabiliza.",
+        "Identificar cuándo una plantilla oculta las restricciones reales del hogar.",
+      ],
+      paragraphs: [
+        "Un método de asignación organiza una decisión; no es una regla que demuestre que la decisión es correcta. Un plan por categorías enumera usos y montos previstos y los compara con los recursos disponibles. Un método de base cero asigna cada unidad del ingreso previsto a un uso, incluidas las reservas, para que el remanente planificado sea cero; ese cero es un resultado contable, no una orden de gastar cada dólar. Una pauta porcentual fija proporciones objetivo para categorías amplias. Cada método puede ayudar a ver compensaciones, pero depende de datos fiables y de un período compatible con el flujo de efectivo del hogar.",
+        "Considere un ingreso neto mensual ficticio de $3,000. El hogar enumera $1,800 en obligaciones fijas, $400 en necesidades flexibles, $200 en pagos mínimos de deuda, $100 para una reserva de costos periódicos, $200 para una meta elegida y $300 para otros usos flexibles. El total es $3,000. En sentido estricto, es una asignación de base cero porque cada dólar previsto tiene una función identificada. No demuestra que $400 alcancen para las necesidades ni que una reserva de $100 cubra una factura anual; esos montos requieren evidencia y revisión posterior.",
+        "Una regla porcentual facilita la comparación, pero también puede generar una meta engañosa. Si la vivienda cuesta por sí sola el 55 por ciento del ingreso neto en un mercado local, una plantilla que espera una proporción menor no vuelve más barata otra vivienda. Si los costos esenciales superan el porcentaje sugerido, el cálculo identifica una restricción, no un fracaso personal. A la inversa, un excedente aparente puede depender de omitir costos irregulares, cargos de deuda o apoyo a familiares. Los porcentajes describen proporciones; no establecen asequibilidad, conveniencia ni condiciones del mercado local.",
+        "Un plan por categorías suele adaptarse mejor cuando los ingresos varían o las obligaciones no encajan en etiquetas estándar. Un marco porcentual puede servir para una primera estimación, mientras que una hoja de base cero puede revelar un remanente sin asignar. Un hogar puede combinar estas técnicas, pero no de una forma que oculte una doble contabilización. Por ejemplo, una contribución de ahorro ya anotada como asignación no debe aparecer otra vez como dinero disponible para gastos discrecionales. Indique si las categorías son metas, límites o promedios observados.",
+        "Use el método que responda a la pregunta. Para comprobar si se consideraron todos los usos previstos, enumere los montos y concilie el total. Para comparar cargas proporcionales, divida el monto de la categoría por el ingreso disponible. Para evaluar la viabilidad del plan, examine totales y fechas y pruebe los datos inciertos. Ningún método decide los valores de un hogar ni sustituye asesoramiento financiero, tributario, legal o sobre beneficios. El conjunto de CFPB ofrece hojas y ayudas para decidir; no prescribe una distribución presupuestaria universal.",
+      ],
+      formulas: [{
+        expression: "Proporción de categoría (%) = monto planificado de la categoría ÷ ingreso disponible × 100",
+        explanation: "La proporción describe los datos indicados; no determina si el monto es adecuado o asequible.",
+        variables: [
+          { symbol: "monto planificado de la categoría", meaning: "Monto asignado a una categoría durante el período indicado." },
+          { symbol: "ingreso disponible", meaning: "Recursos netos incluidos en el plan para el mismo período." },
+        ],
+        workedCalculation: "$1,800 ÷ $3,000 × 100 = 60% para la categoría ficticia de obligaciones; describe el ejemplo, no una meta.",
+      }],
+      tables: [{
+        title: "Qué puede y qué no puede indicar cada método",
+        headers: ["Método", "Pregunta útil", "Limitación"],
+        rows: [
+          ["Plan por categorías", "¿Qué usos y montos están previstos?", "Una lista que parece completa aún puede usar estimaciones débiles."],
+          ["Asignación de base cero", "¿Se asignó cada unidad prevista una sola vez?", "Un remanente cero no prueba que los montos sean suficientes."],
+          ["Pauta porcentual", "¿Qué proporción representa una categoría?", "Un porcentaje objetivo no cambia precios locales ni obligaciones."],
+        ],
+      }],
+      exercise: "Use el ejemplo ficticio de $3,000 para calcular la proporción de las obligaciones. Luego reduzca el ingreso neto a $2,700 sin cambiar las obligaciones y explique qué indica la nueva proporción y qué no puede decidir.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Las fechas y los costos irregulares cambian el plan",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Distinguir un excedente del período del dinero disponible en una fecha concreta.",
+        "Usar una secuencia de flujo de efectivo con fechas para detectar una brecha de corto plazo.",
+        "Planificar costos periódicos sin tratar una estimación como ahorro ya acumulado.",
+      ],
+      paragraphs: [
+        "El total de un presupuesto responde si las entradas enumeradas superan las salidas durante un período. Un calendario de flujo de efectivo pregunta cuándo llega o vence cada monto. Se necesitan ambas perspectivas porque el dinero no está disponible antes de recibirse. Un hogar puede terminar el mes con saldo positivo y aun así quedarse corto antes del día de pago. Los recursos de CFPB para presupuestos de flujo de efectivo y calendarios de facturas permiten seguir fechas y montos. Anote el saldo inicial, los depósitos esperados, los vencimientos y las compras previstas en orden cronológico; actualice la secuencia si cambia una fecha o un monto.",
+        "En un ejemplo ficticio, un hogar comienza el mes con $600, espera depósitos netos de $2,300 y enumera $2,100 en salidas. El cálculo del período es $600 + $2,300 − $2,100 = $800 al final del mes. Pero suponga que el alquiler de $1,000 vence el primer día y el primer sueldo de $1,200 llega el día cinco. El saldo del primer día sería negativo $400, antes de considerar otros costos. El resultado positivo de fin de mes no resuelve esa brecha y no demuestra que todas las facturas puedan pagarse a tiempo.",
+        "El calendario también hace visible la incertidumbre. Un depósito puede llegar más tarde, el monto de los servicios puede cambiar, un beneficio puede tener condiciones de renovación o una factura puede cambiar de fecha. Marque por separado las fechas confirmadas y las estimadas y pruebe un retraso razonable o un escenario de ingresos menores. Un límite de crédito no es un depósito de ingresos; un préstamo o sobregiro puede añadir cargos y obligaciones de pago. Si un ejemplo usa crédito para cubrir el desfase, identifíquelo como una decisión de financiamiento distinta y revise el acuerdo aplicable y las normas locales de protección al consumidor.",
+        "Los gastos irregulares requieren atención porque se repiten sin aparecer todos los meses. Algunos ejemplos son costos escolares, seguros anuales, servicios estacionales, atención médica y reparaciones. Un hogar puede estimar un costo futuro, distribuirlo entre períodos y registrar una meta de reserva. Dividir una estimación anual de $1,200 entre 12 produce $100 mensuales como promedio de planificación; no significa que esos $100 ya se hayan ahorrado ni que la factura sea exactamente de $1,200. Registre el vencimiento real, el saldo actual de la reserva y la evidencia de la estimación.",
+        "La revisión de fechas es especialmente importante con ingresos estacionales, trabajo independiente, pagos semanales o ingresos variables. Use un escenario prudente claramente identificado, no una predicción disfrazada de certeza. Si el plan muestra una brecha, los pasos posibles dependen del hogar y de las opciones locales: verificar montos y vencimientos, preguntar a los proveedores por acuerdos disponibles, cambiar el momento de gastos discrecionales o buscar ayuda calificada. La lección no recomienda un producto ni garantiza que un proveedor cambie las condiciones. Su propósito es mostrar la brecha con tiempo para decidir con información.",
+      ],
+      definitions: [
+        { term: "Saldo del período", explanation: "Recursos disponibles al inicio, más entradas, menos salidas previstas durante un período definido." },
+        { term: "Saldo de flujo de efectivo por fecha", explanation: "Monto restante después de aplicar cada entrada y salida prevista en orden cronológico." },
+        { term: "Reserva para costos periódicos", explanation: "Monto apartado deliberadamente para un costo menos frecuente; una estimación no equivale a fondos ya disponibles." },
+      ],
+      examples: [{
+        title: "Excedente al final del mes y brecha al inicio",
+        illustrative: true,
+        steps: [
+          "Saldo inicial: $600; depósitos esperados: $2,300; salidas mensuales previstas: $2,100.",
+          "Cálculo al final del mes: $600 + $2,300 − $2,100 = $800, según los supuestos.",
+          "El alquiler de $1,000 vence el día uno, antes del primer depósito de $1,200, previsto para el día cinco.",
+          "Saldo del primer día: $600 − $1,000 = −$400, antes de otros gastos de ese día.",
+          "Registre la brecha temporal y verifique las fechas; no trate el excedente mensual como efectivo disponible el día uno.",
+        ],
+        conclusion: "El total del período y un calendario con fechas responden preguntas distintas y deben revisarse juntos.",
+      }],
+      exercise: "Construya una secuencia con fechas para el ejemplo ficticio. Añada una factura de servicios de $150 el día ocho y un segundo depósito de $1,100 el día veinte. Identifique el saldo mínimo y un supuesto que verificaría.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Revise el plan cuando cambie la evidencia",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Comparar montos previstos y observados sin tratar una variación como fracaso.",
+        "Usar un escenario para probar cómo un cambio afecta prioridades y flujo de efectivo.",
+        "Documentar un ciclo práctico de revisión y sus límites.",
+      ],
+      paragraphs: [
+        "Un presupuesto solo es útil si puede responder a la evidencia. Al terminar el intervalo elegido, compare los montos previstos y reales por categoría y fecha. Una variación es la diferencia entre el plan y lo observado; invita a investigar, no es un juicio moral. Un gasto de supermercado mayor puede reflejar precios, tamaño del hogar, un evento especial o una estimación anterior demasiado baja. Un monto menor puede significar que la factura llegó más tarde, no que desapareció. Registre la explicación que respalda la evidencia disponible y mantenga como desconocidas las causas que no se han confirmado.",
+        "Revise la fuente de cada cambio importante. Una factura vigente puede sustituir una estimación antigua; un comprobante de pago puede aclarar el ingreso neto; un registro de gastos puede revelar un patrón recurrente que convenga conversar. El conjunto Your Money, Your Goals de CFPB incluye herramientas para seguir ingresos, facturas, gastos, metas y flujo de efectivo. Úselas como preguntas estructuradas, no como prueba de que cubren todas las situaciones. Proteja la privacidad: un ejercicio puede usar cifras ficticias y las hojas reales deben guardarse y compartirse con cuidado.",
+        "El análisis de escenarios pregunta cómo se comportaría el plan si cambia un supuesto. Por ejemplo, reduzca $200 los depósitos previstos del hogar ficticio o retrase uno siete días; luego vuelva a calcular el saldo del período y el saldo mínimo con fechas. Identifique qué decisiones cambian, qué obligaciones permanecen y qué información adicional hace falta. Un escenario no es una predicción y no debe elegirse solo porque ofrece un resultado tranquilizador. Probar un caso menos favorable pero plausible ayuda a ver cuánto depende el plan de ingresos o gastos inciertos.",
+        "El ciclo de revisión debe ser lo bastante breve para detectar cambios importantes y lo bastante realista para mantenerlo. Un hogar puede revisar los vencimientos cada semana, las estimaciones por categoría cada mes y los costos anuales cuando llegan facturas nuevas. La frecuencia adecuada depende de la volatilidad de la situación. Fije una fecha concreta y anote quién participa, qué registros necesita y qué activaría una revisión anticipada, como un cambio de horas laborales o una nueva factura recurrente. La meta no es vigilar cada compra indefinidamente, sino respaldar decisiones con un nivel de detalle útil.",
+        "Termine con una conclusión acotada: qué muestran los registros disponibles, qué supuestos siguen vigentes, qué cálculo se usó y qué limitación podría cambiar el resultado. Si el plan no cuadra, indique la brecha en vez de ocultarla con ingresos no confirmados o eliminando un costo necesario. Según el problema, consulte a un asesor financiero local calificado, una oficina de beneficios públicos, una autoridad de protección al consumidor o un asesor legal. Esta lección no es asesoramiento financiero, tributario o legal individual, y las fuentes del Gobierno de Estados Unidos no describen las normas de otro país.",
+      ],
+      tables: [{
+        title: "Pasos para una revisión mensual práctica",
+        headers: ["Paso", "Evidencia o acción", "Registro"],
+        rows: [
+          ["Comparar", "Montos previstos frente a facturas y registros vigentes", "Monto y fecha de cada variación"],
+          ["Explicar", "Comprobar si cambiaron precio, fecha, uso o ingresos", "Motivo respaldado o pregunta pendiente"],
+          ["Recalcular", "Actualizar el total del período y los saldos por fecha", "Nuevo resultado y supuestos"],
+          ["Decidir", "Elegir un ajuste realista o buscar ayuda calificada", "Decisión, responsable y próxima revisión"],
+        ],
+      }],
+      exercise: "Cree un presupuesto mensual ficticio y pruebe una reducción de ingresos de $200 y un retraso de siete días en un depósito. Informe el nuevo saldo del período, el saldo mínimo por fecha, una compensación de prioridades y una limitación.",
+      references: [toolkit, spendingTracker, cashFlowBudget, moneySmart],
+    },
+  ] as LessonPages,
+  [
+    {
+      type: "multiple-choice",
+      prompt: "¿Cuál es el objetivo principal de un presupuesto familiar como modelo de decisión?",
+      options: [
+        "Hacer visibles los límites de recursos, las fechas y las compensaciones",
+        "Garantizar que los ingresos lleguen según lo previsto",
+        "Demostrar que todos los hogares deben usar los mismos porcentajes",
+        "Juzgar si los gastos de una persona son moralmente correctos",
+      ],
+      answer: "Hacer visibles los límites de recursos, las fechas y las compensaciones",
+      explanation: "El presupuesto organiza decisiones con recursos limitados y supuestos explícitos; no garantiza resultados ni juzga a las personas.",
+    },
+    {
+      type: "true-false",
+      prompt: "Un límite de crédito debe contarse como ingreso neto en el presupuesto familiar.",
+      answer: false,
+      explanation: "Un límite de crédito es capacidad de endeudamiento, no ingreso recibido; usarlo crea una obligación sujeta a condiciones.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "¿Por qué conviene registrar la fuente y la fecha de una cifra presupuestaria importante?",
+      options: [
+        "Para indicar si fue observada, confirmada o estimada",
+        "Para hacer que el monto sea exacto permanentemente",
+        "Para evitar revisar el presupuesto más adelante",
+        "Para demostrar que toda estimación está garantizada",
+      ],
+      answer: "Para indicar si fue observada, confirmada o estimada",
+      explanation: "La fuente y la fecha ayudan a evaluar el alcance y la confianza e identificar cuándo se necesita nueva evidencia.",
+    },
+    {
+      type: "short-answer",
+      prompt: "En las decisiones presupuestarias, ¿qué significa costo de oportunidad?",
+      answer: "La mejor alternativa siguiente que se deja de lado al asignar recursos a una opción.",
+      explanation: "Como los recursos son limitados, destinar dinero a un propósito puede implicar renunciar a otro uso; el concepto hace visibles esas compensaciones.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Un hogar tiene saldo positivo al final del mes, pero el alquiler vence antes del día de pago. ¿Qué herramienta muestra mejor el problema?",
+      options: [
+        "Un calendario de flujo de efectivo con fechas",
+        "Una estimación del puntaje de crédito",
+        "Solo una pauta porcentual",
+        "Una lista de metas anuales sin fechas",
+      ],
+      answer: "Un calendario de flujo de efectivo con fechas",
+      explanation: "Una secuencia por fechas muestra cuándo entra y sale el dinero y puede revelar una brecha que ocultan los totales del período.",
+    },
+    {
+      type: "number",
+      prompt: "Un hogar ficticio dispone de $3,000 mensuales y prevé obligaciones de $1,800. ¿Qué porcentaje representan las obligaciones?",
+      answer: 60,
+      explanation: "$1,800 ÷ $3,000 × 100 = 60%. Describe el ejemplo; no es una meta universal.",
+    },
+    {
+      type: "true-false",
+      prompt: "Un remanente cero en un presupuesto de base cero demuestra que todos los montos de las categorías son adecuados.",
+      answer: false,
+      explanation: "Un remanente cero muestra que cada monto previsto se asignó una vez; no valida su exactitud ni suficiencia.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "¿Qué produce dividir una estimación anual de $1,200 entre 12?",
+      options: [
+        "Un promedio mensual de planificación de $100, no una prueba de que exista la reserva",
+        "Una factura que necesariamente vence cada mes",
+        "Una garantía de que el costo anual será de $1,200",
+        "Un saldo de cuenta de $100",
+      ],
+      answer: "Un promedio mensual de planificación de $100, no una prueba de que exista la reserva",
+      explanation: "La división distribuye una estimación entre períodos; el ahorro real y la fecha de vencimiento deben seguirse por separado.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Mencione algo que compararía al revisar un presupuesto y explique qué significa una variación.",
+      answer: "Compare montos previstos y reales; una variación es su diferencia y debe investigarse, no tratarse como fracaso.",
+      explanation: "La variación puede reflejar cambios de precio, fecha, uso o una estimación anterior. La evidencia debe guiar la explicación.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "¿Cuál afirmación sobre una pauta porcentual de presupuesto es más precisa?",
+      options: [
+        "Describe la proporción de una categoría, pero no puede anular obligaciones reales ni costos locales",
+        "Garantiza que todos los hogares puedan pagar la misma proporción de vivienda",
+        "Demuestra que los costos superiores a la meta son irresponsables",
+        "Elimina la necesidad de comprobar las fechas de pago",
+      ],
+      answer: "Describe la proporción de una categoría, pero no puede anular obligaciones reales ni costos locales",
+      explanation: "Un porcentaje sirve para comparar; no es una regla universal de asequibilidad ni sustituye evidencia específica del hogar.",
+    },
+  ],
+);
+
+export const authoredHouseholdBudgetPrinciplesFrLesson = createTranslation(
+  "fr",
+  [
+    {
+      id: "",
+      title: "Un budget est un modèle de décision sous contraintes",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Expliquer comment un budget du ménage traduit des ressources limitées en choix datés.",
+        "Distinguer un cadre de planification d'une règle de dépenses universelle.",
+        "Repérer les hypothèses et arbitrages qui influencent une répartition.",
+      ],
+      paragraphs: [
+        "Un budget est un modèle de choix sous contraintes. Les ressources d'un ménage sont limitées en montant, en disponibilité dans le temps et en certitude, tandis que les factures, besoins, objectifs et préférences se disputent ces ressources. Le budget rend ces choix visibles afin que les personnes puissent discuter des priorités avant d'engager l'argent. Il ne crée pas de revenus, ne supprime pas l'incertitude et ne décide pas de ce qu'un ménage devrait valoriser. Un plan solide note les faits connus, signale les estimations et montre quelles décisions dépendent d'informations incomplètes.",
+        "Le premier principe consiste à définir la période de décision et les ressources disponibles pendant cette période. Dans un plan de trésorerie, il s'agit généralement des sommes nettes attendues et du solde initial, non d'une limite de crédit ou d'une promesse non confirmée. Un plan à plus long terme peut aussi inclure des dépenses annuelles prévues, mais il doit indiquer leurs échéances. La trousse Your Money, Your Goals du CFPB distingue le suivi des revenus et factures, les décisions de dépenses et l'établissement d'un budget de trésorerie. Cette séparation est utile : un total peut être équilibré sur le papier alors que les dates ne fonctionnent pas.",
+        "Le deuxième principe consiste à distinguer un objectif d'une preuve. Un objectif exprime ce que le ménage souhaite épargner ou dépenser; un reçu, une facture récente, un bulletin de paie ou un solde de compte aide à établir ce qui s'est passé ou ce qui est prévu. Aucun de ces éléments ne prouve que la période suivante sera identique. Le budget devrait donc conserver la source, la date et le degré de confiance des chiffres importants. Si la dernière facture d'électricité s'élevait à 140 $, mais que la consommation varie selon la saison, ce montant est une preuve pour une période et seulement une estimation pour une autre.",
+        "Le troisième principe consiste à expliciter les arbitrages. Affecter 50 $ de plus à un usage signifie que ces mêmes 50 $ ne sont plus disponibles pour un autre, sauf si les revenus ou les ressources changent. C'est le coût d'opportunité : la valeur de la meilleure autre possibilité abandonnée lorsque des ressources limitées sont affectées à un choix. Ce concept ne signifie pas que tout choix se réduit à l'argent ni qu'un ménage doit réduire toutes ses dépenses. Il explique pourquoi un plan nécessite des priorités et pourquoi la préférence d'une personne peut entrer en concurrence avec les besoins d'un autre membre ou les obligations partagées du foyer.",
+        "Enfin, évaluez un budget selon la possibilité d'examiner ses hypothèses et son calcul, et non selon sa ressemblance avec un modèle populaire. Les ménages ne font pas face aux mêmes marchés du logement, responsabilités familiales, frais de santé, règles d'aide, monnaies ou calendriers de revenus. Les outils du CFPB sont des ressources pédagogiques, pas une formule fixe de répartition, et leurs documents américains peuvent ne pas correspondre aux institutions locales d'un autre pays. Pour les règles propres à un territoire, consultez des sources officielles locales. Un budget utile reste provisoire : c'est une aide à la décision à réviser lorsque la situation ou les preuves évoluent.",
+      ],
+      definitions: [
+        { term: "Contrainte", explanation: "Limite portant sur le montant, le calendrier, la certitude ou l'usage autorisé des ressources disponibles pour une décision." },
+        { term: "Coût d'opportunité", explanation: "Meilleure autre possibilité abandonnée lorsque des ressources limitées sont affectées à un choix." },
+        { term: "Affectation", explanation: "Décision documentée d'attribuer des ressources disponibles à une catégorie, une facture, une réserve ou un objectif." },
+      ],
+      tables: [{
+        title: "Un modèle de planification vérifiable",
+        headers: ["Question", "Élément à noter dans le budget", "Pourquoi c'est important"],
+        rows: [
+          ["Quelle période est planifiée ?", "Dates et solde initial", "Un total mensuel peut cacher un manque de trésorerie à court terme."],
+          ["Quelles ressources sont disponibles ?", "Montant, source, date et degré de confiance", "Les sommes attendues, incertaines et empruntées ne sont pas interchangeables."],
+          ["Quels usages se disputent les ressources ?", "Factures, coûts flexibles, réserves et objectifs", "Les arbitrages apparaissent avant que l'argent soit engagé."],
+        ],
+      }],
+      exercise: "Choisissez une période de planification fictive. Énumérez trois contraintes de ressources et trois usages concurrents de l'argent. Pour chaque chiffre, indiquez s'il est observé, confirmé ou estimé.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Les priorités sont des décisions, pas des étiquettes universelles",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Distinguer les obligations exigibles des dépenses ajustables sans porter de jugement.",
+        "Comparer des choix budgétaires selon leurs conséquences, leur calendrier et les priorités du ménage.",
+        "Décrire l'effet des décisions partagées et des coûts incertains sur les affectations.",
+      ],
+      paragraphs: [
+        "Un budget nécessite une méthode pour comparer les usages de l'argent, mais les catégories doivent aider l'analyse plutôt qu'évaluer les personnes. Les obligations sont des engagements assortis de conséquences ou d'échéances, comme le loyer, les services publics, le paiement minimum d'une dette ou des frais obligatoires. Certains coûts flexibles peuvent varier en montant ou en date, sans être pour autant insignifiants. Alimentation, transport, soins, médicaments et communication peuvent comporter des éléments à la fois nécessaires et ajustables. L'étiquette « envie » n'explique pas à elle seule le rôle d'une dépense dans un ménage réel.",
+        "Un examen pratique des priorités pose quatre questions : que se passe-t-il si ce paiement est réduit ou en retard ? À quelle date la décision doit-elle être prise ? Un document récent justifie-t-il le montant ? Quelles autres options sont réellement accessibles ? Ces questions apportent davantage qu'un classement fixe appliqué à tous les ménages. Par exemple, un transport fiable peut être essentiel pour qu'une personne se rende au travail, tandis qu'un autre foyer peut utiliser une option moins coûteuse. Le budget devrait noter le motif et les éléments qui l'appuient sans prétendre que la réponse est universelle.",
+        "La trousse du CFPB présente un calendrier des factures, un suivi des dépenses et un outil pour prioriser les paiements, ainsi que des ressources pour gérer le mois. Ces outils suggèrent une séquence utile : relever d'abord les montants et les dates, distinguer ensuite les engagements des choix, puis examiner ce qui peut être ajusté. Un suivi peut révéler des habitudes, mais une habitude n'est pas automatiquement du gaspillage. Avant de proposer une réduction, demandez si la dépense contribue à la santé, à la sécurité, au travail, aux soins ou à un objectif déclaré, et si une solution moins chère est réellement accessible.",
+        "Un budget partagé soulève des questions de participation, de consentement et de contrôle. La personne qui apporte un revenu n'est pas nécessairement la seule concernée par une décision, et les besoins d'une personne qui effectue des tâches de soins non rémunérées font également partie du plan. Discutez de qui paie chaque facture, de qui peut accéder aux fonds et des informations qu'il est prudent de partager. Ne copiez pas d'identifiants de compte ni d'autres données sensibles dans un exercice. En cas de coercition, de violence ou de danger immédiat, un exercice budgétaire ne remplace pas un soutien privé et qualifié.",
+        "Les priorités peuvent évoluer lorsque les faits changent. Un ménage peut protéger le loyer et les médicaments pendant une période, puis réexaminer l'épargne ou les dépenses discrétionnaires après un changement d'horaires de travail. Il ne s'agit pas de déclarer certaines catégories toujours vertueuses et d'autres irresponsables. Il faut comprendre les conséquences et les arbitrages, notamment lorsque les ressources ne suffisent pas à tous les usages prévus. Si le droit local, les aides, le recouvrement de dettes ou les recours d'un créancier influencent les conséquences, consultez des autorités locales à jour ou des conseillers qualifiés plutôt que de supposer qu'un exemple américain s'applique.",
+      ],
+      definitions: [
+        { term: "Obligation", explanation: "Paiement ou responsabilité assorti d'un engagement, d'une conséquence ou d'une échéance à comprendre avant d'affecter les fonds flexibles." },
+        { term: "Coût flexible", explanation: "Coût dont le montant, la date ou le fournisseur peut être ajusté; son importance dépend toujours de la situation du ménage." },
+        { term: "Examen des priorités", explanation: "Comparaison des conséquences, des dates, des preuves et des solutions réalistes avant l'affectation de fonds limités." },
+      ],
+      examples: [{
+        title: "Comparer deux changements de coûts fictifs",
+        illustrative: true,
+        steps: [
+          "Un ménage envisage de réduire de 40 $ son coût mensuel de transport.",
+          "Il vérifie la facture récente, l'échéance et la disponibilité d'une solution moins chère sur le trajet du travail.",
+          "Il relève les effets possibles sur la présence au travail, la sécurité et les autres responsabilités du foyer.",
+          "Il compare ces effets à un autre usage des 40 $ au lieu de qualifier la dépense de gaspillage par défaut.",
+        ],
+        conclusion: "Le budget consigne l'arbitrage et les preuves; le ménage décide du résultat le plus important.",
+      }],
+      exercise: "Pour un ménage fictif confronté à trois factures concurrentes et à un objectif d'épargne, rédigez un examen des priorités fondé sur les conséquences, les échéances, les preuves et les solutions disponibles. Ne classez pas les personnes du scénario.",
+      references: [toolkit, spendingTracker],
+    },
+    {
+      id: "",
+      title: "Les méthodes d'affectation sont des outils, pas des ordres",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Comparer un plan par catégories, une affectation à base zéro et une règle en pourcentage comme outils distincts.",
+        "Calculer une affectation et vérifier que chaque montant est comptabilisé une seule fois.",
+        "Repérer quand un modèle masque les contraintes réelles d'un ménage.",
+      ],
+      paragraphs: [
+        "Une méthode d'affectation organise une décision; ce n'est pas une règle qui prouve qu'elle est correcte. Un plan par catégories énumère les usages et montants prévus, puis les compare aux ressources disponibles. Une approche à base zéro affecte chaque unité de revenu prévu à un usage, y compris les réserves, de sorte que le reste planifié soit nul; ce zéro est un résultat comptable, pas une obligation de dépenser chaque euro. Une règle en pourcentage fixe des parts cibles pour de grandes catégories. Chaque méthode peut aider à voir les arbitrages, mais chacune dépend de données fiables et d'une période adaptée à la trésorerie du ménage.",
+        "Considérez un revenu net mensuel fictif de 3 000 $. Le ménage indique 1 800 $ d'obligations fixes, 400 $ de besoins flexibles, 200 $ de paiements minimums de dette, 100 $ pour une réserve de dépenses périodiques, 200 $ pour un objectif choisi et 300 $ pour d'autres usages flexibles. Le total est de 3 000 $. Au sens strict, cette affectation est à base zéro puisque chaque dollar prévu a un usage nommé. Cela ne prouve pas que 400 $ suffisent pour les besoins ni qu'une réserve de 100 $ couvrira une facture annuelle; ces montants nécessitent des preuves et un examen ultérieur.",
+        "Une règle en pourcentage accélère les comparaisons, mais peut aussi produire une cible trompeuse. Si le logement coûte à lui seul 55 % du revenu net dans un marché local, un modèle qui prévoit une part plus faible ne rend pas un logement moins cher disponible. Si les coûts essentiels dépassent un pourcentage suggéré, le calcul révèle une contrainte plutôt qu'un échec personnel. À l'inverse, un excédent apparent peut résulter de l'omission de coûts irréguliers, de frais de dette ou d'une aide à des proches. Les pourcentages décrivent des proportions; ils n'établissent ni l'abordabilité, ni la pertinence, ni les conditions du marché local.",
+        "Un plan par catégories est souvent plus facile à adapter lorsque les revenus varient ou que les obligations ne correspondent pas aux étiquettes habituelles. Un cadre en pourcentage peut servir de première estimation, tandis qu'une feuille à base zéro peut révéler un montant non affecté. Un ménage peut combiner les techniques, mais sans masquer un double comptage. Par exemple, une contribution d'épargne déjà enregistrée comme affectation ne doit pas être considérée une seconde fois comme disponible pour les dépenses discrétionnaires. Indiquez si les catégories sont des objectifs, des plafonds ou des moyennes observées.",
+        "Utilisez la méthode qui répond à la question posée. Pour vérifier si tous les usages prévus ont été pris en compte, énumérez les montants et rapprochez le total. Pour comparer une charge proportionnelle, divisez le montant de la catégorie par le revenu disponible. Pour évaluer la faisabilité, examinez les totaux et les dates, puis testez les hypothèses incertaines. Aucune de ces méthodes ne décide des valeurs du ménage ni ne remplace un conseil financier, fiscal, juridique ou relatif aux aides. La trousse du CFPB propose des feuilles de travail et des aides à la décision; elle ne prescrit pas une répartition universelle.",
+      ],
+      formulas: [{
+        expression: "Part de catégorie (%) = montant prévu de la catégorie ÷ revenu disponible × 100",
+        explanation: "Ce ratio décrit la part selon les données indiquées; il ne détermine pas si le montant est adapté ou abordable.",
+        variables: [
+          { symbol: "montant prévu de la catégorie", meaning: "Montant affecté à une catégorie pour la période indiquée." },
+          { symbol: "revenu disponible", meaning: "Ressources nettes incluses dans le plan pour la même période." },
+        ],
+        workedCalculation: "1 800 $ ÷ 3 000 $ × 100 = 60 % pour la catégorie fictive des obligations; cela décrit l'exemple, pas une cible.",
+      }],
+      tables: [{
+        title: "Ce que chaque méthode permet ou non de conclure",
+        headers: ["Méthode", "Question utile", "Limite"],
+        rows: [
+          ["Plan par catégories", "Quels usages et montants sont prévus ?", "Une liste apparemment complète peut reposer sur de mauvaises estimations."],
+          ["Affectation à base zéro", "Chaque unité prévue a-t-elle été affectée une fois ?", "Un reste nul ne prouve pas que les montants sont suffisants."],
+          ["Règle en pourcentage", "Quelle part représente une catégorie ?", "Un pourcentage cible ne change ni les prix locaux ni les obligations."],
+        ],
+      }],
+      exercise: "Utilisez l'exemple fictif de 3 000 $ pour calculer la part des obligations. Réduisez ensuite le revenu net à 2 700 $ sans modifier ces obligations; expliquez ce que le nouveau ratio indique et ce qu'il ne peut pas décider.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Les dates et coûts irréguliers modifient le plan",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Distinguer un excédent sur une période de l'argent disponible à une date précise.",
+        "Utiliser une séquence de trésorerie datée pour repérer un manque à court terme.",
+        "Planifier les coûts périodiques sans confondre estimation et épargne déjà détenue.",
+      ],
+      paragraphs: [
+        "Le total d'un budget indique si les entrées recensées dépassent les sorties sur une période. Un calendrier de trésorerie demande quand chaque somme arrive ou est due. Les deux perspectives sont nécessaires, car l'argent n'est pas disponible avant d'être reçu. Un ménage peut finir le mois avec un solde positif tout en manquant de fonds avant le jour de paie. Les outils du CFPB relatifs au budget de trésorerie et au calendrier des factures permettent de suivre les dates autant que les montants. Inscrivez le solde de départ, les dépôts attendus, les échéances et achats prévus dans l'ordre chronologique, puis actualisez la séquence si une date ou un montant change.",
+        "Dans un exemple fictif, un ménage commence le mois avec 600 $, prévoit 2 300 $ de dépôts nets et inscrit 2 100 $ de sorties. Le calcul de période est 600 $ + 2 300 $ − 2 100 $ = 800 $ à la fin du mois. Mais supposons qu'un loyer de 1 000 $ soit dû le premier jour et que le premier salaire de 1 200 $ arrive le cinquième. Le solde du premier jour serait négatif de 400 $, avant les autres coûts. Le résultat positif de fin de mois ne résout pas ce manque et ne prouve pas que toutes les factures peuvent être payées à temps.",
+        "Le calendrier rend également l'incertitude visible. Un dépôt peut arriver plus tard, une facture de services peut varier, une aide peut être soumise à une condition de renouvellement ou une échéance peut changer. Séparez les dates confirmées des estimations et testez un retard plausible ou un scénario de revenu plus faible. Une limite de crédit n'est pas un dépôt de revenu; un prêt ou un découvert peut entraîner des frais et des modalités de remboursement. Si un exemple utilise un emprunt pour combler le décalage, présentez-le comme une décision de financement distincte et vérifiez l'accord applicable ainsi que les règles locales de protection des consommateurs.",
+        "Les dépenses irrégulières exigent une planification délibérée, car elles reviennent sans apparaître chaque mois. Il peut s'agir de frais scolaires, d'assurance annuelle, de services saisonniers, de soins médicaux ou de réparations. Un ménage peut estimer un coût futur, le répartir sur plusieurs périodes et noter un objectif de réserve. Diviser une estimation annuelle de 1 200 $ par 12 donne 100 $ par mois comme moyenne de planification; cela ne signifie pas que 100 $ ont déjà été épargnés ni que la facture sera exactement de 1 200 $. Suivez l'échéance réelle, le solde actuel de la réserve et les preuves qui soutiennent l'estimation.",
+        "L'examen du calendrier est particulièrement important lorsque les revenus sont saisonniers, proviennent d'un travail indépendant, sont versés chaque semaine ou varient. Utilisez un scénario prudent clairement identifié, pas une prévision présentée comme certaine. Si le plan révèle un manque, les étapes possibles dépendent du ménage et des options locales : vérifier les montants et échéances, demander aux fournisseurs quels arrangements sont disponibles, décaler certaines dépenses discrétionnaires ou rechercher une aide qualifiée. Cette leçon ne recommande aucun produit et ne garantit pas qu'un fournisseur modifiera ses conditions. Son but est de révéler le manque assez tôt pour permettre une décision éclairée.",
+      ],
+      definitions: [
+        { term: "Solde de période", explanation: "Ressources disponibles au départ, plus les entrées, moins les sorties prévues pendant une période définie." },
+        { term: "Solde de trésorerie daté", explanation: "Montant restant après application de chaque entrée et sortie prévue dans l'ordre des dates." },
+        { term: "Réserve pour coût périodique", explanation: "Montant mis de côté pour une dépense moins fréquente; une estimation n'est pas la même chose que des fonds déjà détenus." },
+      ],
+      examples: [{
+        title: "Excédent en fin de mois et manque en début de mois",
+        illustrative: true,
+        steps: [
+          "Solde initial : 600 $; dépôts attendus : 2 300 $; sorties mensuelles prévues : 2 100 $.",
+          "Calcul de fin de mois : 600 $ + 2 300 $ − 2 100 $ = 800 $ selon les hypothèses.",
+          "Le loyer de 1 000 $ est dû le premier jour, avant le premier dépôt de 1 200 $ prévu le cinquième jour.",
+          "Solde du premier jour : 600 $ − 1 000 $ = −400 $, avant les autres dépenses de ce jour.",
+          "Notez le décalage et vérifiez les dates; ne traitez pas l'excédent mensuel comme de l'argent disponible le premier jour.",
+        ],
+        conclusion: "Un total de période et un calendrier daté répondent à des questions différentes et doivent être examinés ensemble.",
+      }],
+      exercise: "Établissez une séquence datée pour l'exemple fictif. Ajoutez une facture de services de 150 $ le huitième jour et un second dépôt de 1 100 $ le vingtième jour. Relevez le solde le plus bas et une hypothèse à vérifier.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Réviser le plan lorsque les preuves évoluent",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Comparer les montants prévus aux résultats observés sans considérer un écart comme un échec.",
+        "Utiliser un scénario pour tester l'effet d'un changement sur les priorités et la trésorerie.",
+        "Documenter un cycle pratique de révision et les limites de la conclusion.",
+      ],
+      paragraphs: [
+        "Un budget n'est utile que s'il peut réagir aux preuves. À la fin de l'intervalle choisi, comparez les montants prévus et réels par catégorie et par date. Un écart est la différence entre le plan et l'observation; il invite à enquêter, ce n'est pas un jugement moral. Une facture d'épicerie plus élevée peut refléter les prix, la taille du ménage, un événement particulier ou une estimation précédente trop faible. Un montant inférieur peut signifier que la facture est arrivée plus tard, non qu'elle a disparu. Notez l'explication étayée par les éléments disponibles et qualifiez d'inconnues les causes non établies.",
+        "Examinez la source de chaque changement important. Une facture récente peut remplacer une ancienne estimation; un bulletin de paie peut clarifier le revenu net; un suivi des dépenses peut révéler une habitude récurrente à discuter. La trousse Your Money, Your Goals du CFPB propose des outils pour suivre revenus, factures, dépenses, objectifs et trésorerie. Utilisez-les comme questions structurées, non comme preuve que chaque situation est couverte. Protégez la vie privée : un exercice pédagogique peut utiliser des chiffres fictifs et les feuilles réelles doivent être conservées et partagées avec prudence.",
+        "L'analyse de scénarios demande comment le plan réagit si une hypothèse change. Par exemple, réduisez de 200 $ les dépôts attendus du ménage fictif ou retardez un dépôt de sept jours, puis recalculez le solde de période et le solde daté le plus bas. Repérez les choix qui changent, les obligations qui restent et les renseignements supplémentaires nécessaires. Un scénario n'est pas une prévision et ne doit pas être choisi uniquement parce qu'il rassure. Tester un cas moins favorable mais plausible révèle la dépendance du plan à des revenus ou dépenses incertains.",
+        "Un cycle de révision doit être assez court pour repérer les changements importants et assez réaliste pour être maintenu. Un ménage peut vérifier les échéances chaque semaine, réexaminer les estimations mensuellement et revoir les dépenses annuelles à l'arrivée de nouvelles factures. La fréquence appropriée dépend de la volatilité de la situation. Fixez une date de révision et notez les personnes participantes, les documents nécessaires et les événements qui justifieraient une mise à jour anticipée, comme un changement d'heures de travail ou une nouvelle facture récurrente. Le but n'est pas de surveiller chaque achat indéfiniment, mais de soutenir des décisions avec un niveau de détail utile.",
+        "Terminez par une conclusion circonscrite : ce que montrent les documents disponibles, les hypothèses restantes, le calcul utilisé et la limite susceptible de modifier le résultat. Si le plan n'est pas équilibré, indiquez le manque au lieu de le masquer par un revenu non confirmé ou la suppression d'un coût nécessaire. Selon la question, consultez un conseiller financier local qualifié, un organisme d'aide publique, une autorité de protection des consommateurs ou un professionnel du droit. Cette leçon n'est pas un conseil financier, fiscal ou juridique personnalisé; les sources du gouvernement américain ne décrivent pas les règles d'un autre pays.",
+      ],
+      tables: [{
+        title: "Étapes d'une révision mensuelle pratique",
+        headers: ["Étape", "Preuve ou action", "Élément à consigner"],
+        rows: [
+          ["Comparer", "Montants prévus et factures ou documents récents", "Montant et date de chaque écart"],
+          ["Expliquer", "Vérifier si le prix, le calendrier, l'usage ou le revenu a changé", "Motif étayé ou question non résolue"],
+          ["Recalculer", "Actualiser le total de période et les soldes datés", "Nouveau résultat et hypothèses"],
+          ["Décider", "Choisir un ajustement réaliste ou rechercher une aide qualifiée", "Décision, responsable et prochaine date de révision"],
+        ],
+      }],
+      exercise: "Créez un budget mensuel fictif, puis testez une baisse de revenu de 200 $ et un retard de sept jours pour un dépôt. Indiquez le nouveau solde de période, le solde daté le plus bas, un arbitrage de priorité et une limite.",
+      references: [toolkit, spendingTracker, cashFlowBudget, moneySmart],
+    },
+  ] as LessonPages,
+  [
+    {
+      type: "multiple-choice",
+      prompt: "Quel est le principal objectif d'un budget du ménage comme modèle de décision ?",
+      options: [
+        "Rendre visibles les limites des ressources, le calendrier et les arbitrages",
+        "Garantir que les revenus arriveront comme prévu",
+        "Prouver que chaque ménage doit utiliser les mêmes pourcentages",
+        "Juger moralement les dépenses d'une personne",
+      ],
+      answer: "Rendre visibles les limites des ressources, le calendrier et les arbitrages",
+      explanation: "Un budget organise les décisions selon des ressources limitées et des hypothèses indiquées; il ne garantit pas les résultats et ne juge pas les personnes.",
+    },
+    {
+      type: "true-false",
+      prompt: "Une limite de crédit doit être comptée comme un revenu net dans le budget d'un ménage.",
+      answer: false,
+      explanation: "Une limite de crédit est une capacité d'emprunt, pas un revenu reçu; son utilisation crée une obligation distincte soumise à des conditions.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Pourquoi un ménage devrait-il noter la source et la date d'un chiffre budgétaire important ?",
+      options: [
+        "Pour indiquer s'il est observé, confirmé ou estimé",
+        "Pour rendre le montant exact de façon permanente",
+        "Pour éviter toute révision future du budget",
+        "Pour prouver que chaque estimation est garantie",
+      ],
+      answer: "Pour indiquer s'il est observé, confirmé ou estimé",
+      explanation: "La source et la date aident à évaluer la portée et la fiabilité et à repérer le besoin de nouvelles preuves.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Dans les décisions budgétaires, que signifie le coût d'opportunité ?",
+      answer: "La meilleure autre possibilité abandonnée lorsque des ressources sont affectées à un choix.",
+      explanation: "Comme les ressources sont limitées, affecter de l'argent à un usage peut faire renoncer à un autre; ce concept rend les arbitrages explicites.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Un ménage a un solde positif en fin de mois, mais le loyer est dû avant le jour de paie. Quel outil révèle le mieux ce problème ?",
+      options: [
+        "Un calendrier de trésorerie avec des dates",
+        "Une estimation du score de crédit",
+        "Une règle en pourcentage seulement",
+        "Une liste d'objectifs annuels sans dates",
+      ],
+      answer: "Un calendrier de trésorerie avec des dates",
+      explanation: "Une séquence datée montre les entrées et sorties d'argent et peut révéler un manque à court terme caché par les totaux de période.",
+    },
+    {
+      type: "number",
+      prompt: "Un ménage fictif dispose de 3 000 $ par mois et prévoit 1 800 $ d'obligations. Quelle part en pourcentage représentent ces obligations ?",
+      answer: 60,
+      explanation: "1 800 $ ÷ 3 000 $ × 100 = 60 %. Cela décrit l'exemple et non un objectif universel.",
+    },
+    {
+      type: "true-false",
+      prompt: "Un reste nul dans un budget à base zéro prouve que les montants de chaque catégorie sont suffisants.",
+      answer: false,
+      explanation: "Un reste nul indique que les montants prévus ont été affectés une fois; il ne valide ni leur exactitude ni leur suffisance.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Que donne la division d'une estimation annuelle de 1 200 $ par 12 ?",
+      options: [
+        "Une moyenne mensuelle de planification de 100 $, pas la preuve que la réserve existe",
+        "Une facture nécessairement due chaque mois",
+        "La garantie que le coût annuel sera de 1 200 $",
+        "Un solde de compte de 100 $",
+      ],
+      answer: "Une moyenne mensuelle de planification de 100 $, pas la preuve que la réserve existe",
+      explanation: "La division répartit une estimation entre les périodes; l'épargne réelle et l'échéance doivent être suivies séparément.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Citez un élément à comparer lors d'une révision budgétaire et expliquez ce qu'est un écart.",
+      answer: "Comparer les montants prévus et réels; un écart est leur différence et doit être examiné, pas considéré comme un échec.",
+      explanation: "Un écart peut refléter un changement de prix, de calendrier, d'usage ou une estimation antérieure. Les preuves doivent guider l'explication.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Quelle affirmation sur une règle budgétaire en pourcentage est la plus exacte ?",
+      options: [
+        "Elle décrit la part d'une catégorie sans annuler les obligations réelles ni les coûts locaux",
+        "Elle garantit que tous les ménages peuvent payer la même part de logement",
+        "Elle prouve que tout coût supérieur à la cible est irresponsable",
+        "Elle évite d'avoir à vérifier les dates de paiement",
+      ],
+      answer: "Elle décrit la part d'une catégorie sans annuler les obligations réelles ni les coûts locaux",
+      explanation: "Un pourcentage sert à comparer; ce n'est pas une règle universelle d'abordabilité ni un substitut aux preuves propres au ménage.",
+    },
+  ],
+);
+
+export const authoredHouseholdBudgetPrinciplesPtBrLesson = createTranslation(
+  "pt-BR",
+  [
+    {
+      id: "",
+      title: "Orçamento é um modelo de decisão com restrições",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Explicar como o orçamento familiar transforma recursos limitados em escolhas com datas.",
+        "Distinguir uma estrutura de planejamento de uma regra universal de gastos.",
+        "Identificar as premissas e as escolhas compensatórias que influenciam uma alocação.",
+      ],
+      paragraphs: [
+        "Orçamento é um modelo para tomar decisões sob restrições. Os recursos de uma família são limitados em quantidade, disponibilidade no tempo e certeza, enquanto contas, necessidades, metas e preferências competem por eles. O orçamento torna essas escolhas visíveis para que as pessoas possam conversar sobre prioridades antes de comprometer o dinheiro. Ele não cria renda, elimina a incerteza nem determina o que uma família deve valorizar. Um plano sólido registra o que se sabe, identifica estimativas e mostra quais decisões dependem de informações incompletas.",
+        "O primeiro princípio é definir o período da decisão e os recursos disponíveis durante esse período. Em um plano de caixa, isso geralmente significa o dinheiro líquido esperado e o saldo inicial, não um limite de crédito nem uma promessa ainda não confirmada. Um plano de prazo maior também pode incluir custos anuais previstos, mas deve mostrar as datas de vencimento. O conjunto de ferramentas Your Money, Your Goals do CFPB separa o acompanhamento de renda e contas, as decisões de gastos e a elaboração de um orçamento de fluxo de caixa. Essa separação é útil: o total pode fechar no papel enquanto as datas continuam inviáveis.",
+        "O segundo princípio é distinguir uma meta de uma evidência. A meta diz o que a família pretende guardar ou gastar; um recibo, uma conta atual, um comprovante de pagamento ou um saldo bancário ajuda a estabelecer o que ocorreu ou o que está previsto. Nenhum deles prova que o próximo período será igual. Por isso, o orçamento deve preservar a fonte, a data e o grau de confiança dos números importantes. Se a conta de energia mais recente foi de US$ 140, mas o consumo muda conforme a estação, esse valor é evidência para um período e apenas uma estimativa para outro.",
+        "O terceiro princípio é explicitar as escolhas compensatórias. Destinar mais US$ 50 a uma finalidade significa que os mesmos US$ 50 deixam de estar disponíveis para outra, a menos que a renda ou os recursos mudem. Esse é o custo de oportunidade: o valor da melhor alternativa seguinte abandonada quando recursos limitados são destinados a uma escolha. O conceito não significa que toda decisão possa ser reduzida a dinheiro nem que a família deva minimizar todos os gastos. Ele ajuda a explicar por que um plano precisa de prioridades e como a preferência de uma pessoa pode competir com as necessidades de outro membro ou com obrigações compartilhadas.",
+        "Por fim, avalie um orçamento pela possibilidade de revisar suas premissas e seus cálculos, não pela semelhança com um modelo popular. As famílias enfrentam diferentes mercados de moradia, responsabilidades familiares, despesas de saúde, regras de benefícios, moedas e calendários de renda. As ferramentas do CFPB são recursos educativos, não uma fórmula fixa de alocação, e os materiais dos Estados Unidos podem não corresponder às instituições locais de outros países. Para regras específicas de uma jurisdição, consulte fontes oficiais locais. Um orçamento útil continua provisório: é um apoio à decisão que deve ser revisto quando as circunstâncias ou as evidências mudam.",
+      ],
+      definitions: [
+        { term: "Restrição", explanation: "Limite de quantidade, momento, certeza ou uso permitido dos recursos disponíveis para uma decisão." },
+        { term: "Custo de oportunidade", explanation: "A melhor alternativa seguinte abandonada quando recursos limitados são destinados a uma escolha." },
+        { term: "Alocação", explanation: "Decisão documentada de destinar recursos disponíveis a uma categoria, conta, reserva ou meta." },
+      ],
+      tables: [{
+        title: "Um modelo de planejamento que pode ser revisado",
+        headers: ["Pergunta", "Registro no orçamento", "Por que importa"],
+        rows: [
+          ["Qual período está sendo planejado?", "Datas e saldo inicial", "Um total mensal pode esconder uma falta de caixa de curto prazo."],
+          ["Quais recursos estão disponíveis?", "Valor, fonte, data e grau de confiança", "Dinheiro esperado, incerto e emprestado não é intercambiável."],
+          ["O que compete pelos recursos?", "Contas, custos flexíveis, reservas e metas", "As escolhas compensatórias ficam visíveis antes do compromisso do dinheiro."],
+        ],
+      }],
+      exercise: "Escolha um período fictício de planejamento. Liste três restrições de recursos e três usos concorrentes do dinheiro. Para cada valor, indique se foi observado, confirmado ou estimado.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Prioridades são decisões, não rótulos universais",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Separar obrigações com vencimento de gastos ajustáveis sem julgar as pessoas.",
+        "Comparar escolhas orçamentárias por consequência, prazo e prioridades da família.",
+        "Descrever como decisões compartilhadas e custos incertos afetam as alocações.",
+      ],
+      paragraphs: [
+        "Um orçamento precisa de uma forma de comparar usos do dinheiro, mas os nomes das categorias devem ajudar a análise, não classificar as pessoas. Obrigações são compromissos com consequências ou vencimentos, como aluguel, serviços públicos, parcela mínima de dívida ou uma tarifa obrigatória. Alguns custos flexíveis podem mudar de valor ou prazo, mas isso não os torna sem importância. Alimentação, transporte, cuidados, medicamentos e comunicação podem ter componentes necessários e ajustáveis. Chamar um gasto de “desejo” não explica por completo a função dele em uma família real.",
+        "Uma revisão prática de prioridades faz quatro perguntas: o que acontece se esse pagamento atrasar ou diminuir? Até quando a decisão precisa ser tomada? Há um registro atual que sustenta o valor? Quais alternativas são realmente acessíveis? Essas perguntas informam mais do que aplicar a mesma classificação fixa a todas as famílias. Por exemplo, um transporte confiável pode ser essencial para uma pessoa chegar ao trabalho, enquanto outra família consegue usar uma opção mais barata. O orçamento deve registrar o motivo e a evidência sem afirmar que a resposta é universal.",
+        "O conjunto de ferramentas do CFPB inclui calendário de contas, registro de gastos e um recurso para priorizar pagamentos, além de ferramentas para administrar o mês. Esses materiais sugerem uma sequência útil: primeiro identificar valores e datas; depois distinguir compromissos de escolhas; por fim, examinar o que pode ser ajustado. Um registro pode revelar padrões, mas um padrão não é automaticamente desperdício. Antes de propor um corte, pergunte se o gasto apoia saúde, segurança, trabalho, cuidado ou uma meta declarada e se uma alternativa mais barata está de fato disponível.",
+        "Orçamentos compartilhados levantam questões de participação, consentimento e controle. Quem contribui com renda não é necessariamente a única pessoa afetada por uma decisão, e as necessidades de quem realiza trabalho de cuidado não remunerado também pertencem ao plano. Conversem sobre quem paga cada conta, quem pode acessar o dinheiro e quais informações podem ser compartilhadas com segurança. Não copiem credenciais de contas nem outros dados sensíveis em uma atividade. Se houver coerção, abuso ou risco imediato, um exercício de orçamento não substitui apoio privado de profissionais qualificados.",
+        "As prioridades podem mudar quando os fatos mudam. Em um período, a família pode proteger aluguel e medicamentos; depois, pode rever metas de poupança ou gastos discricionários quando o horário de trabalho muda. O objetivo não é declarar algumas categorias virtuosas para sempre e outras irresponsáveis. É tornar compreensíveis as consequências e as escolhas compensatórias, sobretudo quando os recursos disponíveis não cobrem todos os usos planejados. Se leis locais, benefícios, cobrança de dívidas ou medidas de credores afetarem as consequências, consulte autoridades locais atualizadas ou profissionais qualificados, em vez de supor que um exemplo dos Estados Unidos se aplica.",
+      ],
+      definitions: [
+        { term: "Obrigação", explanation: "Pagamento ou responsabilidade com compromisso, consequência ou vencimento que deve ser compreendido antes de alocar recursos flexíveis." },
+        { term: "Custo flexível", explanation: "Custo cujo valor, prazo ou fornecedor pode ser ajustado; sua importância ainda depende das circunstâncias da família." },
+        { term: "Revisão de prioridades", explanation: "Comparação de consequências, prazos, evidências e alternativas realistas antes de alocar recursos limitados." },
+      ],
+      examples: [{
+        title: "Comparar duas mudanças fictícias de custos",
+        illustrative: true,
+        steps: [
+          "Uma família considera reduzir em US$ 40 o custo mensal de transporte.",
+          "Ela confere a conta atual, o vencimento e se a alternativa mais barata atende ao trajeto de trabalho.",
+          "Identifica possíveis efeitos na presença no trabalho, na segurança e em outras responsabilidades familiares.",
+          "Compara esses efeitos com outro uso para os US$ 40, em vez de chamar o custo de desperdício por padrão.",
+        ],
+        conclusion: "O orçamento registra a escolha compensatória e as evidências; a família decide qual resultado importa mais.",
+      }],
+      exercise: "Para uma família fictícia com três contas concorrentes e uma meta de poupança, escreva uma revisão de prioridades considerando consequências, vencimentos, evidências e alternativas disponíveis. Não classifique as pessoas do cenário.",
+      references: [toolkit, spendingTracker],
+    },
+    {
+      id: "",
+      title: "Métodos de alocação são ferramentas, não ordens",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Comparar um plano por categorias, uma alocação de base zero e uma regra percentual como ferramentas diferentes.",
+        "Calcular uma alocação e conferir se cada valor foi contabilizado uma única vez.",
+        "Identificar quando um modelo esconde as restrições reais da família.",
+      ],
+      paragraphs: [
+        "Um método de alocação organiza uma decisão; não é uma regra que prova que ela está correta. Um plano por categorias lista usos e valores esperados e depois os compara com os recursos disponíveis. Uma abordagem de base zero destina cada unidade da renda planejada a um uso, inclusive reservas, de modo que o restante planejado seja zero; esse zero é um resultado contábil, não uma exigência para gastar cada centavo. Uma regra percentual estabelece parcelas-alvo para categorias amplas. Cada método pode ajudar a enxergar escolhas compensatórias, mas depende de dados confiáveis e de um período compatível com o fluxo de caixa da família.",
+        "Considere uma renda líquida mensal fictícia de US$ 3.000. A família lista US$ 1.800 em obrigações fixas, US$ 400 em necessidades flexíveis, US$ 200 em pagamentos mínimos de dívida, US$ 100 para uma reserva de custo periódico, US$ 200 para uma meta escolhida e US$ 300 para outros usos flexíveis. O total é US$ 3.000. Em sentido estrito, é uma alocação de base zero porque cada dólar planejado recebeu uma finalidade. Isso não prova que US$ 400 sejam suficientes para as necessidades nem que uma reserva de US$ 100 cubra uma conta anual; esses valores precisam de evidências e revisão posterior.",
+        "Uma regra percentual facilita a comparação, mas também pode produzir uma meta enganosa. Se a moradia sozinha custa 55% da renda líquida em um mercado local, um modelo que espera uma parcela menor não torna uma moradia mais barata disponível. Se custos essenciais excedem a porcentagem sugerida, o cálculo mostra uma restrição, não uma falha pessoal. Por outro lado, um excedente aparente pode depender da omissão de custos irregulares, tarifas de dívida ou ajuda a parentes. Percentuais descrevem proporções; não determinam acessibilidade, adequação nem condições do mercado local.",
+        "Um plano por categorias costuma ser mais fácil de adaptar quando a renda varia ou as obrigações não cabem em rótulos padronizados. Uma estrutura percentual pode servir para uma primeira estimativa, enquanto uma planilha de base zero pode revelar um saldo ainda não alocado. A família pode combinar as técnicas, mas não de um modo que esconda dupla contagem. Por exemplo, uma contribuição de poupança já registrada como alocação não deve ser tratada novamente como dinheiro disponível para gastos discricionários. Indique se as categorias são metas, limites ou médias observadas.",
+        "Use o método que responde à pergunta feita. Para conferir se todos os usos planejados foram considerados, liste os valores e reconcilie o total. Para comparar a parcela proporcional, divida o valor da categoria pela renda disponível. Para avaliar a viabilidade, examine totais e datas e teste as premissas incertas. Nenhum desses métodos decide os valores da família nem substitui orientação financeira, tributária, jurídica ou sobre benefícios. O conjunto de ferramentas do CFPB oferece planilhas e recursos para decisões; não prescreve uma divisão universal de orçamento.",
+      ],
+      formulas: [{
+        expression: "Parcela da categoria (%) = valor planejado da categoria ÷ renda disponível × 100",
+        explanation: "Essa proporção descreve os valores informados; não determina se o montante é adequado ou acessível.",
+        variables: [
+          { symbol: "valor planejado da categoria", meaning: "Valor destinado a uma categoria durante o período indicado." },
+          { symbol: "renda disponível", meaning: "Recursos líquidos incluídos no plano para o mesmo período." },
+        ],
+        workedCalculation: "US$ 1.800 ÷ US$ 3.000 × 100 = 60% para a categoria fictícia de obrigações; isso descreve o exemplo, não uma meta.",
+      }],
+      tables: [{
+        title: "O que cada método pode e não pode indicar",
+        headers: ["Método", "Pergunta útil", "Limitação"],
+        rows: [
+          ["Plano por categorias", "Quais usos e valores estão planejados?", "Uma lista aparentemente completa ainda pode usar estimativas fracas."],
+          ["Alocação de base zero", "Cada unidade planejada foi alocada uma vez?", "Saldo zero não prova que os valores sejam suficientes."],
+          ["Regra percentual", "Qual parcela uma categoria representa?", "Uma porcentagem-alvo não muda preços locais nem obrigações."],
+        ],
+      }],
+      exercise: "Use o exemplo fictício de US$ 3.000 para calcular a parcela das obrigações. Depois reduza a renda líquida para US$ 2.700 sem alterar as obrigações e explique o que a nova proporção indica e o que ela não pode decidir.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Datas e custos irregulares mudam o plano",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Distinguir um saldo positivo do período do dinheiro disponível em uma data específica.",
+        "Usar uma sequência de fluxo de caixa com datas para identificar uma falta de curto prazo.",
+        "Planejar custos periódicos sem tratar uma estimativa como poupança já acumulada.",
+      ],
+      paragraphs: [
+        "O total de um orçamento responde se as entradas listadas superam as saídas em determinado período. Um cronograma de fluxo de caixa pergunta quando cada valor entra ou vence. As duas perspectivas são necessárias, pois o dinheiro não está disponível antes de chegar. Uma família pode terminar o mês com saldo positivo e ainda ficar sem recursos antes do pagamento seguinte. As ferramentas do CFPB para orçamento de fluxo de caixa e calendário de contas ajudam a acompanhar datas e valores. Registre o saldo inicial, os depósitos esperados, os vencimentos e as compras planejadas em ordem cronológica; atualize a sequência quando uma data ou um valor mudar.",
+        "Em um exemplo fictício, uma família começa o mês com US$ 600, espera depósitos líquidos de US$ 2.300 e lista US$ 2.100 em saídas. O cálculo simples do período é US$ 600 + US$ 2.300 − US$ 2.100 = US$ 800 no fim do mês. Mas suponha que o aluguel de US$ 1.000 vença no primeiro dia e o primeiro pagamento de US$ 1.200 chegue no quinto. O saldo do primeiro dia seria negativo em US$ 400, antes de considerar outros custos. O resultado positivo no fim do mês não resolve a falta do primeiro dia nem prova que todas as contas podem ser pagas em dia.",
+        "O cronograma também torna a incerteza visível. Um depósito pode chegar depois do esperado; o valor da energia pode mudar; um benefício pode ter condição de renovação; ou a data de uma conta pode mudar. Marque separadamente as datas confirmadas e as estimadas e teste um atraso plausível ou um cenário de renda menor. Limite de crédito não é depósito de renda, e um empréstimo ou cheque especial pode acrescentar tarifas e condições de pagamento. Se um exemplo usar crédito para cobrir a diferença de datas, identifique isso como uma decisão de financiamento separada e confira o contrato aplicável e as regras locais de proteção ao consumidor.",
+        "Despesas irregulares precisam de atenção porque voltam a ocorrer sem aparecer todos os meses. Exemplos incluem custos escolares, seguro anual, serviços sazonais, despesas médicas e reparos. A família pode estimar um custo futuro, distribuí-lo entre períodos de planejamento e registrar uma meta de reserva. Dividir uma estimativa anual de US$ 1.200 por 12 resulta em US$ 100 por mês como média de planejamento; isso não significa que US$ 100 já foram poupados nem que a conta será exatamente de US$ 1.200. Acompanhe o vencimento real, o saldo atual da reserva e as evidências que sustentam a estimativa.",
+        "A revisão de datas é especialmente importante quando a renda é sazonal, vem de trabalho autônomo, é paga semanalmente ou varia. Use um cenário conservador claramente identificado, não uma previsão disfarçada de certeza. Quando o plano mostra uma falta, os próximos passos dependem da família e das opções locais: conferir valores e vencimentos, perguntar aos prestadores sobre acordos disponíveis, ajustar o momento de gastos discricionários ou buscar ajuda qualificada. A lição não recomenda um produto nem garante que um prestador mudará as condições. Seu objetivo é mostrar a falta com antecedência suficiente para uma decisão informada.",
+      ],
+      definitions: [
+        { term: "Saldo do período", explanation: "Recursos disponíveis no início, mais entradas, menos saídas planejadas durante um período definido." },
+        { term: "Saldo de fluxo de caixa por data", explanation: "Valor restante após aplicar cada entrada e saída prevista na ordem das datas." },
+        { term: "Reserva para custo periódico", explanation: "Valor separado deliberadamente para uma despesa menos frequente; uma estimativa não equivale a dinheiro já guardado." },
+      ],
+      examples: [{
+        title: "Saldo positivo no fim do mês e falta no início",
+        illustrative: true,
+        steps: [
+          "Saldo inicial: US$ 600; depósitos esperados: US$ 2.300; saídas mensais planejadas: US$ 2.100.",
+          "Cálculo no fim do mês: US$ 600 + US$ 2.300 − US$ 2.100 = US$ 800, conforme as premissas.",
+          "O aluguel de US$ 1.000 vence no primeiro dia, antes do primeiro depósito de US$ 1.200, previsto para o quinto dia.",
+          "Saldo do primeiro dia: US$ 600 − US$ 1.000 = −US$ 400, antes de outras despesas desse dia.",
+          "Registre a diferença de datas e confira os prazos; não trate o saldo mensal como dinheiro disponível no primeiro dia.",
+        ],
+        conclusion: "Um total do período e um cronograma com datas respondem perguntas diferentes e devem ser analisados juntos.",
+      }],
+      exercise: "Monte uma sequência com datas para o exemplo fictício. Acrescente uma conta de energia de US$ 150 no oitavo dia e um segundo depósito de US$ 1.100 no vigésimo dia. Identifique o menor saldo e uma premissa que você verificaria.",
+      references: [toolkit, cashFlowBudget],
+    },
+    {
+      id: "",
+      title: "Revise o plano quando as evidências mudarem",
+      editorialStatus: "research_completed",
+      learningObjectives: [
+        "Comparar valores planejados e observados sem tratar uma diferença como fracasso.",
+        "Usar um cenário para testar como uma mudança afeta prioridades e fluxo de caixa.",
+        "Documentar um ciclo prático de revisão e os limites da conclusão.",
+      ],
+      paragraphs: [
+        "Um orçamento só é útil se puder responder às evidências. Ao fim do intervalo escolhido, compare os valores planejados e reais por categoria e data. Uma variação é a diferença entre o plano e a observação; serve para investigar, não para julgar moralmente. Um gasto maior com mercado pode refletir preços, tamanho da família, um evento especial ou uma estimativa anterior baixa demais. Um valor menor pode significar que a conta chegou mais tarde, não que desapareceu. Registre a explicação sustentada pelos dados disponíveis e marque como desconhecidas as causas ainda não confirmadas.",
+        "Revise a fonte de cada mudança relevante. Uma conta atual pode substituir uma estimativa antiga; um comprovante de pagamento pode esclarecer a renda líquida; um registro de gastos pode revelar um padrão recorrente que vale discutir. O conjunto Your Money, Your Goals do CFPB inclui ferramentas para acompanhar renda e contas, gastos, metas e fluxo de caixa. Use-as como perguntas estruturadas, não como prova de que toda situação está coberta. Proteja a privacidade: um exercício pode usar valores fictícios e planilhas reais devem ser armazenadas e compartilhadas com cuidado.",
+        "A análise de cenários pergunta como o plano se comporta quando uma premissa muda. Por exemplo, reduza em US$ 200 os depósitos esperados da família fictícia ou atrase um depósito em sete dias; depois recalcule o saldo do período e o menor saldo por data. Identifique quais escolhas mudam, quais obrigações permanecem e quais informações adicionais seriam necessárias. Cenário não é previsão e não deve ser escolhido apenas por produzir um resultado tranquilizador. Testar um caso menos favorável, mas plausível, revela quanto o plano depende de renda ou despesas incertas.",
+        "O ciclo de revisão deve ser curto o bastante para detectar mudanças importantes e realista o bastante para ser mantido. A família pode conferir vencimentos semanalmente, rever estimativas por categoria todo mês e reexaminar custos anuais quando chegarem novas contas. A frequência adequada depende da volatilidade da situação. Defina uma data de revisão e registre quem participará, quais documentos serão necessários e o que exigiria uma atualização antecipada, como mudança nas horas de trabalho ou uma nova conta recorrente. O objetivo não é vigiar cada compra para sempre, mas apoiar decisões com um nível útil de detalhe.",
+        "Termine com uma conclusão delimitada: o que os registros disponíveis mostram, quais premissas permanecem, qual cálculo foi usado e que limitação poderia mudar o resultado. Se o plano não fechar, indique a falta em vez de escondê-la com renda não confirmada ou removendo um custo necessário. Conforme o problema, consulte um orientador financeiro local qualificado, um órgão de benefícios públicos, uma autoridade de defesa do consumidor ou um profissional jurídico. Esta lição não é aconselhamento financeiro, tributário ou jurídico individual, e fontes do governo dos Estados Unidos não devem ser tratadas como descrição das regras de outro país.",
+      ],
+      tables: [{
+        title: "Etapas para uma revisão mensal prática",
+        headers: ["Etapa", "Evidência ou ação", "Registro"],
+        rows: [
+          ["Comparar", "Valores planejados com contas e registros atuais", "Valor e data de cada variação"],
+          ["Explicar", "Conferir se preço, prazo, uso ou renda mudou", "Motivo comprovado ou questão pendente"],
+          ["Recalcular", "Atualizar o total do período e os saldos por data", "Novo resultado e premissas"],
+          ["Decidir", "Escolher um ajuste realista ou buscar ajuda qualificada", "Decisão, responsável e próxima revisão"],
+        ],
+      }],
+      exercise: "Crie um orçamento mensal fictício e teste uma redução de renda de US$ 200 e um atraso de sete dias em um depósito. Informe o novo saldo do período, o menor saldo por data, uma escolha compensatória de prioridade e uma limitação.",
+      references: [toolkit, spendingTracker, cashFlowBudget, moneySmart],
+    },
+  ] as LessonPages,
+  [
+    {
+      type: "multiple-choice",
+      prompt: "Qual é o principal objetivo do orçamento familiar como modelo de decisão?",
+      options: [
+        "Tornar visíveis os limites dos recursos, as datas e as escolhas compensatórias",
+        "Garantir que a renda chegará conforme o esperado",
+        "Provar que todas as famílias devem usar as mesmas porcentagens",
+        "Julgar se os gastos de alguém são moralmente corretos",
+      ],
+      answer: "Tornar visíveis os limites dos recursos, as datas e as escolhas compensatórias",
+      explanation: "O orçamento organiza decisões com recursos limitados e premissas declaradas; não garante resultados nem julga pessoas.",
+    },
+    {
+      type: "true-false",
+      prompt: "Um limite de crédito deve ser contado como renda líquida no orçamento familiar.",
+      answer: false,
+      explanation: "Limite de crédito é capacidade de empréstimo, não renda recebida; usá-lo cria uma obrigação separada, sujeita a condições.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Por que a família deve registrar a fonte e a data de um valor importante do orçamento?",
+      options: [
+        "Para indicar se ele foi observado, confirmado ou estimado",
+        "Para tornar o valor permanentemente exato",
+        "Para evitar qualquer revisão futura do orçamento",
+        "Para provar que toda estimativa está garantida",
+      ],
+      answer: "Para indicar se ele foi observado, confirmado ou estimado",
+      explanation: "Fonte e data ajudam a avaliar o escopo e a confiança e a identificar quando novas evidências podem ser necessárias.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Nas decisões orçamentárias, o que significa custo de oportunidade?",
+      answer: "A melhor alternativa seguinte abandonada quando os recursos são destinados a uma escolha.",
+      explanation: "Como os recursos são limitados, destinar dinheiro a uma finalidade pode significar abrir mão de outro uso; o conceito explicita as escolhas compensatórias.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Uma família tem saldo positivo no fim do mês, mas o aluguel vence antes do pagamento. Qual ferramenta revela melhor o problema?",
+      options: [
+        "Um cronograma de fluxo de caixa com datas",
+        "Uma estimativa de pontuação de crédito",
+        "Somente uma regra percentual",
+        "Uma lista de metas anuais sem datas",
+      ],
+      answer: "Um cronograma de fluxo de caixa com datas",
+      explanation: "Uma sequência por datas mostra quando o dinheiro entra e sai e pode revelar uma falta de curto prazo escondida pelos totais do período.",
+    },
+    {
+      type: "number",
+      prompt: "Uma família fictícia tem US$ 3.000 de renda mensal disponível e US$ 1.800 em obrigações planejadas. Qual parcela percentual as obrigações representam?",
+      answer: 60,
+      explanation: "US$ 1.800 ÷ US$ 3.000 × 100 = 60%. Isso descreve o exemplo, não uma meta universal.",
+    },
+    {
+      type: "true-false",
+      prompt: "Um saldo zero em um orçamento de base zero prova que o valor de cada categoria é suficiente.",
+      answer: false,
+      explanation: "Saldo zero mostra que os valores planejados foram alocados uma vez; não valida a precisão nem a suficiência deles.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "O que resulta de dividir uma estimativa anual de US$ 1.200 por 12?",
+      options: [
+        "Uma média mensal de planejamento de US$ 100, não uma prova de que a reserva exista",
+        "Uma conta necessariamente vencida todo mês",
+        "Uma garantia de que o custo anual será de US$ 1.200",
+        "Um saldo bancário de US$ 100",
+      ],
+      answer: "Uma média mensal de planejamento de US$ 100, não uma prova de que a reserva exista",
+      explanation: "A divisão distribui uma estimativa entre períodos; a poupança real e o vencimento precisam ser acompanhados separadamente.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Cite um item para comparar durante a revisão do orçamento e explique o que significa uma variação.",
+      answer: "Compare valores planejados e reais; variação é a diferença entre eles e deve ser investigada, não tratada como fracasso.",
+      explanation: "A variação pode refletir mudança de preço, prazo, uso ou uma estimativa anterior. As evidências devem orientar a explicação.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "Qual afirmação sobre uma regra percentual de orçamento é mais precisa?",
+      options: [
+        "Ela descreve a parcela de uma categoria, mas não substitui obrigações reais nem custos locais",
+        "Ela garante que todas as famílias possam pagar a mesma parcela de moradia",
+        "Ela prova que custos acima da meta são irresponsáveis",
+        "Ela elimina a necessidade de conferir as datas de pagamento",
+      ],
+      answer: "Ela descreve a parcela de uma categoria, mas não substitui obrigações reais nem custos locais",
+      explanation: "Uma porcentagem é uma ferramenta de comparação, não uma regra universal de acessibilidade nem substituta de evidências específicas da família.",
+    },
+  ],
+);

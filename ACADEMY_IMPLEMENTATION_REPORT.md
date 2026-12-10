@@ -16,17 +16,17 @@ The following values were produced directly from the current repository on 2026-
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
 | English lessons meeting the 800-word minimum | 33 |
-| Lessons meeting the 800-word minimum in each other language | 5 |
+| Lessons meeting the 800-word minimum in each other language | 6 |
 | English lessons below the 800-word minimum | 3,567 |
-| Lessons below the 800-word minimum in each other language | 3,595 |
+| Lessons below the 800-word minimum in each other language | 3,594 |
 | English pages below the 400-word page minimum | 17,835 |
-| Pages below the 400-word page minimum in each other language | 17,975 |
+| Pages below the 400-word page minimum in each other language | 17,970 |
 
-The 33 English lesson IDs and 5 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,567 English positions and 3,595 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 33 English lesson IDs and 6 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,567 English positions and 3,594 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
-- `npm test`: 101 tests passed after the latest authored lesson batch.
+- `npm test`: 102 tests passed after the latest translated lesson batch.
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
 - `npm run build`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
@@ -56,10 +56,10 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 33 of 3,600 in English; 5 of 3,600 in each other language |
+| Lessons meeting the 800-word minimum | 33 of 3,600 in English; 6 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Thirty-three English lessons and five lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,835 pages below threshold in English and 17,975 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Thirty-three English lessons and six lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,835 pages below threshold in English and 17,970 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
@@ -79,11 +79,11 @@ Thirty-three English lessons and five lessons in each other language have five p
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,567 English lesson IDs and 3,595 lesson IDs in each other language remain below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,567 English lesson IDs and 3,594 lesson IDs in each other language remain below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** thirty-three English lesson IDs meet the current content threshold and five lesson IDs in each additional language have authored editions. No lesson is academically reviewed, and professional translation review remains incomplete.
+- **Academic research and translation review:** thirty-three English lesson IDs meet the current content threshold and six lesson IDs in each additional language have authored editions. No lesson is academically reviewed, and professional translation review remains incomplete.
 
 ## Backend boundary
 
@@ -542,3 +542,27 @@ This increment has not been committed, pushed, merged, or deployed.
 - Both English editions have five substantive pages of at least 400 words each, practical exercises, CFPB references, and ten explained questions. Their editorial status is `research_completed`; academic review and professional translation review remain pending. Haitian Creole, Spanish, French, and Brazilian Portuguese editions remain withheld.
 - Progress: 33 of 3,600 English lessons and 5 of 3,600 lessons in each other language meet content thresholds. English has 3,567 lesson positions and 17,835 pages below the current thresholds.
 - Validation: all 101 unit tests passed, including content counts, lesson thresholds, references, assessment checks, untranslated-locale withholding, and course navigation model tests. `npm run lint`, `npm run typecheck`, and `npm run build` passed. The focused Household Budget Design Playwright test passed in Chromium, confirming lessons 25 and 26 render and lesson 27 remains withheld.
+
+## Household Budget Design translation batch: principles and decision models
+
+- Added Haitian Creole, Spanish, French, and Brazilian Portuguese editions for Chapter 1, lesson 2. Each edition translates all five pages, learning objectives, definitions, examples, tables, formula, exercises, ten assessment questions, answer options, and explanations.
+- Each translated page has at least 400 words of lesson prose and retains the original CFPB references. The English edition remains the canonical source; all editions are marked `research_completed`, not professionally reviewed or published.
+- Household Budget Design now has 26 English-authored lesson positions and three authored positions in each other language. The remaining 23 English-authored positions in this course still lack translations in each non-English language; the course remains incomplete and unpublished.
+- Catalog totals: 33 of 3,600 English lessons and six of 3,600 lessons in each other language meet the content threshold. Translation completeness declarations remain unchanged.
+- Validation: all 102 unit tests passed, including the five-language completeness and per-page word-count checks. `npm run lint`, `npm run typecheck`, and `npm run build` passed. The focused Playwright test passed in Chromium and selected the translated edition in each of the five supported languages.
+
+## Household Budget Design translation checkpoint: worked application
+
+- Added the Haitian Creole edition of Chapter 1, lesson 3. It includes five substantive pages, localized objectives and definitions, the fictional budget inputs and calculations, tables, exercises, CFPB/FDIC references, and ten translated questions with explanations.
+- All five Haitian Creole pages meet the 400-word prose threshold. The edition is marked `research_completed`; academic review and the user's professional translation review remain pending. It is not published.
+- English, Spanish, French, and Brazilian Portuguese remain available only in the states their authored registry entries support; this lesson still has no authored Spanish, French, or Brazilian Portuguese edition. No English fallback is registered for those locales.
+- This supersedes the earlier report entry stating that lesson 1.3 had only an English edition. Household Budget Design now has 26 English-authored positions, 4 Haitian Creole positions, and 3 positions in each of Spanish, French, and Brazilian Portuguese. Across the catalog, 33 English and 7 Haitian Creole lesson positions meet the current content threshold; Spanish, French, and Brazilian Portuguese remain at 6 each.
+- The course remains incomplete and unpublished. Of the 23 English-authored Household Budget lesson positions still lacking a complete four-language translation set, lesson 1.3 now has Haitian Creole content but still needs the other three translations; 22 positions still have no non-English authored edition.
+
+### Checkpoint verification
+
+- `npm test` — all 102 tests passed.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run test:e2e -- --grep "worked application has an authored Haitian Creole edition"` — the production custom-domain static build completed and the focused Chromium test passed.
+- This checkpoint remains local and has not been committed, pushed, merged, or deployed.

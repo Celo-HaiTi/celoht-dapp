@@ -358,6 +358,36 @@ test("Household Budget Design shows the complete first lesson in five languages 
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
+test("Household Budget Design principles lesson switches to each authored language edition", async ({ page }) => {
+  await page.goto("/learn/financial-literacy-household-budget-design/");
+  await page.getByRole("button", { name: /^2\s/ }).click();
+
+  const expectedTitles = {
+    ht: "Bidjè se yon modèl desizyon ki gen limit",
+    en: "A budget is a constrained decision model",
+    es: "Un presupuesto es un modelo de decisión con restricciones",
+    fr: "Un budget est un modèle de décision sous contraintes",
+    "pt-BR": "Orçamento é um modelo de decisão com restrições",
+  };
+  const languageSelector = page.locator(".academy-language-selector select");
+  for (const [language, title] of Object.entries(expectedTitles)) {
+    await languageSelector.selectOption(language);
+    await expect(page.locator(".lesson-page-title")).toHaveText(title);
+    await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+  }
+});
+
+test("Household Budget Design worked application has an authored Haitian Creole edition", async ({ page }) => {
+  await page.goto("/learn/financial-literacy-household-budget-design/");
+  await page.getByRole("button", { name: /^3\s/ }).click();
+
+  const languageSelector = page.locator(".academy-language-selector select");
+  await languageSelector.selectOption("ht");
+  await expect(page.locator(".lesson-page-title")).toHaveText("Defini ka a epi ranmase enfòmasyon ki itil");
+  await expect(page.locator(".lesson-prose p").first()).toContainText("Egzanp sa a sèvi ak yon kay imajinè");
+  await expect(page.getByText("This worked application uses a fictional household", { exact: false })).toHaveCount(0);
+});
+
 test("Academy keeps one identity and filters the unified catalog across languages and layouts", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/education/");
