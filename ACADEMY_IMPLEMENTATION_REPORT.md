@@ -15,18 +15,18 @@ The following values were produced directly from the current repository on 2026-
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
-| English lessons meeting the 800-word minimum | 30 |
+| English lessons meeting the 800-word minimum | 31 |
 | Lessons meeting the 800-word minimum in each other language | 5 |
-| English lessons below the 800-word minimum | 3,570 |
+| English lessons below the 800-word minimum | 3,569 |
 | Lessons below the 800-word minimum in each other language | 3,595 |
-| English pages below the 400-word page minimum | 17,850 |
+| English pages below the 400-word page minimum | 17,845 |
 | Pages below the 400-word page minimum in each other language | 17,975 |
 
-The 30 English lesson IDs and 5 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,570 English positions and 3,595 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 31 English lesson IDs and 5 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,569 English positions and 3,595 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
-- `npm test`: 99 tests passed on the final baseline.
+- `npm test`: 100 tests passed on the final baseline.
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
 - `npm run build`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
@@ -56,10 +56,10 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 30 of 3,600 in English; 5 of 3,600 in each other language |
+| Lessons meeting the 800-word minimum | 31 of 3,600 in English; 5 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Thirty English lessons and five lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,850 pages below threshold in English and 17,975 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Thirty-one English lessons and five lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,845 pages below threshold in English and 17,975 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
@@ -79,7 +79,7 @@ Thirty English lessons and five lessons in each other language have five pages m
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,570 English lesson IDs and 3,595 lesson IDs in each other language remain below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,569 English lesson IDs and 3,595 lesson IDs in each other language remain below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
@@ -525,3 +525,12 @@ This increment has not been committed, pushed, merged, or deployed.
 - It includes five pages, worked calculations, exercises, CFPB and FDIC educational references, and ten explained questions. It is marked `research_completed`; academic review and professional translation review remain pending. The other four language editions remain withheld, and the publication gate is unchanged.
 - Progress: 30 of 3,600 English lessons and 5 of 3,600 lessons in each other language meet content thresholds. Continue one lesson at a time through the full catalog.
 - Validation: all 98 tests, lint, typecheck, static production build, and the focused Academy browser test passed.
+
+## English practical exercise: savings and repair scenarios
+
+- Added Chapter 5, lesson 4, a savings-practical exercise covering purpose-ledgers, equal-period contributions, income interruptions, and repair-estimate revisions.
+- The lesson has five substantive pages, a fictional balance and goal ledger, worked scenarios, practical exercises, three official/education references, and ten explained assessment questions.
+- Every page has at least 400 words of paragraph content; the edition is marked `research_completed`, not academically reviewed or published.
+- Haitian Creole, Spanish, French, and Brazilian Portuguese editions remain withheld rather than presented as translated or complete.
+- Progress: 31 of 3,600 English lessons and 5 of 3,600 lessons in each other language meet content thresholds.
+- Validation: 100 unit tests passed; lint and typecheck passed.
