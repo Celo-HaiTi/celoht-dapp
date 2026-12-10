@@ -1282,7 +1282,6 @@ body {
 
 .journey-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .journey-step { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 0.35rem; padding: 0.5rem; }
-.journey-step > span { color: rgba(248, 220, 143, 0.75); font-family: ui-monospace, monospace; font-size: 0.65rem; }
 .journey-step strong { color: rgba(238, 242, 246, 0.72); font-size: 0.72rem; font-weight: 600; }
 .journey-arrow { position: absolute; top: 1.15rem; right: -0.35rem; color: rgba(255, 255, 255, 0.25); }
 .reforest-workspace { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; background: rgba(255, 255, 255, 0.045); padding: 1.5rem; }
