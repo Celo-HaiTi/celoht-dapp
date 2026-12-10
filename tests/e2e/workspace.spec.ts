@@ -8,6 +8,26 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test("homepage keeps its hero and service cards balanced across screen sizes", async ({ page }) => {
+  await page.goto("/");
+  const moduleCards = page.locator(".module-collection > a");
+  await expect(moduleCards).toHaveCount(4);
+
+  for (const [width, columns, heroDisplay] of [[390, 1, "flex"], [1024, 2, "grid"], [1440, 4, "flex"]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await page.evaluate(() => ({
+      columns: getComputedStyle(document.querySelector(".module-collection")!).gridTemplateColumns.split(" ").length,
+      heroDisplay: getComputedStyle(document.querySelector(".cinematic-hero")!).display,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+
+    expect(layout.columns).toBe(columns);
+    expect(layout.heroDisplay).toBe(heroDisplay);
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+  }
+});
+
 test("five-language selector is present and persists across core routes", async ({ page }) => {
   await page.goto("/");
   const selector = page.locator(".header-language-switcher select");

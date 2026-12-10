@@ -84,14 +84,12 @@ export default function HomePage() {
 
         <section className="mt-7" aria-labelledby="actions-heading">
           <div><p className="section-kicker">{t("overview.nextMove")}</p><h2 id="actions-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("overview.exploreCeloht")}</h2></div>
-          <div className="module-collection mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-12">
-            {modules.map(({ label, description, href, icon: Icon, tone }, index) => (
+          <div className="module-collection mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {modules.map(({ label, description, href, icon: Icon, tone }) => (
               <Link
                 key={href}
                 href={href}
-                className={`module-card module-card-${tone} module-card-${index} reveal-delay-${index} group`}
-                onPointerMove={trackModuleCardPointer}
-                onPointerLeave={resetModuleCardPointer}
+                className={`module-card module-card-${tone} group`}
               >
                 <div className="flex items-start justify-between"><span className="module-icon"><Icon size={21} aria-hidden="true" /></span><ArrowUpRight size={17} className="text-parchment-100/35 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" /></div>
                 <h3 className="mt-7 font-display text-xl font-semibold text-white">{label}</h3>
@@ -123,24 +121,6 @@ function BalanceItem({ label, value }: { label: string; value: string }) {
 
 function ActionButton({ href, icon, label }: { href: string; icon: React.ReactNode; label: string }) {
   return <Link href={href} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-navy-950 transition hover:bg-gold-300"><span aria-hidden="true">{icon}</span>{label}</Link>;
-}
-
-function trackModuleCardPointer(event: React.PointerEvent<HTMLAnchorElement>) {
-  if (event.pointerType !== "mouse") return;
-
-  const card = event.currentTarget;
-  const bounds = card.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.top) / bounds.height;
-
-  card.style.setProperty("--card-pointer-x", `${(x * 100).toFixed(1)}%`);
-  card.style.setProperty("--card-pointer-y", `${(y * 100).toFixed(1)}%`);
-}
-
-function resetModuleCardPointer(event: React.PointerEvent<HTMLAnchorElement>) {
-  const card = event.currentTarget;
-  card.style.removeProperty("--card-pointer-x");
-  card.style.removeProperty("--card-pointer-y");
 }
 
 function readProgress(address?: string): string[] {
