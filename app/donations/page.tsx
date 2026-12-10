@@ -167,7 +167,7 @@ export default function DonationsPage() {
 
   function simulateDonation() {
     if (!validAmount) return;
-    const message = `${t("donation.simulation")}: ${amount} USDm — ${t("donation.simulationDescription")}`;
+    const message = `${t("donation.simulation")}: ${amount} USDm. ${t("donation.simulationDescription")}`;
     setSimulationResult(message);
   }
 

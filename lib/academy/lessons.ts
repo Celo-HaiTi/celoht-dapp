@@ -540,7 +540,7 @@ function buildHouseholdLessonPages(
   const copy = pageCopy[language];
   return copy.titles.map((title, pageIndex) => ({
     id: `household-budget-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
-    title: `${copy.prefix[pageIndex]} — ${chapterTitle} / ${lessonTitle}`,
+    title: `${copy.prefix[pageIndex]}: ${chapterTitle} / ${lessonTitle}`,
     paragraphs: [
       `${title}. This page develops chapter ${chapterIndex + 1}, lesson ${lessonIndex + 1}, through a documented financial decision.`,
       `Read each statement as a claim that should be checked against an assumption, a calculation, or an evidence source. Do not treat examples as predictions or guaranteed outcomes.`,
@@ -589,9 +589,9 @@ function buildHouseholdBudgetLesson(language: string): LessonStage[] {
       const lessonNumber = lessonIndex + 1;
       stages.push({
         id: `household-budget-chapter-${chapterNumber}-lesson-${lessonNumber}`,
-        title: `${chapterNumber}.${lessonNumber} ${chapterTitle} — ${lessonTitle}`,
+        title: `${chapterNumber}.${lessonNumber} ${chapterTitle}: ${lessonTitle}`,
         body: [
-          `${copy.intro} ${chapterTitle} — ${lessonTitle}.`,
+          `${copy.intro} ${chapterTitle}: ${lessonTitle}.`,
           `${identifyText} ${evidenceText}`,
           hypotheticalText,
         ],
@@ -1096,10 +1096,10 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
       const risk = riskConsiderations[curriculumIndex % riskConsiderations.length];
       const pages: LessonPage[] = Array.from({ length: 5 }, (_, pageIndex) => ({
         id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
-        title: `${chapterTitle} — ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
+        title: `${chapterTitle}: ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
         editorialStatus: "draft",
         paragraphs: [
-          `${courseTitle} — ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
+          `${courseTitle}: ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
           pageIndex === 0
             ? primaryFact
             : pageIndex === 1
@@ -1243,7 +1243,7 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
         id: outline?.id ?? `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`,
         title,
         body: [
-          `${pageNumber}. ${courseTitle}: ${chapterTitle} — ${lessonTheme}.`,
+          `${pageNumber}. ${courseTitle}: ${chapterTitle}: ${lessonTheme}.`,
           `${course.summary ?? concept.whyItMatters} This chapter develops ${subject} through definitions, mechanism, worked application, and evidence review.`,
           `Key question: how should a learner evaluate ${lessonTheme.toLowerCase()} without overlooking ${risk.toLowerCase()}`,
         ],

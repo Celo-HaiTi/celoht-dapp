@@ -12,7 +12,7 @@ test("household budget lesson contains real educational material and required st
 
   assert.equal(lesson.title, "Household Budget Design");
   assert.equal(lesson.stages.length, 60);
-  assert.equal(lesson.stages[0].title, "1.1 Household budget foundations — Concepts and definitions");
+  assert.equal(lesson.stages[0].title, "1.1 Household budget foundations: Concepts and definitions");
   assert.ok(lesson.stages[4].title.includes("Knowledge check"));
   assert.ok(lesson.stages[59].title.includes("Knowledge check"));
   assert.ok(lesson.summary.toLowerCase().includes("budget"));

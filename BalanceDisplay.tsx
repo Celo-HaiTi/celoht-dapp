@@ -35,7 +35,7 @@ export function BalanceDisplay({ usdmAddress }: { usdmAddress?: `0x${string}` })
           <Skeleton className="mt-2 h-7 w-24" />
         ) : (
           <dd className="mt-1 font-mono text-2xl font-semibold">
-            {celoBalance.data ? Number(formatUnits(celoBalance.data.value, celoBalance.data.decimals)).toFixed(4) : "—"}
+            {celoBalance.data ? Number(formatUnits(celoBalance.data.value, celoBalance.data.decimals)).toFixed(4) : t("common.unavailable")}
           </dd>
         )}
       </div>
@@ -51,7 +51,7 @@ export function BalanceDisplay({ usdmAddress }: { usdmAddress?: `0x${string}` })
           <Skeleton className="mt-2 h-7 w-24" />
         ) : (
           <dd className="mt-1 font-mono text-2xl font-semibold">
-            {usdmBalance.data ? Number(formatUnits(usdmBalance.data.value, usdmBalance.data.decimals)).toFixed(2) : "—"}
+            {usdmBalance.data ? Number(formatUnits(usdmBalance.data.value, usdmBalance.data.decimals)).toFixed(2) : t("common.unavailable")}
           </dd>
         )}
       </div>

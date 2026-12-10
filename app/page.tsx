@@ -34,8 +34,8 @@ export default function HomePage() {
   const chainId = useWalletChainId();
   const celoBalance = useBalance({ address, query: { enabled: Boolean(address) } });
   const usdmBalance = useUsdmBalance(address, chainId);
-  const celoAmount = celoBalance.data ? formatTokenAmount(celoBalance.data.value, celoBalance.data.decimals) : "—";
-  const usdmAmount = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals) : "—";
+  const celoAmount = celoBalance.data ? formatTokenAmount(celoBalance.data.value, celoBalance.data.decimals) : t("common.unavailable");
+  const usdmAmount = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals) : t("common.unavailable");
 
   const modules = [
     { label: t("common.learn"), description: t("overview.moduleLearnDescription"), href: "/learn", icon: GraduationCap, tone: "gold" },

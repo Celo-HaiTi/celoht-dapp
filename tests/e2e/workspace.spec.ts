@@ -117,7 +117,7 @@ test("Academy keeps courses available under review and persists lesson assessmen
   const languageSelector = page.locator(".academy-language-selector select");
   await languageSelector.selectOption("fr");
   await expect(page.getByRole("navigation", { name: "Navigation entre les pages de la leçon" })).toBeVisible();
-  await expect(page.getByText("Recherche terminée — en attente de révision académique.").first()).toBeVisible();
+  await expect(page.getByText("Recherche terminée. En attente de révision académique.").first()).toBeVisible();
   await languageSelector.selectOption("en");
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -164,7 +164,7 @@ test("researched Trading Risk lesson renders its citation and keeps other locale
   await languageSelector.selectOption("en");
   await page.getByRole("button", { name: /1\.2 risk: Mechanism, evidence, and key variables/ }).click();
   await expect(page.getByRole("heading", { name: "Account equity, collateral, and the maintenance threshold" })).toBeVisible();
-  await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  await expect(page.getByText("Research completed. Awaiting academic review.").first()).toBeVisible();
   await expect(page.getByText("Know What Triggers a Margin Call", { exact: true })).toBeVisible();
   const marginCallEditions = [
     ["ht", "Ekite kont lan, garanti ak limit antretyen", "Yon kont sou maj mete byen kliyan an ansanm"],
@@ -205,7 +205,7 @@ test("Card Networks first four researched lessons render and translations remain
       await page.getByRole("button", { name: lessonLabels[index] }).click();
     }
     await expect(page.getByRole("heading", { name: lessonTitles[index] })).toBeVisible();
-    await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+    await expect(page.getByText("Research completed. Awaiting academic review.").first()).toBeVisible();
   }
 
   const languageSelector = page.locator(".academy-language-selector select");
@@ -233,7 +233,7 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
   await page.goto("/learn/payments-virtual-cards/");
   await expect(page.getByRole("heading", { name: "Virtual Card Operations" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "A virtual card is a credential, not a separate payment network" })).toBeVisible();
-  await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  await expect(page.getByText("Research completed. Awaiting academic review.").first()).toBeVisible();
   await expect(page.locator('a[href="https://docs.stripe.com/issuing/cards/virtual"]')).toBeVisible();
   await expect(page.getByText(/virtual card credential/).first()).toBeVisible();
   await expect(page.getByText(/This lesson focuses on/i)).toHaveCount(0);
@@ -273,7 +273,7 @@ test("Household Budget Design shows the complete first lesson in five languages 
   await page.goto("/learn/financial-literacy-household-budget-design/");
   await expect(page.getByRole("heading", { name: "Household Budget Design" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "A household budget is a decision plan, not a judgment" })).toBeVisible();
-  await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  await expect(page.getByText("Research completed. Awaiting academic review.").first()).toBeVisible();
   await expect(page.locator('a[href="https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"]')).toBeVisible();
 
   const englishPageTitle = "A household budget is a decision plan, not a judgment";

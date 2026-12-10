@@ -346,7 +346,7 @@ function buildCurriculum(seed: Pick<CourseSeed, "id" | "title" | "program" | "ta
         id: lessonId,
         chapterId,
         title: seed.id === "financial-literacy-household-budget-design"
-          ? `${chapterIndex + 1}.${lessonIndex + 1} ${baseName} — ${householdBudgetLessons[lessonIndex]}`
+          ? `${chapterIndex + 1}.${lessonIndex + 1} ${baseName}: ${householdBudgetLessons[lessonIndex]}`
           : `${chapterIndex + 1}.${lessonIndex + 1} ${focus}: ${lessonThemes[lessonIndex]}`,
         type,
       });

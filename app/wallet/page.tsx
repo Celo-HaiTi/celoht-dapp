@@ -179,8 +179,8 @@ export default function WalletPage() {
   };
 
   const statusLabel = !isConnected ? t("wallet.disconnected") : wrongNetwork ? t("wallet.wrongNetworkTitle") : networkConfig?.name ?? t("navigation.celoNetwork");
-  const assetBalanceDisplay = selectedBalance ? formatTokenAmount(selectedBalance.value, selectedBalance.decimals ?? 18, 2) : "—";
-  const usdmDisplay = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals ?? 18, 2) : "—";
+  const assetBalanceDisplay = selectedBalance ? formatTokenAmount(selectedBalance.value, selectedBalance.decimals ?? 18, 2) : t("common.unavailable");
+  const usdmDisplay = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals ?? 18, 2) : t("common.unavailable");
   const celoDisplay = celoBalance.data ? formatTokenAmount(celoBalance.data.value, celoBalance.data.decimals ?? 18, 2) : celoBalance.isLoading ? t("common.loading") : t("common.unavailable");
   const usdmBalanceDisplay = !usdmAddress ? t("common.configured") : usdmBalance.data ? usdmDisplay : usdmBalance.isLoading ? t("common.loading") : t("common.unavailable");
   const balanceStatus = !isConnected ? t("common.connect") : celoBalance.isError || (Boolean(usdmAddress) && usdmBalance.isError) ? t("common.unavailable") : celoBalance.isLoading || (Boolean(usdmAddress) && usdmBalance.isLoading) ? t("common.loading") : t("common.active");
@@ -416,7 +416,7 @@ export default function WalletPage() {
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-black/10 p-3">
                   <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">{t("wallet.amountLabel")}</div>
-                  <div className="mt-2 text-xl font-semibold text-white">{amount || "—"} {asset}</div>
+                  <div className="mt-2 text-xl font-semibold text-white">{amount || t("common.unavailable")} {asset}</div>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/10 p-3">
                   <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">{t("wallet.recipientLabel")}</div>
