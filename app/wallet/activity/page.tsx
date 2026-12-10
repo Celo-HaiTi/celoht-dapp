@@ -28,7 +28,7 @@ export default function ActivityPage() {
   const wrongNetwork = isConnected && chainId !== celoSepolia.id;
   const activity: ActivityItem[] = [];
   const visibleActivity = activity.filter((item) => matchesFilter(item, filter) && matchesQuery(item, query));
-  const filterLabels: Record<FilterName, string> = { All: t("common.activity"), Sent: t("wallet.send"), Received: t("wallet.receive"), Donations: "Donations", Agent: t("common.agents"), Reforestation: t("common.reforest"), Pending: t("wallet.pending"), Failed: t("wallet.failed") };
+  const filterLabels: Record<FilterName, string> = { All: t("common.activity"), Sent: t("wallet.send"), Received: t("wallet.receive"), Donations: t("common.reforest"), Agent: t("common.agents"), Reforestation: t("common.reforest"), Pending: t("wallet.pending"), Failed: t("wallet.failed") };
 
   function refresh() {
     startRefresh(() => router.refresh());
@@ -47,7 +47,13 @@ type ActivityItem = { hash: `0x${string}`; type: "sent" | "received" | "donation
 function matchesFilter(item: ActivityItem, filter: FilterName) { if (filter === "All") return true; if (filter === "Sent") return item.type === "sent"; if (filter === "Received") return item.type === "received"; if (filter === "Donations") return item.type === "donation"; if (filter === "Agent") return item.type === "agent"; if (filter === "Reforestation") return item.type === "reforestation"; return item.status === filter.toLowerCase(); }
 function matchesQuery(item: ActivityItem, query: string) { const normalized = query.trim().toLowerCase(); return !normalized || item.hash.toLowerCase().includes(normalized) || item.from.toLowerCase().includes(normalized) || item.to.toLowerCase().includes(normalized); }
 function OverviewItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) { return <div className="overview-item"><span>{icon}</span><div><p>{label}</p><strong>{value}</strong></div></div>; }
-function ActivityCard({ item, onSelect, language }: { item: ActivityItem; onSelect: (item: ActivityItem) => void; language: Language }) { const outgoing = item.type === "sent" || item.type === "donation" || item.type === "agent" || item.type === "reforestation"; return <button type="button" className="activity-card" onClick={() => onSelect(item)}><span className={`activity-type-icon activity-type-${item.type}`}>{outgoing ? <ArrowUpRight size={17} aria-hidden="true" /> : <ArrowDownLeft size={17} aria-hidden="true" />}</span><span className="activity-card-main"><strong>{item.type}</strong><small>{item.asset} · {formatLocalizedDate(item.timestamp, language)}</small></span><span className="activity-card-amount"><strong>{outgoing ? "-" : "+"}{item.amount} {item.asset}</strong><small className={`activity-status activity-status-${item.status}`}>{item.status}</small></span></button>; }
+function ActivityCard({ item, onSelect, language }: { item: ActivityItem; onSelect: (item: ActivityItem) => void; language: Language }) {
+  const { t } = useI18n();
+  const outgoing = item.type === "sent" || item.type === "donation" || item.type === "agent" || item.type === "reforestation";
+  const typeLabel = item.type === "sent" ? t("wallet.send") : item.type === "received" ? t("wallet.receive") : item.type === "donation" ? t("footer.impact") : item.type === "agent" ? t("common.agents") : item.type === "reforestation" ? t("common.reforest") : item.type;
+  const statusLabel = item.status === "pending" ? t("wallet.pending") : item.status === "confirmed" ? t("wallet.confirmed") : t("wallet.failed");
+  return <button type="button" className="activity-card" onClick={() => onSelect(item)}><span className={`activity-type-icon activity-type-${item.type}`}>{outgoing ? <ArrowUpRight size={17} aria-hidden="true" /> : <ArrowDownLeft size={17} aria-hidden="true" />}</span><span className="activity-card-main"><strong>{typeLabel}</strong><small>{item.asset} · {formatLocalizedDate(item.timestamp, language)}</small></span><span className="activity-card-amount"><strong>{outgoing ? "-" : "+"}{item.amount} {item.asset}</strong><small className={`activity-status activity-status-${item.status}`}>{statusLabel}</small></span></button>;
+}
 function EmptyState({ icon, title, description, action }: { icon: React.ReactNode; title: string; description: string; action?: React.ReactNode }) { return <section className="activity-empty" role="status"><span className="activity-empty-icon">{icon}</span><div><h2 className="font-display text-lg font-semibold text-white">{title}</h2><p className="mt-2 max-w-xl text-sm leading-6 text-parchment-100/55">{description}</p>{action && <div className="mt-4">{action}</div>}</div></section>; }
 function ActivityDetails({
   item,
@@ -56,6 +62,9 @@ function ActivityDetails({
   item: ActivityItem;
   onClose: () => void;
 }) {
+  const { t } = useI18n();
+  const typeLabel = item.type === "sent" ? t("wallet.send") : item.type === "received" ? t("wallet.receive") : item.type === "donation" ? t("footer.impact") : item.type === "agent" ? t("common.agents") : item.type === "reforestation" ? t("common.reforest") : item.type;
+  const statusLabel = item.status === "pending" ? t("wallet.pending") : item.status === "confirmed" ? t("wallet.confirmed") : t("wallet.failed");
   const [copied, setCopied] = useState(false);
   async function copyHash() {
     await navigator.clipboard.writeText(item.hash);
@@ -77,41 +86,41 @@ function ActivityDetails({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="section-kicker">Transaction details</p>
+            <p className="section-kicker">{t("activity.transactionDetails")}</p>
             <h2
               id="activity-detail-heading"
               className="mt-1 font-display text-xl font-semibold text-white"
             >
-              {item.type}
+              {typeLabel}
             </h2>
           </div>
           <button
             type="button"
             className="activity-close"
             onClick={onClose}
-            aria-label="Close details"
+            aria-label={t("activity.closeDetails")}
           >
             ×
           </button>
         </div>
         <div className="mt-6 space-y-3">
-          <DetailLine label="Status" value={item.status} />
+          <DetailLine label={t("activity.status")} value={statusLabel} />
           <DetailLine
-            label="Asset / amount"
+            label={t("activity.assetAmount")}
             value={`${item.amount} ${item.asset}`}
           />
-          <DetailLine label="From" value={item.from} mono />
-          <DetailLine label="To" value={item.to} mono />
-          <DetailLine label="Network" value={item.network} />
-          <DetailLine label="Block" value={item.block ?? "Unavailable"} />
-          <DetailLine label="Gas fee" value={item.gasFee ?? "Unavailable"} />
+          <DetailLine label={t("activity.from")} value={item.from} mono />
+          <DetailLine label={t("activity.to")} value={item.to} mono />
+          <DetailLine label={t("activity.network")} value={item.network} />
+          <DetailLine label={t("activity.block")} value={item.block ?? t("common.unavailable")} />
+          <DetailLine label={t("activity.gasFee")} value={item.gasFee ?? t("common.unavailable")} />
           <DetailLine
-            label="Timestamp"
+            label={t("activity.timestamp")}
             value={new Date(item.timestamp).toLocaleString()}
           />
         </div>
         <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="text-xs text-parchment-100/45">Transaction hash</p>
+          <p className="text-xs text-parchment-100/45">{t("activity.transactionHash")}</p>
           <p className="mt-2 break-all font-mono text-xs text-parchment-100/68">
             {item.hash}
           </p>
@@ -122,7 +131,7 @@ function ActivityDetails({
               className="activity-secondary"
             >
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              {copied ? "Copied" : "Copy hash"}
+              {copied ? t("common.copied") : t("activity.copyHash")}
             </button>
             <a
               className="activity-secondary"

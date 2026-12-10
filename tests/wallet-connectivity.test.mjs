@@ -181,7 +181,7 @@ test("contract writes stay on Sepolia and never auto-submit after approval", () 
   assert.doesNotMatch(agents, /useEffect/);
   assert.match(donations, /chainId !== celoSepolia\.id/);
   assert.match(donations, /chainId: celoSepolia\.id/);
-  assert.match(donations, /Continue donation/);
+  assert.match(donations, /donation\.continue/);
   assert.doesNotMatch(donations, /useEffect/);
   assert.match(wallet, /chainId !== celoSepolia\.id/);
   assert.match(wallet, /chainId: celoSepolia\.id/);

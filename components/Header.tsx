@@ -59,7 +59,7 @@ export function Header() {
   return (
     <>
     <aside className="app-sidebar fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-white/10 bg-navy-950 px-4 py-5 lg:flex">
-      <Link href="/" className="brand-mark flex items-center gap-3 px-2" aria-label="CeloHT overview"><Image src={logoSrc} alt="CeloHT" width={36} height={36} priority className="brand-logo" /><span><span className="block font-display text-lg font-semibold tracking-tight text-white">CeloHT</span><span className="block text-[9px] uppercase tracking-[0.16em] text-parchment-100/38">Haiti / Digital economy</span></span></Link>
+      <Link href="/" className="brand-mark flex items-center gap-3 px-2" aria-label={t("navigation.overview")}><Image src={logoSrc} alt="CeloHT" width={36} height={36} priority className="brand-logo" /><span><span className="block font-display text-lg font-semibold tracking-tight text-white">CeloHT</span><span className="block text-[9px] uppercase tracking-[0.16em] text-parchment-100/38">{t("navigation.brandEconomy")}</span></span></Link>
       <nav aria-label={t("navigation.workspace")} className="app-sidebar-nav flex-1">
         <div className="sidebar-nav-group">
           <p className="sidebar-nav-heading">{t("navigation.workspace")}</p>
@@ -81,7 +81,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="header-brand flex min-w-0 shrink items-center gap-2.5 rounded-lg text-white" aria-label="CeloHT home">
           <Image src={logoSrc} alt="CeloHT" width={30} height={30} priority className="brand-logo lg:hidden" />
-          <span className="header-brand-copy"><span className="block font-display text-lg font-semibold tracking-tight">CeloHT</span><span className="header-brand-tagline block text-[9px] uppercase tracking-[0.18em] text-parchment-100/40">Sovereign finance</span></span>
+          <span className="header-brand-copy"><span className="block font-display text-lg font-semibold tracking-tight">CeloHT</span><span className="header-brand-tagline block text-[9px] uppercase tracking-[0.18em] text-parchment-100/40">{t("navigation.brandFinance")}</span></span>
         </Link>
 
         <div className="flex items-center gap-2">

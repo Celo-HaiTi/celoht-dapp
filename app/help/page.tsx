@@ -4,37 +4,39 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function HelpPage() {
+  const { t } = useI18n();
   return (
     <>
-      <Breadcrumbs items={[{ label: "Help" }]} />
+      <Breadcrumbs items={[{ label: t("help.support") }]} />
       <PageHero
-        eyebrow="Support"
-        title="How can we help?"
-        lead="Find wallet and account support while keeping control of your wallet and personal information."
+        eyebrow={t("help.support")}
+        title={t("help.title")}
+        lead={t("help.description")}
       />
       <Section>
         <div className="grid max-w-5xl gap-4 sm:grid-cols-2">
           <Card className="help-card">
             <CardHeader>
               <span className="help-icon"><LifeBuoy size={19} aria-hidden="true" /></span>
-              <CardTitle>Wallet support</CardTitle>
+              <CardTitle>{t("help.walletSupport")}</CardTitle>
             </CardHeader>
             <CardDescription>
-              Connect to Celo Sepolia (chain ID 11142220) for supported CeloHT wallet actions. CeloHT cannot recover funds or wallet credentials.
+              {t("help.walletDescription")} Celo Sepolia · chain ID 11142220.
             </CardDescription>
-            <Link className="help-link mt-5" href="/wallet">Open Finance</Link>
+            <Link className="help-link mt-5" href="/wallet">{t("help.openFinance")}</Link>
           </Card>
           <Card className="help-card">
             <CardHeader>
               <span className="help-icon help-icon-forest"><ShieldCheck size={19} aria-hidden="true" /></span>
-              <CardTitle>Stay secure</CardTitle>
+              <CardTitle>{t("help.staySecure")}</CardTitle>
             </CardHeader>
             <CardDescription>
-              Only confirm transactions you understand. Review the <Link className="help-inline-link" href="/education">Web3 security lessons</Link> before sending assets.
+              {t("help.securityDescription")} <Link className="help-inline-link" href="/education">{t("help.securityLessons")}</Link>
             </CardDescription>
-            <Link className="help-link mt-5" href="/trust">Open Trust Center</Link>
+            <Link className="help-link mt-5" href="/trust">{t("help.openTrust")}</Link>
           </Card>
         </div>
       </Section>

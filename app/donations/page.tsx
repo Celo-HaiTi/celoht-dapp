@@ -29,11 +29,13 @@ import {
 } from "@/lib/contracts";
 import { celoSepolia } from "wagmi/chains";
 import { useWalletChainId } from "@/lib/web3/useWalletChainId";
+import { useI18n } from "@/lib/i18n/context";
 
 const explorerUrl = (hash: string) =>
   `https://celo-sepolia.blockscout.com/tx/${hash}`;
 
 export default function DonationsPage() {
+  const { t } = useI18n();
   const { address, isConnected } = useAccount();
   const chainId = useWalletChainId();
   const { switchChain, isPending: isSwitching } = useSwitchChain();
@@ -111,7 +113,7 @@ export default function DonationsPage() {
   async function donate() {
     if (chainId !== celoSepolia.id) {
       setError(
-        "Switch to Celo Sepolia (11142220) before submitting this transaction.",
+        t("wallet.wrongNetworkDescription"),
       );
       return;
     }
@@ -156,7 +158,7 @@ export default function DonationsPage() {
       setError(
         cause instanceof Error
           ? cause.message
-          : "The transaction was rejected or failed.",
+          : t("errors.tryAgain"),
       );
     }
   }
@@ -169,29 +171,28 @@ export default function DonationsPage() {
 
   function simulateDonation() {
     if (!validAmount) return;
-    const message = `Simulated test donation prepared for ${amount} USDm — no wallet signed, no funds transferred.`;
+    const message = `${t("donation.simulation")}: ${amount} USDm — ${t("donation.simulationDescription")}`;
     setSimulationResult(message);
   }
 
   return (
     <>
       <Breadcrumbs
-        items={[{ label: "Impact" }, { label: "Support reforestation" }]}
+        items={[{ label: t("donation.impact") }, { label: t("donation.supportReforestation") }]}
       />
       <PageHero
-        eyebrow="Impact · Reforestation"
-        title="Support trees in Haiti"
-        lead="CeloHTReforestation accepts USDm contributions and records confirmed donations on-chain. It does not claim a fixed tree conversion rate."
+        eyebrow={`${t("donation.impact")} · ${t("common.reforest")}`}
+        title={t("donation.title")}
+        lead={t("donation.description")}
       />
-      <Section eyebrow="Safe test mode" title="Try the donation experience">
+      <Section eyebrow={t("donation.safeTest")} title={t("donation.tryExperience")}>
         <Card className="max-w-2xl">
           <CardHeader>
             <Sprout size={18} aria-hidden="true" />
-            <CardTitle>Test donation simulation</CardTitle>
+            <CardTitle>{t("donation.simulation")}</CardTitle>
           </CardHeader>
           <CardDescription>
-            No wallet, approval, or transaction is required. This preparation
-            does not represent a real contribution.
+            {t("donation.simulationDescription")}
           </CardDescription>
           <div className="mt-5 flex flex-wrap gap-2">
             {["1", "5", "10", "25"].map((preset) => (
@@ -210,7 +211,7 @@ export default function DonationsPage() {
             onClick={simulateDonation}
             disabled={!validAmount}
           >
-            Prepare simulation
+            {t("donation.prepareSimulation")}
           </Button>
           {simulationResult && (
             <p
@@ -222,23 +223,22 @@ export default function DonationsPage() {
           )}
         </Card>
       </Section>
-      <Section eyebrow="Donation" title="Choose your contribution">
+      <Section eyebrow={t("common.finance")} title={t("donation.chooseContribution")}>
         {!reforestationAddress || !usdmAddress ? (
           <Card>
             <CardHeader>
               <ShieldAlert size={18} aria-hidden="true" />
-              <CardTitle>Donations unavailable</CardTitle>
+              <CardTitle>{t("donation.unavailable")}</CardTitle>
             </CardHeader>
             <CardDescription>
-              The official reforestation contract is not configured for this
-              network.
+              {t("donation.contractUnavailable")}
             </CardDescription>
           </Card>
         ) : wrongNetwork ? (
           <Card>
             <CardHeader>
               <ShieldAlert size={18} aria-hidden="true" />
-              <CardTitle>Switch to Celo Sepolia</CardTitle>
+              <CardTitle>{t("donation.switchSepolia")}</CardTitle>
             </CardHeader>
             <CardDescription>
               This deployed CeloHT integration is available on Celo Sepolia.
@@ -248,17 +248,17 @@ export default function DonationsPage() {
               onClick={() => switchChain({ chainId: celoSepolia.id })}
               disabled={isSwitching}
             >
-              {isSwitching ? "Switching..." : "Switch to Celo Sepolia"}
+              {isSwitching ? t("donation.switching") : t("donation.switchSepolia")}
             </Button>
           </Card>
         ) : !isConnected ? (
           <Card>
             <CardHeader>
               <Wallet size={18} aria-hidden="true" />
-              <CardTitle>Connect your wallet to donate</CardTitle>
+              <CardTitle>{t("donation.connectWallet")}</CardTitle>
             </CardHeader>
             <CardDescription>
-              USDm approval and donation transactions are signed by your wallet.
+              {t("donation.walletDescription")}
             </CardDescription>
           </Card>
         ) : (
@@ -266,17 +266,16 @@ export default function DonationsPage() {
             <Card>
               <CardHeader>
                 <Sprout size={18} aria-hidden="true" />
-                <CardTitle>Reforestation contribution</CardTitle>
+                <CardTitle>{t("donation.contribution")}</CardTitle>
               </CardHeader>
               <CardDescription>
-                Funds transfer directly to the configured CeloHT treasury after
-                the contract confirms your donation.
+                {t("donation.contributionDescription")}
               </CardDescription>
               <label
                 htmlFor="donation-amount"
                 className="mt-6 block text-sm font-medium"
               >
-                Amount in USDm
+                {t("donation.amount")}
               </label>
               <input
                 id="donation-amount"
@@ -289,19 +288,19 @@ export default function DonationsPage() {
                 className="mt-2 w-full rounded-xl border border-navy-700/15 bg-transparent px-3 py-3 text-sm"
               />
               <p className="mt-2 text-xs">
-                Available:{" "}
+                {t("wallet.availableLabel")}:{" "}
                 {balance === undefined
-                  ? "Loading"
+                  ? t("common.loading")
                   : `${Number(balance) / 10 ** decimals} USDm`}
               </p>
               {amount && !validAmount && (
                 <p role="alert" className="mt-2 text-sm text-red-700">
-                  Enter an amount greater than zero.
+                  {t("donation.invalidAmount")}
                 </p>
               )}
               {validAmount && !sufficient && (
                 <p role="alert" className="mt-2 text-sm text-red-700">
-                  Your USDm balance is not enough.
+                  {t("donation.insufficientBalance")}
                 </p>
               )}
               <Button
@@ -316,12 +315,12 @@ export default function DonationsPage() {
                       className="animate-spin"
                       aria-hidden="true"
                     />{" "}
-                    Confirm in wallet
+                    {t("wallet.confirmInWallet")}
                   </>
                 ) : (
                   approvalHash && approvalReceipt.isSuccess
-                    ? "Continue donation"
-                    : "Donate USDm"
+                    ? t("donation.continue")
+                    : t("donation.donate")
                 )}
               </Button>
               {error && (
@@ -332,23 +331,23 @@ export default function DonationsPage() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Donation status</CardTitle>
+                <CardTitle>{t("donation.status")}</CardTitle>
               </CardHeader>
               <CardDescription>
                 {approvalReceipt.isError ? (
-                  "USDm approval failed."
+                  t("donation.approvalFailed")
                 ) : donationReceipt.isError ? (
-                  "Donation failed on-chain."
+                  t("donation.failed")
                 ) : approvalHash && !approvalReceipt.isSuccess ? (
-                  "USDm approval submitted, waiting for confirmation."
+                  t("donation.approvalPending")
                 ) : approvalHash && approvalReceipt.isSuccess && !donationHash ? (
-                  "USDm approval confirmed. Continue donation when ready."
+                  t("donation.approvalConfirmed")
                 ) : donationHash && !donationReceipt.isSuccess ? (
-                  "Donation submitted, waiting for confirmation."
+                  t("donation.submittedPending")
                 ) : donationReceipt.isSuccess && donationHash ? (
                   <>
                     <span className="font-semibold">
-                      Donation confirmed on-chain.
+                      {t("donation.confirmed")}
                     </span>{" "}
                     <a
                       className="underline"
@@ -356,16 +355,16 @@ export default function DonationsPage() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      View transaction
+                      {t("wallet.viewTransaction")}
                     </a>
                   </>
                 ) : (
-                  `Total recorded: ${totalDonated.data === undefined ? "Loading" : `${Number(totalDonated.data) / 10 ** decimals} USDm`}`
+                  `${t("donation.totalRecorded")}: ${totalDonated.data === undefined ? t("common.loading") : `${Number(totalDonated.data) / 10 ** decimals} USDm`}`
                 )}
               </CardDescription>
               {(approvalReceipt.isError || donationReceipt.isError) && (
                 <Button className="mt-4" onClick={resetTransaction}>
-                  Try again
+                  {t("errors.tryAgain")}
                 </Button>
               )}
             </Card>
