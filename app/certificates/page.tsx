@@ -9,8 +9,10 @@ import { abis, getContractAddress, isContractDeployed } from "@/lib/contracts";
 import { useWalletChainId } from "@/lib/web3/useWalletChainId";
 import { useEffect, useState } from "react";
 import { getBackendCertificates, isBackendConfigured, type BackendCertificate } from "@/lib/backend";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function CertificatesPage() {
+  const { t } = useI18n();
   const { address, isConnected } = useAccount();
   const chainId = useWalletChainId();
   const deployed = isContractDeployed(chainId, "CeloHTEducation");
@@ -19,8 +21,8 @@ export default function CertificatesPage() {
   const [serverCertificates, setServerCertificates] = useState<BackendCertificate[]>([]);
   const [certificateStatus, setCertificateStatus] = useState(
     isBackendConfigured() && isConnected
-      ? "Checking server-issued certificates…"
-      : "Server verification unavailable",
+      ? t("certificates.checking")
+      : t("certificates.unavailable"),
   );
 
   useEffect(() => {
@@ -32,27 +34,29 @@ export default function CertificatesPage() {
       .then((records) => {
         if (!active) return;
         setServerCertificates(records);
-        setCertificateStatus(records.length ? `${records.length} server-issued certificate record(s)` : "No server-issued certificates");
+        setCertificateStatus(records.length
+          ? `${records.length} ${t("certificates.serverIssued").toLowerCase()}`
+          : t("certificates.unavailable"));
       })
       .catch(() => {
-        if (active) setCertificateStatus("Server verification unavailable");
+        if (active) setCertificateStatus(t("certificates.unavailable"));
       });
     return () => { active = false; };
-  }, [isConnected]);
+  }, [isConnected, t]);
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Certificates" }]} />
+      <Breadcrumbs items={[{ label: t("certificates.title") }]} />
       <PageHero
-        eyebrow="Education · Certificates"
-        title="Your learning record"
-        lead="Learning progress is stored in the academy state and your issued course records are displayed here. Official on-chain issuance remains separate and contract-gated."
+        eyebrow={`${t("common.learn")} · ${t("certificates.title")}`}
+        title={t("certificates.title")}
+        lead={t("certificates.description")}
       />
       <Section>
         <Card className="max-w-2xl">
-          <CardTitle>{!isConnected ? "Learning record" : "Certificate record"}</CardTitle>
+          <CardTitle>{!isConnected ? t("certificates.learningRecord") : t("certificates.certificateRecord")}</CardTitle>
           <CardDescription className="mt-3">
-            {certificateStatus}. Browser progress is not a certificate.
+            {certificateStatus}. {t("certificates.browserProgress")}
           </CardDescription>
           {serverCertificates.length > 0 && (
             <div className="mt-5 space-y-3">
@@ -60,10 +64,10 @@ export default function CertificatesPage() {
                 <div key={record.id} className="rounded-xl border border-gold-500/30 bg-gold-500/5 p-4">
                   <div className="flex items-center justify-between gap-4">
                     <strong className="text-white">{record.certificate_number}</strong>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-gold-300">Server issued</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-gold-300">{t("certificates.serverIssued")}</span>
                   </div>
                   <p className="mt-2 text-sm text-parchment-100/60">
-                    {new Date(record.issued_at).toLocaleDateString()} · Course {record.course_id}
+                    {new Date(record.issued_at).toLocaleDateString()} · {t("certificates.course")} {record.course_id}
                   </p>
                 </div>
               ))}
@@ -74,9 +78,9 @@ export default function CertificatesPage() {
       {deployed && address ? (
         <Section>
           <Card className="max-w-xl">
-            <CardTitle>On-chain eligibility</CardTitle>
+            <CardTitle>{t("certificates.onChainEligibility")}</CardTitle>
             <CardDescription className="mt-2">
-              {eligiblePayments.isLoading ? "Loading eligibility…" : `Eligible certificate payments awaiting authorized issuance: ${String(eligiblePayments.data ?? 0n)}.`}
+              {eligiblePayments.isLoading ? t("certificates.loadingEligibility") : `${t("certificates.awaitingIssuance")} ${String(eligiblePayments.data ?? 0n)}.`}
             </CardDescription>
           </Card>
         </Section>
