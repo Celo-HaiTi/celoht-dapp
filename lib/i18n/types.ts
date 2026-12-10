@@ -203,6 +203,7 @@ export type TranslationKey =
   | "course.supplementary"
   | "course.pageNavigation"
   | "course.pageStatusDraft"
+  | "course.lessonContentPending"
   | "course.pageStatusResearchCompleted"
   | "course.pageStatusReviewPending"
   | "course.pageStatusAcademicallyReviewed"

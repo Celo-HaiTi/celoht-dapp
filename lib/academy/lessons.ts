@@ -49,6 +49,7 @@ export type LessonExample = {
 export type LessonStage = {
   id: string;
   title: string;
+  contentOrigin?: "authored" | "generated";
   body: string[];
   bullets?: string[];
   pages?: LessonPage[];
@@ -1486,14 +1487,7 @@ export function buildLessonBlueprint(
     return result;
   };
   const title = isHousehold ? titleByLanguage[normalized] : titleByLanguageTerm(englishTitle, normalized);
-  const genericSummary: Record<string, string> = {
-    ht: `Aprann kontni, pratik ak kontwòl risk nan ${title}.`,
-    en: `Develop practical understanding of ${title} through structured academic analysis and applied exercises.`,
-    es: `Desarrolla comprensión práctica de ${title} mediante análisis académico estructurado y ejercicios aplicados.`,
-    fr: `Développez une compréhension pratique de ${title} grâce à une analyse académique structurée et des exercices appliqués.`,
-    "pt-BR": `Desenvolva compreensão prática de ${title} por meio de análise acadêmica estruturada e exercícios aplicados.`,
-  };
-  const summary = isHousehold ? summaryByLanguage[normalized] : (genericSummary[normalized] || course.summary || genericSummary.en);
+  const summary = isHousehold ? summaryByLanguage[normalized] : course.summary ?? "";
 
   const stages = isHousehold
     ? buildHouseholdBudgetLesson(language).map((stage, index) => {
@@ -1577,9 +1571,36 @@ export function buildLessonBlueprint(
         pages: authoredLesson.pages,
         questions: authoredLesson.questions,
       }
-      : stage;
+      : isHousehold
+        ? stage
+        : {
+          ...stage,
+          body: [],
+          bullets: undefined,
+          table: undefined,
+          example: undefined,
+          commonMistakes: undefined,
+          riskConsiderations: undefined,
+          pages: stage.pages?.map((page) => ({
+            ...page,
+            paragraphs: [],
+            exercise: undefined,
+            learningObjectives: [],
+            definitions: [],
+            formulas: [],
+            examples: [],
+            tables: [],
+            supplementary: [],
+            references: [],
+          })),
+          questions: [],
+        };
+    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson || isHousehold
+      ? "authored"
+      : "generated";
     return {
       ...contentStage,
+      contentOrigin,
       pages: contentStage.pages?.map((page) => ({
         ...page,
         editorialStatus: page.editorialStatus ?? editorialStatus,

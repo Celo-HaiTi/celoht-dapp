@@ -64,58 +64,77 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
   }
 });
 
-test("all 60 catalog courses generate distinct, substantive lessons with five assessments", () => {
-  const firstLessonSummaries = new Set();
-  const authoredPaymentLessons = new Set([
+test("catalog blueprints keep authored content and withhold unauthored template lessons", () => {
+  const firstLessonTitles = new Set();
+  const authoredResearchLessons = new Set([
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-4",
+    "virtual-card-operations-chapter-1-lesson-1",
   ]);
   for (const course of courses) {
     const lesson = buildLessonBlueprint(course);
     assert.equal(lesson.stages.length, 60, course.id);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.questions.length === (
-        stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
-        stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
-        authoredPaymentLessons.has(stage.id)
-          ? 10
-          : 5
-      ),
+      stage.contentOrigin === "generated"
+        ? stage.questions.length === 0 &&
+          stage.body.length === 0 &&
+          stage.pages?.every((page) =>
+            page.paragraphs.length === 0 &&
+            page.exercise === undefined &&
+            page.references?.length === 0,
+          )
+        : stage.questions.length === (
+            stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
+            stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
+            authoredResearchLessons.has(stage.id)
+              ? 10
+              : 5
+          ),
     ), course.id);
-    assert.ok(lesson.stages.every((stage) => stage.commonMistakes?.length && stage.riskConsiderations?.length), course.id);
-    assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length && stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
+    assert.ok(lesson.stages.filter((stage) => stage.contentOrigin === "authored")
+      .every((stage) => stage.commonMistakes?.length && stage.riskConsiderations?.length), course.id);
+    assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length), course.id);
+    assert.ok(lesson.stages.filter((stage) => stage.contentOrigin === "authored")
+      .every((stage) => stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
-      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
-      authoredPaymentLessons.has(stage.id)
-        ? stage.pages?.[3].examples?.length === 1
-        : stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text)),
+      stage.contentOrigin === "generated"
+        ? stage.pages?.[3].paragraphs.length === 0
+        : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
+          stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
+          authoredResearchLessons.has(stage.id)
+          ? stage.pages?.[3].examples?.length === 1
+          : stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text)),
     ), course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
+      stage.contentOrigin === "generated"
+        ? stage.pages?.[4].references?.length === 0
+        : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
         ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
         : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
           ? stage.pages?.[4].references?.some((reference) => reference.url === "https://www.finra.org/investors/insights/margin-calls")
-          : authoredPaymentLessons.has(stage.id)
+          : authoredResearchLessons.has(stage.id)
             ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
-        : stage.pages?.[4].paragraphs.some((text) => text.includes("https://")),
+            : stage.pages?.[4].paragraphs.some((text) => text.includes("https://")),
     ), course.id);
     assert.equal(lesson.stages[0].title, course.lessonOutlines[0].title);
-    firstLessonSummaries.add(lesson.stages[0].pages?.[0].paragraphs[0]);
+    firstLessonTitles.add(`${course.id}:${lesson.stages[0].title}`);
   }
-  assert.equal(firstLessonSummaries.size, courses.length);
+  assert.equal(firstLessonTitles.size, courses.length);
 });
 
 test("generated lesson pages retain draft or review status until editorial approval", () => {
   const generatedCourse = courses.find((course) => course.id === "trading-risk-management");
   assert.ok(generatedCourse);
   const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
+  assert.equal(generatedLesson.stages[0].contentOrigin, "authored");
+  assert.equal(generatedLesson.stages[2].contentOrigin, "generated");
   assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "academic_review_pending"), true);
   assert.equal(generatedLesson.stages[1].pages?.every((page) => page.editorialStatus === "research_completed"), true);
   assert.ok(generatedLesson.stages.slice(2).every((stage) =>
+    stage.contentOrigin === "generated" &&
     stage.pages?.length === 5 &&
     stage.pages.every((page) => page.editorialStatus === "draft"),
   ));
@@ -124,6 +143,7 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(householdCourse);
   const householdLesson = buildLessonBlueprint(householdCourse, "en");
   assert.ok(householdLesson.stages.every((stage) =>
+    stage.contentOrigin === "authored" &&
     stage.pages?.length === 5 &&
     stage.pages.every((page) => page.editorialStatus === "draft"),
   ));
@@ -238,18 +258,48 @@ test("Card Networks and Issuing Fundamentals authors the first four cited lesson
   }
 });
 
-test("Ethereum course provides verified account, gas, and security knowledge checks", () => {
+test("Virtual Card Operations has one substantive, cited English lesson and withholds untranslated editions", () => {
+  const course = courses.find((item) => item.id === "payments-virtual-cards");
+  assert.ok(course);
+  const lessonId = "virtual-card-operations-chapter-1-lesson-1";
+  const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+  assert.ok(english);
+  assert.equal(english.contentOrigin, "authored");
+  assert.equal(english.pages?.length, 5);
+  assert.equal(english.questions.length, 10);
+  assert.ok(english.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(english.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) => reference.url.startsWith("https://")),
+  ));
+  assert.ok(english.pages?.[0].paragraphs.some((paragraph) =>
+    paragraph.includes("credential") && paragraph.includes("payment rail"),
+  ));
+
+  const french = buildLessonBlueprint(course, "fr").stages.find((stage) => stage.id === lessonId);
+  assert.ok(french);
+  assert.equal(french.contentOrigin, "generated");
+  assert.equal(french.questions.length, 0);
+  assert.ok(french.pages?.every((page) =>
+    page.paragraphs.length === 0 && page.exercise === undefined && page.references?.length === 0,
+  ));
+});
+
+test("unauthored Ethereum lessons are withheld rather than presented as researched material", () => {
   const lesson = buildLessonBlueprint({
+    id: "crypto-ethereum-smart-contracts",
     title: "Ethereum and Smart Contracts",
     summary: "Understand Ethereum accounts, gas, smart contracts, and contract risk.",
   }, "en");
 
   assert.equal(lesson.stages.length, 60);
-  assert.equal(lesson.stages.every((stage) => stage.questions.length === 5), true);
-  const accountQuestion = lesson.stages[0].questions[0];
-  assert.equal(accountQuestion.answer, 0);
-  assert.match(accountQuestion.prompt, /private key/i);
-  assert.deepEqual(accountQuestion.options?.[0], "Externally owned account");
-  assert.match(lesson.stages[0].pages?.[0].paragraphs[1] ?? "", /Ethereum Virtual Machine/i);
-  assert.match(lesson.stages[0].pages?.[2].paragraphs[1] ?? "", /Gas/i);
+  assert.ok(lesson.stages.every((stage) =>
+    stage.contentOrigin === "generated" &&
+    stage.questions.length === 0 &&
+    stage.body.length === 0 &&
+    stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
+  ));
 });

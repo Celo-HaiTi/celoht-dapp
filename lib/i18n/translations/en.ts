@@ -201,6 +201,7 @@ export const en: TranslationDictionary = {
   "course.supplementary": "Supplementary explanation",
   "course.pageNavigation": "Lesson page navigation",
   "course.pageStatusDraft": "Draft — research and academic review are incomplete.",
+  "course.lessonContentPending": "This lesson does not yet have lesson-specific researched content. Generic template material is hidden, and the lesson cannot be completed yet.",
   "course.pageStatusResearchCompleted": "Research completed — awaiting academic review.",
   "course.pageStatusReviewPending": "Academic review pending.",
   "course.pageStatusAcademicallyReviewed": "Academically reviewed.",

@@ -199,6 +199,7 @@ export const ptBR: TranslationDictionary = {
   "course.supplementary": "Explicação complementar",
   "course.pageNavigation": "Navegação das páginas da aula",
   "course.pageStatusDraft": "Rascunho — pesquisa e revisão acadêmica incompletas.",
+  "course.lessonContentPending": "Esta aula ainda não possui conteúdo pesquisado especificamente para o tema. O texto genérico de modelo está oculto e a aula ainda não pode ser concluída.",
   "course.pageStatusResearchCompleted": "Pesquisa concluída — aguardando revisão acadêmica.",
   "course.pageStatusReviewPending": "Revisão acadêmica pendente.",
   "course.pageStatusAcademicallyReviewed": "Revisado academicamente.",
