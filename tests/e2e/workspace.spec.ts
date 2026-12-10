@@ -360,6 +360,12 @@ test("Household Budget Design shows authored content and withholds filler for un
 
   await page.getByRole("button", { name: /^11\sCase studies and analysis/ }).click();
   await page.getByRole("button", { name: /^51\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Define the case question and boundaries");
+  await expect(page.getByText("A case study is easier to analyze when it begins with one focused question.", { exact: false })).toBeVisible();
+  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toHaveCount(0);
+
+  await page.getByRole("button", { name: /^12\sFinal examination and project/ }).click();
+  await page.getByRole("button", { name: /^56\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 
