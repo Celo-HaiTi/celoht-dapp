@@ -77,12 +77,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <div className="hero-proof-strip" aria-label="CeloHT workspace highlights">
-          <div><span>01</span><p><strong>Celo ecosystem</strong><small>Wallet-first infrastructure</small></p></div>
-          <div><span>02</span><p><strong>Learn & build</strong><small>Practical academy resources</small></p></div>
-          <div><span>03</span><p><strong>Community impact</strong><small>Projects with real context</small></p></div>
-        </div>
-
         <header id="workspace" className="workspace-intro mt-2 flex flex-col justify-between gap-5 border-b border-white/10 pb-7 pt-5 sm:flex-row sm:items-end">
           <div><p className="section-kicker">{t("navigation.workspace")}</p><h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t("overview.workspaceTitle")}</h2><p className="mt-2 max-w-xl text-sm leading-6 text-parchment-100/62">{t("overview.workspaceDescription")}</p></div>
           <div className="hidden text-right sm:block"><p className="text-xs text-parchment-100/42">{isConnected ? t("overview.connectedWalletStatus") : t("overview.workspaceStatus")}</p><p className="mt-1 font-mono text-xs text-parchment-100/72">{isConnected && address ? shortenAddress(address) : t("overview.walletNotConnected")}</p></div>
@@ -90,12 +84,12 @@ export default function HomePage() {
 
         <section className="mt-7" aria-labelledby="actions-heading">
           <div className="flex items-end justify-between gap-4"><div><p className="section-kicker">{t("overview.nextMove")}</p><h2 id="actions-heading" className="mt-1 font-display text-xl font-semibold text-white">{t("overview.exploreCeloht")}</h2></div><span className="hidden text-xs text-parchment-100/40 sm:block">{t("common.open")}</span></div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="module-collection mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-12">
             {modules.map(({ label, eyebrow, description, href, icon: Icon, action, tone }, index) => (
               <Link
                 key={href}
                 href={href}
-                className={`module-card module-card-${tone} reveal-delay-${index} group`}
+                className={`module-card module-card-${tone} module-card-${index} reveal-delay-${index} group`}
                 onPointerMove={trackModuleCardPointer}
                 onPointerLeave={resetModuleCardPointer}
               >

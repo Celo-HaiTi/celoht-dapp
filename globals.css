@@ -2340,6 +2340,48 @@ textarea:focus,
   animation: module-card-enter 680ms var(--celoht-ease) both;
 }
 
+.module-collection .module-card {
+  min-height: 15.5rem;
+}
+
+.module-collection .module-card-0 {
+  grid-column: span 6;
+  min-height: 17.5rem;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(245, 200, 66, 0.12), transparent 11rem),
+    linear-gradient(145deg, rgba(245, 200, 66, 0.12), rgba(15, 27, 45, 0.86) 68%);
+}
+
+.module-collection .module-card-1 {
+  grid-column: span 6;
+  min-height: 17.5rem;
+}
+
+.module-collection .module-card-2 {
+  grid-column: span 5;
+}
+
+.module-collection .module-card-3 {
+  grid-column: span 7;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(76, 146, 113, 0.16), transparent 12rem),
+    linear-gradient(145deg, rgba(76, 146, 113, 0.12), rgba(15, 27, 45, 0.86) 68%);
+}
+
+.module-card-0 h3,
+.module-card-1 h3 {
+  max-width: 11ch;
+  font-size: clamp(1.55rem, 2vw, 2rem);
+  line-height: 1.05;
+}
+
+.module-card-0 > p:nth-of-type(2),
+.module-card-1 > p:nth-of-type(2),
+.module-card-2 > p:nth-of-type(2),
+.module-card-3 > p:nth-of-type(2) {
+  max-width: 38rem;
+}
+
 .module-card::before {
   background:
     radial-gradient(
@@ -2497,6 +2539,13 @@ textarea:focus,
   .hero-brief {
     margin-right: 1.5rem;
   }
+
+  .module-collection .module-card-0,
+  .module-collection .module-card-1,
+  .module-collection .module-card-2,
+  .module-collection .module-card-3 {
+    grid-column: span 6;
+  }
 }
 
 @media (max-width: 639px) {
@@ -2561,6 +2610,14 @@ textarea:focus,
     min-height: 14rem;
     border-radius: 1rem;
     padding: 1.15rem;
+  }
+
+  .module-collection .module-card-0,
+  .module-collection .module-card-1,
+  .module-collection .module-card-2,
+  .module-collection .module-card-3 {
+    grid-column: 1 / -1;
+    min-height: 13.75rem;
   }
 }
 
