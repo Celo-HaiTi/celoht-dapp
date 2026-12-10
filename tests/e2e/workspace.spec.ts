@@ -354,6 +354,12 @@ test("Household Budget Design shows authored content and withholds filler for un
 
   await page.getByRole("button", { name: /^10\sTools and worksheet practice/ }).click();
   await page.getByRole("button", { name: /^46\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Start with the question, not the worksheet");
+  await expect(page.getByText("A financial tool is useful when it answers a clearly stated question.", { exact: false })).toBeVisible();
+  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toHaveCount(0);
+
+  await page.getByRole("button", { name: /^11\sCase studies and analysis/ }).click();
+  await page.getByRole("button", { name: /^51\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 

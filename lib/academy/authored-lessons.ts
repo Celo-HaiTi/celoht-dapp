@@ -68,6 +68,11 @@ import { authoredHouseholdFairnessPrinciplesLesson } from "./authored-household-
 import { authoredHouseholdFairnessWorkedApplicationLesson } from "./authored-household-fairness-worked-application.ts";
 import { authoredHouseholdFairnessPracticalExerciseLesson } from "./authored-household-fairness-practical-exercise.ts";
 import { authoredHouseholdFairnessKnowledgeCheckLesson } from "./authored-household-fairness-knowledge-check.ts";
+import { authoredHouseholdToolsFoundationsLesson } from "./authored-household-tools-foundations.ts";
+import { authoredHouseholdToolsWorksheetDesignLesson } from "./authored-household-tools-worksheet-design.ts";
+import { authoredHouseholdToolsWorkedApplicationLesson } from "./authored-household-tools-worked-application.ts";
+import { authoredHouseholdToolsPracticalExerciseLesson } from "./authored-household-tools-practical-exercise.ts";
+import { authoredHouseholdToolsKnowledgeCheckLesson } from "./authored-household-tools-knowledge-check.ts";
 import {
   authoredHouseholdBudgetPrinciplesEsLesson,
   authoredHouseholdBudgetPrinciplesFrLesson,
@@ -407,6 +412,11 @@ const authoredLessons = new Map(
     authoredHouseholdFairnessWorkedApplicationLesson,
     authoredHouseholdFairnessPracticalExerciseLesson,
     authoredHouseholdFairnessKnowledgeCheckLesson,
+    authoredHouseholdToolsFoundationsLesson,
+    authoredHouseholdToolsWorksheetDesignLesson,
+    authoredHouseholdToolsWorkedApplicationLesson,
+    authoredHouseholdToolsPracticalExerciseLesson,
+    authoredHouseholdToolsKnowledgeCheckLesson,
     authoredHouseholdBudgetPrinciplesHtLesson,
     authoredHouseholdBudgetPrinciplesEsLesson,
     authoredHouseholdBudgetPrinciplesFrLesson,
