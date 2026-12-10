@@ -25,7 +25,7 @@ test("household budget lesson contains real educational material and required st
   assert.equal(lesson.stages[23].contentOrigin, "authored");
   assert.equal(lesson.stages[24].contentOrigin, "authored");
   assert.equal(lesson.stages[25].contentOrigin, "authored");
-  assert.ok(lesson.stages.slice(27).every((stage) =>
+  assert.ok(lesson.stages.slice(30).every((stage) =>
     stage.contentOrigin === "generated" &&
     stage.questions.length === 0 &&
     stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
@@ -54,7 +54,7 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.ok(lesson.stages[0].pages?.every((page) => page.paragraphs.length > 0), language);
     const unauthoredStages = lesson.stages.filter((_, index) =>
       language === "en"
-        ? index >= 27
+        ? index >= 30
         : index !== 0 &&
           index !== 1 &&
           index !== 11 &&
@@ -176,6 +176,9 @@ test("catalog blueprints keep authored content and withhold unauthored template 
     "household-budget-design-chapter-5-lesson-5",
     "household-budget-design-chapter-6-lesson-1",
     "household-budget-design-chapter-6-lesson-2",
+    "household-budget-design-chapter-6-lesson-3",
+    "household-budget-design-chapter-6-lesson-4",
+    "household-budget-design-chapter-6-lesson-5",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
     "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
@@ -267,7 +270,7 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(householdLesson.stages[25].pages?.every((page) =>
     page.editorialStatus === "research_completed",
   ));
-  assert.ok(householdLesson.stages.slice(27).every((stage) =>
+  assert.ok(householdLesson.stages.slice(30).every((stage) =>
     stage.contentOrigin === "generated" &&
     stage.pages?.length === 5 &&
     stage.questions.length === 0 &&
@@ -278,6 +281,66 @@ test("generated lesson pages retain draft or review status until editorial appro
       page.references?.length === 0,
     ),
   ));
+});
+
+test("Household Budget Design debt worked application compares explicit repayment scenarios", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  const lesson = buildLessonBlueprint(course);
+  const stage = lesson.stages.find((item) =>
+    item.id === "household-budget-design-chapter-6-lesson-3",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.questions.length, 10);
+  assert.equal(stage.pages?.length, 5);
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.paragraphs.length >= 3 &&
+    page.references?.some((reference) => reference.url.startsWith("https://")),
+  ));
+  assert.equal(stage.pages?.[3].examples?.length, 1);
+});
+
+test("Household Budget Design debt practical exercise keeps unverified claims separate", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  const lesson = buildLessonBlueprint(course);
+  const stage = lesson.stages.find((item) =>
+    item.id === "household-budget-design-chapter-6-lesson-4",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.questions.length, 10);
+  assert.equal(stage.pages?.length, 5);
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.paragraphs.length >= 3 &&
+    page.references?.some((reference) => reference.url.startsWith("https://")),
+  ));
+  assert.equal(stage.pages?.[3].examples?.length, 1);
+});
+
+test("Household Budget Design debt knowledge check assesses evidence and limits", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  const lesson = buildLessonBlueprint(course);
+  const stage = lesson.stages.find((item) =>
+    item.id === "household-budget-design-chapter-6-lesson-5",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.questions.length, 10);
+  assert.equal(stage.pages?.length, 5);
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.paragraphs.length >= 3 &&
+    page.references?.some((reference) => reference.url.startsWith("https://")),
+  ));
+  assert.equal(stage.pages?.[3].examples?.length, 1);
 });
 
 test("authored trading lesson is complete, cited, and localized without English fallback", () => {

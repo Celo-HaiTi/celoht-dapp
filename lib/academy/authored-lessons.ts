@@ -50,6 +50,9 @@ import {
   authoredHouseholdSavingsKnowledgeCheckLesson,
 } from "./authored-household-debt-foundations.ts";
 import { authoredHouseholdDebtPrinciplesLesson } from "./authored-household-debt-principles.ts";
+import { authoredHouseholdDebtWorkedApplicationLesson } from "./authored-household-debt-worked-application.ts";
+import { authoredHouseholdDebtPracticalExerciseLesson } from "./authored-household-debt-practical-exercise.ts";
+import { authoredHouseholdDebtKnowledgeCheckLesson } from "./authored-household-debt-knowledge-check.ts";
 import {
   authoredHouseholdBudgetPrinciplesEsLesson,
   authoredHouseholdBudgetPrinciplesFrLesson,
@@ -371,6 +374,9 @@ const authoredLessons = new Map(
     authoredHouseholdSavingsKnowledgeCheckLesson,
     authoredHouseholdDebtFoundationsLesson,
     authoredHouseholdDebtPrinciplesLesson,
+    authoredHouseholdDebtWorkedApplicationLesson,
+    authoredHouseholdDebtPracticalExerciseLesson,
+    authoredHouseholdDebtKnowledgeCheckLesson,
     authoredHouseholdBudgetPrinciplesHtLesson,
     authoredHouseholdBudgetPrinciplesEsLesson,
     authoredHouseholdBudgetPrinciplesFrLesson,
