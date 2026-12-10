@@ -3795,3 +3795,237 @@ textarea {
     border-radius: 0.95rem;
   }
 }
+
+/* A quieter surface system keeps the brand premium without relying on glow effects. */
+.app-sidebar {
+  border-right-color: rgba(208, 221, 239, 0.1);
+  background: linear-gradient(180deg, #0d1727 0%, #09111e 100%);
+  box-shadow: 0.75rem 0 2.5rem rgba(1, 5, 12, 0.14);
+}
+
+.app-header {
+  border-bottom-color: rgba(208, 221, 239, 0.1);
+  background: rgba(9, 16, 29, 0.94);
+  box-shadow: 0 0.5rem 1.75rem rgba(1, 5, 12, 0.12);
+}
+
+.workspace-panel,
+.premium-card,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.identity-panel,
+.activity-card,
+.activity-empty,
+.agent-onboarding,
+.agent-list-status,
+.agent-empty,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel {
+  border-color: rgba(208, 221, 239, 0.12);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.022), transparent 48%),
+    rgba(15, 27, 43, 0.94);
+  box-shadow:
+    0 1rem 2.5rem rgba(1, 5, 12, 0.19),
+    inset 0 1px rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(12px) saturate(108%);
+}
+
+.workspace-panel::before,
+.premium-card::after,
+.workspace-panel::after,
+.wallet-panel::after,
+.course-card::after,
+.profile-panel::after,
+.settings-panel::after,
+.agent-onboarding::after,
+.reforest-workspace::after,
+.surface-panel::after {
+  display: none;
+}
+
+.cinematic-hero {
+  min-height: 28rem;
+  border-color: rgba(208, 221, 239, 0.14);
+  border-radius: 1.4rem;
+  background: linear-gradient(112deg, #111e30 0%, #0e1a2a 64%, #10211f 100%);
+  box-shadow:
+    0 1.75rem 4.5rem rgba(1, 5, 12, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+.cinematic-hero::before {
+  background:
+    radial-gradient(ellipse at 86% 48%, rgba(76, 146, 113, 0.09), transparent 25rem);
+  mask-image: none;
+  opacity: 1;
+}
+
+.cinematic-hero::after {
+  background: radial-gradient(circle, rgba(245, 200, 66, 0.055), transparent 70%);
+  filter: none;
+}
+
+.hero-brief {
+  border-color: rgba(208, 221, 239, 0.15);
+  border-radius: 1rem;
+  background: linear-gradient(150deg, rgba(20, 35, 51, 0.96), rgba(13, 27, 37, 0.96));
+  box-shadow:
+    0 1rem 2.5rem rgba(1, 5, 12, 0.24),
+    inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.module-collection .module-card {
+  border-color: rgba(var(--module-rgb), 0.16);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(var(--module-rgb), 0.055), transparent 15rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.022), transparent 48%),
+    rgba(15, 27, 43, 0.94);
+  box-shadow:
+    0 1rem 2.5rem rgba(1, 5, 12, 0.18),
+    inset 0 1px rgba(255, 255, 255, 0.025);
+  animation: none;
+}
+
+.module-card::before {
+  background:
+    radial-gradient(
+      20rem circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 40%),
+      rgba(var(--module-rgb), 0.07),
+      transparent 72%
+    );
+}
+
+.module-card::after {
+  width: 2rem;
+  opacity: 0.42;
+}
+
+.module-card:hover::after,
+.module-card:focus-visible::after {
+  width: 3rem;
+  opacity: 0.75;
+}
+
+.module-card:hover .module-icon,
+.module-card:focus-visible .module-icon {
+  transform: translateY(-1px);
+  box-shadow: 0 0.4rem 1rem rgba(1, 5, 12, 0.16);
+}
+
+.workspace-panel,
+.module-card {
+  transition:
+    transform 220ms var(--celoht-ease),
+    border-color 220ms var(--celoht-ease),
+    box-shadow 220ms var(--celoht-ease);
+}
+
+.workspace-panel:hover {
+  border-color: rgba(248, 220, 143, 0.2);
+  box-shadow:
+    0 1.25rem 3rem rgba(1, 5, 12, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .module-card:hover {
+    border-color: rgba(var(--module-rgb), 0.3);
+    box-shadow:
+      0 1.25rem 3rem rgba(1, 5, 12, 0.24),
+      inset 0 1px rgba(255, 255, 255, 0.035);
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .module-collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .module-collection .module-card-0,
+  .module-collection .module-card-1,
+  .module-collection .module-card-2,
+  .module-collection .module-card-3 {
+    grid-column: span 1;
+    min-height: 15rem;
+  }
+}
+
+@media (max-width: 1279px) {
+  .cinematic-hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 1.5rem;
+  }
+
+  .cinematic-hero .hero-copy {
+    max-width: 42rem;
+    padding: 3rem 2.25rem 1.75rem;
+  }
+
+  .cinematic-hero .hero-brief {
+    width: auto;
+    max-width: 30rem;
+    margin: 0 2.25rem;
+  }
+
+  .hero-logo-orbit,
+  .ecosystem-visual {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 639px) {
+  .cinematic-hero {
+    border-radius: 1.05rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .cinematic-hero .hero-copy {
+    padding: 2rem 1.15rem 1.25rem;
+  }
+
+  .cinematic-hero .hero-brief {
+    margin: 0 1.1rem;
+  }
+
+  .hero-logo-orbit {
+    top: 2rem;
+    right: 0.5rem;
+    width: 11rem;
+    opacity: 0.08;
+  }
+
+  .ecosystem-visual {
+    display: none;
+  }
+
+  .hero-actions {
+    gap: 0.55rem;
+  }
+
+  .hero-primary-action,
+  .hero-secondary-action {
+    min-height: 2.85rem;
+    border-radius: 0.68rem;
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-card,
+  .module-card::before,
+  .module-card::after,
+  .module-icon {
+    animation: none;
+    transition: none;
+  }
+}
