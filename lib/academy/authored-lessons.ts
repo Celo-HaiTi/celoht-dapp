@@ -9,6 +9,11 @@ import { authoredVirtualCardOperationsEsLesson } from "./authored-virtual-card-o
 import { authoredVirtualCardOperationsFrLesson } from "./authored-virtual-card-operations-fr.ts";
 import { authoredVirtualCardOperationsHtLesson } from "./authored-virtual-card-operations-ht.ts";
 import { authoredVirtualCardOperationsPtBrLesson } from "./authored-virtual-card-operations-pt-BR.ts";
+import { authoredHouseholdBudgetDesignLesson } from "./authored-household-budget-design.ts";
+import { authoredHouseholdBudgetDesignEsLesson } from "./authored-household-budget-design-es.ts";
+import { authoredHouseholdBudgetDesignFrLesson } from "./authored-household-budget-design-fr.ts";
+import { authoredHouseholdBudgetDesignHtLesson } from "./authored-household-budget-design-ht.ts";
+import { authoredHouseholdBudgetDesignPtBrLesson } from "./authored-household-budget-design-pt-BR.ts";
 
 type AuthoredLesson = {
   courseId: string;
@@ -285,6 +290,11 @@ const authoredLessons = new Map(
     authoredVirtualCardOperationsEsLesson,
     authoredVirtualCardOperationsFrLesson,
     authoredVirtualCardOperationsPtBrLesson,
+    authoredHouseholdBudgetDesignLesson,
+    authoredHouseholdBudgetDesignHtLesson,
+    authoredHouseholdBudgetDesignEsLesson,
+    authoredHouseholdBudgetDesignFrLesson,
+    authoredHouseholdBudgetDesignPtBrLesson,
   ].map((lesson) => [
     `${lesson.courseId}:${lesson.lessonId}:${lesson.language}`,
     lesson,

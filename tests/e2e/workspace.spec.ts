@@ -51,15 +51,15 @@ test("Academy keeps courses available under review and persists lesson assessmen
   await page.getByRole("button", { name: "Bookmark lesson" }).click();
   await expect(page.getByRole("button", { name: "Remove lesson bookmark" })).toHaveAttribute("aria-pressed", "true");
 
-  const correctOption = page.getByRole("radio").nth(3);
+  const correctOption = page.getByRole("radio").first();
   await correctOption.check();
-  await page.getByRole("button", { name: "Check answer" }).nth(1).click();
+  await page.getByRole("button", { name: "Check answer" }).first().click();
   await expect(page.getByText(/Correct\./).first()).toBeVisible();
   await pageNavigation.getByRole("button").nth(4).click();
   await page.getByRole("button", { name: "Mark page read" }).click();
   await page.reload();
   await expect(page.getByText(/under development and editorial and academic review/i)).toBeVisible();
-  await expect(page.getByRole("radio").nth(3)).toBeChecked();
+  await expect(page.getByRole("radio").first()).toBeChecked();
   await expect(page.getByText(/Correct\./).first()).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Lesson page navigation" }).getByRole("button").nth(4)).toHaveClass(/is-read/);
   await expect(page.getByRole("button", { name: "Remove lesson bookmark" })).toHaveAttribute("aria-pressed", "true");
@@ -67,7 +67,7 @@ test("Academy keeps courses available under review and persists lesson assessmen
   const languageSelector = page.locator(".academy-language-selector select");
   await languageSelector.selectOption("fr");
   await expect(page.getByRole("navigation", { name: "Navigation entre les pages de la leçon" })).toBeVisible();
-  await expect(page.getByText("Brouillon — recherche et révision académique incomplètes.").first()).toBeVisible();
+  await expect(page.getByText("Recherche terminée — en attente de révision académique.").first()).toBeVisible();
   await languageSelector.selectOption("en");
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -210,6 +210,39 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
   await expect(page.getByText(/This lesson focuses on/i)).toHaveCount(0);
   await expect(page.getByText(/Application prompt:/i)).toHaveCount(0);
   await expect(page.getByText(/Worked case: A learner assessing/i)).toHaveCount(0);
+
+  const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(mobileWidth).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopWidth).toBeLessThanOrEqual(1440);
+});
+
+test("Household Budget Design shows the complete first lesson in five languages and withholds filler", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/financial-literacy-household-budget-design/");
+  await expect(page.getByRole("heading", { name: "Household Budget Design" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A household budget is a decision plan, not a judgment" })).toBeVisible();
+  await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  await expect(page.locator('a[href="https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/"]')).toBeVisible();
+
+  const englishPageTitle = "A household budget is a decision plan, not a judgment";
+  const languageSelector = page.locator(".academy-language-selector select");
+  for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+    await languageSelector.selectOption(language);
+    await expect(page.locator(".lesson-page-title")).toBeVisible();
+    await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+    await expect(page.locator(".lesson-page-navigation button")).toHaveCount(5);
+    await expect(page.getByText(/This lesson explains a practical idea in clear language|Application prompt:/i)).toHaveCount(0);
+    if (language !== "en") {
+      await expect(page.locator(".lesson-page-title")).not.toHaveText(englishPageTitle);
+    }
+  }
+
+  await languageSelector.selectOption("en");
+  await page.getByRole("button", { name: /^2\s/ }).click();
+  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(mobileWidth).toBeLessThanOrEqual(390);
