@@ -41,8 +41,8 @@ test("governance page reads only proposals from the verified Celo Sepolia backen
   assert.match(page, /result\.contract\.chainId === supportedNetworkConfig\.id/);
   assert.match(page, /expectedGovernance\?\.toLowerCase\(\)/);
   assert.match(page, /expectedUsdm\?\.toLowerCase\(\)/);
-  assert.match(page, /verified governance API returned no proposals/);
-  assert.match(page, /does not grant proposer authority or submit votes/);
+  assert.match(page, /governance\.noProposals/);
+  assert.match(page, /governance\.readOnly/);
   assert.doesNotMatch(page, /writeContract|voteOnProposal|createProposal/);
 });
 

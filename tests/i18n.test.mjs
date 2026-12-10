@@ -87,6 +87,9 @@ test("key localized routes contain no known English-only UI literals", () => {
     "app/about/page.tsx",
     "app/privacy/page.tsx",
     "app/terms/page.tsx",
+    "app/agents/page.tsx",
+    "page (7).tsx",
+    "page (3).tsx",
   ];
   const forbidden = [
     "Testnet wallet",

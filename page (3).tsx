@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Badge } from "@/components/ui/Badge";
 import { agents } from "@/lib/data/agents";
+import { useI18n } from "@/lib/i18n/context";
 
 // Bounding box roughly covering the Ouest department pilot region, used
 // to project lat/lng onto a simple 0-100 percentage grid for this
@@ -21,16 +22,17 @@ function project(lat: number, lng: number) {
 }
 
 export default function AgentMapPage() {
+  const { t } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const active = useMemo(() => agents.filter((a) => a.status === "Active"), []);
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Agents", href: "/agents" }, { label: "Map" }]} />
+      <Breadcrumbs items={[{ label: t("common.agents"), href: "/agents" }, { label: t("navigation.overview") }]} />
       <PageHero
-        eyebrow="Agent Network · Map"
-        title="Nearby agents"
-        lead="A lightweight built-in visualization of active agents by region. A production deployment would swap this panel for a full map provider (Mapbox, Leaflet, or Google Maps) — see docs/ARCHITECTURE.md."
+        eyebrow={`${t("agentPilot.network")} · Map`}
+        title={t("agentMap.title")}
+        lead={t("agentMap.description")}
       />
 
       <Section>
@@ -71,7 +73,7 @@ export default function AgentMapPage() {
 
           <div className="space-y-3">
             <h2 className="font-display text-lg font-semibold">
-              {selected ? "Selected agent" : `${active.length} active agents`}
+              {selected ? t("agentMap.selected") : t("agentMap.activeCount", { count: active.length })}
             </h2>
             {active
               .filter((a) => !selected || a.address === selected)
@@ -84,7 +86,7 @@ export default function AgentMapPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-medium">{agent.displayName}</span>
-                    <Badge tone="forest">Active</Badge>
+                    <Badge tone="forest">{t("agentMap.active")}</Badge>
                   </div>
                   <p className="text-ink-soft dark:text-parchment-100/60 mt-1">{agent.region}</p>
                 </button>

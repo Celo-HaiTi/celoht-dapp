@@ -30,8 +30,10 @@ import {
 } from "@/components/ui/Card";
 import { celoSepolia } from "wagmi/chains";
 import { useWalletChainId } from "@/lib/web3/useWalletChainId";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function AgentsPage() {
+  const { t } = useI18n();
   const { address, isConnected } = useAccount();
   const chainId = useWalletChainId();
   const { switchChain, isPending: isSwitching } = useSwitchChain();
@@ -82,7 +84,7 @@ export default function AgentsPage() {
   async function register() {
     if (chainId !== celoSepolia.id) {
       setError(
-        "Switch to Celo Sepolia (11142220) before submitting this transaction.",
+        t("wallet.wrongNetworkDescription"),
       );
       return;
     }
@@ -131,7 +133,7 @@ export default function AgentsPage() {
       }
     } catch (cause) {
       setError(
-        cause instanceof Error ? cause.message : "Agent registration failed.",
+        cause instanceof Error ? cause.message         : t("agents.registrationFailed"),
       );
     }
   }
@@ -153,23 +155,23 @@ export default function AgentsPage() {
     return (
       <>
         <PageHero
-          eyebrow="CeloHT · Agent Network"
-          title="Agent registration failed"
-          lead="The wallet transaction was submitted but the blockchain receipt did not confirm it. No agent registration is reported."
+          eyebrow={`CeloHT · ${t("agents.network")}`}
+          title={t("agents.registrationFailed")}
+          lead={t("agents.registrationFailedLead")}
         />
         <Section>
           <Card className="max-w-2xl">
             <CardHeader>
               <CircleAlert size={18} aria-hidden="true" />
-              <CardTitle>Transaction failed</CardTitle>
+              <CardTitle>{t("agents.transactionFailed")}</CardTitle>
             </CardHeader>
             <CardDescription>
               {approvalReceipt.isError
-                ? "USDm approval was rejected or reverted."
-                : "Agent registration was rejected or reverted."}
+                ? t("agents.approvalRejected")
+                : t("agents.registrationRejected")}
             </CardDescription>
             <Button className="mt-5" onClick={resetRegistration}>
-              Try again
+              {t("agents.tryAgain")}
             </Button>
           </Card>
         </Section>
@@ -180,52 +182,50 @@ export default function AgentsPage() {
   return (
     <>
       <PageHero
-        eyebrow="CeloHT · Agent Network"
-        title="A registry, not a fabricated directory"
-        lead="The deployed registry exposes wallet, status, and verification state. Profile metadata and a searchable directory require a separate indexed backend."
+        eyebrow={`CeloHT · ${t("agents.network")}`}
+        title={t("agents.registryTitle")}
+        lead={t("agents.registryLead")}
       />
       <Section>
         <Link
           href="/agents/pilot"
           className="mb-5 inline-flex min-h-11 items-center rounded-lg border border-gold-500/30 px-4 py-2 text-sm font-semibold text-gold-300 hover:border-gold-300"
         >
-          Test the public agent application and service simulations →
+          {t("agents.pilotLink")} →
         </Link>
         <Card className="max-w-2xl">
           <CardHeader>
             <Users size={18} aria-hidden="true" />
-            <CardTitle>My registry status</CardTitle>
+            <CardTitle>{t("agents.registryStatus")}</CardTitle>
           </CardHeader>
           <CardDescription>
             {!isConnected
-              ? "Connect your wallet to inspect the official agent registry."
+              ? t("agents.connectRegistry")
               : !configured
-                ? "CeloHTAgentRegistry or USDm is unavailable on this network."
+                ? t("agents.registryUnavailable")
                 : agentId.isLoading
-                  ? "Loading registry state…"
+                  ? t("agents.loadingRegistry")
                   : id
-                    ? `Agent ID ${id}. Active: ${record ? String(record[3]) : "Unavailable"}. Verified: ${record ? String(record[4]) : "Unavailable"}.`
-                    : "This wallet is not registered as an agent."}
+                    ? t("agents.agentIdActiveVerified", { id, active: record ? String(record[3]) : t("common.unavailable"), verified: record ? String(record[4]) : t("common.unavailable") })
+                    : t("agents.notRegistered")}
           </CardDescription>
         </Card>
       </Section>
-      <Section eyebrow="Registration" title="Become an agent">
+      <Section eyebrow={t("agents.registration")} title={t("agents.becomeAgent")}>
         <Card className="max-w-2xl">
           <CardHeader>
             <UserRound size={18} aria-hidden="true" />
-            <CardTitle>Register on Celo Sepolia</CardTitle>
+            <CardTitle>{t("agents.registerSepolia")}</CardTitle>
           </CardHeader>
           <CardDescription>
-            Registration charges the official USDm fee and creates an active,
-            unverified registry record. Coordinator verification is a separate
-            role-controlled operation.
+            {t("agents.registrationDescription")}
           </CardDescription>
           {configured && (
             <p className="mt-4 text-sm">
-              Fee:{" "}
+              {t("agents.fee")}:{" "}
               {typeof registrationFee.data === "bigint"
                 ? `${formatUnits(registrationFee.data, 18)} USDm`
-                : "Unavailable"}
+                : t("common.unavailable")}
             </p>
           )}
           {!isConnected ? (
@@ -236,11 +236,11 @@ export default function AgentsPage() {
               onClick={() => switchChain({ chainId: celoSepolia.id })}
               disabled={isSwitching}
             >
-              {isSwitching ? "Switching..." : "Switch to Celo Sepolia"}
+              {isSwitching ? t("settings.switching") : t("agents.switchSepolia")}
             </Button>
           ) : id ? (
             <p className="mt-4 text-sm text-cyan-200">
-              This wallet already has an agent record.
+              {t("agents.alreadyRegistered")}
             </p>
           ) : (
             <Button
@@ -254,28 +254,28 @@ export default function AgentsPage() {
               }
             >
               {isPending
-                ? "Confirm in wallet…"
+                ? t("agents.confirmWallet")
                 : approvalHash && approvalReceipt.isSuccess
-                  ? "Continue registration"
-                  : "Register agent"}
+                  ? t("agents.continueRegistration")
+                  : t("agents.registerAgent")}
             </Button>
           )}
           {approvalHash && !approvalReceipt.isSuccess && (
-            <p className="mt-3 text-sm">USDm approval pending confirmation.</p>
+            <p className="mt-3 text-sm">{t("agents.approvalPending")}</p>
           )}
           {approvalHash && approvalReceipt.isSuccess && !registrationHash && (
             <p className="mt-3 text-sm">
-              USDm approval confirmed. Continue registration when ready.
+              {t("agents.approvalConfirmed")}
             </p>
           )}
           {registrationHash && !registrationReceipt.isSuccess && (
             <p className="mt-3 text-sm">
-              Registration submitted, waiting for confirmation.
+              {t("agents.registrationSubmitted")}
             </p>
           )}
           {registrationReceipt.isSuccess && (
             <p className="mt-3 text-sm text-cyan-200">
-              Registration confirmed on-chain.
+              {t("agents.registrationConfirmed")}
             </p>
           )}
           {error && (
@@ -289,11 +289,9 @@ export default function AgentsPage() {
           )}
         </Card>
       </Section>
-      <Section eyebrow="Data boundary" title="Identity is off-chain">
+      <Section eyebrow={t("agents.dataBoundary")} title={t("agents.identityOffChain")}>
         <p className="max-w-2xl text-sm text-ink-soft dark:text-parchment-100/70">
-          The contract does not store KYC documents or profile records.
-          Sensitive identity data must remain in an authenticated backend and is
-          not exposed by this page.
+          {t("agents.identityDescription")}
         </p>
       </Section>
     </>
