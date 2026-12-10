@@ -3797,6 +3797,40 @@ textarea {
 }
 
 /* A quieter surface system keeps the brand premium without relying on glow effects. */
+:root {
+  --celoht-ink-strong: #ffffff;
+  --celoht-ink: rgba(238, 242, 246, 0.9);
+  --celoht-ink-muted: rgba(238, 242, 246, 0.72);
+  --celoht-surface-1: rgba(15, 27, 43, 0.94);
+  --celoht-surface-2: rgba(22, 38, 57, 0.94);
+  --celoht-stroke: rgba(208, 221, 239, 0.13);
+  --celoht-stroke-strong: rgba(248, 220, 143, 0.3);
+  --celoht-shadow: 0 1rem 2.5rem rgba(1, 5, 12, 0.2), inset 0 1px rgba(255, 255, 255, 0.025);
+  --celoht-shadow-hover: 0 1.25rem 3rem rgba(1, 5, 12, 0.24), inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgba(245, 200, 66, 0.28);
+  color: #ffffff;
+}
+
 .app-sidebar {
   border-right-color: rgba(208, 221, 239, 0.1);
   background: linear-gradient(180deg, #0d1727 0%, #09111e 100%);
@@ -3825,7 +3859,9 @@ textarea {
 .learning-progress,
 .reforest-workspace,
 .trust-panel,
-.surface-panel {
+.surface-panel,
+.notification-history-list,
+.notification-history-empty {
   border-color: rgba(208, 221, 239, 0.12);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.022), transparent 48%),
@@ -3927,11 +3963,87 @@ textarea {
     box-shadow 220ms var(--celoht-ease);
 }
 
+.premium-card,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.identity-panel,
+.activity-card,
+.activity-empty,
+.agent-onboarding,
+.agent-list-status,
+.agent-empty,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel,
+.notification-history-list,
+.notification-history-empty,
+.dashboard-destination {
+  animation: none;
+  transition:
+    transform 220ms var(--celoht-ease),
+    border-color 220ms var(--celoht-ease),
+    box-shadow 220ms var(--celoht-ease),
+    background-color 220ms var(--celoht-ease);
+}
+
+.page-hero {
+  border-bottom-color: rgba(208, 221, 239, 0.12);
+  background: radial-gradient(ellipse at 86% 45%, rgba(76, 146, 113, 0.045), transparent 25rem);
+}
+
+.page-hero::after {
+  width: 3rem;
+  box-shadow: none;
+  opacity: 0.72;
+}
+
+.page-hero-title,
+.page-section-title {
+  text-shadow: none;
+}
+
+.page-hero-lead {
+  color: rgba(238, 242, 246, 0.76);
+  line-height: 1.72;
+}
+
+.section-kicker {
+  color: rgba(248, 220, 143, 0.8);
+  letter-spacing: 0.15em;
+}
+
 .workspace-panel:hover {
   border-color: rgba(248, 220, 143, 0.2);
   box-shadow:
     0 1.25rem 3rem rgba(1, 5, 12, 0.22),
     inset 0 1px rgba(255, 255, 255, 0.035);
+  transform: translateY(-2px);
+}
+
+.premium-card:hover,
+.wallet-panel:hover,
+.course-card:hover,
+.profile-panel:hover,
+.security-panel:hover,
+.settings-panel:hover,
+.identity-panel:hover,
+.activity-card:hover,
+.activity-empty:hover,
+.agent-onboarding:hover,
+.agent-list-status:hover,
+.agent-empty:hover,
+.learning-progress:hover,
+.reforest-workspace:hover,
+.trust-panel:hover,
+.surface-panel:hover,
+.notification-history-list:hover,
+.notification-history-empty:hover,
+.dashboard-destination:hover {
+  transform: translateY(-2px);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -4020,12 +4132,91 @@ textarea {
   }
 }
 
+@media (max-width: 639px) {
+  .page-hero {
+    padding-bottom: 1.8rem;
+  }
+
+  .page-hero-title {
+    max-width: 13ch;
+    font-size: clamp(2.1rem, 9vw, 2.7rem);
+    line-height: 1.02;
+  }
+
+  .page-hero-lead {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .page-section {
+    padding-top: 1.7rem;
+    padding-bottom: 1.7rem;
+  }
+
+  .dashboard-status-card,
+  .help-card {
+    min-height: 0;
+  }
+
+  .notification-history-item {
+    padding: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .premium-card,
+  .workspace-panel,
   .module-card,
+  .wallet-panel,
+  .course-card,
+  .profile-panel,
+  .security-panel,
+  .settings-panel,
+  .identity-panel,
+  .activity-card,
+  .activity-empty,
+  .agent-onboarding,
+  .agent-list-status,
+  .agent-empty,
+  .learning-progress,
+  .reforest-workspace,
+  .trust-panel,
+  .surface-panel,
+  .notification-history-list,
+  .notification-history-empty,
+  .dashboard-destination,
   .module-card::before,
   .module-card::after,
   .module-icon {
     animation: none;
     transition: none;
+  }
+
+  .premium-card:hover,
+  .workspace-panel:hover,
+  .module-card:hover,
+  .wallet-panel:hover,
+  .course-card:hover,
+  .profile-panel:hover,
+  .security-panel:hover,
+  .settings-panel:hover,
+  .identity-panel:hover,
+  .activity-card:hover,
+  .activity-empty:hover,
+  .agent-onboarding:hover,
+  .agent-list-status:hover,
+  .agent-empty:hover,
+  .learning-progress:hover,
+  .reforest-workspace:hover,
+  .trust-panel:hover,
+  .surface-panel:hover,
+  .notification-history-list:hover,
+  .notification-history-empty:hover,
+  .dashboard-destination:hover {
+    transform: none;
   }
 }
