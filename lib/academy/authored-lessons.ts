@@ -56,6 +56,7 @@ import {
   authoredHouseholdBudgetPrinciplesPtBrLesson,
 } from "./authored-household-budget-principles-translations.ts";
 import {
+  authoredHouseholdBudgetWorkedApplicationEsLesson,
   authoredHouseholdBudgetWorkedApplicationHtLesson,
 } from "./authored-household-budget-worked-application-translations.ts";
 
@@ -372,6 +373,7 @@ const authoredLessons = new Map(
     authoredHouseholdBudgetPrinciplesEsLesson,
     authoredHouseholdBudgetPrinciplesFrLesson,
     authoredHouseholdBudgetPrinciplesPtBrLesson,
+    authoredHouseholdBudgetWorkedApplicationEsLesson,
     authoredHouseholdBudgetWorkedApplicationHtLesson,
   ].map((lesson) => [
     `${lesson.courseId}:${lesson.lessonId}:${lesson.language}`,

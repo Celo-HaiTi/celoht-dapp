@@ -377,7 +377,7 @@ test("Household Budget Design principles lesson switches to each authored langua
   }
 });
 
-test("Household Budget Design worked application has an authored Haitian Creole edition", async ({ page }) => {
+test("Household Budget Design worked application has authored Haitian Creole and Spanish editions", async ({ page }) => {
   await page.goto("/learn/financial-literacy-household-budget-design/");
   await page.getByRole("button", { name: /^3\s/ }).click();
 
@@ -386,6 +386,11 @@ test("Household Budget Design worked application has an authored Haitian Creole 
   await expect(page.locator(".lesson-page-title")).toHaveText("Defini ka a epi ranmase enfòmasyon ki itil");
   await expect(page.locator(".lesson-prose p").first()).toContainText("Egzanp sa a sèvi ak yon kay imajinè");
   await expect(page.getByText("This worked application uses a fictional household", { exact: false })).toHaveCount(0);
+
+  await languageSelector.selectOption("es");
+  await expect(page.locator(".lesson-page-title")).toHaveText("Definir el caso y reunir datos útiles");
+  await expect(page.locator(".lesson-prose p").first()).toContainText("Este caso práctico utiliza un hogar ficticio");
+  await expect(page.getByText("Egzanp sa a sèvi ak yon kay imajinè", { exact: false })).toHaveCount(0);
 });
 
 test("Academy keeps one identity and filters the unified catalog across languages and layouts", async ({ page }) => {

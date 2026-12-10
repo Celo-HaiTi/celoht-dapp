@@ -16,13 +16,16 @@ The following values were produced directly from the current repository on 2026-
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
 | English lessons meeting the 800-word minimum | 33 |
-| Lessons meeting the 800-word minimum in each other language | 6 |
+| Lessons meeting the 800-word minimum in Haitian Creole and Spanish | 7 each |
+| Lessons meeting the 800-word minimum in French and Brazilian Portuguese | 6 each |
 | English lessons below the 800-word minimum | 3,567 |
-| Lessons below the 800-word minimum in each other language | 3,594 |
+| Lessons below the 800-word minimum in Haitian Creole and Spanish | 3,593 each |
+| Lessons below the 800-word minimum in French and Brazilian Portuguese | 3,594 each |
 | English pages below the 400-word page minimum | 17,835 |
-| Pages below the 400-word page minimum in each other language | 17,970 |
+| Pages below the 400-word page minimum in Haitian Creole and Spanish | 17,965 each |
+| Pages below the 400-word page minimum in French and Brazilian Portuguese | 17,970 each |
 
-The 33 English lesson IDs and 6 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,567 English positions and 3,594 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 33 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs with substantive editions are not published or academically certified. The remaining 3,567 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
@@ -56,10 +59,10 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 33 of 3,600 in English; 6 of 3,600 in each other language |
+| Lessons meeting the 800-word minimum | 33 English; 7 Haitian Creole; 7 Spanish; 6 French; 6 Brazilian Portuguese, each of 3,600 |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Thirty-three English lessons and six lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,835 pages below threshold in English and 17,970 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Thirty-three English lessons, seven Haitian Creole lessons, seven Spanish lessons, and six lessons in each of French and Brazilian Portuguese have five pages meeting the 400-word page threshold. The audit therefore finds 17,835 English pages, 17,965 Haitian Creole and Spanish pages, and 17,970 French and Brazilian Portuguese pages below threshold. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
@@ -553,16 +556,16 @@ This increment has not been committed, pushed, merged, or deployed.
 
 ## Household Budget Design translation checkpoint: worked application
 
-- Added the Haitian Creole edition of Chapter 1, lesson 3. It includes five substantive pages, localized objectives and definitions, the fictional budget inputs and calculations, tables, exercises, CFPB/FDIC references, and ten translated questions with explanations.
-- All five Haitian Creole pages meet the 400-word prose threshold. The edition is marked `research_completed`; academic review and the user's professional translation review remain pending. It is not published.
-- English, Spanish, French, and Brazilian Portuguese remain available only in the states their authored registry entries support; this lesson still has no authored Spanish, French, or Brazilian Portuguese edition. No English fallback is registered for those locales.
-- This supersedes the earlier report entry stating that lesson 1.3 had only an English edition. Household Budget Design now has 26 English-authored positions, 4 Haitian Creole positions, and 3 positions in each of Spanish, French, and Brazilian Portuguese. Across the catalog, 33 English and 7 Haitian Creole lesson positions meet the current content threshold; Spanish, French, and Brazilian Portuguese remain at 6 each.
-- The course remains incomplete and unpublished. Of the 23 English-authored Household Budget lesson positions still lacking a complete four-language translation set, lesson 1.3 now has Haitian Creole content but still needs the other three translations; 22 positions still have no non-English authored edition.
+- Added Haitian Creole and Spanish editions of Chapter 1, lesson 3. Each includes five substantive pages, localized objectives and definitions, fictional budget inputs and calculations, tables, exercises, CFPB/FDIC references, and ten translated questions with explanations.
+- All ten non-English pages meet the 400-word prose threshold. Both editions are marked `research_completed`; academic review and the user's professional translation review remain pending. They are not published.
+- French and Brazilian Portuguese editions are still unavailable for this lesson. No English fallback is registered for those locales.
+- This supersedes the earlier report entry stating that lesson 1.3 had only an English edition, as well as the first translation checkpoint that listed only Haitian Creole. Household Budget Design now has 26 English-authored positions, 4 Haitian Creole positions, 4 Spanish positions, and 3 positions in each of French and Brazilian Portuguese. Across the catalog, 33 English, 7 Haitian Creole, and 7 Spanish lesson positions meet the current content threshold; French and Brazilian Portuguese remain at 6 each.
+- The course remains incomplete and unpublished. Of the 23 English-authored Household Budget lesson positions still lacking a complete four-language translation set, lesson 1.3 now has Haitian Creole and Spanish content but still needs French and Brazilian Portuguese; 22 positions still have no non-English authored edition.
 
 ### Checkpoint verification
 
 - `npm test` — all 102 tests passed.
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
-- `npm run test:e2e -- --grep "worked application has an authored Haitian Creole edition"` — the production custom-domain static build completed and the focused Chromium test passed.
+- `npm run test:e2e -- --grep "worked application has authored Haitian Creole and Spanish editions"` — the production custom-domain static build completed and the focused Chromium test passed.
 - This checkpoint remains local and has not been committed, pushed, merged, or deployed.

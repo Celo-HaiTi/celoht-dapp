@@ -326,3 +326,273 @@ export const authoredHouseholdBudgetWorkedApplicationHtLesson = createTranslatio
     },
   ],
 );
+
+function translatedPageFromCreole(index: number, overrides: Partial<LessonPage>): LessonPage {
+  return {
+    ...authoredHouseholdBudgetWorkedApplicationHtLesson.pages[index],
+    ...overrides,
+    id: "",
+  };
+}
+
+export const authoredHouseholdBudgetWorkedApplicationEsLesson = createTranslation(
+  "es",
+  [
+    translatedPageFromCreole(0, {
+      title: "Definir el caso y reunir datos útiles",
+      learningObjectives: [
+        "Delimitar con claridad un ejercicio de presupuesto familiar de un mes.",
+        "Distinguir las cantidades confirmadas de las estimaciones y los datos desconocidos.",
+        "Elegir documentos que sustenten cada cifra sin recopilar datos personales innecesarios.",
+      ],
+      paragraphs: [
+        "Este caso práctico utiliza un hogar ficticio para que otras personas puedan comprobar los cálculos sin exponer las finanzas privadas de nadie. El hogar planifica un mes calendario, comienza con 180 dólares disponibles para el ejercicio y espera dos depósitos netos de 1.250 dólares cada uno, con fechas confirmadas dentro del caso. Estas cifras son datos didácticos: no describen un hogar típico, no recomiendan un nivel de ingresos y no constituyen asesoramiento financiero. El ejercicio considera confirmados los depósitos únicamente para las fechas indicadas. En un presupuesto real, un comprobante de pago puede respaldar el importe neto, mientras que el calendario laboral o el historial de depósitos ayuda a comprobar cuándo llega.",
+        "Antes de introducir cifras, define qué incluye el presupuesto. Este caso registra el dinero que se espera tener disponible durante el mes, los gastos familiares enumerados, una pequeña reserva para un costo periódico y una aportación a una meta elegida. No incluye rendimientos de inversiones, reembolsos de impuestos aún no recibidos, límites de crédito ni regalos sin confirmar. Esos elementos tienen distintos niveles de certeza y no deben tratarse silenciosamente como ingresos disponibles. Si un hogar real utiliza cuentas compartidas, prestaciones, trabajo pagado en efectivo o ingresos irregulares, debe documentar la fuente y la incertidumbre con un método adecuado a sus circunstancias.",
+        "El conjunto de herramientas Your Money, Your Goals de la CFPB ofrece formularios separados para registrar ingresos y prestaciones, gastos, facturas y flujo de efectivo. Esa estructura sirve para este caso: un documento puede respaldar un importe previsto y otro aclarar cuándo estará disponible el dinero o cuándo vence un pago. Un estado de cuenta puede mostrar un depósito ocurrido, pero no garantiza por sí solo el siguiente. Una factura reciente puede respaldar un importe y una fecha límite, aunque el uso estacional o un cambio de plan altere la próxima factura. Cada dato necesita una fuente y una fecha.",
+        "La hoja ficticia incluye alquiler, estimaciones de servicios, teléfono e internet, alimentos, transporte, cuidado infantil, pago mínimo de deuda, reserva para costos periódicos y aportación a una meta. Algunos valores son fijos en el escenario; otros son estimaciones variables basadas en un mes reciente inventado. Distingue el hecho de que una cifra aparezca en el ejercicio de la suposición de que se repetirá. Si una cantidad es incierta, conserva visible esa incertidumbre y luego prueba un importe mayor o menor. Indica cuándo redondeas, en vez de ocultarlo.",
+        "Un expediente de caso útil también indica lo que no puede demostrar. Las cifras no revelan si el hogar tiene otras obligaciones, si un proveedor aceptará cambiar una fecha de vencimiento ni si las normas locales establecen una consecuencia concreta por pagar tarde. El ejercicio no es un pronóstico ni determina las mejores prioridades para una familia real. Presenta un método transparente: definir el período, registrar los datos disponibles, indicar qué evidencia los respalda, calcular los totales e identificar qué información adicional podría cambiar el resultado. No incluyas números de cuenta, credenciales ni identificadores personales en una hoja de clase.",
+      ],
+      definitions: [
+        { term: "Saldo inicial disponible", explanation: "Dinero que, según los supuestos declarados del caso, se considera accesible al comenzar el período de planificación." },
+        { term: "Dato confirmado", explanation: "Un valor respaldado por un documento identificado para una fecha o un evento; no garantiza automáticamente períodos futuros." },
+        { term: "Estimación", explanation: "Un valor de planificación que sigue siendo incierto y debe etiquetarse, comprobarse o probarse en otro escenario." },
+      ],
+      tables: [{
+        title: "Datos del caso ficticio",
+        headers: ["Dato", "Importe", "Estado de la evidencia en este ejercicio"],
+        rows: [
+          ["Saldo inicial disponible", "180 USD", "Valor proporcionado por el caso"],
+          ["Dos depósitos netos", "1.250 USD cada uno", "Se suponen confirmados para las fechas indicadas"],
+          ["Costos familiares variables", "Importes de la página 3", "Estimaciones ilustrativas"],
+          ["Otras obligaciones y metas", "Importes de la página 3", "Valores ficticios de planificación"],
+        ],
+      }],
+      exercise: "Crea un caso ficticio de presupuesto familiar. Anota las fechas del plan, el saldo inicial, las fuentes de ingresos y al menos cinco costos. Marca cada dato como observado, confirmado para una fecha, estimado o desconocido.",
+    }),
+    translatedPageFromCreole(1, {
+      title: "Clasificar costos y conservar su frecuencia",
+      learningObjectives: [
+        "Clasificar los costos del caso según su flexibilidad, frecuencia y fecha de vencimiento.",
+        "Evitar tratar una estimación mensual como una transacción real o un saldo de ahorro.",
+        "Reconocer cuándo un promedio mensual y un análisis de flujo por fecha responden preguntas distintas.",
+      ],
+      paragraphs: [
+        "La lista mensual del caso incluye alquiler de 900 dólares, electricidad estimada en 110, agua estimada en 35, teléfono e internet por 70, alimentos estimados en 420, transporte por 160, cuidado infantil por 250, pago mínimo de deuda por 90, reserva para costos periódicos de 20 y aportación a una meta de 50. Clasificarlos ayuda a interpretarlos: el alquiler y la deuda tienen compromisos indicados; los servicios y alimentos pueden variar; las dos últimas partidas son asignaciones planificadas, no facturas ya pagadas. Estas categorías describen el ejemplo y no deben copiarse como plantilla para un hogar real.",
+        "Registra la frecuencia aparte del importe. Un costo trimestral o anual no debe desaparecer del plan mensual solo porque la factura no vence este mes. Una manera de mostrar su magnitud es distribuir una estimación anual razonable entre los períodos de planificación. Si una tarifa anual ficticia se estima en 240 dólares, dividirla entre 12 da una aportación promedio de 20 dólares al mes. Ese cálculo no confirma la factura, no demuestra que el dinero esté ahorrado ni establece que la fecha de pago se distribuya uniformemente durante el año.",
+        "La misma precaución se aplica a los ingresos. Un hogar que recibe dinero cada semana o cada dos semanas puede calcular un promedio mensual para la planificación a largo plazo, pero el flujo de efectivo de un mes concreto debe usar las fechas y cantidades de pago que realmente se esperan. No todos los meses calendario contienen el mismo número de depósitos semanales o quincenales. No multipliques un sueldo por una cantidad supuesta de períodos si eso oculta cuándo llega el dinero. En un presupuesto por fechas, registra el depósito en la fecha prevista y prepara un escenario alternativo si su importe o momento son inciertos.",
+        "Los recursos de la CFPB incluyen un registro de gastos y un calendario de facturas. El registro ayuda a comparar una estimación variable con transacciones observadas; el calendario mantiene visibles los vencimientos. En este caso, la estimación de 420 dólares para alimentos se divide en 200 planificados para el día diez y 220 para el día veinticuatro. Es una decisión de planificación, no una afirmación de que el hogar gaste uniformemente o pueda controlar cada compra. Contrasta los costos reales con recibos, facturas u otros documentos con un nivel de detalle útil y respetuoso de la privacidad.",
+        "La clasificación no decide por sí sola las prioridades. Un costo puede ser esencial y aun así variar; un pago periódico puede estar fijado por contrato aunque sus condiciones requieran revisión; y una aportación a una meta puede ser muy importante para el hogar aunque su fecha sea flexible. Evita calificar las decisiones de una persona como derroche basándote únicamente en el nombre de una categoría. Pregunta qué cubre el importe, qué evidencia lo respalda, cuándo vence y qué ocurriría si cambia. Si la respuesta depende de una ley, prestación, acuerdo con un acreedor o política de un proveedor, consulta información local vigente en vez de asumir que este caso ficticio en dólares estadounidenses es aplicable.",
+      ],
+      definitions: [
+        { term: "Frecuencia del costo", explanation: "Cada cuánto ocurre o vence un costo: semanal, mensual, trimestral o anual, por ejemplo." },
+        { term: "Asignación para un costo periódico", explanation: "Aportación de planificación para un costo menos frecuente; no equivale a la factura actual ni al saldo real de una reserva." },
+        { term: "Estimación variable", explanation: "Importe previsto para un costo que puede cambiar según el uso, los precios, el momento u otras condiciones." },
+      ],
+      examples: [{
+        title: "Convertir una estimación anual para planificar",
+        illustrative: true,
+        steps: [
+          "Supón una tarifa anual ficticia estimada en 240 dólares.",
+          "Divide 240 entre 12 meses para obtener una aportación promedio de planificación de 20 dólares al mes.",
+          "Registra la fecha de vencimiento prevista y el importe que realmente se tiene reservado, si existe.",
+          "Actualiza la estimación cuando haya una factura vigente o nueva información.",
+        ],
+        conclusion: "Los 20 dólares son un importe de planificación; no demuestran que la tarifa esté confirmada ni que la reserva se haya acumulado.",
+      }],
+      exercise: "Elige un costo mensual y uno anual ficticios. Registra la evidencia, el importe, la frecuencia, el vencimiento y qué información nueva podría cambiar la estimación.",
+    }),
+    translatedPageFromCreole(2, {
+      title: "Preparar y conciliar el plan de un mes",
+      learningObjectives: [
+        "Calcular los depósitos totales esperados y las salidas planificadas del caso.",
+        "Conciliar las asignaciones por categoría sin contar dos veces reservas o metas.",
+        "Explicar qué demuestra y qué no demuestra un saldo positivo al final del período.",
+      ],
+      paragraphs: [
+        "Los dos depósitos netos del mes ficticio suman 2.500 dólares: 1.250 más 1.250. Las salidas mensuales planificadas son alquiler 900, electricidad 110, agua 35, teléfono e internet 70, alimentos 420, transporte 160, cuidado infantil 250, pago mínimo de deuda 90, reserva para costos periódicos 20 y aportación a una meta 50. Súmalas una sola vez: 900 + 110 + 35 + 70 + 420 + 160 + 250 + 90 + 20 + 50 = 2.105. Los 20 y 50 dólares se incluyen como asignaciones intencionales aunque no sean facturas actuales.",
+        "El saldo restante planificado del período, considerando solo los ingresos, es 2.500 menos 2.105, es decir, 395 dólares. Al añadir el saldo inicial de 180, se obtiene un importe sencillo estimado al final del mes de 575 dólares, si cada depósito y salida ocurre exactamente según el plan. Esto todavía no demuestra que el presupuesto funcione: la revisión de fechas de la página siguiente identifica momentos en que el saldo podría caer por debajo de cero. El total del período es una comprobación, no sustituye un calendario de flujo de efectivo ni la revisión de la evidencia.",
+        "Conciliar significa revisar la aritmética y la estructura de categorías para asegurarse de que nada se omitió, duplicó o asignó a dos usos incompatibles. Si la aportación de 20 dólares a costos periódicos se cuenta como salida planificada, no cuentes esos mismos 20 como dinero discrecional disponible. Si los 50 dólares destinados a una meta se transfieren a ahorros, aclara si la cuenta de destino está incluida en el saldo inicial o queda fuera de la cuenta de gastos. Una transferencia entre cuentas del mismo hogar no siempre es consumo, pero cambia dónde está disponible el dinero. Explica el límite que usas.",
+        "Una fórmula útil es: saldo restante del período = ingresos netos esperados − salidas planificadas; recursos estimados al cierre = saldo inicial disponible + saldo restante. En este caso, el primer cálculo es 2.500 − 2.105 = 395. El segundo es 180 + 395 = 575. Si un costo se paga con el saldo inicial, igualmente pertenece a las salidas planificadas del período. Si un depósito es solo una estimación, el cálculo debe mostrar ese supuesto y quizá requiera un escenario de ingresos menores, en vez de presentar el resultado como seguro.",
+        "Los recursos de la CFPB para presupuestar el flujo de efectivo ayudan a organizar ingresos y facturas, pero la hoja no valida los importes que introduce quien aprende. Un resultado calculado solo es tan confiable como los datos y el alcance usados. Los 395 dólares no son una meta de ahorro universal, y los 575 no son un saldo garantizado. Antes de interpretar cualquiera de las cifras, verifica las facturas vigentes, confirma las fechas de depósito, comprueba que los costos periódicos sean realistas e identifica los gastos excluidos intencionalmente. Otra persona debería poder repetir el cálculo a partir de las categorías registradas sin adivinar qué incluyen los totales.",
+      ],
+      definitions: [
+        { term: "Saldo restante del período", explanation: "Diferencia entre los ingresos netos esperados y las salidas planificadas incluidas para el mismo período." },
+        { term: "Conciliación", explanation: "Revisión de los importes y categorías para detectar omisiones, duplicaciones o asignaciones incompatibles." },
+        { term: "Recursos estimados al cierre", explanation: "Saldo inicial disponible más el saldo restante calculado, sujeto a las fechas y supuestos del caso." },
+      ],
+      formulas: [{
+        expression: "Saldo restante del período = ingresos netos esperados − salidas planificadas",
+        explanation: "Usa cantidades del mismo período e incluye cada asignación planificada una sola vez.",
+        variables: [
+          { symbol: "ingresos netos esperados", meaning: "Dinero que se espera tener disponible durante el período según los supuestos indicados." },
+          { symbol: "salidas planificadas", meaning: "Facturas, gastos, aportaciones a reservas y metas incluidas en el plan." },
+        ],
+        workedCalculation: "2.500 − 2.105 = 395 dólares; el importe estimado al cierre con saldo inicial de 180 es 180 + 395 = 575 dólares.",
+      }],
+      tables: [{
+        title: "Plan mensual ficticio conciliado",
+        headers: ["Categoría", "Importe planificado"],
+        rows: [
+          ["Alquiler", "900 USD"],
+          ["Electricidad y agua", "145 USD"],
+          ["Teléfono e internet", "70 USD"],
+          ["Alimentos y transporte", "580 USD"],
+          ["Cuidado infantil y pago mínimo de deuda", "340 USD"],
+          ["Reserva periódica y meta", "70 USD"],
+          ["Total de salidas planificadas", "2.105 USD"],
+        ],
+      }],
+      exercise: "Vuelve a calcular el total de salidas y el saldo restante de 395 dólares usando la tabla. Después, reduce el segundo depósito en 100 dólares e indica el nuevo saldo restante y los recursos estimados al cierre.",
+    }),
+    translatedPageFromCreole(3, {
+      title: "Probar la secuencia de flujo de efectivo por fecha",
+      learningObjectives: [
+        "Calcular el saldo acumulado en orden de fechas con el caso ficticio.",
+        "Identificar el saldo más bajo y distinguirlo del total al cierre del mes.",
+        "Presentar opciones como preguntas por investigar, no como soluciones garantizadas.",
+      ],
+      paragraphs: [
+        "Ahora coloca las mismas cantidades en un calendario. Empieza con 180 dólares. El alquiler de 900 vence el día uno, lo que deja un saldo calculado de −720 antes de cualquier depósito. El primer depósito neto de 1.250 llega el día cinco y eleva el saldo a 530. La electricidad y el agua, que suman 145, están programadas para el día ocho; quedan 385. La primera asignación de 200 para alimentos está prevista para el día diez; quedan 185. El cuidado infantil de 250 vence el día doce, así que la secuencia llega a −65 antes del siguiente depósito.",
+        "El segundo depósito de 1.250 llega el día diecinueve y eleva el saldo acumulado a 1.185. El transporte de 160 el día veinte deja 1.025; los 220 restantes para alimentos el día veinticuatro dejan 805; el pago mínimo de deuda de 90 el día veinticinco deja 715; teléfono e internet por 70 el día veintiocho dejan 645; y los 70 planificados para la reserva y la meta dejan 575. El importe calculado al cierre coincide con el total del período, pero la secuencia revela dos saldos negativos anteriores: después del alquiler del día uno y del cuidado infantil del día doce.",
+        "Un saldo acumulado negativo señala que los supuestos de fechas del plan no encajan con los fondos iniciales y las fechas de depósito anotadas. No predice si el banco aprobará un sobregiro ni si un pago será rechazado de una manera determinada. Comisiones, procesamiento, fines de semana, retenciones de depósitos y reglas de la cuenta quedan fuera de este ejemplo simplificado. En una situación real, verifica el saldo actual, el orden de contabilización, los vencimientos y las condiciones del proveedor. No cuentes un préstamo sin confirmar como solución solo porque las cuentas necesitan otra fuente de fondos.",
+        "Los recursos de calendario de facturas y presupuesto de flujo de efectivo de la CFPB ayudan a organizar vencimientos y dinero esperado. En este caso, un siguiente paso útil es identificar qué supuestos exactos generan los déficits: saldo inicial, vencimiento del alquiler, depósito del día cinco y vencimiento del cuidado infantil. Quien aprende podría investigar si se pueden confirmar los importes o fechas, si un proveedor ofrece algún acuerdo o si otra prioridad familiar puede cambiarse de forma segura. Son preguntas, no promesas; la disponibilidad y las consecuencias dependen de los proveedores locales y los acuerdos.",
+        "Una prueba de sensibilidad permite estimar qué colchón temporal haría falta bajo los supuestos del caso. El déficit del día uno es 720 dólares; el del día doce es 65 después del primer depósito y los costos anteriores anotados. Esas cantidades no se convierten automáticamente en metas de reserva recomendadas: son las diferencias calculadas en esas fechas de esta secuencia ficticia. Un depósito retrasado aumentaría la exposición. Anota el escenario, la evidencia necesaria para validarlo y la incertidumbre restante. El análisis presupuestario debe informar con honestidad los resultados incómodos, en vez de ocultarlos tras un total positivo al cierre.",
+      ],
+      tables: [{
+        title: "Saldo acumulado según las fechas ficticias",
+        headers: ["Fecha y concepto", "Cambio", "Saldo acumulado"],
+        rows: [
+          ["Saldo inicial", "180 USD", "180 USD"],
+          ["Alquiler, día 1", "−900 USD", "−720 USD"],
+          ["Depósito, día 5", "+1.250 USD", "530 USD"],
+          ["Servicios, día 8", "−145 USD", "385 USD"],
+          ["Alimentos, día 10", "−200 USD", "185 USD"],
+          ["Cuidado infantil, día 12", "−250 USD", "−65 USD"],
+          ["Depósito, día 19", "+1.250 USD", "1.185 USD"],
+          ["Costos restantes de la lista", "−610 USD", "575 USD"],
+        ],
+      }],
+      examples: [{
+        title: "Identificar los puntos de saldo mínimo",
+        illustrative: true,
+        steps: [
+          "Después del alquiler del día uno, el saldo simplificado es 180 − 900 = −720 dólares.",
+          "Después del primer depósito y los costos anotados hasta el día diez, el saldo es 185 dólares.",
+          "Después del cuidado infantil del día doce, el saldo es 185 − 250 = −65 dólares.",
+          "El depósito posterior recupera el saldo, pero no elimina los déficits temporales anteriores.",
+        ],
+        conclusion: "Una cifra positiva al final del período no hace desaparecer los déficits anteriores.",
+      }],
+      exercise: "Recrea el saldo acumulado hasta el día doce. Luego prueba un retraso de tres días en el primer depósito e indica el nuevo saldo mínimo; aclara que el retraso es un escenario, no un pronóstico.",
+    }),
+    translatedPageFromCreole(4, {
+      title: "Explicar el resultado e identificar la siguiente evidencia",
+      learningObjectives: [
+        "Redactar una conclusión que separe hechos, supuestos, cálculos y limitaciones.",
+        "Elegir los documentos necesarios para precisar el plan ficticio.",
+        "Evitar presentar un ejemplo educativo como asesoramiento individual.",
+      ],
+      paragraphs: [
+        "Una conclusión presupuestaria útil tiene cuatro partes: hechos indicados, supuestos, cálculo y limitación. En este caso, los datos proporcionados son un saldo inicial de 180 dólares, dos depósitos esperados que suman 2.500 y salidas planificadas de 2.105. La aritmética produce un saldo restante de 395 y un importe estimado de 575 al cierre del mes. El calendario también produce saldos acumulados negativos después del alquiler del día uno y del cuidado infantil del día doce. Son resultados bajo los datos del ejemplo, no resultados garantizados de una cuenta.",
+        "Los supuestos incluyen que ambos depósitos llegan en las fechas indicadas, que la lista contiene todos los costos, que las estimaciones variables son realistas y que al final del mes se asignan 70 dólares en conjunto a la reserva y a la meta. Un plan real necesitaría el aviso actual del alquiler, facturas de servicios, fecha de cuidado infantil, datos recientes de pago y cualquier obligación omitida. Si el hogar utiliza varias cuentas, especifica qué fondos se incluyen y si una transferencia es un gasto o una asignación interna. Sin esos detalles, la hoja no demuestra que haya suficiente efectivo accesible cada día.",
+        "La siguiente acción debe abordar la incertidumbre más importante. Si la fecha del depósito es incierta, comprueba el calendario y calcula un retraso. Si la electricidad cambia por temporada, usa facturas recientes que correspondan al período. Si cambia el importe o vencimiento del cuidado infantil, consigue el estado más reciente. Si la estimación del costo periódico carece de respaldo, identifica la fecha de la factura y cuánto dinero está realmente reservado. Reúne solo la evidencia necesaria para la pregunta de planificación; no registres contraseñas ni identificadores sensibles.",
+        "Revisa el plan cuando se hayan producido las transacciones reales. Compara los importes planificados con los observados, pero no supongas que todas las diferencias tienen la misma causa. Una diferencia en alimentos puede reflejar precios, cantidades o un evento especial; una diferencia en el depósito puede deberse a la fecha o a deducciones. Corrige el dato correspondiente, vuelve a calcular la secuencia de fechas y anota lo que siga sin aclararse. La CFPB ofrece herramientas educativas para registrar ingresos, gastos, facturas y flujo de efectivo; FDIC Money Smart ofrece recursos de educación financiera. Son materiales didácticos, no sustituyen normas locales, contratos de proveedores ni asesoría profesional personalizada.",
+        "La explicación final debe ser comprensible para alguien que no elaboró la hoja. Indica el período, los cálculos principales, el día del saldo más bajo y los supuestos que podrían cambiarlo. No llames deuda ni comisión a una cifra negativa, a menos que el escenario demuestre que ocurrió realmente. No prometas que llamar a un proveedor cambiará el vencimiento ni que un producto financiero será apropiado. El objetivo es producir un análisis transparente que otra persona pueda verificar y una lista de preguntas para continuar, no prescribir cómo debe vivir un hogar real.",
+      ],
+      examples: [{
+        title: "Conclusión y límites del caso",
+        illustrative: true,
+        steps: [
+          "Datos: el ejercicio comienza con 180 dólares e incluye 2.500 en depósitos y 2.105 en salidas planificadas.",
+          "Cálculo: el saldo restante del período es 395 y los recursos estimados al cierre son 575.",
+          "Fechas: la secuencia llega a −720 después del alquiler del día uno y a −65 después del cuidado infantil del día doce.",
+          "Supuesto: los depósitos llegan en las fechas indicadas y la lista de costos está completa.",
+          "Límite: no se han establecido el procesamiento real de la cuenta, obligaciones omitidas ni condiciones locales de pago.",
+        ],
+        conclusion: "El total del período es positivo, pero las fechas del caso crean déficits tempranos que requieren verificación y planificación adicional.",
+      }],
+      exercise: "Escribe una conclusión de cuatro oraciones: una sobre los datos, otra sobre los supuestos, otra sobre el cálculo y otra sobre los límites. Nombra dos documentos concretos que reducirían la incertidumbre.",
+    }),
+  ] as LessonPages,
+  [
+    {
+      type: "multiple-choice",
+      prompt: "¿Cuál es el saldo inicial del caso ficticio?",
+      options: ["180 dólares", "395 dólares", "575 dólares", "2.105 dólares"],
+      answer: "180 dólares",
+      explanation: "El caso proporciona 180 dólares como saldo inicial. 395 es el saldo restante del período y 575 es el importe estimado al cierre bajo los supuestos indicados.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "¿Cómo debe tratarse la estimación ficticia de 420 dólares para alimentos?",
+      options: [
+        "Como estimación que debe compararse con evidencia real",
+        "Como importe mensual garantizado",
+        "Como ingreso porque aparece en el presupuesto",
+        "Como costo anual que ya se ahorró",
+      ],
+      answer: "Como estimación que debe compararse con evidencia real",
+      explanation: "El caso identifica los alimentos como variables; compara el gasto real con documentos en vez de suponer que la estimación se repetirá exactamente.",
+    },
+    {
+      type: "number",
+      prompt: "Los dos depósitos netos ficticios son de 1.250 dólares cada uno. ¿Cuál es el total?",
+      answer: 2500,
+      explanation: "1.250 + 1.250 = 2.500 dólares en depósitos esperados para el mes del caso.",
+    },
+    {
+      type: "number",
+      prompt: "Los depósitos suman 2.500 dólares y las salidas planificadas 2.105. ¿Cuál es el saldo restante del período?",
+      answer: 395,
+      explanation: "2.500 − 2.105 = 395 dólares, antes de añadir el saldo inicial de 180.",
+    },
+    {
+      type: "number",
+      prompt: "¿Cuál es el importe estimado al cierre al sumar el saldo inicial de 180 y el saldo restante de 395?",
+      answer: 575,
+      explanation: "180 + 395 = 575 dólares, siempre que los datos y las fechas sigan los supuestos del caso.",
+    },
+    {
+      type: "number",
+      prompt: "Tras pagar el alquiler de 900 dólares con el saldo inicial de 180 el día uno, ¿cuál es el saldo acumulado?",
+      answer: -720,
+      explanation: "180 − 900 = −720 dólares en el cálculo simplificado por fecha; no es una afirmación sobre el procesamiento bancario real.",
+    },
+    {
+      type: "true-false",
+      prompt: "El importe estimado de 575 dólares al cierre demuestra que todas las facturas pueden pagarse en su fecha de vencimiento.",
+      answer: false,
+      explanation: "La secuencia por fechas muestra saldos negativos antes de los depósitos; el total al cierre no demuestra que los pagos puedan hacerse a tiempo.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "¿Qué representa la asignación mensual de 20 dólares para una tarifa anual ficticia de 240?",
+      options: [
+        "Una aportación promedio de planificación, no evidencia de que exista una reserva",
+        "Una tarifa confirmada que vence cada mes",
+        "Un saldo de cuenta garantizado",
+        "Una reducción de la tarifa anual",
+      ],
+      answer: "Una aportación promedio de planificación, no evidencia de que exista una reserva",
+      explanation: "240 dividido entre 12 da 20, pero la factura, la fecha y el importe realmente reservado deben verificarse por separado.",
+    },
+    {
+      type: "short-answer",
+      prompt: "Nombra un documento que ayude a verificar un depósito esperado y explica qué no garantiza.",
+      answer: "Un comprobante de pago puede respaldar el importe neto; no garantiza la fecha ni el importe del próximo depósito.",
+      explanation: "La evidencia tiene límites y se refiere a fechas concretas. Un registro de pagos pasados o programados no elimina la incertidumbre futura.",
+    },
+    {
+      type: "multiple-choice",
+      prompt: "¿Qué conclusión describe mejor el caso ficticio?",
+      options: [
+        "El total del período es positivo, pero la secuencia muestra déficits tempranos que deben verificarse",
+        "El hogar tiene garantizado que pagará comisiones por sobregiro",
+        "Los 575 dólares de cierre están disponibles antes del primer depósito",
+        "El ejemplo demuestra que todos los hogares necesitan la misma reserva",
+      ],
+      answer: "El total del período es positivo, pero la secuencia muestra déficits tempranos que deben verificarse",
+      explanation: "Los cálculos muestran un importe positivo estimado al cierre y saldos negativos temporales; el resultado real depende de la evidencia y las condiciones de la cuenta.",
+    },
+  ],
+);
