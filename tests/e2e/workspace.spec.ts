@@ -268,7 +268,7 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
-test("Household Budget Design shows the complete first lesson in five languages and withholds filler for unauthored lessons", async ({ page }) => {
+test("Household Budget Design shows authored content and withholds filler for unauthored lessons", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/financial-literacy-household-budget-design/");
   await expect(page.getByRole("heading", { name: "Household Budget Design" })).toBeVisible();
@@ -348,6 +348,12 @@ test("Household Budget Design shows the complete first lesson in five languages 
   await expect(page.locator(".lesson-page-title")).toHaveText("Define debt as an obligation with terms and evidence");
   await expect(page.getByText("Servicer", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /^27\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Separate debt priority from the debt balance");
+  await expect(page.getByText("A debt balance describes an amount reported under account terms.", { exact: false })).toBeVisible();
+  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toHaveCount(0);
+
+  await page.getByRole("button", { name: /^10\sTools and worksheet practice/ }).click();
+  await page.getByRole("button", { name: /^46\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 
