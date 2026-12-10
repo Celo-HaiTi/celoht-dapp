@@ -12,7 +12,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = 2;
+    const authoredLessons = language === "en" ? 6 : 2;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesBelowMinimum, 18000 - authoredLessons * 5);
@@ -39,10 +39,10 @@ test("content audit checks all catalog courses and blocks incomplete publication
     assert.ok(Object.values(audit.languages).every((language) =>
       language.lessonRelationshipsComplete,
     ), audit.courseId);
-    for (const result of Object.values(audit.languages)) {
+    for (const [language, result] of Object.entries(audit.languages)) {
       assert.equal(
         result.translationStructureComplete,
-        true,
+        audit.courseId !== "payments-card-fundamentals" || language === "en",
         audit.courseId,
       );
     }

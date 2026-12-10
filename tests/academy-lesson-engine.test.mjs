@@ -66,6 +66,12 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
 
 test("all 60 catalog courses generate distinct, substantive lessons with five assessments", () => {
   const firstLessonSummaries = new Set();
+  const authoredPaymentLessons = new Set([
+    "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
+    "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
+    "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
+    "card-networks-and-issuing-fundamentals-chapter-1-lesson-4",
+  ]);
   for (const course of courses) {
     const lesson = buildLessonBlueprint(course);
     assert.equal(lesson.stages.length, 60, course.id);
@@ -73,7 +79,8 @@ test("all 60 catalog courses generate distinct, substantive lessons with five as
     assert.ok(lesson.stages.every((stage) =>
       stage.questions.length === (
         stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
-        stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
+        stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
+        authoredPaymentLessons.has(stage.id)
           ? 10
           : 5
       ),
@@ -82,7 +89,8 @@ test("all 60 catalog courses generate distinct, substantive lessons with five as
     assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length && stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
     assert.ok(lesson.stages.every((stage) =>
       stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
-      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
+      stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
+      authoredPaymentLessons.has(stage.id)
         ? stage.pages?.[3].examples?.length === 1
         : stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text)),
     ), course.id);
@@ -91,6 +99,8 @@ test("all 60 catalog courses generate distinct, substantive lessons with five as
         ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
         : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
           ? stage.pages?.[4].references?.some((reference) => reference.url === "https://www.finra.org/investors/insights/margin-calls")
+          : authoredPaymentLessons.has(stage.id)
+            ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
         : stage.pages?.[4].paragraphs.some((text) => text.includes("https://")),
     ), course.id);
     assert.equal(lesson.stages[0].title, course.lessonOutlines[0].title);
@@ -202,6 +212,29 @@ test("researched margin-call lesson has substantive source-mapped editions in al
       assert.notEqual(lesson.pages?.[0].title, english.pages?.[0].title, language);
       assert.notEqual(lesson.questions[0].prompt, english.questions[0].prompt, language);
     }
+  }
+});
+
+test("Card Networks and Issuing Fundamentals authors the first four cited lessons in English", () => {
+  const course = courses.find((item) => item.id === "payments-card-fundamentals");
+  assert.ok(course);
+  const lessonIds = course.lessonOutlines.slice(0, 4).map((outline) => outline.id);
+  const lessons = lessonIds.map((lessonId) =>
+    buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId),
+  );
+
+  assert.ok(lessons.every(Boolean));
+  for (const lesson of lessons) {
+    assert.equal(lesson.pages?.length, 5, lesson.id);
+    assert.equal(lesson.questions.length, 10, lesson.id);
+    assert.ok(lesson.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ), lesson.id);
+    assert.ok(lesson.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.url.startsWith("https://")),
+    ), lesson.id);
   }
 });
 

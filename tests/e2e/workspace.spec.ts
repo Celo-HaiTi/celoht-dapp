@@ -137,6 +137,47 @@ test("researched Trading Risk lesson renders its citation and keeps other locale
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
+test("Card Networks first four researched lessons render and translations remain marked incomplete", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/payments-card-fundamentals/");
+  await expect(page.getByRole("heading", { name: "Card payments as a multi-party system" })).toBeVisible();
+  await expect(page.getByText("Regulation (EU) 2015/751 on interchange fees for card-based payment transactions", { exact: true })).toBeVisible();
+
+  const lessonTitles = [
+    "Card payments as a multi-party system",
+    "Card credentials and the data they represent",
+    "Authorization is a decision, not settlement",
+    "Interchange, merchant pricing, and who pays whom",
+  ];
+  const lessonLabels = [/1\.1 cards:/i, /1\.2 cards:/i, /1\.3 cards:/i, /1\.4 cards:/i];
+  for (let index = 0; index < lessonTitles.length; index += 1) {
+    if (index > 0) {
+      await page.getByRole("button", { name: lessonLabels[index] }).click();
+    }
+    await expect(page.getByRole("heading", { name: lessonTitles[index] })).toBeVisible();
+    await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  }
+
+  const languageSelector = page.locator(".academy-language-selector select");
+  const incompleteEditions = [
+    ["ht", "Vèsyon kou a nan lang sa a poko konplè epi li toujou anba revizyon."],
+    ["es", "Esta edición en este idioma está incompleta y sigue en revisión."],
+    ["fr", "Cette édition dans cette langue est incomplète et reste en cours de révision."],
+    ["pt-BR", "Esta edição neste idioma está incompleta e permanece em revisão."],
+  ] as const;
+  for (const [language, notice] of incompleteEditions) {
+    await languageSelector.selectOption(language);
+    await expect(page.getByText(notice, { exact: false }).first()).toBeVisible();
+  }
+  await languageSelector.selectOption("en");
+
+  const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(mobileWidth).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopWidth).toBeLessThanOrEqual(1440);
+});
+
 test("Academy keeps one identity and filters the unified catalog across languages and layouts", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/education/");
