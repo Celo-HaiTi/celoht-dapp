@@ -3453,6 +3453,72 @@ textarea:focus {
     saturate(1.04);
 }
 
+.header-language-switcher {
+  min-height: 2.25rem;
+  border: 1px solid rgba(208, 221, 239, 0.13);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.35rem 0.55rem;
+  color: rgba(238, 242, 246, 0.68);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.header-language-switcher select {
+  max-width: 7.5rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.header-language-switcher select:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.header-language-switcher option,
+.header-language-switcher option {
+  color: #101623;
+}
+
+.mobile-menu-language {
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  padding: 0.85rem 0 0.15rem;
+}
+
+.mobile-menu-language label {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  border: 1px solid rgba(208, 221, 239, 0.11);
+  border-radius: 0.72rem;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.55rem 0.7rem;
+  color: rgba(238, 242, 246, 0.72);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mobile-menu-language select {
+  max-width: 8.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #eef2f6;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mobile-menu-language option {
+  color: #101623;
+}
+
 .sidebar-nav-heading {
   min-height: 1.75rem;
   padding-inline: 0.7rem;
