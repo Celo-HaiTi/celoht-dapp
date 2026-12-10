@@ -15,18 +15,18 @@ The following values were produced directly from the current repository on 2026-
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
-| English lessons meeting the 800-word minimum | 31 |
+| English lessons meeting the 800-word minimum | 33 |
 | Lessons meeting the 800-word minimum in each other language | 5 |
-| English lessons below the 800-word minimum | 3,569 |
+| English lessons below the 800-word minimum | 3,567 |
 | Lessons below the 800-word minimum in each other language | 3,595 |
-| English pages below the 400-word page minimum | 17,845 |
+| English pages below the 400-word page minimum | 17,835 |
 | Pages below the 400-word page minimum in each other language | 17,975 |
 
-The 31 English lesson IDs and 5 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,569 English positions and 3,595 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 33 English lesson IDs and 5 lesson IDs per non-English language with substantive editions are not published or academically certified. The remaining 3,567 English positions and 3,595 positions in each other language are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
-- `npm test`: 100 tests passed on the final baseline.
+- `npm test`: 101 tests passed after the latest authored lesson batch.
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
 - `npm run build`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
@@ -56,10 +56,10 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with a complete, declared translation | 0 of 60 in each language |
-| Lessons meeting the 800-word minimum | 31 of 3,600 in English; 5 of 3,600 in each other language |
+| Lessons meeting the 800-word minimum | 33 of 3,600 in English; 5 of 3,600 in each other language |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Thirty-one English lessons and five lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,845 pages below threshold in English and 17,975 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Thirty-three English lessons and five lessons in each other language have five pages meeting the 400-word page threshold. The audit therefore finds 17,835 pages below threshold in English and 17,975 in each other language. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
@@ -79,11 +79,11 @@ Thirty-one English lessons and five lessons in each other language have five pag
 
 - **Fully authored courses:** 0.
 - **Incomplete courses:** 60; all remain in review.
-- **Lessons with missing or insufficient substantive content:** 3,569 English lesson IDs and 3,595 lesson IDs in each other language remain below the 800-word target.
+- **Lessons with missing or insufficient substantive content:** 3,567 English lesson IDs and 3,595 lesson IDs in each other language remain below the 800-word target.
 - **Translation completion:** no language is declared complete or professionally reviewed for any course. Localized labels and assessment prompts do not constitute complete translations.
 - **References:** no course yet has structured sources linked to every lesson with verified title, publisher, URL, and access date.
 - **Assessments:** existing lessons have answer explanations, but generated/repeated questions remain. Subject-specific chapter assignments, scenario assessments, and separately authored final examinations have not been completed across the catalog.
-- **Academic research and translation review:** thirty English lesson IDs meet the current content threshold and five lesson IDs in each additional language have authored editions. No lesson is academically reviewed, and professional translation review remains incomplete.
+- **Academic research and translation review:** thirty-three English lesson IDs meet the current content threshold and five lesson IDs in each additional language have authored editions. No lesson is academically reviewed, and professional translation review remains incomplete.
 
 ## Backend boundary
 
@@ -534,3 +534,11 @@ This increment has not been committed, pushed, merged, or deployed.
 - Haitian Creole, Spanish, French, and Brazilian Portuguese editions remain withheld rather than presented as translated or complete.
 - Progress: 31 of 3,600 English lessons and 5 of 3,600 lessons in each other language meet content thresholds.
 - Validation: 100 unit tests passed; lint and typecheck passed.
+
+## English savings knowledge check and debt foundations
+
+- Added Household Budget Design Chapter 5, lesson 5: a savings knowledge check covering double-counting, contribution timing, dated evidence, and limits of fictional calculations.
+- Added Chapter 6, lesson 1: debt foundations distinguishing balances, principal, interest, APR, fees, payment schedules, debt-to-income, cash flow, and evidence-based debt inventories. The material avoids individualized borrowing recommendations and jurisdiction-specific legal advice.
+- Both English editions have five substantive pages of at least 400 words each, practical exercises, CFPB references, and ten explained questions. Their editorial status is `research_completed`; academic review and professional translation review remain pending. Haitian Creole, Spanish, French, and Brazilian Portuguese editions remain withheld.
+- Progress: 33 of 3,600 English lessons and 5 of 3,600 lessons in each other language meet content thresholds. English has 3,567 lesson positions and 17,835 pages below the current thresholds.
+- Validation: all 101 unit tests passed, including content counts, lesson thresholds, references, assessment checks, untranslated-locale withholding, and course navigation model tests. `npm run lint`, `npm run typecheck`, and `npm run build` passed. The focused Household Budget Design Playwright test passed in Chromium, confirming lessons 25 and 26 render and lesson 27 remains withheld.

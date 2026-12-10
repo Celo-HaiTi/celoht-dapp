@@ -341,6 +341,13 @@ test("Household Budget Design shows the complete first lesson in five languages 
   await expect(page.locator(".lesson-page-title")).toHaveText("Define the fictional goal and separate available funds");
   await expect(page.getByText("Initial fictional balance")).toBeVisible();
   await page.getByRole("button", { name: /^25\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Read a goal ledger without double-counting money");
+  await expect(page.getByText("Fictional ledger check")).toBeVisible();
+  await page.getByRole("button", { name: "06 Debt and repayment capacity" }).click();
+  await page.getByRole("button", { name: /^26\s/ }).click();
+  await expect(page.locator(".lesson-page-title")).toHaveText("Define debt as an obligation with terms and evidence");
+  await expect(page.getByText("Servicer", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^27\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 

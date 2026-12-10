@@ -45,6 +45,10 @@ import {
   authoredHouseholdExpenseClassificationPrinciplesPtBrLesson,
 } from "./authored-household-expense-classification-principles-translations.ts";
 import { authoredHouseholdSavingsPracticalExerciseLesson } from "./authored-household-savings-practical-exercise.ts";
+import {
+  authoredHouseholdDebtFoundationsLesson,
+  authoredHouseholdSavingsKnowledgeCheckLesson,
+} from "./authored-household-debt-foundations.ts";
 
 type AuthoredLesson = {
   courseId: string;
@@ -353,6 +357,8 @@ const authoredLessons = new Map(
     authoredHouseholdBudgetDesignFrLesson,
     authoredHouseholdBudgetDesignPtBrLesson,
     authoredHouseholdSavingsPracticalExerciseLesson,
+    authoredHouseholdSavingsKnowledgeCheckLesson,
+    authoredHouseholdDebtFoundationsLesson,
   ].map((lesson) => [
     `${lesson.courseId}:${lesson.lessonId}:${lesson.language}`,
     lesson,
