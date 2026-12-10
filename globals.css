@@ -3407,3 +3407,326 @@ textarea:focus {
     transform: none;
   }
 }
+
+/* Institutional polish: one grid, quieter chrome, and deliberate hierarchy. */
+.workspace-bg,
+.learn-shell,
+.wallet-shell,
+.agents-shell,
+.settings-shell,
+.profile-shell,
+.reforest-shell,
+.trust-shell,
+.dashboard-shell,
+.help-shell,
+.activity-shell {
+  background:
+    radial-gradient(circle at 92% 2%, rgba(245, 200, 66, 0.025), transparent 24rem),
+    radial-gradient(circle at 4% 66%, rgba(76, 146, 113, 0.026), transparent 30rem);
+}
+
+.app-header {
+  border-bottom-color: rgba(248, 220, 143, 0.09);
+  box-shadow:
+    0 0.75rem 2.75rem rgba(1, 5, 12, 0.12),
+    inset 0 -1px rgba(255, 255, 255, 0.018);
+}
+
+.app-sidebar {
+  border-right-color: rgba(248, 220, 143, 0.09);
+}
+
+.brand-mark {
+  min-height: 3.25rem;
+  border-radius: 0.78rem;
+}
+
+.brand-mark:hover {
+  border-color: rgba(248, 220, 143, 0.17);
+  background:
+    linear-gradient(135deg, rgba(248, 220, 143, 0.055), rgba(255, 255, 255, 0.018));
+}
+
+.brand-logo {
+  filter:
+    drop-shadow(0 0.5rem 0.9rem rgba(245, 200, 66, 0.12))
+    saturate(1.04);
+}
+
+.sidebar-nav-heading {
+  min-height: 1.75rem;
+  padding-inline: 0.7rem;
+  color: rgba(238, 242, 246, 0.34);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+}
+
+.sidebar-nav-link {
+  min-height: 2.7rem;
+  font-size: 0.82rem;
+  letter-spacing: 0;
+}
+
+.sidebar-nav-link svg {
+  opacity: 0.78;
+}
+
+.sidebar-nav-link-active {
+  background:
+    linear-gradient(90deg, rgba(245, 200, 66, 0.115), rgba(245, 200, 66, 0.018)),
+    rgba(255, 255, 255, 0.012);
+}
+
+.sidebar-nav-link-active svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 0.55rem rgba(248, 220, 143, 0.14));
+}
+
+.app-sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  color: rgba(238, 242, 246, 0.48);
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+}
+
+.page-hero {
+  min-height: 13.5rem;
+  align-items: flex-end;
+  padding-bottom: 2.25rem;
+}
+
+.page-hero-copy {
+  padding-left: 0.25rem;
+}
+
+.page-hero-title {
+  max-width: 15ch;
+  letter-spacing: -0.052em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.page-hero-lead {
+  max-width: 39rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.section-kicker {
+  min-height: 1rem;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+}
+
+.section-kicker::before {
+  width: 1.35rem;
+  opacity: 0.9;
+}
+
+.page-section {
+  padding-top: 2.15rem;
+  padding-bottom: 2.15rem;
+}
+
+.page-section-title {
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.premium-card,
+.workspace-panel,
+.portfolio-panel,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.identity-panel,
+.activity-card,
+.activity-empty,
+.agent-onboarding,
+.agent-list-status,
+.agent-empty,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel,
+.dashboard-status-card,
+.help-card {
+  border-radius: 1.05rem;
+  border-color: rgba(208, 221, 239, 0.115);
+  box-shadow:
+    0 1.35rem 3.75rem rgba(1, 5, 12, 0.2),
+    0 0.2rem 0.75rem rgba(1, 5, 12, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.premium-card,
+.workspace-panel,
+.portfolio-panel,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.identity-panel,
+.activity-card,
+.activity-empty,
+.agent-onboarding,
+.agent-list-status,
+.agent-empty,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel {
+  backdrop-filter: blur(14px) saturate(112%);
+}
+
+.premium-card:hover,
+.workspace-panel:hover,
+.portfolio-panel:hover,
+.wallet-panel:hover,
+.course-card:hover,
+.profile-panel:hover,
+.security-panel:hover,
+.settings-panel:hover,
+.identity-panel:hover,
+.activity-card:hover,
+.agent-onboarding:hover,
+.agent-list-status:hover,
+.agent-empty:hover,
+.learning-progress:hover,
+.reforest-workspace:hover,
+.trust-panel:hover,
+.surface-panel:hover,
+.dashboard-status-card:hover,
+.help-card:hover {
+  border-color: rgba(248, 220, 143, 0.22);
+  box-shadow:
+    0 1.75rem 4.25rem rgba(1, 5, 12, 0.28),
+    0 0 1.5rem rgba(248, 220, 143, 0.025),
+    inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.dashboard-status-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.dashboard-status-card,
+.dashboard-destination,
+.help-card {
+  min-width: 0;
+}
+
+.dashboard-status-card {
+  min-height: 15.75rem;
+  padding: 1.35rem;
+}
+
+.dashboard-status-icon,
+.help-icon {
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.055),
+    0 0.75rem 1.5rem rgba(1, 5, 12, 0.12);
+}
+
+.dashboard-destination {
+  min-height: 5rem;
+  border-radius: 0.95rem;
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.card-header > div:last-child {
+  max-width: 70%;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-radius: 0.72rem;
+  background: rgba(5, 11, 21, 0.34);
+}
+
+.mobile-bottom-nav {
+  border-top-color: rgba(248, 220, 143, 0.1);
+  background:
+    linear-gradient(180deg, rgba(12, 21, 37, 0.94), rgba(7, 12, 24, 0.98));
+  box-shadow: 0 -1.25rem 3.75rem rgba(1, 5, 12, 0.32);
+}
+
+@media (min-width: 1024px) {
+  .cinematic-hero {
+    border-radius: 1.35rem;
+  }
+
+  .hero-copy {
+    padding-left: 3.25rem;
+  }
+
+  .hero-brief {
+    margin-right: 2.5rem;
+  }
+
+  .module-card {
+    border-radius: 1.05rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .page-hero {
+    min-height: 11.5rem;
+    padding-bottom: 1.7rem;
+  }
+
+  .page-hero-copy {
+    padding-left: 0;
+  }
+
+  .page-hero-title {
+    max-width: 12ch;
+    font-size: 2.35rem;
+  }
+
+  .page-section {
+    padding-top: 1.55rem;
+    padding-bottom: 1.55rem;
+  }
+
+  .dashboard-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-status-card {
+    min-height: 13.5rem;
+  }
+
+  .premium-card,
+  .workspace-panel,
+  .portfolio-panel,
+  .wallet-panel,
+  .course-card,
+  .profile-panel,
+  .security-panel,
+  .settings-panel,
+  .identity-panel,
+  .activity-card,
+  .activity-empty,
+  .agent-onboarding,
+  .agent-list-status,
+  .agent-empty,
+  .learning-progress,
+  .reforest-workspace,
+  .trust-panel,
+  .surface-panel,
+  .dashboard-status-card,
+  .help-card {
+    border-radius: 0.95rem;
+  }
+}
