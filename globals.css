@@ -2201,6 +2201,32 @@ textarea:focus,
   min-height: 15.75rem;
   border-radius: 1.15rem;
   padding: 1.4rem;
+  transform-origin: center bottom;
+  transition:
+    transform 420ms var(--celoht-ease),
+    border-color 300ms var(--celoht-ease),
+    box-shadow 420ms var(--celoht-ease),
+    background-color 300ms var(--celoht-ease);
+  animation: module-card-enter 680ms var(--celoht-ease) both;
+}
+
+.module-card::before {
+  background:
+    radial-gradient(
+      22rem circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 40%),
+      rgba(var(--module-rgb), 0.16),
+      transparent 68%
+    ),
+    linear-gradient(112deg, transparent 24%, rgba(255, 255, 255, 0.11) 48%, transparent 70%);
+  background-position: center, 100% 0;
+  background-size: 100% 100%, 220% 100%;
+  transition: opacity 240ms ease, background-position 700ms var(--celoht-ease);
+}
+
+.module-card:hover::before,
+.module-card:focus-visible::before {
+  background-position: center, 0 0;
+  opacity: 1;
 }
 
 .module-card > p:nth-of-type(2) {
@@ -2214,20 +2240,31 @@ textarea:focus,
   width: 2.25rem;
   height: 2px;
   border-radius: 999px;
-  background: var(--color-gold-500);
+  background: rgb(var(--module-rgb));
   opacity: 0.55;
   transition: width 240ms var(--celoht-ease), opacity 240ms var(--celoht-ease);
   content: "";
 }
 
-.module-card-cyan::after { background: #8ce1e7; }
-.module-card-green::after { background: #78c49b; }
 .module-card:hover::after,
 .module-card:focus-visible::after { width: calc(100% - 2.8rem); opacity: 0.9; }
 
-.module-card-gold { background: linear-gradient(145deg, rgba(245, 200, 66, 0.1), rgba(15, 27, 45, 0.86) 68%); }
-.module-card-cyan { background: linear-gradient(145deg, rgba(74, 190, 201, 0.085), rgba(15, 27, 45, 0.86) 68%); }
-.module-card-green { background: linear-gradient(145deg, rgba(76, 146, 113, 0.1), rgba(15, 27, 45, 0.86) 68%); }
+.module-card:focus-visible {
+  border-color: rgba(248, 220, 143, 0.65);
+}
+
+.module-card-gold {
+  --module-rgb: 245, 200, 66;
+  background: linear-gradient(145deg, rgba(245, 200, 66, 0.1), rgba(15, 27, 45, 0.86) 68%);
+}
+.module-card-cyan {
+  --module-rgb: 74, 190, 201;
+  background: linear-gradient(145deg, rgba(74, 190, 201, 0.085), rgba(15, 27, 45, 0.86) 68%);
+}
+.module-card-green {
+  --module-rgb: 76, 146, 113;
+  background: linear-gradient(145deg, rgba(76, 146, 113, 0.1), rgba(15, 27, 45, 0.86) 68%);
+}
 
 .module-icon {
   width: 2.85rem;
@@ -2235,6 +2272,45 @@ textarea:focus,
   border: 1px solid rgba(248, 220, 143, 0.18);
   border-radius: 0.9rem;
   background: rgba(255, 255, 255, 0.045);
+  transition: transform 420ms var(--celoht-ease), box-shadow 420ms var(--celoht-ease), background-color 300ms var(--celoht-ease);
+}
+
+.module-card:hover .module-icon,
+.module-card:focus-visible .module-icon {
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: 0 0.5rem 1.5rem rgba(1, 5, 12, 0.22);
+}
+
+.module-card:hover > div:first-child > svg:last-child,
+.module-card:focus-visible > div:first-child > svg:last-child {
+  color: var(--color-gold-300);
+  transform: translate(2px, -2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .module-card:hover {
+    border-color: rgba(var(--module-rgb), 0.4);
+    box-shadow:
+      0 1.75rem 3.75rem rgba(1, 5, 12, 0.3),
+      0 0 2rem rgba(var(--module-rgb), 0.1),
+      inset 0 1px rgba(255, 255, 255, 0.08);
+    transform:
+      perspective(900px)
+      translateY(-7px)
+      rotateX(var(--card-rotate-x, 0deg))
+      rotateY(var(--card-rotate-y, 0deg))
+      scale(1.012);
+  }
+
+  .module-card:active {
+    transform: perspective(900px) translateY(-2px) scale(0.99);
+  }
+}
+
+@keyframes module-card-enter {
+  0% { opacity: 0; transform: translateY(1rem) scale(0.975); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.006); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (max-width: 1023px) {
@@ -2292,5 +2368,18 @@ textarea:focus,
 
 @media (prefers-reduced-motion: reduce) {
   .app-sidebar > a:first-child { transition: none; }
-  .module-card::after { transition: none; }
+  .module-card,
+  .module-card::before,
+  .module-card::after,
+  .module-icon {
+    animation: none;
+    transition: none;
+  }
+
+  .module-card:hover,
+  .module-card:focus-visible,
+  .module-card:hover .module-icon,
+  .module-card:focus-visible .module-icon {
+    transform: none;
+  }
 }
