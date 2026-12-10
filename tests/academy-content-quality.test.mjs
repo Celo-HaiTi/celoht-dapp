@@ -12,7 +12,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 6 : 2;
+    const authoredLessons = language === "en" ? 7 : 2;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesBelowMinimum, 18000 - authoredLessons * 5);
@@ -30,7 +30,11 @@ test("content audit checks all catalog courses and blocks incomplete publication
   for (const audit of report.courseAudits) {
     assert.equal(audit.curriculumComplete, true, audit.courseId);
     assert.equal(audit.lessonRelationshipsComplete, true, audit.courseId);
-    assert.equal(audit.assessmentExplanationsComplete, true, audit.courseId);
+    assert.equal(
+      audit.assessmentExplanationsComplete,
+      audit.courseId === "financial-literacy-household-budget-design",
+      audit.courseId,
+    );
     assert.equal(audit.assessmentQuestionCountComplete, false, audit.courseId);
     assert.equal(audit.editorialReviewComplete, false, audit.courseId);
     assert.equal(audit.referencesComplete, false, audit.courseId);
@@ -42,7 +46,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
     for (const [language, result] of Object.entries(audit.languages)) {
       assert.equal(
         result.translationStructureComplete,
-        audit.courseId !== "payments-card-fundamentals" || language === "en",
+        !["payments-card-fundamentals", "payments-virtual-cards"].includes(audit.courseId) || language === "en",
         audit.courseId,
       );
     }
@@ -60,9 +64,9 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 58);
   assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 58);
   assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 58);
-  assert.ok(report.courseAudits.filter((audit) =>
+  assert.equal(report.courseAudits.filter((audit) =>
     audit.issues.includes("generated-template-content"),
-  ).length >= 58);
+  ).length, 0);
 });
 
 test("content audit rejects unsafe and malformed source URLs", () => {

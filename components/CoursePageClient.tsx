@@ -134,7 +134,11 @@ function CoursePageContent({
 
   const selectedCourse = course;
 
-  const allQuestions = lesson.stages.flatMap((stage) => stage.questions);
+  const allCourseLessonsAuthored = lesson.stages.every((stage) => stage.contentOrigin === "authored");
+  const allQuestions = lesson.stages
+    .filter((stage) => stage.contentOrigin === "authored")
+    .flatMap((stage) => stage.questions);
+  const activeStageHasAuthoredContent = lesson.stages[activeStage]?.contentOrigin === "authored";
   const activeLessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
   const isActiveLessonBookmarked = bookmarkedLessonIds.includes(activeLessonId);
   const lessonReferences = selectedCourse.academicReferences.filter((reference) =>
@@ -144,16 +148,19 @@ function CoursePageContent({
   const score = allQuestions.length > 0 ? Math.round((correctCount / allQuestions.length) * 100) : 0;
   const answeredCount = allQuestions.filter((question) => question.id in answers).length;
   const isComplete = progress.includes(courseId);
-  const activeStageQuestions = lesson.stages[activeStage]?.questions ?? [];
-  const activeStagePages = lesson.stages[activeStage]?.pages ?? [];
-  const stagePage = lesson.stages[activeStage]?.pages?.[activePage];
-  const stageCompleted = lessonRequirementsMet(
+  const activeStageQuestions = activeStageHasAuthoredContent ? lesson.stages[activeStage]?.questions ?? [] : [];
+  const activeStagePages = activeStageHasAuthoredContent ? lesson.stages[activeStage]?.pages ?? [] : [];
+  const stagePage = activeStageHasAuthoredContent ? lesson.stages[activeStage]?.pages?.[activePage] : undefined;
+  const stageCompleted = activeStageHasAuthoredContent && lessonRequirementsMet(
     activeStagePages.map((page) => page.id),
     activeStageQuestions.map((question) => question.id),
     readPages,
     results,
   );
-  const canSubmitFinal = allQuestions.length > 0 && answeredCount === allQuestions.length && score >= lesson.passingScore;
+  const canSubmitFinal = allCourseLessonsAuthored &&
+    allQuestions.length > 0 &&
+    answeredCount === allQuestions.length &&
+    score >= lesson.passingScore;
 
   function handleAnswer(question: LessonQuestion, value: string | number | boolean) {
     const nextAnswers = { ...answers, [question.id]: value };
@@ -190,7 +197,11 @@ function CoursePageContent({
     completedQuestionResults: Record<string, { correct: boolean; feedback: string }>,
   ) {
     const activeLesson = lesson.stages[activeStage];
-    if (!activeLesson?.pages?.length || activeLesson.questions.length === 0) return;
+    if (
+      activeLesson?.contentOrigin !== "authored" ||
+      !activeLesson.pages?.length ||
+      activeLesson.questions.length === 0
+    ) return;
     if (!lessonRequirementsMet(
       activeLesson.pages.map((page) => page.id),
       activeLesson.questions.map((question) => question.id),
@@ -310,19 +321,21 @@ function CoursePageContent({
         <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t("course.lesson")}</p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">{lesson.title}</h1>
         <p className="mt-4 text-base leading-7 text-parchment-100/65">{lesson.summary}</p>
-        <div className="course-reading-progress mt-5">
-          <div
-            className="course-reading-progress-track"
-            role="progressbar"
-            aria-valuenow={readingProgress}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${t("course.readingProgress")}: ${readingProgress}%`}
-          >
-            <span style={{ width: `${readingProgress}%` }} />
+        {activeStageHasAuthoredContent && (
+          <div className="course-reading-progress mt-5">
+            <div
+              className="course-reading-progress-track"
+              role="progressbar"
+              aria-valuenow={readingProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${t("course.readingProgress")}: ${readingProgress}%`}
+            >
+              <span style={{ width: `${readingProgress}%` }} />
+            </div>
+            <span>{t("course.readingProgress")} · {readingProgress}%</span>
           </div>
-          <span>{t("course.readingProgress")} · {readingProgress}%</span>
-        </div>
+        )}
         <div className="mt-5 flex flex-wrap gap-2">
           {selectedCourse.academicLevels.map((level) => (
             <span
@@ -399,13 +412,19 @@ function CoursePageContent({
               <p className="section-kicker">{t("course.stage")} {activeStage + 1}</p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-white">{stage.title}</h2>
             </div>
-            <div className="rounded-full border border-gold-400/30 bg-gold-400/8 px-3 py-1 text-xs font-medium text-gold-100">
-              {score}/100 {t("course.assessmentScore")}
-            </div>
+            {allCourseLessonsAuthored && (
+              <div className="rounded-full border border-gold-400/30 bg-gold-400/8 px-3 py-1 text-xs font-medium text-gold-100">
+                {score}/100 {t("course.assessmentScore")}
+              </div>
+            )}
           </div>
 
           <div className="mt-6 space-y-5 text-parchment-100/80">
-            {stage.pages ? (
+            {stage.contentOrigin === "generated" ? (
+              <div className="rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-4 text-sm leading-6 text-amber-100/85" role="status">
+                {t("course.lessonContentPending")}
+              </div>
+            ) : stage.pages ? (
               <section className="lesson-reading-card" aria-labelledby="lesson-page-heading">
                 <div className="flex items-center justify-between gap-3">
                   <p className="section-kicker">{t("course.page")} {activePage + 1} {t("learn.of")} {stage.pages.length}</p>
@@ -583,7 +602,7 @@ function CoursePageContent({
               ))
             )}
 
-            {stage.bullets && (
+            {stage.contentOrigin === "authored" && stage.bullets && (
               <ul className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-parchment-100/75">
                 {stage.bullets.map((bullet) => (
                   <li key={bullet} className="flex gap-3">
@@ -594,7 +613,7 @@ function CoursePageContent({
               </ul>
             )}
 
-            {stage.table && (
+            {stage.contentOrigin === "authored" && stage.table && (
               <div className="overflow-x-auto rounded-xl border border-white/10 bg-white/[0.02]">
                 <table className="min-w-full text-left text-sm">
                   <thead className="bg-white/[0.04] text-gold-200">
@@ -621,7 +640,7 @@ function CoursePageContent({
               </div>
             )}
 
-            {stage.example && (
+            {stage.contentOrigin === "authored" && stage.example && (
               <div className="rounded-xl border border-gold-400/20 bg-gold-400/6 p-4">
                 <p className="font-display text-lg font-semibold text-white">{stage.example.title}</p>
                 {stage.example.content.map((item) => (
@@ -716,7 +735,7 @@ function CoursePageContent({
 
           <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
             <div className="text-sm text-parchment-100/60">
-              {statusMessage || t("course.answerStageRequired")}
+              {statusMessage || (activeStageHasAuthoredContent ? t("course.answerStageRequired") : "")}
             </div>
 
             <div className="flex gap-3">
@@ -730,18 +749,18 @@ function CoursePageContent({
                 <button
                   type="button"
                   onClick={() => {
-                    if (!stageCompleted) {
+                    if (activeStageHasAuthoredContent && !stageCompleted) {
                       setStatusMessage(t("course.answerStageRequired"));
                       return;
                     }
                     goToStage(activeStage + 1);
                   }}
-                  disabled={!stageCompleted}
+                  disabled={activeStageHasAuthoredContent && !stageCompleted}
                   className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-4 py-2 text-sm font-medium text-gold-100 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {t("learn.continue")}
                 </button>
-              ) : (
+              ) : allCourseLessonsAuthored ? (
                 <button
                   type="button"
                   onClick={completeLesson}
@@ -750,7 +769,7 @@ function CoursePageContent({
                 >
                   {isComplete ? t("learn.completed") : t("course.submitAssessment")}
                 </button>
-              )}
+              ) : null}
             </div>
           </div>
         </div>

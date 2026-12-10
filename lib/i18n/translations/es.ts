@@ -201,6 +201,7 @@ export const es: TranslationDictionary = {
   "course.supplementary": "Explicación complementaria",
   "course.pageNavigation": "Navegación de páginas de la lección",
   "course.pageStatusDraft": "Borrador: la investigación y la revisión académica están incompletas.",
+  "course.lessonContentPending": "Esta lección todavía no tiene contenido investigado específicamente para su tema. El texto genérico de plantilla está oculto y la lección aún no puede completarse.",
   "course.pageStatusResearchCompleted": "Investigación completada: pendiente de revisión académica.",
   "course.pageStatusReviewPending": "Revisión académica pendiente.",
   "course.pageStatusAcademicallyReviewed": "Revisado académicamente.",

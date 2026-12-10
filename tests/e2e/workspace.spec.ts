@@ -178,6 +178,48 @@ test("Card Networks first four researched lessons render and translations remain
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
+test("Virtual Card Operations shows the researched English lesson and hides unauthored editions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/learn/payments-virtual-cards/");
+  await expect(page.getByRole("heading", { name: "Virtual Card Operations" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A virtual card is a credential, not a separate payment network" })).toBeVisible();
+  await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  await expect(page.locator('a[href="https://docs.stripe.com/issuing/cards/virtual"]')).toBeVisible();
+  await expect(page.getByText(/virtual card credential/).first()).toBeVisible();
+  await expect(page.getByText(/This lesson focuses on/i)).toHaveCount(0);
+  await expect(page.getByText(/Application prompt:/i)).toHaveCount(0);
+  await expect(page.getByText(/Worked case: A learner assessing/i)).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Lesson page navigation" }).getByRole("button")).toHaveCount(5);
+
+  const languageSelector = page.locator(".academy-language-selector select");
+  const pendingEditions = [
+    ["ht", "Leson sa a poko gen kontni edikatif ki baze sou rechèch espesifik pou sijè a."],
+    ["es", "Esta lección todavía no tiene contenido investigado específicamente para su tema."],
+    ["fr", "Cette leçon ne dispose pas encore d’un contenu recherché spécifiquement pour son sujet."],
+    ["pt-BR", "Esta aula ainda não possui conteúdo pesquisado especificamente para o tema."],
+  ] as const;
+  for (const [language, notice] of pendingEditions) {
+    await languageSelector.selectOption(language);
+    await expect(page.getByText(notice, { exact: false }).first()).toBeVisible();
+    await expect(page.getByText(/Application prompt:/i)).toHaveCount(0);
+  }
+
+  await languageSelector.selectOption("en");
+  await page.getByRole("button", { name: /^2\s1\.2 virtual cards:/i }).click();
+  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Lesson page navigation" })).toHaveCount(0);
+  await expect(page.getByText(/This lesson focuses on/i)).toHaveCount(0);
+  await expect(page.getByText(/Application prompt:/i)).toHaveCount(0);
+  await expect(page.getByText(/Worked case: A learner assessing/i)).toHaveCount(0);
+
+  const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(mobileWidth).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopWidth).toBeLessThanOrEqual(1440);
+});
+
 test("Academy keeps one identity and filters the unified catalog across languages and layouts", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/education/");
