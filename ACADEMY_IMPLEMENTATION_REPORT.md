@@ -209,3 +209,42 @@ The publication audit now checks a minimum of 400 substantive words per page, st
 - The user set an initial target of 1,000 lesson IDs. That target is not complete; remaining lessons must be researched, authored, translated, and checked in batches.
 - Academic and translation review for the authored lesson is still pending. The current review workflow remains local and cannot establish verified server-side approval.
 - The new page-read data is persisted in browser localStorage, not a server database. There is no documented backend contract for syncing this field.
+
+## Card Networks and Issuing Fundamentals: first four lessons
+
+This batch adds researched English editions for the first four existing lessons in the **Card Networks and Issuing Fundamentals** course. It preserves the course and lesson IDs, routes, curriculum, and assessment/progress contracts. Each lesson has five substantive pages, lesson objectives, practical exercises, topic-specific references, and ten answer-explained knowledge checks.
+
+### Authored topics and sources
+
+1. Card-payment participants, message flows, and accountability.
+2. Card credentials, credential lifecycle, and EMV payment tokenization.
+3. Authorization, capture, clearing, settlement, and merchant funding.
+4. Interchange, merchant pricing, and jurisdiction-specific routing.
+
+The lesson pages cite relevant official material: [EU Regulation 2015/751](https://eur-lex.europa.eu/eli/reg/2015/751/oj/eng), the [Federal Reserve's Regulation II overview](https://www.federalreserve.gov/paymentsystems/regii-about.htm), the [PCI Security Standards Council's PCI DSS overview](https://www.pcisecuritystandards.org/standards/pci-dss/), and [EMVCo payment tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/). Legal applicability and technical implementation limits are stated in the lessons; cited sources are not represented as a universal rulebook.
+
+### Editorial and translation status
+
+- The four new editions are English-only and marked **Research completed — awaiting academic review**. No academic or professional review is claimed.
+- Haitian Creole, Spanish, French, and Brazilian Portuguese editions for these four lesson IDs remain incomplete and visibly marked as such. Their generated content is not presented as an authored translation.
+- The course remains `in_review`; the publication gate is unchanged and **0 of 60 courses** pass the content audit.
+- Latest lesson audit: 6 of 3,600 English lessons meet the 800-word lesson target, and 2 of 3,600 lessons in each other language meet it. The four new English lessons meet the 400-word minimum on all five pages; the remaining catalog gaps are not represented as complete.
+
+### Verification for this increment
+
+- `npm test` — 70 tests passed.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run build` — passed; 93 routes generated, including all course routes.
+- `npm run test:e2e` — 7 Chromium browser tests passed. The new check rendered all four lesson pages, verified incomplete language notices, and checked mobile (390px) and desktop (1440px) overflow.
+
+### Files changed for this increment
+
+- `lib/academy/authored-payments-card-fundamentals.ts`
+- `lib/academy/authored-lessons.ts`
+- `tests/academy-lesson-engine.test.mjs`
+- `tests/academy-content-quality.test.mjs`
+- `tests/e2e/workspace.spec.ts`
+- `ACADEMY_IMPLEMENTATION_REPORT.md`
+
+This increment has not been committed, pushed, merged, or deployed.
