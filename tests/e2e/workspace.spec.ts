@@ -45,7 +45,7 @@ test("dashboard hydrates without browser errors and retains wallet choices", asy
   const walletDialog = page.getByRole("dialog");
   await expect(walletDialog).toBeVisible();
   await expect(walletDialog.getByRole("button", { name: /^WalletConnect/ })).toBeVisible();
-  await expect(walletDialog.getByRole("button", { name: /^Valora App/ })).toBeVisible();
+  await expect(walletDialog.getByRole("button", { name: /^Valora/ })).toBeVisible();
   await expect(walletDialog.getByRole("button", { name: /^MiniPay/ })).toBeVisible();
   await expect(walletDialog.getByRole("button", { name: /^Browser wallet/ })).toBeVisible();
   expect(pageErrors).toEqual([]);
