@@ -134,7 +134,7 @@ export default function WalletPage() {
     setShareError(undefined);
     try {
       if (navigator.share) {
-        await navigator.share({ title: "CeloHT wallet address", text: address });
+        await navigator.share({ title: t("wallet.walletAddress"), text: address });
       } else {
         await navigator.clipboard.writeText(address);
         setCopied(true);
@@ -142,7 +142,7 @@ export default function WalletPage() {
       }
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setShareError("Unable to share the address from this browser.");
+      setShareError(t("errors.providerUnavailable"));
     }
   };
 
@@ -178,12 +178,12 @@ export default function WalletPage() {
     setReviewing(false);
   };
 
-  const statusLabel = !isConnected ? "Disconnected" : wrongNetwork ? "Wrong network" : networkConfig?.name ?? "Celo network";
+  const statusLabel = !isConnected ? t("wallet.disconnected") : wrongNetwork ? t("wallet.wrongNetworkTitle") : networkConfig?.name ?? "Celo";
   const assetBalanceDisplay = selectedBalance ? formatTokenAmount(selectedBalance.value, selectedBalance.decimals ?? 18, 2) : "—";
   const usdmDisplay = usdmBalance.data ? formatTokenAmount(usdmBalance.data.value, usdmBalance.data.decimals ?? 18, 2) : "—";
-  const celoDisplay = celoBalance.data ? formatTokenAmount(celoBalance.data.value, celoBalance.data.decimals ?? 18, 2) : celoBalance.isLoading ? "Loading" : "Unavailable";
-  const usdmBalanceDisplay = !usdmAddress ? "Not configured" : usdmBalance.data ? usdmDisplay : usdmBalance.isLoading ? "Loading" : "Unavailable";
-  const balanceStatus = !isConnected ? "Connect wallet" : celoBalance.isError || (Boolean(usdmAddress) && usdmBalance.isError) ? "Unavailable" : celoBalance.isLoading || (Boolean(usdmAddress) && usdmBalance.isLoading) ? "Loading" : "On-chain";
+  const celoDisplay = celoBalance.data ? formatTokenAmount(celoBalance.data.value, celoBalance.data.decimals ?? 18, 2) : celoBalance.isLoading ? t("common.loading") : t("common.unavailable");
+  const usdmBalanceDisplay = !usdmAddress ? t("common.configured") : usdmBalance.data ? usdmDisplay : usdmBalance.isLoading ? t("common.loading") : t("common.unavailable");
+  const balanceStatus = !isConnected ? t("common.connect") : celoBalance.isError || (Boolean(usdmAddress) && usdmBalance.isError) ? t("common.unavailable") : celoBalance.isLoading || (Boolean(usdmAddress) && usdmBalance.isLoading) ? t("common.loading") : t("common.active");
 
   return (
     <div className="wallet-shell min-h-screen text-white">
@@ -207,8 +207,8 @@ export default function WalletPage() {
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#f8dc8f]/85">Celo Sepolia</p>
-                <h2 className="mt-2 font-['Iowan_Old_Style','Georgia',serif] text-2xl text-white sm:text-3xl">Testnet wallet</h2>
-                <p className="mt-2 text-sm text-white/55">Balances are shown in token units. No fiat price feed is configured.</p>
+                <h2 className="mt-2 font-['Iowan_Old_Style','Georgia',serif] text-2xl text-white sm:text-3xl">{t("wallet.testnet")}</h2>
+                <p className="mt-2 text-sm text-white/55">{t("wallet.testnetDescription")}</p>
               </div>
               <div className="flex items-center gap-2 rounded-full border border-[#4dd39b]/25 bg-[#4dd39b]/10 px-3 py-1.5 text-xs text-[#abefc8]">
                 <span className="h-2 w-2 rounded-full bg-[#4dd39b]" />
@@ -225,21 +225,21 @@ export default function WalletPage() {
                 <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-white/[0.02] p-3">
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase tracking-[0.2em] text-white/35">{t("wallet.address")}</div>
-                    <div className="mt-1 truncate font-mono text-sm text-white">{address ? shortenAddress(address, 8) : "Not connected"}</div>
+                    <div className="mt-1 truncate font-mono text-sm text-white">{address ? shortenAddress(address, 8) : t("common.notConnected")}</div>
                   </div>
                   {address ? (
-                    <button type="button" onClick={handleCopy} className="profile-icon-button h-9 w-9" aria-label="Copy wallet address">
+                    <button type="button" onClick={handleCopy} className="profile-icon-button h-9 w-9" aria-label={t("wallet.copyAddress")}>
                       <Copy size={15} aria-hidden="true" />
                     </button>
                   ) : null}
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs text-white/55">
                   <span>{t("wallet.provider")}</span>
-                  <span>{isConnected ? connector?.name ?? "Connected wallet" : "Disconnected"}</span>
+                  <span>{isConnected ? connector?.name ?? t("common.connected") : t("wallet.disconnected")}</span>
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs text-white/55">
                   <span>{t("wallet.networkStatus")}</span>
-                  <span>{wrongNetwork ? "Unsupported" : balanceStatus}</span>
+                  <span>{wrongNetwork ? t("wallet.wrongNetworkTitle") : balanceStatus}</span>
                 </div>
                 <div className="mt-4 flex gap-3">
                   <button type="button" disabled={!isConnected || wrongNetwork} className="wallet-primary" onClick={() => setShowReceive(false)}>
@@ -257,12 +257,12 @@ export default function WalletPage() {
             <section className="wallet-panel p-6">
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">Disconnected</p>
-                  <h2 className="mt-2 text-2xl font-semibold text-white">Connect your wallet to continue</h2>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">{t("wallet.disconnected")}</p>
+                  <h2 className="mt-2 text-2xl font-semibold text-white">{t("wallet.continueTitle")}</h2>
                 </div>
                 <ConnectWalletButton />
               </div>
-              <p className="mt-3 max-w-2xl text-sm text-white/60">CeloHT never requests private keys or recovery phrases. Transaction approval happens inside your wallet provider.</p>
+              <p className="mt-3 max-w-2xl text-sm text-white/60">{t("wallet.continueDescription")}</p>
             </section>
           ) : wrongNetwork ? (
             <section className="wallet-warning p-6" role="alert">
@@ -272,12 +272,12 @@ export default function WalletPage() {
                     <AlertTriangle className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">Wrong network</p>
-                    <h2 className="mt-2 text-2xl font-semibold text-white">Please switch to the supported Celo network to continue.</h2>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">{t("wallet.wrongNetworkTitle")}</p>
+                    <h2 className="mt-2 text-2xl font-semibold text-white">{t("wallet.wrongNetworkDescription")}</h2>
                   </div>
                 </div>
                 <button type="button" onClick={() => switchChain({ chainId: celoSepolia.id })} className="wallet-primary w-auto px-4" disabled={isSwitchingNetwork}>
-                  {isSwitchingNetwork ? "Switching…" : "Switch to Celo Sepolia"}
+                  {isSwitchingNetwork ? t("wallet.switching") : t("wallet.switchToCelo")}
                 </button>
               </div>
             </section>
@@ -287,23 +287,23 @@ export default function WalletPage() {
                 <div className="wallet-panel p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">Balance stack</p>
-                      <h2 className="mt-2 text-xl font-semibold text-white">Assets</h2>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">{t("wallet.balanceStack")}</p>
+                      <h2 className="mt-2 text-xl font-semibold text-white">{t("wallet.assets")}</h2>
                     </div>
                     <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-white/50">{balanceStatus}</span>
                   </div>
 
                   <div className="mt-5 space-y-3">
-                    <AssetRow label="CELO" value={celoDisplay} hint="Native testnet token and gas" tone="gold" />
-                    <AssetRow label="USDm" value={usdmBalanceDisplay} hint={usdmAddress ? "Configured token balance" : "Token contract unavailable"} tone="green" />
+                    <AssetRow label="CELO" value={celoDisplay} hint={t("wallet.nativeTokenHint")} tone="gold" />
+                    <AssetRow label="USDm" value={usdmBalanceDisplay} hint={usdmAddress ? t("wallet.configuredTokenHint") : t("wallet.tokenUnavailableHint")} tone="green" />
                   </div>
                 </div>
 
                 <div className="wallet-panel p-5 sm:p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">Action</p>
-                      <h2 className="mt-2 text-xl font-semibold text-white">{showReceive ? "Receive" : "Send"}</h2>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">{t("wallet.action")}</p>
+                      <h2 className="mt-2 text-xl font-semibold text-white">{showReceive ? t("wallet.receive") : t("wallet.send")}</h2>
                     </div>
                     {showReceive ? <QrCode className="text-[#f8dc8f]" size={18} aria-hidden="true" /> : <Send className="text-[#f8dc8f]" size={18} aria-hidden="true" />}
                   </div>
@@ -316,15 +316,15 @@ export default function WalletPage() {
                         </div>
                       </div>
                       <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-                        <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">Wallet address</div>
+                        <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">{t("wallet.walletAddress")}</div>
                         <div className="mt-2 break-all font-mono text-sm text-white">{address ?? "Unavailable"}</div>
                       </div>
                       <div className="flex gap-3">
                         <button type="button" onClick={handleCopy} className="flex-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-[#f8dc8f]/35 hover:bg-white/10" disabled={!address}>
-                          {copied ? "Copied" : "Copy address"}
+                          {copied ? t("common.copied") : t("wallet.copyAddress")}
                         </button>
                         <button type="button" onClick={() => void handleShare()} className="flex-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:border-[#f8dc8f]/35 hover:bg-white/10" disabled={!address}>
-                          Share address
+                          {t("wallet.shareAddress")}
                         </button>
                       </div>
                       {shareError ? <p className="text-xs text-[#f9d77d]" role="alert">{shareError}</p> : null}
@@ -332,7 +332,7 @@ export default function WalletPage() {
                   ) : (
                     <div className="mt-5 space-y-4">
                       <div>
-                        <label htmlFor="asset" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">Asset</label>
+                        <label htmlFor="asset" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{t("wallet.asset")}</label>
                         <select id="asset" value={asset} onChange={(event) => setAsset(event.target.value as Asset)} className="w-full rounded-2xl border border-white/10 bg-black/10 px-4 py-3 text-white outline-none transition focus:border-[#f8dc8f]/50">
                           <option value="USDm">USDm</option>
                           <option value="CELO">CELO</option>
@@ -340,15 +340,15 @@ export default function WalletPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="recipient" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">Recipient</label>
+                        <label htmlFor="recipient" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{t("wallet.recipientLabel")}</label>
                         <input id="recipient" value={recipient} onChange={(event) => setRecipient(event.target.value)} className="w-full rounded-2xl border border-white/10 bg-black/10 px-4 py-3 text-white outline-none transition focus:border-[#f8dc8f]/50" placeholder="0x..." aria-invalid={Boolean(recipient) && !recipientValid} />
-                        {recipient && !recipientValid ? <p className="mt-2 text-xs text-[#f9d77d]" role="alert">Enter a valid non-zero wallet address.</p> : null}
+                        {recipient && !recipientValid ? <p className="mt-2 text-xs text-[#f9d77d]" role="alert">{t("wallet.invalidAddress")}</p> : null}
                       </div>
 
                       <div>
                         <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
-                          <label htmlFor="amount">Amount</label>
-                          <span>Available: {assetBalanceDisplay}</span>
+                          <label htmlFor="amount">{t("wallet.amountLabel")}</label>
+                          <span>{t("wallet.availableLabel")}: {assetBalanceDisplay}</span>
                         </div>
                         <input id="amount" type="number" min="0" step="any" value={amount} onChange={(event) => setAmount(event.target.value)} className="w-full rounded-2xl border border-white/10 bg-black/10 px-4 py-3 text-white outline-none transition focus:border-[#f8dc8f]/50" placeholder="0.00" aria-invalid={Boolean(amountError)} />
                         {amountError ? <p className="mt-2 text-xs text-[#f9d77d]" role="alert">{amountError}</p> : null}
@@ -356,11 +356,11 @@ export default function WalletPage() {
 
                       <div className="rounded-2xl border border-white/10 bg-[#0d1728] p-3">
                         <div className="flex items-center justify-between text-xs text-white/55">
-                          <span>Network fee</span>
-                          <span>{feeDisplay ?? (gasEstimate.isLoading || gasPrice.isLoading ? "Estimating…" : gasEstimate.isError || gasPrice.isError ? "Unavailable" : "Enter recipient and amount")}</span>
+                          <span>{t("wallet.networkFee")}</span>
+                          <span>{feeDisplay ?? (gasEstimate.isLoading || gasPrice.isLoading ? t("wallet.estimating") : gasEstimate.isError || gasPrice.isError ? t("common.unavailable") : t("wallet.enterRecipientAmount"))}</span>
                         </div>
                         <div className="mt-2 flex items-center justify-between text-xs text-white/55">
-                          <span>Network</span>
+                          <span>{t("common.network")}</span>
                           <span>{networkConfig?.name ?? "Celo"}</span>
                         </div>
                       </div>
@@ -368,15 +368,15 @@ export default function WalletPage() {
                       {amountValid && enoughBalance && estimatedFee !== undefined && !hasEnoughGas ? <p className="text-xs text-[#f9d77d]" role="alert">Insufficient CELO to cover the estimated network fee.</p> : null}
                       {txError ? <p className="text-xs text-[#f9d77d]" role="alert">{txError.message}</p> : null}
                       <button type="button" disabled={!canSend} onClick={() => setReviewing(true)} className="w-full rounded-2xl bg-[#f5c842] px-4 py-3 text-sm font-semibold text-[#08131f] transition hover:bg-[#f8dc8f] disabled:cursor-not-allowed disabled:opacity-40">
-                        {isSendingCelo || isSendingUsdm ? "Awaiting wallet approval" : "Review and send"}
+                        {isSendingCelo || isSendingUsdm ? t("wallet.awaitingApproval") : t("wallet.reviewSend")}
                       </button>
-                      {reviewing ? <div className="rounded-2xl border border-[#f8dc8f]/30 bg-black/20 p-4" role="group" aria-label="Review transfer">
-                        <h3 className="text-sm font-semibold text-white">Confirm transfer details</h3>
+                      {reviewing ? <div className="rounded-2xl border border-[#f8dc8f]/30 bg-black/20 p-4" role="group" aria-label={t("wallet.reviewTransfer")}>
+                        <h3 className="text-sm font-semibold text-white">{t("wallet.confirmTransfer")}</h3>
                         <p className="mt-3 break-all text-xs text-white/65">{amount} {asset} to {recipient}</p>
-                        <p className="mt-2 text-xs text-white/65">Estimated network fee: {feeDisplay ?? "Unavailable"}</p>
+                        <p className="mt-2 text-xs text-white/65">{t("wallet.estimatedFee")}: {feeDisplay ?? t("common.unavailable")}</p>
                         <div className="mt-4 flex gap-3">
-                          <button type="button" className="wallet-secondary flex-1" onClick={() => setReviewing(false)}>Cancel</button>
-                          <button type="button" disabled={!canSend} className="wallet-primary flex-1" onClick={handleSend}>Confirm in wallet</button>
+                          <button type="button" className="wallet-secondary flex-1" onClick={() => setReviewing(false)}>{t("common.cancel")}</button>
+                          <button type="button" disabled={!canSend} className="wallet-primary flex-1" onClick={handleSend}>{t("wallet.confirmInWallet")}</button>
                         </div>
                       </div> : null}
                     </div>
@@ -385,10 +385,10 @@ export default function WalletPage() {
               </section>
 
               <section className="wallet-panel p-5 sm:p-6">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">Activity</p>
-                <h2 className="mt-2 text-xl font-semibold text-white">Transaction history</h2>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-white/55">An indexed history service is not configured. This page does not display sample transactions or estimated impact.</p>
-                <Link href="/wallet/activity" className="mt-4 inline-flex text-sm font-semibold text-[#f8dc8f] hover:text-white">Open activity history</Link>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">{t("common.activity")}</p>
+                <h2 className="mt-2 text-xl font-semibold text-white">{t("wallet.transactionHistory")}</h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-white/55">{t("wallet.historyUnavailable")}</p>
+                <Link href="/wallet/activity" className="mt-4 inline-flex text-sm font-semibold text-[#f8dc8f] hover:text-white">{t("wallet.openHistory")}</Link>
               </section>
             </>
           )}
@@ -397,41 +397,41 @@ export default function WalletPage() {
             <section className={`celoht-state-panel ${txState === "confirmed" ? "success" : txState === "failed" || txState === "rejected" ? "error" : txState === "pending" || txState === "submitted" ? "loading" : "idle"}`}>
               <div className="celoht-state-header">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">Transaction status</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f8dc8f]">{t("wallet.transactionStatus")}</p>
                   <h2 className="mt-2 text-xl font-semibold text-white">
-                    {txState === "awaiting_approval" && "Awaiting wallet approval"}
-                    {txState === "submitted" && "Transaction submitted"}
-                    {txState === "pending" && "Transaction pending"}
-                    {txState === "confirmed" && "Payment confirmed"}
-                    {txState === "failed" && "Transaction failed"}
-                    {txState === "rejected" && "Wallet approval rejected"}
+                    {txState === "awaiting_approval" && t("wallet.awaitingApproval")}
+                    {txState === "submitted" && t("wallet.submittedTitle")}
+                    {txState === "pending" && t("wallet.pendingTitle")}
+                    {txState === "confirmed" && t("wallet.confirmedTitle")}
+                    {txState === "failed" && t("wallet.failedTitle")}
+                    {txState === "rejected" && t("wallet.rejectedTitle")}
                   </h2>
                 </div>
                 <div className="celoht-state-badge">
                   {txState === "confirmed" ? <CheckCircle2 className="h-4 w-4 text-[#4dd39b]" aria-hidden="true" /> : txState === "failed" || txState === "rejected" ? <ShieldAlert className="h-4 w-4 text-[#f7b267]" aria-hidden="true" /> : txState === "pending" || txState === "submitted" || txState === "awaiting_approval" ? <Loader2 className="h-4 w-4 animate-spin text-[#f8dc8f]" aria-hidden="true" /> : <Clock3 className="h-4 w-4 text-white/60" aria-hidden="true" />}
-                  {txState === "confirmed" ? "Confirmed" : txState === "failed" ? "Failed" : txState === "rejected" ? "Rejected" : txState === "pending" ? "Pending" : txState === "submitted" ? "Submitted" : "Awaiting approval"}
+                  {txState === "confirmed" ? t("wallet.confirmed") : txState === "failed" ? t("wallet.failed") : txState === "rejected" ? t("common.unavailable") : txState === "pending" ? t("wallet.pending") : txState === "submitted" ? t("wallet.pending") : t("wallet.awaitingApproval")}
                 </div>
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-black/10 p-3">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">Amount</div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">{t("wallet.amountLabel")}</div>
                   <div className="mt-2 text-xl font-semibold text-white">{amount || "—"} {asset}</div>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/10 p-3">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">Recipient</div>
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">{t("wallet.recipientLabel")}</div>
                   <div className="mt-2 break-all font-mono text-sm text-white">{shortenAddress(recipient || address || "0x0000000000000000000000000000000000000000", 6)}</div>
                 </div>
               </div>
 
               <div className="mt-4 flex flex-wrap gap-3">
                 {txHash && <a href={`${getExplorerUrlForChain(chainId) ?? "https://celo-sepolia.blockscout.com"}/tx/${txHash}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:border-[#f8dc8f]/30 hover:bg-white/10">
-                  View transaction <ExternalLink size={14} aria-hidden="true" />
+                  {t("wallet.viewTransaction")} <ExternalLink size={14} aria-hidden="true" />
                 </a>}
                 {txState === "confirmed" ? (
                     <button type="button" onClick={clearTransaction} className="inline-flex items-center gap-2 rounded-2xl bg-[#f5c842] px-4 py-3 text-sm font-semibold text-[#08131f] transition hover:bg-[#f8dc8f]">
                     <Check size={14} aria-hidden="true" />
-                    Payment sent
+                    {t("wallet.confirmedTitle")}
                   </button>
                 ) : null}
               </div>

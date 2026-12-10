@@ -187,7 +187,7 @@ test("contract writes stay on Sepolia and never auto-submit after approval", () 
   assert.match(wallet, /chainId: celoSepolia\.id/);
   assert.match(wallet, /receiptStatus: txReceipt\.data\?\.status/);
   assert.match(wallet, /txState === "confirmed"/);
-  assert.match(wallet, /Wallet approval rejected/);
+  assert.match(wallet, /wallet\.rejectedTitle/);
   assert.doesNotMatch(wallet, /getExplorerUrlForChain\(chainId\) \?\? "https:\/\/celoscan\.io"/);
 });
 
@@ -195,9 +195,9 @@ test("wallet balances and activity do not present invented fiat or history", () 
   const wallet = readFileSync(new URL("../app/wallet/page.tsx", import.meta.url), "utf8");
   assert.match(wallet, /useEstimateGas/);
   assert.match(wallet, /useGasPrice/);
-  assert.match(wallet, /Confirm transfer details/);
-  assert.match(wallet, /No fiat price feed is configured/);
-  assert.match(wallet, /An indexed history service is not configured/);
+  assert.match(wallet, /wallet\.confirmTransfer/);
+  assert.match(wallet, /wallet\.testnetDescription/);
+  assert.match(wallet, /wallet\.historyUnavailable/);
   assert.doesNotMatch(wallet, /Jean|\$250\.00|\$1,280\.50|640/);
   assert.doesNotMatch(wallet, /\$\{usdmDisplay\}/);
 });

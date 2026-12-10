@@ -1,7 +1,37 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("celoht.language", "en"));
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("celoht.language")) {
+      localStorage.setItem("celoht.language", "en");
+    }
+  });
+});
+
+test("five-language selector is present and persists across core routes", async ({ page }) => {
+  await page.goto("/");
+  const selector = page.locator(".header-language-switcher select");
+  await expect(selector).toBeVisible();
+
+  const editions = [
+    ["ht", "Apèsi"],
+    ["en", "Overview"],
+    ["fr", "Vue d’ensemble"],
+    ["es", "Resumen"],
+    ["pt-BR", "Visão geral"],
+  ] as const;
+
+  for (const [language, overviewLabel] of editions) {
+    await selector.selectOption(language);
+    await expect(page.getByText(overviewLabel, { exact: true }).first()).toBeVisible();
+    await page.goto("/wallet/");
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await page.goto("/reforestation/");
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+  }
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 });
 
 test("dashboard hydrates without browser errors and retains wallet choices", async ({ page }) => {
@@ -281,7 +311,7 @@ test("Academy keeps one identity and filters the unified catalog across language
   expect(await searchResults.count()).toBeLessThan(60);
 
   await page.getByRole("searchbox").clear();
-  await page.getByRole("combobox", { name: "Language" }).selectOption("fr");
+  await page.locator(".academy-language-selector select").selectOption("fr");
   await expect(page.getByRole("heading", { name: "Développez vos connaissances. Maîtrisez votre avenir." })).toBeVisible();
   await expect(page.getByText(/Cette édition dans cette langue est incomplète/i).first()).toBeVisible();
 

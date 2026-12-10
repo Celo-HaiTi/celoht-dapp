@@ -68,6 +68,45 @@ test("every supported language has a complete explicit translation table", () =>
   }
 });
 
+test("dictionary exports contain no duplicate keys", () => {
+  const languages = ["ht", "en", "fr", "es", "pt-BR"];
+  for (const language of languages) {
+    const fileName = language === "pt-BR" ? "pt-BR" : language;
+    const source = readFileSync(new URL(`../lib/i18n/translations/${fileName}.ts`, import.meta.url), "utf8");
+    const keys = [...source.matchAll(/^  "([^"]+)":/gm)].map((match) => match[1]);
+    assert.equal(new Set(keys).size, keys.length, `${language} contains duplicate translation keys`);
+  }
+});
+
+test("key localized routes contain no known English-only UI literals", () => {
+  const paths = [
+    "app/certificates/page.tsx",
+    "app/exchange/page.tsx",
+    "app/trust/page.tsx",
+    "app/wallet/page.tsx",
+    "app/about/page.tsx",
+    "app/privacy/page.tsx",
+    "app/terms/page.tsx",
+  ];
+  const forbidden = [
+    "Testnet wallet",
+    "Connect your wallet to continue",
+    "Transaction history",
+    "Copy address",
+    "Share address",
+    "Server issued",
+    "On-chain eligibility",
+    "Trust Center",
+    "Exchange unavailable",
+  ];
+  for (const path of paths) {
+    const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    for (const literal of forbidden) {
+      assert.equal(source.includes(literal), false, `${path} contains English-only literal: ${literal}`);
+    }
+  }
+});
+
 test("notification deduplication keys are deterministic and normalized", () => {
   assert.equal(transactionDeduplicationKey(11142220, "0xABC", "confirmed"), "tx:11142220:0xabc:confirmed");
   assert.equal(transactionDeduplicationKey(11142220, "0xABC", "confirmed"), transactionDeduplicationKey(11142220, "0xabc", "confirmed"));
