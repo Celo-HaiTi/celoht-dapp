@@ -39,8 +39,8 @@ export function Header() {
 
   return (
     <>
-    <aside className="fixed inset-y-0 left-0 z-50 hidden w-60 flex-col border-r border-white/10 bg-navy-950 px-4 py-5 lg:flex">
-      <Link href="/" className="flex items-center gap-3 rounded-lg px-2 py-2 text-white">
+    <aside className="app-sidebar fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-white/10 bg-navy-950 px-4 py-5 lg:flex">
+      <Link href="/" className="brand-mark flex items-center gap-3 rounded-lg px-2 py-2 text-white">
         <Image src={logoSrc} alt="CeloHT" width={30} height={30} priority />
         <span><span className="block font-display text-lg font-semibold tracking-tight">CeloHT</span><span className="block text-[10px] uppercase tracking-[0.16em] text-parchment-100/40">Human finance, on-chain</span></span>
       </Link>
@@ -55,7 +55,7 @@ export function Header() {
       </nav>
       <div className="border-t border-white/10 pt-4"><Link href="/settings" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-parchment-100/60 hover:bg-white/5 hover:text-white"><Settings size={17} aria-hidden="true" /> Settings</Link><div className="mt-3 flex items-center gap-2 px-3 text-xs text-parchment-100/50"><span className={`h-2 w-2 rounded-full ${networkStatus === "Connected" ? "bg-emerald-400" : "bg-amber-400"}`} />{networkStatus === "Connected" ? chain?.name : "Wallet not connected"}</div></div>
     </aside>
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-950/85 backdrop-blur-xl lg:ml-60">
+    <header className="app-header sticky top-0 z-40 border-b border-white/10 bg-navy-950/85 backdrop-blur-xl lg:ml-64">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md lg:hidden">
