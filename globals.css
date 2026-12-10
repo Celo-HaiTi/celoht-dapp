@@ -2778,3 +2778,298 @@ textarea:focus,
     transform: none;
   }
 }
+
+/* Premium application shell */
+body {
+  background:
+    radial-gradient(circle at 78% -12%, rgba(245, 200, 66, 0.055), transparent 32rem),
+    radial-gradient(circle at 8% 78%, rgba(76, 146, 113, 0.06), transparent 38rem),
+    var(--celoht-app-background);
+}
+
+main {
+  isolation: isolate;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08101d;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid #08101d;
+  border-radius: 999px;
+  background: rgba(208, 221, 239, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(248, 220, 143, 0.38);
+}
+
+.app-sidebar {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(248, 220, 143, 0.055), transparent 14rem),
+    linear-gradient(180deg, rgba(12, 21, 37, 0.99), rgba(7, 12, 24, 0.99));
+}
+
+.app-header {
+  background:
+    linear-gradient(90deg, rgba(8, 15, 28, 0.92), rgba(8, 15, 28, 0.82)),
+    rgba(7, 12, 24, 0.82);
+  box-shadow: 0 0.75rem 2.5rem rgba(1, 5, 12, 0.12);
+}
+
+.app-sidebar > .brand-mark {
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.sidebar-nav-heading {
+  color: rgba(238, 242, 246, 0.38);
+  letter-spacing: 0.2em;
+}
+
+.sidebar-nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-nav-link::after,
+.mobile-nav-item::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(248, 220, 143, 0.55), transparent);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 220ms var(--celoht-ease), transform 220ms var(--celoht-ease);
+  content: "";
+}
+
+.sidebar-nav-link:hover::after,
+.sidebar-nav-link-active::after,
+.mobile-nav-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.sidebar-nav-link-active {
+  background:
+    linear-gradient(90deg, rgba(245, 200, 66, 0.13), rgba(245, 200, 66, 0.035)),
+    rgba(255, 255, 255, 0.018);
+  box-shadow:
+    inset 2px 0 0 #f5c842,
+    inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.page-hero {
+  position: relative;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(248, 220, 143, 0.12);
+  background:
+    radial-gradient(circle at 84% 45%, rgba(245, 200, 66, 0.045), transparent 17rem);
+}
+
+.page-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero-title {
+  text-wrap: balance;
+  text-shadow: 0 1rem 2.5rem rgba(1, 5, 12, 0.32);
+}
+
+.page-hero-lead {
+  text-wrap: pretty;
+}
+
+.page-section {
+  position: relative;
+}
+
+.page-section-title {
+  text-wrap: balance;
+  text-shadow: 0 0.75rem 1.75rem rgba(1, 5, 12, 0.24);
+}
+
+input,
+select,
+textarea {
+  caret-color: #f5c842;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  transition:
+    border-color 180ms var(--celoht-ease),
+    background-color 180ms var(--celoht-ease),
+    box-shadow 180ms var(--celoht-ease);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(248, 220, 143, 0.48);
+  background-color: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.055);
+}
+
+.premium-card,
+.workspace-panel,
+.portfolio-panel,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.activity-card,
+.activity-empty,
+.agent-onboarding,
+.agent-list-status,
+.agent-empty,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel,
+.notification-history-list {
+  border-radius: 1rem;
+  border-color: var(--celoht-stroke);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 46%),
+    var(--celoht-surface-1);
+  box-shadow:
+    var(--celoht-shadow),
+    inset 0 1px rgba(255, 255, 255, 0.022);
+  backdrop-filter: blur(12px);
+}
+
+.premium-card,
+.workspace-panel,
+.portfolio-panel,
+.wallet-panel,
+.course-card,
+.profile-panel,
+.security-panel,
+.settings-panel,
+.activity-card,
+.activity-empty,
+.agent-onboarding,
+.agent-list-status,
+.agent-empty,
+.learning-progress,
+.reforest-workspace,
+.trust-panel,
+.surface-panel {
+  overflow: hidden;
+}
+
+.premium-card::after,
+.workspace-panel::after,
+.wallet-panel::after,
+.course-card::after,
+.profile-panel::after,
+.settings-panel::after,
+.agent-onboarding::after,
+.reforest-workspace::after,
+.surface-panel::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.035) 48%, transparent 70%);
+  background-size: 220% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease, background-position 800ms var(--celoht-ease);
+  content: "";
+}
+
+.premium-card:hover::after,
+.workspace-panel:hover::after,
+.wallet-panel:hover::after,
+.course-card:hover::after,
+.profile-panel:hover::after,
+.settings-panel:hover::after,
+.agent-onboarding:hover::after,
+.reforest-workspace:hover::after,
+.surface-panel:hover::after {
+  background-position: 100% 0;
+  opacity: 1;
+}
+
+.mobile-bottom-nav {
+  border-top: 1px solid rgba(248, 220, 143, 0.12);
+  background:
+    linear-gradient(180deg, rgba(12, 21, 37, 0.94), rgba(7, 12, 24, 0.98));
+  box-shadow: 0 -1.25rem 3.5rem rgba(1, 5, 12, 0.28);
+}
+
+.mobile-nav-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  transition:
+    color 180ms var(--celoht-ease),
+    background-color 180ms var(--celoht-ease),
+    transform 180ms var(--celoht-ease);
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.96);
+}
+
+.mobile-nav-active {
+  background: rgba(245, 200, 66, 0.09);
+  color: #f8dc8f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar *,
+  .app-header *,
+  .page-hero *,
+  .page-section *,
+  .premium-card,
+  .premium-card::after,
+  .workspace-panel,
+  .workspace-panel::after,
+  .wallet-panel,
+  .wallet-panel::after,
+  .course-card,
+  .course-card::after,
+  .profile-panel,
+  .profile-panel::after,
+  .settings-panel,
+  .settings-panel::after,
+  .agent-onboarding,
+  .agent-onboarding::after,
+  .reforest-workspace,
+  .reforest-workspace::after,
+  .surface-panel,
+  .surface-panel::after,
+  .mobile-nav-item,
+  .sidebar-nav-link {
+    animation: none;
+    transition: none;
+  }
+
+  .premium-card:hover,
+  .workspace-panel:hover,
+  .wallet-panel:hover,
+  .course-card:hover,
+  .profile-panel:hover,
+  .settings-panel:hover,
+  .agent-onboarding:hover,
+  .reforest-workspace:hover,
+  .surface-panel:hover,
+  .dashboard-status-card:hover,
+  .dashboard-destination:hover,
+  .action-card:hover {
+    transform: none;
+  }
+}
