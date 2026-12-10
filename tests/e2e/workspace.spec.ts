@@ -248,7 +248,7 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
-test("Household Budget Design shows the complete first lesson in five languages and withholds filler", async ({ page }) => {
+test("Household Budget Design shows the complete first lesson in five languages and withholds filler for unauthored lessons", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/financial-literacy-household-budget-design/");
   await expect(page.getByRole("heading", { name: "Household Budget Design" })).toBeVisible();
@@ -270,7 +270,8 @@ test("Household Budget Design shows the complete first lesson in five languages 
   }
 
   await languageSelector.selectOption("en");
-  await page.getByRole("button", { name: /^2\s/ }).click();
+  await page.getByRole("button", { name: "03 Expense classification" }).click();
+  await page.getByRole("button", { name: /^13\s/ }).click();
   await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 
