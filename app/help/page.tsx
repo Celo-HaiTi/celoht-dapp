@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { LifeBuoy, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";

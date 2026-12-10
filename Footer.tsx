@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { footerNav } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n/context";
