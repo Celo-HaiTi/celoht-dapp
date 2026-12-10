@@ -12,12 +12,13 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+    const authoredLessons = 2;
     assert.equal(report.languages[language].lessonsInspected, 3600);
-    assert.equal(report.languages[language].lessonsBelowMinimum, 3599);
-    assert.equal(report.languages[language].pagesBelowMinimum, 17995);
-    assert.equal(report.languages[language].lessonsMissingExamples, 3599);
-    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3599);
-    assert.equal(report.languages[language].lessonsMissingReferences, 3599);
+    assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
+    assert.equal(report.languages[language].pagesBelowMinimum, 18000 - authoredLessons * 5);
+    assert.equal(report.languages[language].lessonsMissingExamples, 3600 - authoredLessons);
+    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredLessons);
+    assert.equal(report.languages[language].lessonsMissingReferences, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18000);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
@@ -39,7 +40,11 @@ test("content audit checks all catalog courses and blocks incomplete publication
       language.lessonRelationshipsComplete,
     ), audit.courseId);
     for (const result of Object.values(audit.languages)) {
-      assert.equal(result.translationStructureComplete, true, audit.courseId);
+      assert.equal(
+        result.translationStructureComplete,
+        true,
+        audit.courseId,
+      );
     }
     assert.ok(audit.issues.includes("lessons-below-word-target"), audit.courseId);
     assert.ok(audit.issues.includes("pages-below-word-target"), audit.courseId);
@@ -51,10 +56,10 @@ test("content audit checks all catalog courses and blocks incomplete publication
   }
   const tradingRiskAudit = report.courseAudits.find((audit) => audit.courseId === "trading-risk-management");
   assert.ok(tradingRiskAudit);
-  assert.equal(tradingRiskAudit.languages.en.lessonsBelowMinimum, 59);
-  assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 59);
-  assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 59);
-  assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 59);
+  assert.equal(tradingRiskAudit.languages.en.lessonsBelowMinimum, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 58);
   assert.ok(report.courseAudits.filter((audit) =>
     audit.issues.includes("generated-template-content"),
   ).length >= 58);

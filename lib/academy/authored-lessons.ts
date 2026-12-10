@@ -1,6 +1,8 @@
 import type { CourseTranslationStatus } from "../../courses";
 import type { LessonPage, LessonQuestion } from "./lessons.ts";
 import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
+import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
+import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
 
 type AuthoredLesson = {
   courseId: string;
@@ -266,7 +268,12 @@ const authoredTradingRiskLesson: AuthoredLesson = {
 };
 
 const authoredLessons = new Map(
-  [authoredTradingRiskLesson, ...authoredTradingRiskTranslations].map((lesson) => [
+  [
+    authoredTradingRiskLesson,
+    authoredTradingMarginCallLesson,
+    ...authoredTradingRiskTranslations,
+    ...authoredTradingMarginCallTranslations,
+  ].map((lesson) => [
     `${lesson.courseId}:${lesson.lessonId}:${lesson.language}`,
     lesson,
   ]),

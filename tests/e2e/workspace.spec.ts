@@ -111,6 +111,25 @@ test("researched Trading Risk lesson renders its citation and keeps other locale
   await expect(page.getByText(/Jesyon risk kòmanse lè nou nonmen desizyon an/).first()).toBeVisible();
   await expect(page.getByText("Risk management begins by naming the decision and the ways it can go wrong.", { exact: true })).toHaveCount(0);
 
+  await languageSelector.selectOption("en");
+  await page.getByRole("button", { name: /1\.2 risk: Mechanism, evidence, and key variables/ }).click();
+  await expect(page.getByRole("heading", { name: "Account equity, collateral, and the maintenance threshold" })).toBeVisible();
+  await expect(page.getByText("Research completed — awaiting academic review.").first()).toBeVisible();
+  await expect(page.getByText("Know What Triggers a Margin Call", { exact: true })).toBeVisible();
+  const marginCallEditions = [
+    ["ht", "Ekite kont lan, garanti ak limit antretyen", "Yon kont sou maj mete byen kliyan an ansanm"],
+    ["en", "Account equity, collateral, and the maintenance threshold", "A margin account combines customer assets"],
+    ["es", "Capital de la cuenta, garantía y umbral de mantenimiento", "Una cuenta de margen combina activos del cliente"],
+    ["fr", "Capitaux du compte, garantie et seuil de maintien", "Un compte sur marge associe les actifs du client"],
+    ["pt-BR", "Patrimônio da conta, garantia e margem de manutenção", "Uma conta de margem combina ativos do cliente"],
+  ] as const;
+  for (const [language, title, opening] of marginCallEditions) {
+    await languageSelector.selectOption(language);
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(page.getByText(opening)).toBeVisible();
+  }
+  await languageSelector.selectOption("en");
+
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(mobileWidth).toBeLessThanOrEqual(390);
   await page.setViewportSize({ width: 1440, height: 900 });
