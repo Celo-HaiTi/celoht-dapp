@@ -15,7 +15,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("mb-4 flex items-start justify-between gap-3", className)} {...props} />
+    <div className={cn("card-header mb-4 flex items-start justify-between gap-3", className)} {...props} />
   );
 }
 
