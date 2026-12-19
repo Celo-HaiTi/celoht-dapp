@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { ArrowLeft, Bookmark, BookmarkCheck, CheckCircle2, ChevronLeft, ChevronRight, CircleHelp, Lightbulb } from "lucide-react";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAccount } from "wagmi";
-import { courses } from "@/lib/data/courses";
+import type { Course } from "@/lib/data/courses";
 import {
   getAssessmentProgress,
   getAcademyState,
@@ -18,9 +18,12 @@ import {
   setActiveLesson,
   toggleLessonBookmark,
 } from "@/lib/academy/state";
-import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
+import {
+  type LessonBlueprint,
+  type LessonQuestion,
+} from "@/lib/academy/lesson-blueprint";
+import { buildClientLessonBlueprint } from "@/lib/academy/lesson-client";
 import { evaluateLessonAnswer, lessonRequirementsMet } from "@/lib/academy/assessment";
-import { auditCourseContent } from "@/lib/academy/content-quality";
 import {
   BackendRequestError,
   enrollBackendCourse,
@@ -29,6 +32,7 @@ import {
   submitBackendAssessment,
 } from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
+import type { Language } from "@/lib/i18n/types";
 import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catalog-i18n";
 import AcademyLanguageSelector from "@/components/AcademyLanguageSelector";
 
@@ -49,13 +53,26 @@ function logAcademyBackendFailure(operation: string, error: unknown) {
   });
 }
 
-export default function CoursePageClient({ courseId }: { courseId: string }) {
+export default function CoursePageClient({
+  course,
+  initialBlueprint,
+  initialLanguage,
+  contentPublishable,
+}: {
+  course: Course;
+  initialBlueprint: LessonBlueprint;
+  initialLanguage: Language;
+  contentPublishable: boolean;
+}) {
   const { address } = useAccount();
   const studentId = address?.toLowerCase() ?? "guest";
   return (
     <CoursePageContent
-      key={`${courseId}:${studentId}`}
-      courseId={courseId}
+      key={`${course.id}:${studentId}`}
+      course={course}
+      initialBlueprint={initialBlueprint}
+      initialLanguage={initialLanguage}
+      contentPublishable={contentPublishable}
       address={address}
       studentId={studentId}
     />
@@ -63,30 +80,38 @@ export default function CoursePageClient({ courseId }: { courseId: string }) {
 }
 
 function CoursePageContent({
-  courseId,
+  course,
+  initialBlueprint,
+  initialLanguage,
+  contentPublishable,
   address,
   studentId,
 }: {
-  courseId: string;
+  course: Course;
+  initialBlueprint: LessonBlueprint;
+  initialLanguage: Language;
+  contentPublishable: boolean;
   address?: string;
   studentId: string;
 }) {
   const { language, t } = useI18n();
-  const course = courses.find((item) => item.id === courseId);
+  const courseId = course.id;
   const progress = useSyncExternalStore(subscribeProgress, () => readProgress(address), () => []);
-  const lesson = useMemo(() => buildLessonBlueprint(course ?? {}, language), [course, language]);
-  const publicationAudit = useMemo(
-    () => course?.publicationStatus === "published" ? auditCourseContent(course) : undefined,
-    [course],
-  );
   const effectivelyPublished = course?.publicationStatus === "published" &&
     course.reviewStatus === "approved" &&
-    publicationAudit?.publishable === true;
+    contentPublishable;
   const underReview = course?.publicationStatus === "in_review" || (course?.publicationStatus === "published" && !effectivelyPublished);
+  const [loadedLesson, setLoadedLesson] = useState({
+    language: initialLanguage,
+    blueprint: initialBlueprint,
+    complete: false,
+  });
+  const [loadFailure, setLoadFailure] = useState<Language | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const lesson = loadedLesson.language === language ? loadedLesson.blueprint : null;
   const [activeStage, setActiveStage] = useState(() => {
-    if (!course) return 0;
     const activeLessonId = getActiveLesson(course.id, undefined, address?.toLowerCase() ?? "guest");
-    const index = lesson.stages.findIndex((item) => item.id === activeLessonId);
+    const index = initialBlueprint.stages.findIndex((item) => item.id === activeLessonId);
     return index >= 0 ? index : 0;
   });
   const [activePage, setActivePage] = useState(0);
@@ -96,6 +121,26 @@ function CoursePageContent({
     () => getAcademyState(undefined, studentId).bookmarkedLessonIds[courseId] ?? [],
   );
   const [statusMessage, setStatusMessage] = useState<string>("");
+
+  useEffect(() => {
+    if (loadedLesson.language === language && loadedLesson.complete) return;
+    let active = true;
+    void buildClientLessonBlueprint(course, language, initialBlueprint, initialLanguage)
+      .then((blueprint) => {
+        if (active) {
+          setLoadedLesson({ language, blueprint, complete: true });
+          setLoadFailure(null);
+          const activeLessonId = getActiveLesson(courseId, undefined, studentId);
+          const index = blueprint.stages.findIndex((stage) => stage.id === activeLessonId);
+          setActiveStage(index >= 0 ? index : 0);
+        }
+      })
+      .catch(() => {
+        if (active) setLoadFailure(language);
+      });
+
+    return () => { active = false; };
+  }, [course, courseId, initialBlueprint, initialLanguage, language, loadedLesson.language, loadedLesson.complete, loadAttempt, studentId]);
 
   useEffect(() => {
     function updateReadingProgress() {
@@ -116,7 +161,7 @@ function CoursePageContent({
   }, [activePage, activeStage, language]);
 
   useEffect(() => {
-    if (!course || !isBackendConfigured()) return;
+    if (!isBackendConfigured()) return;
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(course.id)) return;
     let active = true;
     void enrollBackendCourse(course.id).catch((error: unknown) => {
@@ -131,16 +176,6 @@ function CoursePageContent({
   const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>(() =>
     getAssessmentProgress(courseId, undefined, studentId).results,
   );
-  if (!course) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-16">
-        <h1 className="font-display text-3xl font-semibold text-white">{t("course.lessonNotFound")}</h1>
-        <Link href="/learn" className="mt-5 inline-flex text-gold-300">
-          {t("course.backToAcademy")}
-        </Link>
-      </div>
-    );
-  }
 
   if (course.publicationStatus !== "published" && course.publicationStatus !== "in_review") {
     return (
@@ -157,14 +192,43 @@ function CoursePageContent({
     );
   }
 
-  const selectedCourse = course;
+  if (!lesson) {
+    const failed = loadFailure === language;
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <Link href="/learn" className="inline-flex min-h-11 items-center gap-2 text-sm text-parchment-100/60 hover:text-white">
+          <ArrowLeft size={16} aria-hidden="true" /> {t("common.learn")}
+        </Link>
+        <h1 className="mt-8 font-display text-3xl font-semibold text-white">{localizedCourseTitle(course, language)}</h1>
+        <p className="mt-4 text-sm leading-6 text-parchment-100/70" role="status" aria-live="polite">
+          {failed ? t("course.lessonContentLoadFailed") : t("common.loading")}
+        </p>
+        {failed && (
+          <button
+            type="button"
+            onClick={() => {
+              setLoadFailure(null);
+              setLoadAttempt((attempt) => attempt + 1);
+            }}
+            className="mt-5 rounded-lg border border-gold-400/30 bg-gold-400/12 px-4 py-2 text-sm font-medium text-gold-100"
+          >
+            {t("course.retryLessonContent")}
+          </button>
+        )}
+      </div>
+    );
+  }
 
-  const allCourseLessonsAuthored = lesson.stages.every((stage) => stage.contentOrigin === "authored");
-  const allQuestions = lesson.stages
+  const selectedCourse = course;
+  const currentLesson = lesson;
+
+  const allCourseLessonsAuthored = loadedLesson.complete &&
+    currentLesson.stages.every((stage) => stage.contentOrigin === "authored");
+  const allQuestions = currentLesson.stages
     .filter((stage) => stage.contentOrigin === "authored")
     .flatMap((stage) => stage.questions);
-  const activeStageHasAuthoredContent = lesson.stages[activeStage]?.contentOrigin === "authored";
-  const activeLessonId = lesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
+  const activeStageHasAuthoredContent = currentLesson.stages[activeStage]?.contentOrigin === "authored";
+  const activeLessonId = currentLesson.stages[activeStage]?.id ?? `stage-${activeStage + 1}`;
   const isActiveLessonBookmarked = bookmarkedLessonIds.includes(activeLessonId);
   const lessonReferences = selectedCourse.academicReferences.filter((reference) =>
     reference.lessonIds.includes(activeLessonId),
@@ -173,9 +237,9 @@ function CoursePageContent({
   const score = allQuestions.length > 0 ? Math.round((correctCount / allQuestions.length) * 100) : 0;
   const answeredCount = allQuestions.filter((question) => question.id in answers).length;
   const isComplete = progress.includes(courseId);
-  const activeStageQuestions = lesson.stages[activeStage]?.questions ?? [];
-  const activeStagePages = lesson.stages[activeStage]?.pages ?? [];
-  const stagePage = lesson.stages[activeStage]?.pages?.[activePage];
+  const activeStageQuestions = currentLesson.stages[activeStage]?.questions ?? [];
+  const activeStagePages = currentLesson.stages[activeStage]?.pages ?? [];
+  const stagePage = currentLesson.stages[activeStage]?.pages?.[activePage];
   const stageCompleted = activeStageHasAuthoredContent && lessonRequirementsMet(
     activeStagePages.map((page) => page.id),
     activeStageQuestions.map((question) => question.id),
@@ -185,7 +249,7 @@ function CoursePageContent({
   const canSubmitFinal = allCourseLessonsAuthored &&
     allQuestions.length > 0 &&
     answeredCount === allQuestions.length &&
-    score >= lesson.passingScore;
+    score >= currentLesson.passingScore;
 
   function handleAnswer(question: LessonQuestion, value: string | number | boolean) {
     const nextAnswers = { ...answers, [question.id]: value };
@@ -221,7 +285,7 @@ function CoursePageContent({
     completedPageIds: string[],
     completedQuestionResults: Record<string, { correct: boolean; feedback: string }>,
   ) {
-    const activeLesson = lesson.stages[activeStage];
+    const activeLesson = currentLesson.stages[activeStage];
     if (
       activeLesson?.contentOrigin !== "authored" ||
       !activeLesson.pages?.length ||
@@ -258,7 +322,7 @@ function CoursePageContent({
   }
 
   function goToStage(index: number) {
-    const stageItem = lesson.stages[index];
+    const stageItem = currentLesson.stages[index];
     if (!stageItem) return;
     setActiveStage(index);
     setActivePage(0);
@@ -300,7 +364,7 @@ function CoursePageContent({
       if (!attempt.passed) {
         setStatusMessage(t("course.assessmentNotPassed", {
           score: attempt.score,
-          passingScore: lesson.passingScore,
+          passingScore: currentLesson.passingScore,
         }));
         return;
       }
@@ -347,6 +411,23 @@ function CoursePageContent({
         {(!course.translations.includes(language) || !course.professionallyReviewedLanguages.includes(language)) && (
           <div className="mt-3 rounded-xl border border-gold-300/20 bg-gold-300/[0.04] px-4 py-3 text-sm leading-6 text-parchment-100/75" role="status">
             {t("course.translationIncompleteNotice")}
+          </div>
+        )}
+        {!loadedLesson.complete && (
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-6 text-parchment-100/75" role="status" aria-live="polite">
+            <span>{loadFailure === language ? t("course.lessonContentLoadFailed") : t("common.loading")}</span>
+            {loadFailure === language && (
+              <button
+                type="button"
+                onClick={() => {
+                  setLoadFailure(null);
+                  setLoadAttempt((attempt) => attempt + 1);
+                }}
+                className="rounded-lg border border-gold-400/30 bg-gold-400/12 px-3 py-1 text-sm font-medium text-gold-100"
+              >
+                {t("course.retryLessonContent")}
+              </button>
+            )}
           </div>
         )}
 

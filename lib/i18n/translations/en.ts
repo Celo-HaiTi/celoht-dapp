@@ -254,6 +254,8 @@ export const en: TranslationDictionary = {
   "course.pageNavigation": "Lesson page navigation",
   "course.pageStatusDraft": "Draft. Research and academic review are incomplete.",
   "course.lessonContentPending": "Draft learning material for this lesson is available in your selected language. It has not completed lesson-specific review, so it is readable but cannot be marked complete yet.",
+  "course.lessonContentLoadFailed": "We couldn't load this course edition. Check your connection and try again.",
+  "course.retryLessonContent": "Retry loading lesson",
   "course.pageStatusResearchCompleted": "Research completed. Awaiting academic review.",
   "course.pageStatusReviewPending": "Academic review pending.",
   "course.pageStatusAcademicallyReviewed": "Academically reviewed.",

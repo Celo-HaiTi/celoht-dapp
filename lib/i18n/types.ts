@@ -300,6 +300,8 @@ export type TranslationKey =
   | "course.pageNavigation"
   | "course.pageStatusDraft"
   | "course.lessonContentPending"
+  | "course.lessonContentLoadFailed"
+  | "course.retryLessonContent"
   | "course.pageStatusResearchCompleted"
   | "course.pageStatusReviewPending"
   | "course.pageStatusAcademicallyReviewed"

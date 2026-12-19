@@ -248,6 +248,8 @@ export const fr: TranslationDictionary = {
   "course.pageNavigation": "Navigation entre les pages de la leçon",
   "course.pageStatusDraft": "Brouillon. La recherche et la révision académique sont incomplètes.",
   "course.lessonContentPending": "Le contenu pédagogique provisoire de cette leçon est disponible dans la langue choisie. Il n’a pas encore fait l’objet d’une révision spécifique; vous pouvez le lire, mais pas encore valider la leçon.",
+  "course.lessonContentLoadFailed": "Impossible de charger cette édition du cours. Vérifiez votre connexion et réessayez.",
+  "course.retryLessonContent": "Recharger la leçon",
   "course.pageStatusResearchCompleted": "Recherche terminée. En attente de révision académique.",
   "course.pageStatusReviewPending": "Révision académique en attente.",
   "course.pageStatusAcademicallyReviewed": "Révisé sur le plan académique.",

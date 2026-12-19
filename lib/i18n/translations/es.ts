@@ -248,6 +248,8 @@ export const es: TranslationDictionary = {
   "course.pageNavigation": "Navegación de páginas de la lección",
   "course.pageStatusDraft": "Borrador: la investigación y la revisión académica están incompletas.",
   "course.lessonContentPending": "El material educativo preliminar de esta lección está disponible en el idioma seleccionado. Aún no ha pasado una revisión específica del tema; puede leerlo, pero todavía no marcar la lección como completada.",
+  "course.lessonContentLoadFailed": "No se pudo cargar esta edición del curso. Comprueba tu conexión e inténtalo de nuevo.",
+  "course.retryLessonContent": "Volver a cargar la lección",
   "course.pageStatusResearchCompleted": "Investigación completada: pendiente de revisión académica.",
   "course.pageStatusReviewPending": "Revisión académica pendiente.",
   "course.pageStatusAcademicallyReviewed": "Revisado académicamente.",

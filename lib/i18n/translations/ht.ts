@@ -201,6 +201,8 @@ export const ht: TranslationDictionary = {
   "course.pageNavigation": "Navigasyon paj leson",
   "course.pageStatusDraft": "Bouyon. Rechèch ak revizyon akademik poko konplè.",
   "course.lessonContentPending": "Kontni edikatif bouyon pou leson sa a disponib nan lang ou chwazi a. Li poko pase revizyon espesifik sou sijè a, kidonk ou ka li l men ou poko ka valide leson an.",
+  "course.lessonContentLoadFailed": "Nou pa t kapab chaje edisyon kou sa a. Verifye koneksyon entènèt ou, epi eseye ankò.",
+  "course.retryLessonContent": "Eseye chaje leson an ankò",
   "course.pageStatusResearchCompleted": "Rechèch fini. Ap tann revizyon akademik.",
   "course.pageStatusReviewPending": "Ap tann revizyon akademik.",
   "course.pageStatusAcademicallyReviewed": "Revize akademikman.",
