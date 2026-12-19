@@ -72,6 +72,27 @@ export const marketFoundationsReferences = {
     url: "https://www.nyse.com/trade/auctions",
     accessedAt: "2026-12-19",
   },
+  finraSettlementCycles: {
+    id: "finra-understanding-settlement-cycles",
+    title: "Understanding Settlement Cycles",
+    publisher: "Financial Industry Regulatory Authority (FINRA)",
+    url: "https://www.finra.org/investors/insights/understanding-settlement-cycles",
+    accessedAt: "2026-12-19",
+  },
+  bisFinancialMarketInfrastructures: {
+    id: "bis-principles-financial-market-infrastructures",
+    title: "Principles for Financial Market Infrastructures",
+    publisher: "Committee on Payments and Market Infrastructures (CPMI) and International Organization of Securities Commissions (IOSCO)",
+    url: "https://www.bis.org/publications/principles-financial-market-infrastructures",
+    accessedAt: "2026-12-19",
+  },
+  fedwireSecurities: {
+    id: "federal-reserve-fedwire-securities-service",
+    title: "Fedwire Securities Service",
+    publisher: "Federal Reserve Financial Services",
+    url: "https://www.frbservices.org/financial-services/fedwire-securities-service/",
+    accessedAt: "2026-12-19",
+  },
 };
 
 const lessonId = "market-foundations-and-structure-chapter-1-lesson-1";

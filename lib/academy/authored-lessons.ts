@@ -16,6 +16,7 @@ import { authoredMarketOrderFollowupLessons } from "./authored-market-order-foll
 import { authoredMarketTransactionCostLessons } from "./authored-market-transaction-costs.ts";
 import { authoredMarketLiquidityLessons } from "./authored-market-liquidity.ts";
 import { authoredMarketPriceDiscoveryLessons } from "./authored-market-price-discovery.ts";
+import { authoredMarketSettlementLessons } from "./authored-market-settlement.ts";
 import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
@@ -393,6 +394,7 @@ const authoredLessons = new Map(
     ...authoredMarketTransactionCostLessons,
     ...authoredMarketLiquidityLessons,
     ...authoredMarketPriceDiscoveryLessons,
+    ...authoredMarketSettlementLessons,
     authoredTradingRiskLesson,
     authoredTradingMarginCallLesson,
     ...authoredTradingRiskTranslations,

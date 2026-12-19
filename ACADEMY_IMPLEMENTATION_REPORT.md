@@ -696,3 +696,11 @@ This increment has not been committed, pushed, merged, or deployed.
 - Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The case values are fictional; the lessons remain `research_completed`, with academic and translation review pending.
 - Current audit: 105 of 3,600 English lessons meet the 800-word minimum; 103 have qualifying examples, and 3,495 remain below the lesson threshold. The English catalog has 17,575 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
 - Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, all 25 chapter page-depth checks, and `git diff --check` passed.
+
+## Market Foundations and Structure: Chapter 9 clearing and settlement
+
+- Added lessons 9.1–9.5 on the post-trade lifecycle, business-day settlement cycles, delivery versus payment, gross and net obligations, infrastructure participants, finality, exception handling, and a fictional Cedar Grove case.
+- The lessons cite FINRA's settlement-cycle guidance, CPMI-IOSCO's Principles for Financial Market Infrastructures, and the Federal Reserve's Fedwire Securities Service. T+1 and Fedwire descriptions are explicitly scoped to their cited U.S. contexts; the case values are fictional.
+- Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
+- Current audit: 110 of 3,600 English lessons meet the 800-word minimum; 108 have qualifying examples, and 3,490 remain below the lesson threshold. The English catalog has 17,550 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, all 25 chapter page-depth checks, and `git diff --check` passed.
