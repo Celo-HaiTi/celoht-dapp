@@ -30,10 +30,26 @@ test("household budget lesson contains real educational material and required st
     stage.questions.length === 10 &&
     stage.pages?.every((page) => page.paragraphs.length > 0),
   ));
-  assert.ok(lesson.stages.slice(55).every((stage) =>
-    stage.contentOrigin === "authored" &&
-    stage.questions.length === 10 &&
-    stage.pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise),
+  assert.equal(lesson.stages[55].id, "household-budget-design-chapter-12-lesson-1");
+  assert.equal(lesson.stages[55].contentOrigin, "authored");
+  assert.equal(lesson.stages[55].questions.length, 10);
+  assert.ok(lesson.stages[55].pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise));
+  assert.equal(lesson.stages[56].id, "household-budget-design-chapter-12-lesson-2");
+  assert.equal(lesson.stages[56].contentOrigin, "authored");
+  assert.equal(lesson.stages[56].questions.length, 10);
+  assert.ok(lesson.stages[56].pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise));
+  assert.equal(lesson.stages[57].id, "household-budget-design-chapter-12-lesson-3");
+  assert.equal(lesson.stages[57].contentOrigin, "authored");
+  assert.equal(lesson.stages[57].questions.length, 10);
+  assert.ok(lesson.stages[57].pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise));
+  assert.equal(lesson.stages[58].id, "household-budget-design-chapter-12-lesson-4");
+  assert.equal(lesson.stages[58].contentOrigin, "authored");
+  assert.equal(lesson.stages[58].questions.length, 10);
+  assert.equal(lesson.stages[59].id, "household-budget-design-chapter-12-lesson-5");
+  assert.equal(lesson.stages[59].contentOrigin, "authored");
+  assert.equal(lesson.stages[59].questions.length, 10);
+  assert.ok(lesson.stages.slice(57).every((stage) =>
+    stage.pages?.every((page) => page.editorialStatus === "research_completed"),
   ));
   assert.equal(lesson.stages.length, 60);
   assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
@@ -58,7 +74,7 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.equal(lesson.stages[0].questions.length, 10, language);
     assert.ok(lesson.stages[0].pages?.every((page) => page.paragraphs.length > 0), language);
     const unauthoredStages = language === "en"
-      ? []
+      ? lesson.stages.filter((stage) => stage.contentOrigin === "generated")
       : lesson.stages.filter((_, index) =>
           index !== 0 &&
           index !== 1 &&
@@ -68,8 +84,9 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.ok(unauthoredStages.every((stage) =>
       stage.contentOrigin === "generated" &&
       stage.body.length === 0 &&
-      stage.questions.length === 0 &&
-      stage.pages?.every((page) => page.paragraphs.length === 0),
+      (language === "en"
+        ? stage.questions.length === 10 && stage.pages?.every((page) => page.editorialStatus === "draft")
+        : stage.questions.length === 0 && stage.pages?.every((page) => page.paragraphs.length === 0)),
     ), language);
     assert.equal(
       lesson.stages[1].contentOrigin,
@@ -158,7 +175,7 @@ test("catalog blueprints keep authored content and withhold unauthored template 
     assert.equal(lesson.stages.length, 60, course.id);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.contentOrigin === "authored" &&
+      ["authored", "generated"].includes(stage.contentOrigin) &&
       stage.questions.length >= 10 &&
       stage.pages?.length === 5 &&
       stage.pages.every((page) => page.paragraphs.length > 0),
@@ -181,11 +198,11 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(generatedCourse);
   const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
   assert.equal(generatedLesson.stages[0].contentOrigin, "authored");
-  assert.equal(generatedLesson.stages[2].contentOrigin, "authored");
+  assert.equal(generatedLesson.stages[2].contentOrigin, "generated");
   assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "academic_review_pending"), true);
   assert.equal(generatedLesson.stages[1].pages?.every((page) => page.editorialStatus === "research_completed"), true);
   assert.ok(generatedLesson.stages.slice(2).every((stage) =>
-    stage.contentOrigin === "authored" &&
+    stage.contentOrigin === "generated" &&
     stage.pages?.length === 5 &&
     stage.pages.every((page) => page.editorialStatus === "draft" || page.editorialStatus === "academic_review_pending" || page.editorialStatus === "research_completed"),
   ));
@@ -213,16 +230,22 @@ test("generated lesson pages retain draft or review status until editorial appro
     stage.contentOrigin === "authored" &&
     stage.pages?.every((page) => page.editorialStatus === "research_completed"),
   ));
-  assert.ok(householdLesson.stages.slice(55).every((stage) =>
-    stage.contentOrigin === "authored" &&
-    stage.pages?.length === 5 &&
-    stage.questions.length === 10 &&
-    stage.pages.every((page) =>
-      page.editorialStatus === "draft" &&
-      page.paragraphs.length > 0 &&
-      !!page.exercise &&
-      page.references?.length === 1,
-    ),
+  assert.equal(householdLesson.stages[55].contentOrigin, "authored");
+  assert.ok(householdLesson.stages[55].pages?.every((page) =>
+    page.editorialStatus === "research_completed",
+  ));
+  assert.equal(householdLesson.stages[56].contentOrigin, "authored");
+  assert.ok(householdLesson.stages[56].pages?.every((page) =>
+    page.editorialStatus === "research_completed",
+  ));
+  assert.ok(householdLesson.stages[57].pages?.every((page) =>
+    page.editorialStatus === "research_completed",
+  ));
+  assert.ok(householdLesson.stages[58].pages?.every((page) =>
+    page.editorialStatus === "research_completed",
+  ));
+  assert.ok(householdLesson.stages[59].pages?.every((page) =>
+    page.editorialStatus === "research_completed",
   ));
 });
 
@@ -741,6 +764,107 @@ test("Household Budget Design case studies teach evidence-based analysis", () =>
   assert.ok(stages[2].pages?.[2].paragraphs.some((paragraph) => paragraph.includes("$1,900")));
   assert.ok(stages[2].pages?.[2].paragraphs.some((paragraph) => paragraph.includes("$300")));
   assert.equal(lesson.stages[55].contentOrigin, "authored");
+});
+
+test("Household Budget Design capstone foundations use topic-specific, source-backed pages", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  const stage = buildLessonBlueprint(course).stages.find((item) =>
+    item.id === "household-budget-design-chapter-12-lesson-1",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.questions.length, 10);
+  assert.ok(stage.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.references?.some((reference) => reference.publisher === "Consumer Financial Protection Bureau") &&
+    page.references?.some((reference) => reference.publisher === "Federal Deposit Insurance Corporation"),
+  ));
+  for (const [index, page] of stage.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `capstone page ${index + 1} has ${wordCount} words`);
+  }
+});
+
+test("Household Budget Design capstone principles compare options with explicit assumptions", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  const stage = buildLessonBlueprint(course).stages.find((item) =>
+    item.id === "household-budget-design-chapter-12-lesson-2",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.questions.length, 10);
+  assert.ok(stage.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.references?.some((reference) => reference.publisher === "Consumer Financial Protection Bureau") &&
+    page.references?.some((reference) => reference.publisher === "Federal Deposit Insurance Corporation"),
+  ));
+  assert.ok(stage.pages?.[2].examples?.[0].steps.some((step) => step.includes("$450")));
+});
+
+test("Household Budget Design capstone application reconciles a fictional monthly plan and cash-flow case", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  const stage = buildLessonBlueprint(course).stages.find((item) =>
+    item.id === "household-budget-design-chapter-12-lesson-3",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.questions.length, 10);
+  assert.ok(stage.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.references?.some((reference) => reference.publisher === "Consumer Financial Protection Bureau") &&
+    page.references?.some((reference) => reference.publisher === "Federal Deposit Insurance Corporation"),
+  ));
+  for (const [index, page] of stage.pages.entries()) {
+    const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+    assert.ok(wordCount >= 400, `capstone application page ${index + 1} has ${wordCount} words`);
+  }
+  assert.ok(stage.pages?.[1].formulas?.[0].workedCalculation?.includes("$390"));
+  assert.ok(stage.pages?.[2].tables?.[0].rows.some((row) => row.includes("−$550")));
+});
+
+test("Household Budget Design capstone project and final knowledge check are substantive and source-backed", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  for (const [lessonId, keyConcept] of [
+    ["household-budget-design-chapter-12-lesson-4", "evidence register"],
+    ["household-budget-design-chapter-12-lesson-5", "monthly"],
+  ]) {
+    const stage = buildLessonBlueprint(course).stages.find((item) => item.id === lessonId);
+    assert.ok(stage, lessonId);
+    assert.equal(stage.contentOrigin, "authored", lessonId);
+    assert.equal(stage.questions.length, 10, lessonId);
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ), lessonId);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.references?.some((reference) => reference.publisher === "Consumer Financial Protection Bureau") &&
+      page.references?.some((reference) => reference.publisher === "Federal Deposit Insurance Corporation"),
+    ), lessonId);
+    for (const [index, page] of stage.pages.entries()) {
+      const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+      assert.ok(wordCount >= 400, `${lessonId} page ${index + 1} has ${wordCount} words`);
+    }
+    assert.ok(stage.pages?.some((page) =>
+      page.paragraphs.join(" ").toLowerCase().includes(keyConcept),
+    ), lessonId);
+  }
 });
 
 test("authored trading lesson is complete, cited, and localized without English fallback", () => {
@@ -1920,7 +2044,7 @@ test("English Ethereum lesson blueprints include draft educational material", ()
 
   assert.equal(lesson.stages.length, 60);
   assert.ok(lesson.stages.every((stage) =>
-    stage.contentOrigin === "authored" &&
+    stage.contentOrigin === "generated" &&
     stage.questions.length === 10 &&
     stage.pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise),
   ));

@@ -1779,14 +1779,12 @@ export function buildLessonBlueprint(
           })),
           questions: [],
         };
-    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson || normalized === "en"
-      ? "authored"
-      : "generated";
+    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson ? "authored" : "generated";
     return {
       ...contentStage,
       contentOrigin,
       pages: contentStage.pages?.map((page, pageIndex) =>
-        normalized === "en"
+        normalized === "en" && !authoredLesson
           ? {
             ...expandEnglishPage(page, course, contentStage, pageIndex),
             editorialStatus: page.editorialStatus ?? editorialStatus,

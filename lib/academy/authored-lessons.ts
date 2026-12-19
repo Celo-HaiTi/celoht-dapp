@@ -78,6 +78,13 @@ import { authoredHouseholdCaseAnalysisPrinciplesLesson } from "./authored-househ
 import { authoredHouseholdCaseWorkedApplicationLesson } from "./authored-household-case-worked-application.ts";
 import { authoredHouseholdCasePracticalExerciseLesson } from "./authored-household-case-practical-exercise.ts";
 import { authoredHouseholdCaseKnowledgeCheckLesson } from "./authored-household-case-knowledge-check.ts";
+import { authoredHouseholdCapstoneFoundationsLesson } from "./authored-household-capstone-foundations.ts";
+import { authoredHouseholdCapstonePrinciplesLesson } from "./authored-household-capstone-principles.ts";
+import { authoredHouseholdCapstoneApplicationLesson } from "./authored-household-capstone-application.ts";
+import {
+  authoredHouseholdCapstoneExerciseLesson,
+  authoredHouseholdCapstoneReviewLesson,
+} from "./authored-household-capstone-final.ts";
 import {
   authoredHouseholdBudgetPrinciplesEsLesson,
   authoredHouseholdBudgetPrinciplesFrLesson,
@@ -427,6 +434,11 @@ const authoredLessons = new Map(
     authoredHouseholdCaseWorkedApplicationLesson,
     authoredHouseholdCasePracticalExerciseLesson,
     authoredHouseholdCaseKnowledgeCheckLesson,
+    authoredHouseholdCapstoneFoundationsLesson,
+    authoredHouseholdCapstonePrinciplesLesson,
+    authoredHouseholdCapstoneApplicationLesson,
+    authoredHouseholdCapstoneExerciseLesson,
+    authoredHouseholdCapstoneReviewLesson,
     authoredHouseholdBudgetPrinciplesHtLesson,
     authoredHouseholdBudgetPrinciplesEsLesson,
     authoredHouseholdBudgetPrinciplesFrLesson,

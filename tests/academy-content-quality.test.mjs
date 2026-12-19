@@ -12,13 +12,16 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 62 : ["ht", "es"].includes(language) ? 7 : 6;
+    const authoredLessons = language === "en" ? 67 : ["ht", "es"].includes(language) ? 7 : 6;
     assert.equal(report.languages[language].lessonsInspected, 3600);
-    assert.equal(report.languages[language].lessonsBelowMinimum, language === "en" ? 0 : 3600 - authoredLessons);
-    assert.equal(report.languages[language].pagesBelowMinimum, language === "en" ? 0 : 18000 - authoredLessons * 5);
-    assert.equal(report.languages[language].lessonsMissingExamples, language === "en" ? 0 : 3600 - authoredLessons);
-    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, language === "en" ? 0 : 3600 - authoredLessons);
-    assert.equal(report.languages[language].lessonsMissingReferences, language === "en" ? 0 : 3600 - authoredLessons);
+    assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
+    assert.equal(
+      report.languages[language].pagesBelowMinimum,
+      language === "en" ? 17765 : 18000 - authoredLessons * 5,
+    );
+    assert.equal(report.languages[language].lessonsMissingExamples, 3600 - authoredLessons);
+    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredLessons);
+    assert.equal(report.languages[language].lessonsMissingReferences, 3600 - authoredLessons);
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18000);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
@@ -45,19 +48,19 @@ test("content audit checks all catalog courses and blocks incomplete publication
   }
   const tradingRiskAudit = report.courseAudits.find((audit) => audit.courseId === "trading-risk-management");
   assert.ok(tradingRiskAudit);
-  assert.equal(tradingRiskAudit.languages.en.lessonsBelowMinimum, 0);
-  assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 0);
-  assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
-  assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 0);
+  assert.equal(tradingRiskAudit.languages.en.lessonsBelowMinimum, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 58);
   const virtualCardAudit = report.courseAudits.find((audit) => audit.courseId === "payments-virtual-cards");
   assert.ok(virtualCardAudit);
   assert.equal(virtualCardAudit.publishable, false);
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    assert.equal(virtualCardAudit.languages[language].lessonsBelowMinimum, language === "en" ? 0 : 59, language);
-    assert.equal(virtualCardAudit.languages[language].pagesBelowMinimum, language === "en" ? 0 : 295, language);
-    assert.equal(virtualCardAudit.languages[language].lessonsMissingExamples, language === "en" ? 0 : 59, language);
-    assert.equal(virtualCardAudit.languages[language].lessonsBelowAssessmentMinimum, language === "en" ? 0 : 59, language);
-    assert.equal(virtualCardAudit.languages[language].lessonsMissingReferences, language === "en" ? 0 : 59, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsBelowMinimum, 59, language);
+    assert.equal(virtualCardAudit.languages[language].pagesBelowMinimum, 295, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsMissingExamples, 59, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsBelowAssessmentMinimum, 59, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsMissingReferences, 59, language);
     assert.equal(typeof virtualCardAudit.languages[language].translationStructureComplete, "boolean", language);
   }
   const householdBudgetAudit = report.courseAudits.find((audit) =>
@@ -66,16 +69,16 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.ok(householdBudgetAudit);
   assert.equal(householdBudgetAudit.publishable, false);
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredHouseholdLessons = language === "en" ? 55 : ["ht", "es"].includes(language) ? 4 : 3;
-    assert.equal(householdBudgetAudit.languages[language].lessonsBelowMinimum, language === "en" ? 0 : 60 - authoredHouseholdLessons, language);
+    const authoredHouseholdLessons = language === "en" ? 60 : ["ht", "es"].includes(language) ? 4 : 3;
+    assert.equal(householdBudgetAudit.languages[language].lessonsBelowMinimum, 60 - authoredHouseholdLessons, language);
     assert.equal(
       householdBudgetAudit.languages[language].pagesBelowMinimum,
-      language === "en" ? 0 : 300 - authoredHouseholdLessons * 5,
+      language === "en" ? 100 : 300 - authoredHouseholdLessons * 5,
       language,
     );
-    assert.equal(householdBudgetAudit.languages[language].lessonsMissingExamples, language === "en" ? 0 : 60 - authoredHouseholdLessons, language);
-    assert.equal(householdBudgetAudit.languages[language].lessonsBelowAssessmentMinimum, language === "en" ? 0 : 60 - authoredHouseholdLessons, language);
-    assert.equal(householdBudgetAudit.languages[language].lessonsMissingReferences, language === "en" ? 0 : 60 - authoredHouseholdLessons, language);
+    assert.equal(householdBudgetAudit.languages[language].lessonsMissingExamples, 60 - authoredHouseholdLessons, language);
+    assert.equal(householdBudgetAudit.languages[language].lessonsBelowAssessmentMinimum, 60 - authoredHouseholdLessons, language);
+    assert.equal(householdBudgetAudit.languages[language].lessonsMissingReferences, 60 - authoredHouseholdLessons, language);
     assert.equal(typeof householdBudgetAudit.languages[language].translationStructureComplete, "boolean", language);
   }
   assert.equal(report.courseAudits.filter((audit) =>

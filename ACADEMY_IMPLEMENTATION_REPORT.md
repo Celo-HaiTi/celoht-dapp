@@ -1,8 +1,8 @@
 # CeloHT Academy Content Audit and Implementation Report
 
-## Verified audit — 2026-12-10
+## Verified audit — 2026-12-19
 
-The following values were produced directly from the current repository on 2026-12-10:
+The following values were produced directly from the current repository on 2026-12-19:
 
 | Measure | Verified result |
 |---|---:|
@@ -15,21 +15,21 @@ The following values were produced directly from the current repository on 2026-
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
-| English lessons meeting the 800-word minimum | 33 |
+| English lessons meeting the 800-word minimum | 67 |
 | Lessons meeting the 800-word minimum in Haitian Creole and Spanish | 7 each |
 | Lessons meeting the 800-word minimum in French and Brazilian Portuguese | 6 each |
-| English lessons below the 800-word minimum | 3,567 |
+| English lessons below the 800-word minimum | 3,533 |
 | Lessons below the 800-word minimum in Haitian Creole and Spanish | 3,593 each |
 | Lessons below the 800-word minimum in French and Brazilian Portuguese | 3,594 each |
-| English pages below the 400-word page minimum | 17,835 |
+| English pages below the 400-word page minimum | 17,765 |
 | Pages below the 400-word page minimum in Haitian Creole and Spanish | 17,965 each |
 | Pages below the 400-word page minimum in French and Brazilian Portuguese | 17,970 each |
 
-The 33 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs with substantive editions are not published or academically certified. The remaining 3,567 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 67 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs with substantive editions are not published or academically certified. The remaining 3,533 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
-- `npm test`: 102 tests passed after the latest translated lesson batch.
+- `npm test`: 126 tests passed.
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
 - `npm run build`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
@@ -62,7 +62,7 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Lessons meeting the 800-word minimum | 33 English; 7 Haitian Creole; 7 Spanish; 6 French; 6 Brazilian Portuguese, each of 3,600 |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Thirty-three English lessons, seven Haitian Creole lessons, seven Spanish lessons, and six lessons in each of French and Brazilian Portuguese have five pages meeting the 400-word page threshold. The audit therefore finds 17,835 English pages, 17,965 Haitian Creole and Spanish pages, and 17,970 French and Brazilian Portuguese pages below threshold. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Sixty-seven English lessons, seven Haitian Creole lessons, seven Spanish lessons, and six lessons in each of French and Brazilian Portuguese have five pages meeting the 400-word page threshold. The audit therefore finds 17,765 English pages, 17,965 Haitian Creole and Spanish pages, and 17,970 French and Brazilian Portuguese pages below threshold. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
@@ -586,3 +586,52 @@ This increment has not been committed, pushed, merged, or deployed.
 - Content audit: 0 English lessons below the 800-word lesson threshold and 0 English pages below the 400-word page threshold.
 - `npm test` — 122 unit tests passed.
 - `npm run typecheck` — passed.
+
+## Research and authorship accuracy checkpoint — 2026-12-19
+
+- Corrected lesson provenance: an English template is now marked `generated`, not `authored`. Generic expansion text is no longer appended to authored English pages to make them appear to meet word targets. Generated material is hidden in the learner view until a lesson-specific edition is authored.
+- The prior catalog-wide report of zero English lessons/pages below minimum measured generated template prose as if it were authored academic content. That metric was misleading and is superseded by this checkpoint.
+- Current English coverage: 63 of 3,600 lesson positions have separately authored editions; 3,537 remain generated drafts. The audit now treats generated lessons as incomplete rather than counting their word count, questions, examples, or broad source links as research.
+- Page-level audit: 17,830 of 18,000 English pages are below the 400-word substantive-page threshold. Passing a total lesson word count does not mean every page is complete, researched, or academically reviewed.
+- Household Budget Design: 56 of 60 English lesson positions have authored editions. Added Chapter 12, lesson 1, with five source-mapped pages, a dated fictional budget/cash-flow exercise, and ten explained questions. The pages draw on CFPB's *Your Money, Your Goals* toolkit and FDIC's *Money Smart* educational resources. These U.S. resources do not establish another jurisdiction's rules or an individual's product terms.
+- The new edition is `research_completed`, not academically reviewed. Four remaining lesson positions in this course are generated; 165 of its 300 pages remain below the page threshold. All courses remain `in_review`; no course approval, teacher review, translation certification, or publication is claimed.
+- Validation: Academy content and lesson-engine tests passed; typecheck passed. Browser behavior for generated lesson visibility is covered by the updated E2E test.
+
+## Household Budget Design capstone principles — 2026-12-19
+
+- Added Chapter 12, lesson 2, on person-centered decision frameworks, evidence-to-claim matching, cash-flow timing, scenario comparison, privacy, and limits of educational sources.
+- The lesson contains five pages, a worked two-option calculation, five page exercises, CFPB and FDIC citations, and ten explained questions. It is `research_completed`, not academically reviewed.
+- Coverage is now 65 of 3,600 authored English lesson positions overall; Household Budget Design has 58 of 60. Two lessons remain generated in that course, and 3,535 English positions remain generated across the catalog.
+- Current audit: 17,820 of 18,000 English pages are below the 400-word substantive-page threshold; 155 of the Household Budget Design pages are below it. All 18,000 pages still lack verified academic approval.
+- Validation: 125 unit tests, typecheck, targeted lint, and the Household capstone browser test passed. The custom-domain production build passed after the prior increment.
+
+## Household Budget Design capstone worked application — 2026-12-19
+
+- Added Chapter 12, lesson 3, applying evidence classification, monthly budget reconciliation, dated cash-flow analysis, a one-input stress scenario, and a conditional option comparison.
+- The five English pages each exceed the substantive-page threshold and include CFPB/FDIC educational references, a source/status input table, a formula, a dated balance table, a worked option comparison, exercises, and ten explained questions.
+- The edition is `research_completed`, not academically reviewed. The household course now has 58 of 60 authored English lessons; two remain generated.
+- Validation: the full 125-test unit suite, typecheck, targeted lint, and the focused learner-browser test passed. The current audit still blocks publication.
+
+## Household Budget Design capstone complete in English — 2026-12-19
+
+- Added the final Chapter 12 practical project and knowledge-check lessons. Household Budget Design now has 60 of 60 English lesson positions authored, with five pages and ten explained questions per new lesson.
+- The new lessons use CFPB and FDIC educational resources, fictional case values, explicit evidence limits, and privacy safeguards. Their status is `research_completed`, not academically reviewed.
+- Current catalog audit: 67 of 3,600 English lessons are authored; 3,533 remain generated. Of 18,000 English pages, 17,810 remain below the 400-word substantive-page threshold.
+- Household Budget Design audit: 60/60 English lesson positions meet the authored lesson-content checks, but 145/300 pages remain below the page threshold and all 300 pages lack verified academic approval. The other language editions, translation listing, and professional review are incomplete; the course remains not publishable.
+- No courses are currently publishable. These content changes remain local and have not been pushed or deployed.
+- Validation: 126 unit tests, targeted lint, typecheck, custom-domain production build, and the focused Chapter 12 browser test passed.
+
+## Household Budget Design debt-page depth correction — 2026-12-19
+
+- Expanded all 20 pages in Chapter 6, lessons 2–5, with lesson-specific material on payment allocation, dated evidence, rate terms, scenario limits, source verification, and review records.
+- All 20 pages now meet the 400-word substantive-page threshold. Household Budget Design is down from 145 to 125 short English pages; the catalog is down from 17,810 to 17,790 short English pages.
+- This corrects page-depth gaps only. Research status remains pending academic review, and the Household course still has incomplete translations and formal review gates.
+
+## Household Budget Design scenario-planning page-depth correction — 2026-12-19
+
+- Expanded 25 pages across Chapter 7, lessons 1–5, with specific instruction on baseline records, sensitivity analysis, irregular-cost timing, dated cash-flow calculations, scenario comparisons, and evidence-based review.
+- Verified all 25 Chapter 7 pages meet the 400-word substantive-page threshold.
+- Household Budget Design now has 100 of 300 English pages below the threshold, down from 125; the English catalog has 17,765 of 18,000 pages below it, down from 17,790.
+- This is a page-depth correction, not academic approval. All 300 Household English pages still require documented academic review; translations and professional review remain incomplete, and 0 of 60 courses pass the publication audit.
+- Validation: 126 unit tests, targeted ESLint, typecheck, custom-domain production build (93 static routes), chapter-specific page audit, and `git diff --check` passed. No browser test was rerun for this prose-only increment.
+- These changes remain local and have not been committed, pushed, or deployed.

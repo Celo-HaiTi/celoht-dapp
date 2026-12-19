@@ -306,6 +306,20 @@ export function auditCourseContent(course: Course): CourseContentAudit {
     const paragraphCounts = new Map<string, number>();
 
     for (const stage of blueprint.stages) {
+      const pages = stage.pages ?? [];
+      if (stage.contentOrigin !== "authored") {
+        lessonsBelowMinimum++;
+        lessonsMissingExamples++;
+        lessonsBelowAssessmentMinimum++;
+        lessonsMissingReferences++;
+        pagesBelowMinimum += pages.length;
+        pagesMissingExercises += pages.length;
+        pagesWithoutEditorialApproval += pages.filter((page) =>
+          page.editorialStatus !== "academically_reviewed" && page.editorialStatus !== "published",
+        ).length;
+        continue;
+      }
+
       const substantiveText = (stage.pages ?? [])
         .map(getSubstantivePageText)
         .join(" ");
@@ -313,7 +327,6 @@ export function auditCourseContent(course: Course): CourseContentAudit {
         lessonsBelowMinimum++;
       }
 
-      const pages = stage.pages ?? [];
       if (!pages.some((page) => page.examples?.some((example) =>
         example.title.trim() && example.steps.some((step) => step.trim()),
       ))) {
