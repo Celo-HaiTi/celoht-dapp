@@ -313,6 +313,24 @@ This increment has not been committed, pushed, merged, or deployed.
 - `npm run typecheck` — passed.
 - This batch has not been committed, pushed, merged, or deployed.
 
+## Technical Analysis chapter 1: data scope and testable chart questions
+
+- Added English editions for lessons 1.1–1.5 in the existing **Technical Analysis** course. The five lessons cover defining chart claims, instrument identity and source coverage, timestamp and OHLCV construction, missing data and look-ahead limits, testable questions and baselines, overfitting, costs, and a fictional dataset audit.
+- Each lesson has five pages, ten explained assessment questions, per-page exercises, worked examples, and source-mapped references. All 25 pages meet the 400-word prose threshold; the shortest page contains 407 words.
+- Research is mapped to NYSE historical, reference, and corporate-action product descriptions and FINRA's *Frequent Intraday Trading: Understanding the Basics*. The material treats charts as scoped historical evidence, not reliable predictions or personalized trading advice.
+- The editions are marked `research_completed`; academic review and professional translation review remain pending. Only English is authored for these lesson IDs. The other four language editions remain incomplete, and the course remains unpublished.
+- Updated catalog audit expectations: 130 of 3,600 English lessons meet the 800-word threshold, 128 have qualifying examples, and 17,450 English pages remain below the 400-word minimum. This remains a small portion of the catalog, not completion of the 3,600 lessons.
+
+### Verification for this increment
+
+- Targeted Technical Analysis lesson test and catalog content audit — passed.
+- All 25 authored pages measured at 407 words minimum.
+- `npm test` — 137 tests passed.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run build:custom-domain` — passed; 93 static routes generated, including all 60 course routes.
+- This increment has not been committed, pushed, or deployed.
+
 ## English-first household budget batch: practical exercise
 
 - Added the fourth lesson in **Household Budget Design, Chapter 1: Practical exercise**. It guides learners through a fictional cash-flow challenge, baseline arithmetic, scenario comparison, an action worksheet, and peer review.

@@ -677,6 +677,35 @@ test("Market Foundations 5.4–12.5 teach costs, liquidity, settlement, integrit
   }
 });
 
+test("Technical Analysis 1.1–1.5 teach scoped data and testable chart questions", () => {
+  const course = courses.find((item) => item.id === "trading-technical-analysis");
+  assert.ok(course);
+
+  for (const lessonNumber of [1, 2, 3, 4, 5]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `technical-analysis-chapter-1-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 5 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) =>
+        ["FINRA", "NYSE"].some((publisher) => reference.publisher.includes(publisher)) &&
+        reference.url.startsWith("https://"),
+      ) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
 test("Household Budget Design tracking foundations explain actual-versus-plan variance", () => {
   const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
   assert.ok(course);

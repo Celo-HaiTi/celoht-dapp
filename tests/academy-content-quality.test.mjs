@@ -12,13 +12,13 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 125 : ["ht", "es"].includes(language) ? 7 : 6;
-    const lessonsWithExamples = language === "en" ? 123 : authoredLessons;
+    const authoredLessons = language === "en" ? 130 : ["ht", "es"].includes(language) ? 7 : 6;
+    const lessonsWithExamples = language === "en" ? 128 : authoredLessons;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 17475 : 18000 - authoredLessons * 5,
+      language === "en" ? 17450 : 18000 - authoredLessons * 5,
     );
     assert.equal(report.languages[language].lessonsMissingExamples, 3600 - lessonsWithExamples);
     assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredLessons);

@@ -20,6 +20,7 @@ import { authoredMarketSettlementLessons } from "./authored-market-settlement.ts
 import { authoredMarketSessionLessons } from "./authored-market-sessions.ts";
 import { authoredMarketIntegrityLessons } from "./authored-market-integrity.ts";
 import { authoredMarketCaseAnalysisLessons } from "./authored-market-case-analysis.ts";
+import { authoredTechnicalAnalysisFoundationsLessons } from "./authored-technical-analysis-foundations.ts";
 import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
@@ -401,6 +402,7 @@ const authoredLessons = new Map(
     ...authoredMarketSessionLessons,
     ...authoredMarketIntegrityLessons,
     ...authoredMarketCaseAnalysisLessons,
+    ...authoredTechnicalAnalysisFoundationsLessons,
     authoredTradingRiskLesson,
     authoredTradingMarginCallLesson,
     ...authoredTradingRiskTranslations,
