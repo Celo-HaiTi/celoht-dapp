@@ -172,8 +172,9 @@ test("catalog blueprints keep authored content and withhold unauthored template 
   const firstLessonTitles = new Set();
   for (const course of courses) {
     const lesson = buildLessonBlueprint(course);
-    assert.equal(lesson.stages.length, 60, course.id);
-    assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
+    const expectedLessons = course.id === "crypto-blockchain-foundations" ? 100 : 60;
+    assert.equal(lesson.stages.length, expectedLessons, course.id);
+    assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), expectedLessons * 5, course.id);
     assert.ok(lesson.stages.every((stage) =>
       ["authored", "generated"].includes(stage.contentOrigin) &&
       stage.questions.length >= 10 &&
@@ -191,6 +192,29 @@ test("catalog blueprints keep authored content and withhold unauthored template 
     firstLessonTitles.add(`${course.id}:${lesson.stages[0].title}`);
   }
   assert.equal(firstLessonTitles.size, courses.length);
+});
+
+test("Blockchain Foundations has 100 researched authored lessons across 20 chapters", () => {
+  const course = courses.find((item) => item.id === "crypto-blockchain-foundations");
+  assert.ok(course);
+  assert.equal(course.curriculum.length, 20);
+  assert.equal(course.lessonOutlines.length, 100);
+  const lesson = buildLessonBlueprint(course, "en");
+  assert.equal(lesson.stages.length, 100);
+  assert.ok(lesson.stages.every((stage) =>
+    stage.contentOrigin === "authored" &&
+    stage.pages?.length === 5 &&
+    stage.questions.length >= 10 &&
+    stage.pages.every((page) => page.references?.length && page.exercise?.trim()),
+  ));
+  for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+    const localized = buildLessonBlueprint(course, language);
+    assert.equal(localized.stages.length, 100, language);
+    assert.ok(localized.stages.every((stage, index) =>
+      stage.id === course.lessonOutlines[index].id &&
+      stage.pages?.length === 5,
+    ), language);
+  }
 });
 
 test("generated lesson pages retain draft or review status until editorial approval", () => {

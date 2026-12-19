@@ -9,27 +9,39 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.coursesInspected, 60);
   assert.equal(report.coursesPublishable, 0);
   assert.equal(report.coursesIncomplete, 60);
-  assert.equal(report.lessonsPerLanguage, 3600);
+  assert.equal(report.lessonsPerLanguage, 3640);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 665 : ["ht", "es"].includes(language) ? 7 : 6;
-    const lessonsWithExamples = language === "en" ? 665 : authoredLessons;
-    assert.equal(report.languages[language].lessonsInspected, 3600);
-    assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
+    const authoredLessons = language === "en" ? 765 : ["ht", "es"].includes(language) ? 7 : 6;
+    const lessonsWithExamples = authoredLessons;
+    assert.equal(report.languages[language].lessonsInspected, 3640);
+    assert.equal(report.languages[language].lessonsBelowMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 14775 : 18000 - authoredLessons * 5,
+      language === "en" ? 14475 : 18200 - authoredLessons * 5,
     );
-    assert.equal(report.languages[language].lessonsMissingExamples, 3600 - lessonsWithExamples);
-    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredLessons);
+    assert.equal(report.languages[language].lessonsMissingExamples, 3640 - lessonsWithExamples);
+    assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].lessonsMissingReferences,
-      language === "en" ? 2993 : 3600 - authoredLessons,
+      language === "en" ? 2933 : 3640 - authoredLessons,
     );
-    assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18000);
+    assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18200);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
   }
+  const blockchainFoundationsAudit = report.courseAudits.find((audit) =>
+    audit.courseId === "crypto-blockchain-foundations",
+  );
+  assert.ok(blockchainFoundationsAudit);
+  assert.equal(blockchainFoundationsAudit.lessonCount, 100);
+  assert.equal(blockchainFoundationsAudit.curriculumComplete, true);
+  assert.equal(blockchainFoundationsAudit.languages.en.lessonsBelowMinimum, 0);
+  assert.equal(blockchainFoundationsAudit.languages.en.pagesBelowMinimum, 0);
+  assert.equal(blockchainFoundationsAudit.languages.en.lessonsMissingExamples, 0);
+  assert.equal(blockchainFoundationsAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
+  assert.equal(blockchainFoundationsAudit.languages.en.lessonsMissingReferences, 0);
+  assert.equal(blockchainFoundationsAudit.languages.en.repeatedParagraphs, 0);
   for (const language of ["ht", "es", "fr", "pt-BR"]) {
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
   }

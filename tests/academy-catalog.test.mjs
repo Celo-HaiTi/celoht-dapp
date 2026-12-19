@@ -38,15 +38,16 @@ test("catalog keeps all courses available for review without claiming publicatio
   assert.equal(academySchools.length, 12);
   assert.equal(academySchools.reduce((total, school) => total + school.courses.length, 0), 60);
   for (const course of courses) {
-    assert.equal(course.curriculum.length, 12);
-    assert.equal(course.lessonOutlines.length, 60);
+    const expectedLessons = course.id === "crypto-blockchain-foundations" ? 100 : 60;
+    assert.equal(course.curriculum.length, expectedLessons / 5);
+    assert.equal(course.lessonOutlines.length, expectedLessons);
     assert.deepEqual(course.translations, []);
     assert.deepEqual(course.academicReferences, []);
     assert.ok(course.estimatedReadingPages > 0);
     assert.deepEqual(course.academicLevels, ["Beginner", "Intermediate", "Advanced", "Professional"]);
     assert.equal(Object.keys(course.levelRequirements).length, 4);
     assert.ok(course.references.length >= 1);
-    assert.equal(course.estimatedReadingPages, 300);
+    assert.equal(course.estimatedReadingPages, expectedLessons * 5);
     assert.ok(course.sourceLinks.length >= 1);
     assert.ok(course.sourceLinks.every((link) => /^https:\/\/[a-z0-9.-]+\//i.test(link)));
     assert.ok(course.commonMistakes.length >= 3);

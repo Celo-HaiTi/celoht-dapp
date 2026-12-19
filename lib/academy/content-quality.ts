@@ -124,10 +124,13 @@ function countInvalidReferences(
 }
 
 function hasCompleteCurriculum(course: Course) {
-  if (course.curriculum.length !== 12 || course.lessonOutlines.length !== 60) return false;
+  if (course.curriculum.length === 0 || course.lessonOutlines.length === 0) return false;
   const outlineById = new Map(course.lessonOutlines.map((lesson) => [lesson.id, lesson]));
   const outlineIds = new Set(outlineById.keys());
-  if (outlineIds.size !== course.lessonOutlines.length) return false;
+  if (outlineIds.size !== course.lessonOutlines.length ||
+    course.curriculum.reduce((total, chapter) => total + chapter.lessonIds.length, 0) !== course.lessonOutlines.length) {
+    return false;
+  }
   const courseSlug = course.title
     .toLowerCase()
     .normalize("NFKD")
@@ -135,8 +138,9 @@ function hasCompleteCurriculum(course: Course) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  return course.curriculum.every((chapter) =>
-    chapter.lessonIds.length === 5 &&
+  return course.curriculum.every((chapter, index) =>
+    chapter.number === index + 1 &&
+    chapter.lessonIds.length > 0 &&
     chapter.objectives.length > 0 &&
     chapter.lessonIds.every((lessonId) => {
       const lesson = outlineById.get(lessonId);

@@ -1095,7 +1095,7 @@ function expandEnglishPage(
   };
 }
 
-function build60StageGenericLesson(courseTitle: string, language: string, course: LessonCourseContext = {}): LessonStage[] {
+function buildCurriculumStages(courseTitle: string, language: string, course: LessonCourseContext = {}): LessonStage[] {
   const normalized = normalizeLanguage(language);
   const chapterNamesByLanguage: Record<string, string[]> = {
     ht: ["Fondasyon ak tèm", "Konsèp esansyèl", "Istwa ak devlopman", "Modèl ak kad", "Fondasyon teknik", "Egzanp ak kalkil", "Risk ak kontwòl", "Zouti ak pwosesis", "Ka reyèl", "Erè ak koreksyon", "Aplikasyon avanse ak rechèch", "Sentèz, egzamen ak pwojè"],
@@ -1121,7 +1121,7 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
   const concept = inferTopicDefinition(courseTitle);
   const slug = slugify(courseTitle);
   const stages: LessonStage[] = [];
-  const chapters = course.curriculum?.length === 12
+  const chapters = course.curriculum?.length
     ? course.curriculum.map((chapter) => chapter.title.replace(/^\d+\.\s*/, ""))
     : chapterNamesByLanguage[normalized];
   const lessons = lessonNamesByLanguage[normalized];
@@ -1418,7 +1418,7 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
 }
 
 function buildGenericLesson(courseTitle: string, language: string, course: LessonCourseContext): LessonStage[] {
-  return build60StageGenericLesson(courseTitle, language, course);
+  return buildCurriculumStages(courseTitle, language, course);
   const labels = stageLabels[normalizeLanguage(language)];
   if (language !== "en") return buildLocalizedGenericLesson(courseTitle, language, labels);
   const title = courseTitle || "Academic Course";
