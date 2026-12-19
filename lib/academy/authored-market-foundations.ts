@@ -93,6 +93,34 @@ export const marketFoundationsReferences = {
     url: "https://www.frbservices.org/financial-services/fedwire-securities-service/",
     accessedAt: "2026-12-19",
   },
+  finraExtendedHours: {
+    id: "finra-extended-hours-trading",
+    title: "Extended Hours Trading: Know the Facts",
+    publisher: "Financial Industry Regulatory Authority (FINRA)",
+    url: "https://www.finra.org/investors/insights/extended-hours-trading",
+    accessedAt: "2026-12-19",
+  },
+  finraVolatilityGuardrails: {
+    id: "finra-guardrails-market-volatility",
+    title: "Guardrails for Market Volatility",
+    publisher: "Financial Industry Regulatory Authority (FINRA)",
+    url: "https://www.finra.org/investors/insights/guardrails-market-volatility",
+    accessedAt: "2026-12-19",
+  },
+  nyseHoursCalendars: {
+    id: "nyse-holidays-trading-hours",
+    title: "Holidays & Trading Hours",
+    publisher: "New York Stock Exchange (NYSE)",
+    url: "https://www.nyse.com/trade/hours-calendars",
+    accessedAt: "2026-12-19",
+  },
+  nyseTradingHalts: {
+    id: "nyse-trading-halts",
+    title: "Trading Halts",
+    publisher: "New York Stock Exchange (NYSE)",
+    url: "https://www.nyse.com/trade/trading-halts",
+    accessedAt: "2026-12-19",
+  },
 };
 
 const lessonId = "market-foundations-and-structure-chapter-1-lesson-1";

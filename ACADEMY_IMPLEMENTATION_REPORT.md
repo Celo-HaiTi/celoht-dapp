@@ -704,3 +704,11 @@ This increment has not been committed, pushed, merged, or deployed.
 - Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
 - Current audit: 110 of 3,600 English lessons meet the 800-word minimum; 108 have qualifying examples, and 3,490 remain below the lesson threshold. The English catalog has 17,550 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
 - Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, all 25 chapter page-depth checks, and `git diff --check` passed.
+
+## Market Foundations and Structure: Chapter 10 sessions and interruptions
+
+- Added lessons 10.1–10.5 on venue calendars, time zones and trade dates, extended-hours conditions, single-security halts and LULD, market-wide circuit breakers, and a fictional Maple Systems session timeline.
+- The lessons cite FINRA's current extended-hours and volatility guidance and NYSE's hours calendar and trading-halt data. U.S. session rules and thresholds are explicitly scoped to those sources; the case observations are fictional.
+- Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
+- Current audit: 115 of 3,600 English lessons meet the 800-word minimum; 113 have qualifying examples, and 3,485 remain below the lesson threshold. The English catalog has 17,525 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: all 25 pages exceed the 400-word minimum (shortest: 413 words); the full test suite passes (136 tests), targeted Academy lint passes, typecheck passes, and `npm run build:custom-domain` succeeds. Academic review and professional translation review remain pending.
