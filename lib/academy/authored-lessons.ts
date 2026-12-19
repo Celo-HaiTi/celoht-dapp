@@ -3,9 +3,12 @@ import type { LessonPage, LessonQuestion } from "./lessons.ts";
 import { authoredMarketFoundationsLesson } from "./authored-market-foundations.ts";
 import { authoredBlockchainFoundationsLessons } from "./authored-blockchain-foundations.ts";
 import {
+  authoredAltcoinLessons,
   authoredBitcoinLessons,
   authoredCeloLessons,
   authoredEthereumLessons,
+  authoredStablecoinLessons,
+  authoredTokenStandardLessons,
 } from "./authored-crypto-protocol-lessons.ts";
 import { authoredMarketFoundationsMechanismLesson } from "./authored-market-foundations-mechanism.ts";
 import { authoredMarketFoundationsWorkedCaseLesson } from "./authored-market-foundations-worked-case.ts";
@@ -403,6 +406,9 @@ const authoredLessons = new Map(
     ...authoredBitcoinLessons,
     ...authoredEthereumLessons,
     ...authoredCeloLessons,
+    ...authoredAltcoinLessons,
+    ...authoredStablecoinLessons,
+    ...authoredTokenStandardLessons,
     authoredMarketFoundationsMechanismLesson,
     authoredMarketFoundationsWorkedCaseLesson,
     authoredMarketFoundationsExerciseLesson,

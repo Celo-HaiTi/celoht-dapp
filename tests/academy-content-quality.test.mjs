@@ -12,19 +12,19 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3640);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 945 : ["ht", "es"].includes(language) ? 7 : 6;
+    const authoredLessons = language === "en" ? 1125 : ["ht", "es"].includes(language) ? 7 : 6;
     const lessonsWithExamples = authoredLessons;
     assert.equal(report.languages[language].lessonsInspected, 3640);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 13575 : 18200 - authoredLessons * 5,
+      language === "en" ? 12675 : 18200 - authoredLessons * 5,
     );
     assert.equal(report.languages[language].lessonsMissingExamples, 3640 - lessonsWithExamples);
     assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].lessonsMissingReferences,
-      language === "en" ? 2753 : 3640 - authoredLessons,
+      language === "en" ? 2573 : 3640 - authoredLessons,
     );
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18200);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
@@ -96,6 +96,9 @@ test("content audit checks all catalog courses and blocks incomplete publication
     "crypto-bitcoin",
     "crypto-ethereum",
     "crypto-celo",
+    "crypto-altcoins",
+    "crypto-stablecoins",
+    "crypto-token-standards",
   ]) {
     const courseAudit = report.courseAudits.find((audit) => audit.courseId === courseId);
     assert.ok(courseAudit, courseId);
