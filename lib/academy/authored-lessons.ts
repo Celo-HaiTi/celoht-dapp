@@ -31,6 +31,7 @@ import { authoredTradingForexLessons } from "./authored-trading-forex.ts";
 import { authoredTradingIndicesCommoditiesLessons } from "./authored-trading-indices-commodities.ts";
 import { authoredTradingFundamentalAnalysisLessons } from "./authored-trading-fundamental-analysis.ts";
 import { authoredTradingBacktestingLessons } from "./authored-trading-backtesting.ts";
+import { authoredTradingProfessionalJournalLessons } from "./authored-trading-professional-journal.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
 import { authoredPaymentsCardFundamentalsLessons } from "./authored-payments-card-fundamentals.ts";
@@ -424,6 +425,7 @@ const authoredLessons = new Map(
     ...authoredTradingIndicesCommoditiesLessons,
     ...authoredTradingFundamentalAnalysisLessons,
     ...authoredTradingBacktestingLessons,
+    ...authoredTradingProfessionalJournalLessons,
     ...authoredTradingMarginCallTranslations,
     ...authoredPaymentsCardFundamentalsLessons,
     authoredVirtualCardOperationsLesson,
