@@ -79,7 +79,8 @@ test("household budget lesson is localized in all supported languages", () => {
           index !== 0 &&
           index !== 1 &&
           index !== 11 &&
-          !(["ht", "es"].includes(language) && index === 2),
+          !(["ht", "es"].includes(language) && index === 2) &&
+          !(language === "ht" && (index === 3 || index === 4)),
         );
     assert.ok(unauthoredStages.every((stage) =>
       stage.contentOrigin === "generated" &&
@@ -110,12 +111,12 @@ test("household budget lesson is localized in all supported languages", () => {
     );
     assert.equal(
       lesson.stages[3].contentOrigin,
-      language === "en" ? "authored" : "generated",
+      language === "en" || language === "ht" ? "authored" : "generated",
       language,
     );
     assert.equal(
       lesson.stages[4].contentOrigin,
-      language === "en" ? "authored" : "generated",
+      language === "en" || language === "ht" ? "authored" : "generated",
       language,
     );
     assert.equal(
@@ -1522,7 +1523,7 @@ test("Household Budget Design worked application is researched in English, Haiti
   }
 });
 
-test("Household Budget Design practical exercise is researched and authored in English only", () => {
+test("Household Budget Design practical exercise is researched in English", () => {
   const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
   assert.ok(course);
   const lessonId = "household-budget-design-chapter-1-lesson-4";
@@ -1547,7 +1548,7 @@ test("Household Budget Design practical exercise is researched and authored in E
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
@@ -1558,7 +1559,7 @@ test("Household Budget Design practical exercise is researched and authored in E
   }
 });
 
-test("Household Budget Design knowledge check is researched and authored in English only", () => {
+test("Household Budget Design knowledge check is researched in English", () => {
   const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
   assert.ok(course);
   const lessonId = "household-budget-design-chapter-1-lesson-5";
@@ -1583,7 +1584,7 @@ test("Household Budget Design knowledge check is researched and authored in Engl
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
@@ -1591,6 +1592,39 @@ test("Household Budget Design knowledge check is researched and authored in Engl
     assert.ok(untranslated.pages?.every((page) =>
       page.paragraphs.length === 0 && page.references?.length === 0,
     ), language);
+  }
+});
+
+test("Household Budget Design practical exercise and knowledge check have authored Haitian Creole editions", () => {
+  const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
+  assert.ok(course);
+
+  for (const lessonId of [
+    "household-budget-design-chapter-1-lesson-4",
+    "household-budget-design-chapter-1-lesson-5",
+  ]) {
+    const english = buildLessonBlueprint(course, "en").stages.find((stage) => stage.id === lessonId);
+    const creole = buildLessonBlueprint(course, "ht").stages.find((stage) => stage.id === lessonId);
+    assert.ok(english, lessonId);
+    assert.ok(creole, lessonId);
+    assert.equal(creole.contentOrigin, "authored", lessonId);
+    assert.equal(creole.pages?.length, 5, lessonId);
+    assert.equal(creole.questions.length, 10, lessonId);
+    assert.ok(creole.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ), lessonId);
+    assert.ok(creole.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.publisher === "Consumer Financial Protection Bureau"),
+    ), lessonId);
+    for (const [index, page] of creole.pages.entries()) {
+      const wordCount = page.paragraphs.join(" ").trim().split(/\s+/).length;
+      assert.ok(wordCount >= 400, `${lessonId} Creole page ${index + 1} has ${wordCount} words`);
+      assert.ok(page.paragraphs.every((paragraph) =>
+        !english.pages?.some((englishPage) => englishPage.paragraphs.includes(paragraph)),
+      ), `${lessonId} Creole page ${index + 1} contains English fallback text`);
+    }
   }
 });
 

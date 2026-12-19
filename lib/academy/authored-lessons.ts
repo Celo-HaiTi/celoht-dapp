@@ -84,6 +84,10 @@ import {
 import { authoredHouseholdBudgetDesignEsLesson } from "./authored-household-budget-design-es.ts";
 import { authoredHouseholdBudgetDesignFrLesson } from "./authored-household-budget-design-fr.ts";
 import { authoredHouseholdBudgetDesignHtLesson } from "./authored-household-budget-design-ht.ts";
+import {
+  authoredHouseholdBudgetKnowledgeCheckHtLesson,
+  authoredHouseholdBudgetPracticalExerciseHtLesson,
+} from "./authored-household-budget-design-ht-lessons-1-4-1-5.ts";
 import { authoredHouseholdBudgetDesignPtBrLesson } from "./authored-household-budget-design-pt-BR.ts";
 import {
   authoredHouseholdExpenseClassificationPrinciplesEsLesson,
@@ -491,6 +495,8 @@ const authoredLessons = new Map(
     authoredHouseholdBudgetWorkedApplicationLesson,
     authoredHouseholdBudgetPracticalExerciseLesson,
     authoredHouseholdBudgetDesignHtLesson,
+    authoredHouseholdBudgetPracticalExerciseHtLesson,
+    authoredHouseholdBudgetKnowledgeCheckHtLesson,
     authoredHouseholdBudgetDesignEsLesson,
     authoredHouseholdBudgetDesignFrLesson,
     authoredHouseholdBudgetDesignPtBrLesson,
