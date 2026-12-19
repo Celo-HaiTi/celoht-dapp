@@ -12,19 +12,19 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3640);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 765 : ["ht", "es"].includes(language) ? 7 : 6;
+    const authoredLessons = language === "en" ? 945 : ["ht", "es"].includes(language) ? 7 : 6;
     const lessonsWithExamples = authoredLessons;
     assert.equal(report.languages[language].lessonsInspected, 3640);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 14475 : 18200 - authoredLessons * 5,
+      language === "en" ? 13575 : 18200 - authoredLessons * 5,
     );
     assert.equal(report.languages[language].lessonsMissingExamples, 3640 - lessonsWithExamples);
     assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].lessonsMissingReferences,
-      language === "en" ? 2933 : 3640 - authoredLessons,
+      language === "en" ? 2753 : 3640 - authoredLessons,
     );
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18200);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
@@ -93,6 +93,9 @@ test("content audit checks all catalog courses and blocks incomplete publication
     "trading-fundamental-analysis",
     "trading-backtesting",
     "trading-professional-journal",
+    "crypto-bitcoin",
+    "crypto-ethereum",
+    "crypto-celo",
   ]) {
     const courseAudit = report.courseAudits.find((audit) => audit.courseId === courseId);
     assert.ok(courseAudit, courseId);
@@ -102,6 +105,9 @@ test("content audit checks all catalog courses and blocks incomplete publication
     assert.equal(courseAudit.languages.en.lessonsMissingExamples, 0);
     assert.equal(courseAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
     assert.equal(courseAudit.languages.en.lessonsMissingReferences, 0);
+    if (courseId.startsWith("crypto-")) {
+      assert.equal(courseAudit.languages.en.repeatedParagraphs, 0);
+    }
   }
   const virtualCardAudit = report.courseAudits.find((audit) => audit.courseId === "payments-virtual-cards");
   assert.ok(virtualCardAudit);

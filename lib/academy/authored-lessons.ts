@@ -2,6 +2,11 @@ import type { CourseTranslationStatus } from "../../courses";
 import type { LessonPage, LessonQuestion } from "./lessons.ts";
 import { authoredMarketFoundationsLesson } from "./authored-market-foundations.ts";
 import { authoredBlockchainFoundationsLessons } from "./authored-blockchain-foundations.ts";
+import {
+  authoredBitcoinLessons,
+  authoredCeloLessons,
+  authoredEthereumLessons,
+} from "./authored-crypto-protocol-lessons.ts";
 import { authoredMarketFoundationsMechanismLesson } from "./authored-market-foundations-mechanism.ts";
 import { authoredMarketFoundationsWorkedCaseLesson } from "./authored-market-foundations-worked-case.ts";
 import { authoredMarketFoundationsExerciseLesson } from "./authored-market-foundations-exercise.ts";
@@ -395,6 +400,9 @@ const authoredLessons = new Map(
   [
     authoredMarketFoundationsLesson,
     ...authoredBlockchainFoundationsLessons,
+    ...authoredBitcoinLessons,
+    ...authoredEthereumLessons,
+    ...authoredCeloLessons,
     authoredMarketFoundationsMechanismLesson,
     authoredMarketFoundationsWorkedCaseLesson,
     authoredMarketFoundationsExerciseLesson,
