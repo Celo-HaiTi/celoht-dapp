@@ -641,7 +641,7 @@ test("Market Foundations 5.1–5.3 explain order types, mechanics, and a worked 
   }
 });
 
-test("Market Foundations 5.4–10.5 teach costs, liquidity, settlement, and trading sessions", () => {
+test("Market Foundations 5.4–11.5 teach costs, liquidity, settlement, sessions, and integrity", () => {
   const course = courses.find((item) => item.id === "trading-market-foundations");
   assert.ok(course);
 
@@ -650,6 +650,7 @@ test("Market Foundations 5.4–10.5 teach costs, liquidity, settlement, and trad
     [7, 1], [7, 2], [7, 3], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5],
     [9, 1], [9, 2], [9, 3], [9, 4], [9, 5],
     [10, 1], [10, 2], [10, 3], [10, 4], [10, 5],
+    [11, 1], [11, 2], [11, 3], [11, 4], [11, 5],
   ]) {
     const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
       item.id === `market-foundations-and-structure-chapter-${chapter}-lesson-${lesson}`,

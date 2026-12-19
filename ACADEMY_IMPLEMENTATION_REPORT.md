@@ -712,3 +712,11 @@ This increment has not been committed, pushed, merged, or deployed.
 - Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
 - Current audit: 115 of 3,600 English lessons meet the 800-word minimum; 113 have qualifying examples, and 3,485 remain below the lesson threshold. The English catalog has 17,525 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
 - Validation: all 25 pages exceed the 400-word minimum (shortest: 413 words); the full test suite passes (136 tests), targeted Academy lint passes, typecheck passes, and `npm run build:custom-domain` succeeds. Academic review and professional translation review remain pending.
+
+## Market Foundations and Structure: Chapter 11 integrity and conduct
+
+- Added lessons 11.1–11.5 on market-integrity evidence, best execution and routing conflicts, manipulative or disruptive trading patterns, firm supervision and complaint processes, and a fictional Riverbend Tools order case.
+- The lessons cite FINRA Rules 5310, 2020, 5210, and 3110, plus FINRA's official complaint-program guidance. The content distinguishes a rule's scope from an allegation, and records from conclusions; case values are fictional.
+- Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
+- Current audit: 120 of 3,600 English lessons meet the 800-word minimum; 118 have qualifying examples, and 3,480 remain below the lesson threshold. The English catalog has 17,500 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: all 25 pages exceed the 400-word minimum (shortest: 404 words); the full test suite passes (136 tests), targeted Academy lint passes, typecheck passes, and `npm run build:custom-domain` succeeds. Academic review and professional translation review remain pending.
