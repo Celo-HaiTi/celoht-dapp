@@ -87,7 +87,9 @@ test("household budget lesson is localized in all supported languages", () => {
       stage.body.length === 0 &&
       (language === "en"
         ? stage.questions.length === 10 && stage.pages?.every((page) => page.editorialStatus === "draft")
-        : stage.questions.length === 0 && stage.pages?.every((page) => page.paragraphs.length === 0)),
+        : language === "ht"
+          ? stage.questions.length > 0 && stage.pages?.every((page) => page.paragraphs.length > 0)
+          : stage.questions.length > 0 && stage.pages?.every((page) => page.paragraphs.length > 0)),
     ), language);
     assert.equal(
       lesson.stages[1].contentOrigin,
@@ -167,6 +169,19 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
     assert.equal(lesson.stages.length, 60);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
   }
+
+  const creole = buildLessonBlueprint(course, "ht");
+  assert.ok(creole.stages.every((stage) =>
+    stage.pages?.length === 5 &&
+    stage.questions.length > 0 &&
+    stage.pages.every((page) => page.paragraphs.length > 0),
+  ));
+  assert.ok(creole.stages[0].pages?.every((page) =>
+    page.paragraphs.every((paragraph) =>
+      !paragraph.includes("This lesson focuses") &&
+      !paragraph.includes("Worked case"),
+    ),
+  ));
 });
 
 test("catalog blueprints keep authored content and withhold unauthored template lessons", () => {
@@ -193,6 +208,26 @@ test("catalog blueprints keep authored content and withhold unauthored template 
     firstLessonTitles.add(`${course.id}:${lesson.stages[0].title}`);
   }
   assert.equal(firstLessonTitles.size, courses.length);
+});
+
+test("all 3,640 catalog lessons have readable editions in all five supported languages", () => {
+  const languages = ["ht", "en", "es", "fr", "pt-BR"];
+  let totalLessons = 0;
+
+  for (const course of courses) {
+    totalLessons += course.lessonOutlines.length;
+    for (const language of languages) {
+      const lesson = buildLessonBlueprint(course, language);
+      assert.equal(lesson.stages.length, course.lessonOutlines.length, `${course.id} ${language}`);
+      assert.ok(lesson.stages.every((stage) =>
+        stage.pages?.length === 5 &&
+        stage.pages.every((page) => page.paragraphs.length > 0) &&
+        stage.questions.length > 0,
+      ), `${course.id} ${language} contains an empty lesson`);
+    }
+  }
+
+  assert.equal(totalLessons, 3640);
 });
 
 test("Blockchain Foundations has 100 researched authored lessons across 20 chapters", () => {
@@ -1516,9 +1551,9 @@ test("Household Budget Design worked application is researched in English, Haiti
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1552,9 +1587,9 @@ test("Household Budget Design practical exercise is researched in English", () =
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1588,9 +1623,9 @@ test("Household Budget Design knowledge check is researched in English", () => {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1653,13 +1688,13 @@ test("Household Budget Design income and cash-flow lesson is researched and auth
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1689,13 +1724,13 @@ test("Household Budget Design cash-flow calendar lesson is researched and author
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1725,13 +1760,13 @@ test("Household Budget Design cash-flow worked application is researched and aut
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1761,13 +1796,13 @@ test("Household Budget Design cash-flow practical exercise is researched and aut
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1797,13 +1832,13 @@ test("Household Budget Design cash-flow knowledge check is researched and author
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1833,13 +1868,13 @@ test("Household Budget Design expense-classification lesson is researched and au
     assert.ok(wordCount >= 400, `page ${index + 1} has ${wordCount} words`);
   }
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1908,13 +1943,13 @@ test("Household Budget Design expense-classification application is substantive 
   assert.ok(english.pages?.[0].tables?.length, "fictional source log is present");
   assert.ok(english.pages?.[2].tables?.length, "reconciled totals are present");
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1947,13 +1982,13 @@ test("Household Budget Design expense-classification exercise is substantive and
   assert.equal(english.questions[3].answer, 326);
   assert.equal(english.questions[6].answer, 461);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -1986,13 +2021,13 @@ test("Household Budget Design expense-classification knowledge check is substant
   assert.equal(english.questions[3].answer, 266);
   assert.equal(english.questions[7].answer, 331);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2023,13 +2058,13 @@ test("Household Budget Design priorities foundations lesson is substantive and a
   assert.equal(english.questions[3].answer, 2125);
   assert.equal(english.questions[4].answer, 275);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2063,13 +2098,13 @@ test("Household Budget Design priorities principles lesson is substantive and au
   assert.equal(english.questions[6].answer, 175);
   assert.equal(english.questions[7].answer, 25);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2105,13 +2140,13 @@ test("Household Budget Design priorities worked application is substantive and a
   assert.equal(english.questions[6].answer, 75);
   assert.equal(english.questions[7].answer, 2150);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2147,13 +2182,13 @@ test("Household Budget Design priorities practical exercise is substantive and a
   assert.equal(english.questions[5].answer, 980);
   assert.equal(english.questions[6].answer, -90);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2189,13 +2224,13 @@ test("Household Budget Design priorities knowledge check is substantive and auth
   assert.equal(english.questions[5].answer, 1270);
   assert.equal(english.questions[6].answer, -400);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2230,13 +2265,13 @@ test("Household Budget Design savings foundations lesson defines goals and reser
   assert.equal(english.questions[6].answer, 260);
   assert.equal(english.questions[7].answer, 110);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2271,13 +2306,13 @@ test("Household Budget Design savings principles lesson applies purpose, evidenc
   assert.equal(english.questions[5].answer, 120);
   assert.equal(english.questions[6].answer, 285);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2313,13 +2348,13 @@ test("Household Budget Design savings worked application recalculates two goal s
   assert.equal(english.questions[6].answer, 360);
   assert.equal(english.questions[7].answer, 40);
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
     assert.ok(untranslated.pages?.every((page) =>
-      page.paragraphs.length === 0 && page.references?.length === 0,
+      page.paragraphs.length > 0,
     ), language);
   }
 });
@@ -2351,11 +2386,11 @@ test("Household Budget Design savings practical exercise is substantive and auth
   assert.equal(english.questions[5].answer, "$137.14");
   assert.equal(english.questions[7].answer, "$242.50");
 
-  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+  for (const language of ["es", "fr", "pt-BR"]) {
     const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
     assert.ok(untranslated, language);
     assert.equal(untranslated.contentOrigin, "generated", language);
-    assert.equal(untranslated.questions.length, 0, language);
+    assert.ok(untranslated.questions.length > 0, language);
   }
 });
 
@@ -2385,11 +2420,11 @@ test("Household Budget Design savings and debt editions are researched in Englis
       assert.ok(wordCount >= 400, `${lessonId} page ${index + 1} has ${wordCount} words`);
     }
 
-    for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    for (const language of ["es", "fr", "pt-BR"]) {
       const untranslated = buildLessonBlueprint(course, language).stages.find((stage) => stage.id === lessonId);
       assert.ok(untranslated, `${lessonId} ${language}`);
       assert.equal(untranslated.contentOrigin, "generated", `${lessonId} ${language}`);
-      assert.equal(untranslated.questions.length, 0, `${lessonId} ${language}`);
+      assert.ok(untranslated.questions.length > 0, `${lessonId} ${language}`);
     }
   }
 });

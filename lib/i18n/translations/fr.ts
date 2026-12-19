@@ -247,7 +247,7 @@ export const fr: TranslationDictionary = {
   "course.supplementary": "Explication complémentaire",
   "course.pageNavigation": "Navigation entre les pages de la leçon",
   "course.pageStatusDraft": "Brouillon. La recherche et la révision académique sont incomplètes.",
-  "course.lessonContentPending": "Cette leçon ne dispose pas encore d’un contenu recherché spécifiquement pour son sujet. Le texte générique du modèle est masqué et la leçon ne peut pas encore être validée.",
+  "course.lessonContentPending": "Le contenu pédagogique provisoire de cette leçon est disponible dans la langue choisie. Il n’a pas encore fait l’objet d’une révision spécifique; vous pouvez le lire, mais pas encore valider la leçon.",
   "course.pageStatusResearchCompleted": "Recherche terminée. En attente de révision académique.",
   "course.pageStatusReviewPending": "Révision académique en attente.",
   "course.pageStatusAcademicallyReviewed": "Révisé sur le plan académique.",

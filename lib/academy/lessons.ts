@@ -1,4 +1,6 @@
 import { getAuthoredLesson } from "./authored-lessons.ts";
+import { localizedCourseSummary, localizedCourseTitle } from "./catalog-i18n.ts";
+import type { CourseTranslationStatus } from "../../courses";
 
 export type LessonQuestionType = "multiple-choice" | "true-false" | "number" | "short-answer";
 
@@ -941,6 +943,8 @@ type LessonCourseContext = Partial<{
   id: string;
   title: string;
   summary: string;
+  localizedTitles: Partial<Record<CourseTranslationStatus, string>>;
+  localizedSummaries: Partial<Record<CourseTranslationStatus, string>>;
   program: string;
   tags: string[];
   modules: string[];
@@ -1194,6 +1198,93 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
       : "fintech");
   const pack = domainPacks[domainKey];
   const domainFacts = pack.facts.en;
+  const haitianDomainFacts: Record<string, string[]> = {
+    trading: [
+      "Estrikti mache dekri patisipan yo, plas komès yo, kalite lòd yo, likidite ak fason pri a dekouvri.",
+      "Analiz teknik etidye done istorik ak aktyèl, men yon graf pa bay sètitid sou lavni.",
+      "Jesyon risk kòmanse ak limit pèt, gwosè pozisyon, nivo invalidasyon ak ekspoze kont.",
+      "Tès retwo ka evalye yon règ sou done pase, men frè, glisman ak twòp ajiste ka defòme rezilta yo.",
+      "Psikoloji komès afekte disiplin ak aplikasyon; yon jounal endepandan separe prèv ak enpilsyon.",
+    ],
+    cryptocurrency: [
+      "Yon blockchain se yon rejis pataje ki ajoute aktivite. Konsistans depann sou règ, konsansis, finalite ak nœd yo.",
+      "Lojisyèl bous jere kle ak konstriksyon tranzaksyon; balans se yon entèpretasyon eta sou blockchain la.",
+      "Yon token se yon reprezantasyon pwogram; li pa otomatikman menm jan ak byen natif rezo a.",
+      "Stablecoin diferan selon rezèv, rachat, garanti ak mekanis ki vize kenbe pri konstan.",
+      "Bridge ak exchange ajoute risk gad, kontra, oracle, likidite ak operasyon anplis risk rezo a.",
+    ],
+    fintech: [
+      "Lajan elektwonik ak depo labank se responsabilite diferan; yo dwe tcheke selon lwa ki aplikab yo.",
+      "Yon peman pase nan otorizasyon, clearing, règleman, rekonsilyasyon ak pwosesis eksepsyon.",
+      "Kontwòl fintech gen ladan otantifikasyon, idempotans, tras odit, siveyans fwod ak repons ensidan.",
+      "Yon pwosesè peman ka kenbe lajan oswa regle pita pase lè tranzaksyon an otorize.",
+      "Enklizyon finansye mande aksè itil, pri abòdab, pwoteksyon konsomatè ak yon sèvis ki responsab.",
+    ],
+    payments: [
+      "Pemàn kat enplike emete, akerisè, rezo, machann, otorizasyon, clearing ak règleman.",
+      "Yon kat vityèl se yon kalifikasyon peman kontwole ki ka gen limit, dat ekspirasyon oswa restriksyon machann.",
+      "Otorizasyon rezève oswa verifye yon peman men li pa demontre règleman final pou kont li.",
+      "Sekirite peman separe kalifikasyon, verifye idantite, tcheke anomali ak limite otorizasyon.",
+      "Rekonsilyasyon konpare otorizasyon, kaptire, clearing, frè, ranbousman, chajback ak liv trezò.",
+    ],
+    fraud: [
+      "Yon sistèm Ponzi sèvi ak lajan nouvo patisipan oswa reklamasyon twonpe olye yon retou ekonomik dirab.",
+      "Pwam rekritman depann sou nouvo moun; li vin ka enposib lè antre nouvo patisipan kanpe.",
+      "Yon fos mesaj oswa sit pwablem lè li sèvi ak ijans, idantite fo oswa demann sekrè pou kontoune verifikasyon.",
+      "Yon rug pull enplike kontwòl privilèj sou likidite oswa kontra; li dwe verifye ak tranzaksyon ak kòd sous.",
+      "Envestigasyon fwod dwe prezève done, orijin, so a tan, ak aksyon chak moun fè.",
+    ],
+    income: [
+      "Revni endepandan konte revni, depans dirèk, taks, travay ki pa peye ak risk pa peman.",
+      "Komès elektwonik gen produkt, founisè, livrezon, sèvis kliyan, platfòm, retou ak risk maj.",
+      "Kontni afilye dwe divilge relasyon ki bay konpansasyon epi konsidere platfòm ak konvèsyon.",
+      "Pwodwi dijital mande validasyon, sipò, antretyen, distribisyon, lisans ak estimasyon pri.",
+      "Previzyon revni dijital dwe separe revni brit, pwofi nèt, taks, koule lajan ak pwen ekilib.",
+    ],
+    investment: [
+      "Yon aksyon reprezante yon dwa pwopriyetè ak valè ki ka varye.",
+      "Yon ETF mete byen ansanm epi komès sou mache; swivi, frè, porfesyon ak likidite enpòtan.",
+      "Yon bon gen kredi emete, echans, dire, koupon ak risk to enterè.",
+      "Analiz fondamantal konpare eta finansye, sipozisyon, valè ak kontèks operasyon.",
+      "Divèsifikasyon ka redwi kèk risk espèsifik, men li pa elimine risk mache oswa modèl.",
+    ],
+    security: [
+      "Kle prive otorize tranzaksyon epi yo pa dwe pataje ak pèsonn oswa mete sou sit ki pa fyab.",
+      "Fraz rekiperasyon ak kle prive bezwen yon plan depouy oswa sekirize ki pa depann sou sit entènèt.",
+      "Bous pyès matyèryel izole siyati, men detay tranzaksyon ak adrès kontinye bezwen verifikasyon.",
+      "Aprobasyon kontra ka bay otorizasyon de gwo limit; prensip dwa minimòm redwi ekspoze.",
+      "Repons ensidan prezève prèv, dekonekte sesyon konpwomèt, revoke akses ak alè sèvis yo.",
+    ],
+    literacy: [
+      "Literasi finansye se kapasite pou konprann ak konpare chwa lajan, pri, risk ak konsekans.",
+      "Koule lajan konpare antre ak sot lajan sou tan; pwofi ak lajan disponib pa menm bagay.",
+      "Yon rezèv irjans fèt pou chòk epi li dwe matche peryòd ak ensètitid.",
+      "Pri yon dèt gen ladan prensipal, enterè, frè, tèm ak total remboursman.",
+      "Yon plan kay etik pwoteje bezwen esansyèl epi pa prezante estimasyon kòm garanti.",
+    ],
+    defi: [
+      "Pwotokòl DeFi kode règ finansye nan kontra entèlijan epi depann sou likidite, garanti ak moun ki patisipe.",
+      "Automated market maker sèvi ak pisin ak fòmil olye yon liv lòd tradisyonèl.",
+      "Risk prè gen ladan likidasyon, itilizasyon, oracle, gouvènans ak solvabilite pwotokòl.",
+      "Token ak vòt gouvènans pa elimine risk teknik oswa administratif.",
+      "Yon to rann pa pwouve pwofi nèt apre frè, volatilite, pèt pasajè oswa likidasyon.",
+    ],
+    compliance: [
+      "Règleman finansye defini aktivite otorize, pwoteksyon kliyan, rapò ak obligasyon siveyans.",
+      "Kontwòl AML idantifye kliyan, tcheke tranzaksyon, envestige anomali epi rapòte lè lwa a mande.",
+      "Konfòmite sanksyon mande yon lis aktyèl ak yon pwosesis ki pran kont jiridiksyon.",
+      "Prèv konfòmite dwe konplè, atribiye, konsève ak disponib pou revizyon.",
+      "Yon pwogram konfòmite konbine gouvènans, evalyasyon risk, règle, fòmasyon, kontwòl ak koreksyon.",
+    ],
+    analysis: [
+      "Analiz eta finansye evalye rentabilite, likidite, solvabilite ak koule lajan.",
+      "Revni nèt se yon mezi kontablite epi li pa otomatikman egal a koule lajan opere.",
+      "Valè depann sou sipozisyon, orizon tan, to rabè, kwasans ak konparabilite.",
+      "Tès stress chanje sipozisyon pou mezire efè yo sou kapital, likidite ak solvabilite.",
+      "Yon bon konklizyon separe rezilta etabli, estimasyon modèl ak jijman pwofesyonèl.",
+    ],
+  };
+  const localizedDomainFacts = normalized === "ht" ? haitianDomainFacts : null;
   const topicTags = course.tags?.length ? course.tags : [courseTitle];
   const commonMistakes = course.commonMistakes?.length ? course.commonMistakes : [
     `Treating an unverified claim about ${courseTitle} as established evidence.`,
@@ -1228,14 +1319,49 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
       const subject = topicTags[curriculumIndex % topicTags.length];
       const lessonTheme = outline?.title.replace(/^\d+\.\s*/, "") ?? lessonTitle;
       const pageNumber = chapterIndex * 5 + lessonIndex + 1;
-      const title = outline?.title ?? `${chapterIndex + 1}.${lessonIndex + 1} ${lessonTitle}`;
+      const title = normalized === "en"
+        ? outline?.title ?? `${chapterIndex + 1}.${lessonIndex + 1} ${lessonTitle}`
+        : `${chapterIndex + 1}.${lessonIndex + 1} ${chapterNamesByLanguage[normalized][chapterIndex % chapterNamesByLanguage[normalized].length]}: ${lessons[lessonIndex]}`;
       const factIndex = curriculumIndex % domainFacts.length;
-      const primaryFact = ethereumFocused ? ethereumFacts[normalized][lessonIndex] : domainFacts[factIndex];
+      const genericLocalizedFact: Record<string, string> = {
+        es: `El concepto central de ${lessonTheme.toLowerCase()} se relaciona con ${subject}. Debe verificarse con una fuente oficial y distinguirse entre hechos, supuestos y conclusiones.`,
+        fr: `Le concept central de ${lessonTheme.toLowerCase()} concerne ${subject}. Il doit être vérifié avec une source officielle et distingué des faits, hypothèses et conclusions.`,
+        "pt-BR": `O conceito central de ${lessonTheme.toLowerCase()} está relacionado a ${subject}. Ele deve ser verificado com uma fonte oficial e separado em fatos, hipóteses e conclusões.`,
+      };
+      const primaryFact = ethereumFocused
+        ? ethereumFacts[normalized][lessonIndex]
+        : (normalized === "ht"
+          ? localizedDomainFacts?.[domainKey]?.[factIndex] ?? domainFacts[factIndex]
+          : genericLocalizedFact[normalized] ?? domainFacts[factIndex]);
       const source = sourceLinks[curriculumIndex % sourceLinks.length];
-      const exercise = course.practicalExercises?.[lessonIndex % (course.practicalExercises.length || 1)]
-        ?? `Apply ${subject} to a hypothetical ${courseTitle} case; record assumptions, evidence, result, and limitations.`;
-      const mistake = commonMistakes[curriculumIndex % commonMistakes.length];
-      const risk = riskConsiderations[curriculumIndex % riskConsiderations.length];
+      const exercise = normalized === "en"
+        ? course.practicalExercises?.[lessonIndex % (course.practicalExercises.length || 1)]
+          ?? `Apply ${subject} to a hypothetical ${courseTitle} case; record assumptions, evidence, result, and limitations.`
+        : normalized === "ht"
+          ? "Analize yon ka imajinè. Ekri reyalite yo, sipozisyon yo, prèv ki nesesè, rezilta a ak limit li."
+          : normalized === "es"
+            ? "Analiza un caso hipotético. Anota los hechos, los supuestos, las evidencias necesarias, el resultado y sus límites."
+            : normalized === "fr"
+              ? "Analysez un cas hypothétique. Notez les faits, les hypothèses, les preuves nécessaires, le résultat et ses limites."
+              : "Analise um caso hipotético. Registre os fatos, as hipóteses, as evidências necessárias, o resultado e seus limites.";
+      const mistakeByLanguage: Record<string, string> = {
+        ht: "Pran yon reklamasyon ki pa verifye kòm yon rezilta etabli.",
+        es: "Tomar una afirmación no verificada como un hecho demostrado.",
+        fr: "Prendre une affirmation non vérifiée pour un fait établi.",
+        "pt-BR": "Tratar uma afirmação não verificada como um fato comprovado.",
+      };
+      const riskByLanguage: Record<string, string> = {
+        ht: "Verifye rezilta yo selon kontèks la ak sous ofisyèl ki ajou.",
+        es: "Verifica los resultados según el contexto y las fuentes oficiales vigentes.",
+        fr: "Vérifiez les résultats selon le contexte et les sources officielles à jour.",
+        "pt-BR": "Verifique os resultados conforme o contexto e as fontes oficiais atualizadas.",
+      };
+      const mistake = normalized === "en"
+        ? commonMistakes[curriculumIndex % commonMistakes.length]
+        : mistakeByLanguage[normalized];
+      const risk = normalized === "en"
+        ? riskConsiderations[curriculumIndex % riskConsiderations.length]
+        : riskByLanguage[normalized];
       const stageId = outline?.id ?? `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`;
       const pages: LessonPage[] = normalized === "en"
         ? buildEnglishDraftPages(
@@ -1251,28 +1377,106 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
         )
         : Array.from({ length: 5 }, (_, pageIndex) => ({
           id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
-          title: `${chapterTitle}: ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
+          title: `${chapterNamesByLanguage[normalized][chapterIndex % chapterNamesByLanguage[normalized].length]}: ${lessons[lessonIndex]}: ${normalized === "ht"
+              ? ["Konsèp ak domèn", "Fason mekanis la mache", "Egzanp ipotetik aplike", "Erè komen ak risk", "Egzèsis aplike ak tcheke sous"][pageIndex]
+              : normalized === "es"
+                ? ["Concepto y alcance", "Cómo funciona el mecanismo", "Caso hipotético resuelto", "Error común y riesgo", "Ejercicio aplicado y revisión de fuentes"][pageIndex]
+                : normalized === "fr"
+                  ? ["Concept et portée", "Fonctionnement du mécanisme", "Cas hypothétique résolu", "Erreur fréquente et risque", "Exercice appliqué et vérification des sources"][pageIndex]
+                  : ["Conceito e escopo", "Como funciona o mecanismo", "Caso hipotético resolvido", "Erro comum e risco", "Exercício aplicado e verificação de fontes"][pageIndex]}`,
           editorialStatus: "draft",
-          paragraphs: [
-            `${courseTitle}: ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
-            pageIndex === 0
-              ? primaryFact
-              : pageIndex === 1
-                ? domainFacts[(factIndex + 1) % domainFacts.length]
-                : pageIndex === 2
-                  ? ethereumFocused
-                    ? ethereumFacts[normalized][2]
-                    : `Worked case: A learner assessing ${subject} in a hypothetical ${courseTitle.toLowerCase()} situation first identifies the decision, records inputs and assumptions, applies the relevant method, then checks whether the evidence supports the conclusion.`
-                  : pageIndex === 3
-                    ? `Common mistake: ${mistake} Risk to consider: ${risk}`
-                    : `Evidence check: compare the case with official primary-source guidance at ${source}. Confirm that the source covers the relevant jurisdiction, date, and context; do not treat an example as a forecast or guarantee.`,
-            pageIndex === 4
-              ? `Practice: ${exercise} Submit the reasoning, source consulted, one uncertainty, and what additional evidence could change the conclusion.`
-              : `Application prompt: identify the relevant ${subject} evidence, distinguish observed facts from assumptions, and explain what would invalidate the conclusion.`,
-          ],
+          paragraphs: normalized === "ht"
+            ? [
+              `${chapterNamesByLanguage.ht[chapterIndex % chapterNamesByLanguage.ht.length]}: ${lessons[lessonIndex]}. Pati sa a prezante konsèp, egzamine prèv, epi montre kijan pou aplike yon metòd avèk prekosyon.`,
+              pageIndex === 0
+                ? primaryFact
+                : pageIndex === 1
+                  ? (localizedDomainFacts?.[domainKey]?.[(factIndex + 1) % (localizedDomainFacts[domainKey]?.length || 1)] ?? domainFacts[(factIndex + 1) % domainFacts.length])
+                  : pageIndex === 2
+                    ? ethereumFocused
+                      ? ethereumFacts.ht[2]
+                      : `Ka travay: Yon moun ki evalye ${subject} nan yon sitiyasyon ipotetik ${courseTitle.toLowerCase()} dwe idantifye desizyon an, anrejistre done ak sipozisyon yo, aplike metod ki apwopriye a, epi tcheke si prèv yo sipòte konklizyon an.`
+                    : pageIndex === 3
+                      ? `Erè komen: ${mistake} Risk pou konsidere: ${risk}`
+                      : `Tcheke prèv: konpare ka a ak gid sous prensipal ofisyèl la nan ${source}. Konfime sous la kouvri jiridiksyon, dat ak kontèks ki apwopriye yo; pa trete yon egzanp kòm yon pwonostik oswa garanti.`,
+              pageIndex === 4
+                ? `Pratik: ${exercise} Prezante rezònman ou, sous ou konsilte, yon ensètitid, ak lòt prèv ki ta ka chanje konklizyon an.`
+                : `Enstriksyon aplikasyon: idantifye prèv ki gen rapò ak ${subject}, separe reyalite yo obsève ak sipozisyon yo, epi eksplike sa ki ta invalid konklizyon an.`,
+            ]
+            : normalized === "es"
+              ? [
+                `${chapterNamesByLanguage.es[chapterIndex % chapterNamesByLanguage.es.length]}: ${lessons[lessonIndex]}. Esta parte del curso desarrolla conceptos, analiza evidencias y aplica métodos de forma responsable.`,
+                pageIndex === 0
+                  ? primaryFact
+                  : pageIndex === 1
+                    ? genericLocalizedFact.es
+                    : pageIndex === 2
+                      ? `Caso trabajado: identifica la decisión, registra los datos y supuestos, aplica el método y verifica si la evidencia respalda la conclusión sobre ${subject}.`
+                      : pageIndex === 3
+                        ? `Error común: ${mistake} Riesgo a considerar: ${risk}`
+                        : `Control de evidencias: compara el caso con una fuente primaria oficial en ${source}. Confirma jurisdicción, fecha y contexto; no presentes un ejemplo como previsión o garantía.`,
+                pageIndex === 4
+                  ? `Práctica: ${exercise} Explica el razonamiento, la fuente consultada y una limitación.`
+                  : "Distingue los hechos observados de los supuestos e indica qué evidencia podría cambiar la conclusión.",
+              ]
+              : normalized === "fr"
+                ? [
+                  `${chapterNamesByLanguage.fr[chapterIndex % chapterNamesByLanguage.fr.length]} : ${lessons[lessonIndex]}. Cette partie du cours développe les concepts, examine les preuves et applique les méthodes avec prudence.`,
+                  pageIndex === 0
+                    ? primaryFact
+                    : pageIndex === 1
+                      ? genericLocalizedFact.fr
+                      : pageIndex === 2
+                        ? `Cas résolu : identifiez la décision, documentez les données et hypothèses, appliquez la méthode et vérifiez si les preuves soutiennent la conclusion sur ${subject}.`
+                        : pageIndex === 3
+                          ? `Erreur fréquente : ${mistake} Risque à considérer : ${risk}`
+                          : `Contrôle des preuves : comparez le cas à une source primaire officielle sur ${source}. Vérifiez la juridiction, la date et le contexte; ne présentez pas un exemple comme une prévision ou une garantie.`,
+                  pageIndex === 4
+                    ? `Exercice : ${exercise} Expliquez le raisonnement, la source consultée et une limite.`
+                    : "Distinguez les faits observés des hypothèses et indiquez quelles preuves pourraient modifier la conclusion.",
+                ]
+                : normalized === "pt-BR"
+                  ? [
+                    `${chapterNamesByLanguage["pt-BR"][chapterIndex % chapterNamesByLanguage["pt-BR"].length]}: ${lessons[lessonIndex]}. Esta parte do curso desenvolve conceitos, examina evidências e aplica métodos com responsabilidade.`,
+                    pageIndex === 0
+                      ? primaryFact
+                      : pageIndex === 1
+                        ? genericLocalizedFact["pt-BR"]
+                        : pageIndex === 2
+                          ? `Caso resolvido: identifique a decisão, registre dados e hipóteses, aplique o método e verifique se as evidências sustentam a conclusão sobre ${subject}.`
+                          : pageIndex === 3
+                            ? `Erro comum: ${mistake} Risco a considerar: ${risk}`
+                            : `Controle de evidências: compare o caso com uma fonte primária oficial em ${source}. Confirme jurisdição, data e contexto; não apresente um exemplo como previsão ou garantia.`,
+                    pageIndex === 4
+                      ? `Prática: ${exercise} Explique o raciocínio, a fonte consultada e uma limitação.`
+                      : "Diferencie fatos observados de hipóteses e indique quais evidências poderiam mudar a conclusão.",
+                  ]
+                  : [
+                    `${courseTitle}: ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
+                    pageIndex === 0
+                      ? primaryFact
+                      : pageIndex === 1
+                        ? domainFacts[(factIndex + 1) % domainFacts.length]
+                        : pageIndex === 2
+                          ? ethereumFocused
+                            ? ethereumFacts[normalized][2]
+                            : `Worked case: A learner assessing ${subject} in a hypothetical ${courseTitle.toLowerCase()} situation first identifies the decision, records inputs and assumptions, applies the relevant method, then checks whether the evidence supports the conclusion.`
+                          : pageIndex === 3
+                            ? `Common mistake: ${mistake} Risk to consider: ${risk}`
+                            : `Evidence check: compare the case with official primary-source guidance at ${source}. Confirm that the source covers the relevant jurisdiction, date, and context; do not treat an example as a forecast or guarantee.`,
+                    pageIndex === 4
+                      ? `Practice: ${exercise} Submit the reasoning, source consulted, one uncertainty, and what additional evidence could change the conclusion.`
+                      : `Application prompt: identify the relevant ${subject} evidence, distinguish observed facts from assumptions, and explain what would invalidate the conclusion.`,
+                  ],
           exercise: pageIndex === 4
             ? exercise
-            : `${instruction[normalized][lessonIndex]} Apply it specifically to ${subject} in ${courseTitle}; record one assumption and one limitation.`,
+            : normalized === "es"
+              ? `${instruction[normalized][lessonIndex]} Anota un supuesto y una limitación.`
+              : normalized === "fr"
+                ? `${instruction[normalized][lessonIndex]} Notez une hypothèse et une limite.`
+                : normalized === "pt-BR"
+                  ? `${instruction[normalized][lessonIndex]} Registre uma hipótese e uma limitação.`
+                  : `${instruction[normalized][lessonIndex]} Ekri yon sipozisyon ak yon limit.`,
         }));
       const questionId = (number: number) => `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q${number}`;
       const factNumber = factIndex % pack.questionPrompts.en.length;
@@ -1284,51 +1488,69 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
         shortPrompt: string;
         shortAnswer: string;
         action: [string, string, string];
+        evidenceExplanation: string;
+        shortExplanation: string;
+        actionExplanation: string;
       }> = {
         ht: {
-          prompt: `Ki repons ki pi bon pou aplike ${lessonTheme.toLowerCase()} nan ${courseTitle}?`,
+          prompt: "Ki metòd ki pi apwopriye pou etidye sijè sa a?",
           evidence: ["Yon sous ofisyèl ak sipozisyon dokimante", "Yon reklamasyon san sous ni dat", "Yon rezilta san kontèks"],
-          analysis: ["Vire analiz la ak prèv ak sipozisyon, epi di limit li", "Sipoze premye reklamasyon an konplè", "Igyore erè ak risk"],
-          trueFalse: [`Yon analiz sou ${courseTitle} dwe anrejistre sipozisyon ak risk anvan li konkli.`, "Analiz sa a pa bezwen limit."],
-          shortPrompt: `Bay yon varyab oswa kontwòl pou verifye lè w ap evalye ${subject}.`,
-          shortAnswer: subject.toLowerCase(),
+          analysis: ["Verifye prèv prensipal yo, teste sipozisyon yo, epi di limit yo", "Sipoze premye reklamasyon an konplè", "Inyore erè ak risk"],
+          trueFalse: ["Yon bon analiz anrejistre sipozisyon ak risk anvan li rive nan yon konklizyon.", "Anrejistre sous, dat, kontèks ak sipozisyon yo anvan ou konkli."],
+          shortPrompt: "Bay yon sous oswa yon kontwòl enpòtan pou verifye.",
+          shortAnswer: "prèv",
           action: ["Verifye prèv prensipal yo, teste sipozisyon yo, epi anons limit yo", "Sipoze premye reklamasyon an konplè", "Igyore revizyon an"],
+          evidenceExplanation: "Sous ofisyèl ak sipozisyon ki klè ede verifye yon reklamasyon, men yo pa elimine ensètitid.",
+          shortExplanation: "Repons lan dwe bay yon sous, yon sipozisyon oswa yon kontwòl ki ka verifye.",
+          actionExplanation: "Tcheke prèv la ak sipozisyon yo, epi mansyone limit konklizyon an.",
         },
         en: {
           prompt: `${pack.questionPrompts.en[factNumber]} Consider this ${courseTitle} lesson on ${lessonTheme}.`,
           evidence: ["A current official source plus documented assumptions", "A claim with no source or date", "A single result without context"],
           analysis: ["Check primary evidence, test assumptions, and state limitations", "Assume the first claim is complete", "Skip review because the example looks familiar"],
-          trueFalse: [`A sound ${courseTitle} analysis records assumptions and checks relevant risks before reaching a conclusion.`, "Examples and hypothetical cases require no limitations."],
+          trueFalse: [`A sound ${courseTitle} analysis records assumptions and checks relevant risks before reaching a conclusion.`, "Record sources, dates, context, and assumptions before drawing a conclusion."],
           shortPrompt: `Name one important variable or control to verify when evaluating ${subject} in this lesson.`,
           shortAnswer: subject.toLowerCase(),
           action: ["Check primary evidence, test assumptions, and state limitations", "Assume the first claim is complete", "Skip review because the example looks familiar"],
+          evidenceExplanation: "Official sources and explicit assumptions make a claim testable, but do not remove uncertainty.",
+          shortExplanation: "The answer should name a verifiable source, assumption, or control.",
+          actionExplanation: "Check evidence and assumptions, then state the limits of the conclusion.",
         },
         es: {
-          prompt: `${pack.questionPrompts.en[factNumber]} Considera esta lección de ${courseTitle} sobre ${lessonTheme}.`,
+          prompt: `¿Qué método es más adecuado para estudiar ${lessonTheme.toLowerCase()} en ${courseTitle}?`,
           evidence: ["Una fuente oficial actual y supuestos documentados", "Una afirmación sin fuente ni fecha", "Un único resultado sin contexto"],
           analysis: ["Verificar evidencia primaria, probar supuestos y declarar límites", "Suponer que la primera afirmación está completa", "Omitir la revisión porque el ejemplo parece familiar"],
-          trueFalse: [`Un análisis sólido de ${courseTitle} registra supuestos y riesgos antes de concluir.`, "Los ejemplos hipotéticos no requieren límites."],
-          shortPrompt: `Indica una variable o control importante para verificar al evaluar ${subject}.`,
-          shortAnswer: subject.toLowerCase(),
+          trueFalse: ["Un análisis sólido registra supuestos y riesgos antes de concluir.", "Registra las fuentes, fechas, el contexto y los supuestos antes de concluir."],
+          shortPrompt: "Indica una fuente o un control importante que deba verificarse.",
+          shortAnswer: "evidencia",
           action: ["Verificar evidencia primaria, probar supuestos y declarar límites", "Suponer que la primera afirmación está completa", "Omitir la revisión"],
+          evidenceExplanation: "Las fuentes oficiales y los supuestos explícitos permiten comprobar una afirmación, pero no eliminan la incertidumbre.",
+          shortExplanation: "La respuesta debe indicar una fuente, un supuesto o un control que pueda verificarse.",
+          actionExplanation: "Comprueba las evidencias y los supuestos, y declara los límites de la conclusión.",
         },
         fr: {
-          prompt: `${pack.questionPrompts.en[factNumber]} Appliquez ceci à ${courseTitle} pour ${lessonTheme}.`,
+          prompt: `Quelle méthode convient le mieux pour étudier ${lessonTheme.toLowerCase()} dans ${courseTitle} ?`,
           evidence: ["Une source officielle actuelle et des hypothèses documentées", "Une affirmation sans source ni date", "Un seul résultat sans contexte"],
           analysis: ["Vérifier les sources primaires, tester les hypothèses et annoncer les limites", "Supposer que la première affirmation est complète", "Ne pas revoir parce que l’exemple semble familier"],
-          trueFalse: [`Une analyse sérieuse de ${courseTitle} documente les hypothèses et les risques avant de conclure.`, "Les exemples hypothétiques n’ont pas besoin de limites."],
-          shortPrompt: `Nommez une variable ou un contrôle important à vérifier pour ${subject}.`,
-          shortAnswer: subject.toLowerCase(),
+          trueFalse: ["Une analyse rigoureuse documente les hypothèses et les risques avant de conclure.", "Documentez les sources, les dates, le contexte et les hypothèses avant de conclure."],
+          shortPrompt: "Nommez une source ou un contrôle important à vérifier.",
+          shortAnswer: "preuve",
           action: ["Vérifier les sources primaires, tester les hypothèses et annoncer les limites", "Supposer que la première affirmation est complète", "Ignorer la vérification"],
+          evidenceExplanation: "Les sources officielles et les hypothèses explicites aident à vérifier une affirmation, sans supprimer l’incertitude.",
+          shortExplanation: "La réponse doit nommer une source, une hypothèse ou un contrôle vérifiable.",
+          actionExplanation: "Vérifiez les preuves et les hypothèses, puis énoncez les limites de la conclusion.",
         },
         "pt-BR": {
-          prompt: `${pack.questionPrompts.en[factNumber]} Considere esta aula de ${courseTitle} sobre ${lessonTheme}.`,
+          prompt: `Qual método é mais adequado para estudar ${lessonTheme.toLowerCase()} em ${courseTitle}?`,
           evidence: ["Uma fonte oficial atual e hipóteses documentadas", "Uma afirmação sem fonte ou data", "Um único resultado sem contexto"],
           analysis: ["Verificar evidências primárias, testar hipóteses e declarar limites", "Supor que a primeira afirmação está completa", "Ignorar a revisão porque o exemplo parece familiar"],
-          trueFalse: [`Uma análise sólida de ${courseTitle} registra hipóteses e riscos antes de concluir.`, "Exemplos hipotéticos não exigem limites."],
-          shortPrompt: `Informe uma variável ou controle importante a verificar ao avaliar ${subject}.`,
-          shortAnswer: subject.toLowerCase(),
+          trueFalse: ["Uma análise sólida registra hipóteses e riscos antes de concluir.", "Registre fontes, datas, contexto e hipóteses antes de concluir."],
+          shortPrompt: "Indique uma fonte ou um controle importante que deve ser verificado.",
+          shortAnswer: "evidência",
           action: ["Verificar evidências primárias, testar hipóteses e declarar limites", "Supor que a primeira afirmação está completa", "Pular a verificação"],
+          evidenceExplanation: "Fontes oficiais e hipóteses explícitas ajudam a verificar uma afirmação, mas não eliminam a incerteza.",
+          shortExplanation: "A resposta deve indicar uma fonte, hipótese ou controle que possa ser verificado.",
+          actionExplanation: "Verifique evidências e hipóteses e declare os limites da conclusão.",
         },
       };
       const localizedAssessment = assessmentCopy[normalized];
@@ -1352,24 +1574,32 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
                     : [pack.correctAnswers.en[factNumber], localizedAssessment.evidence[1], localizedAssessment.evidence[2]],
           answer: 0,
           explanation: ethereumFocused
-            ? "An externally owned account is controlled by a private key; a contract account is controlled by deployed contract bytecode."
-            : pack.explanations.en[factNumber],
+            ? normalized === "ht"
+              ? "Yon kont ekstèn kontwole ak yon kle prive; se bytecode ki kontwole yon kont kontra."
+              : normalized === "es"
+                ? "Una cuenta externa se controla con una clave privada; una cuenta de contrato se controla con el bytecode desplegado."
+                : normalized === "fr"
+                  ? "Un compte externe est contrôlé par une clé privée; un compte de contrat est contrôlé par le bytecode déployé."
+                  : normalized === "pt-BR"
+                    ? "Uma conta externa é controlada por uma chave privada; uma conta de contrato é controlada pelo bytecode implantado."
+                    : "An externally owned account is controlled by a private key; a contract account is controlled by deployed contract bytecode."
+            : localizedAssessment.evidenceExplanation,
         },
         {
           id: questionId(2),
           type: "multiple-choice",
           prompt: normalized === "ht"
-            ? `Ki prèv pi itil pou aplike ${subject} nan ${lessonTheme.toLowerCase()}?`
+            ? "Ki prèv ki pi itil pou evalye yon sijè avèk presizyon?"
             : normalized === "es"
-              ? `¿Qué evidencia es más útil al aplicar ${subject} a ${lessonTheme.toLowerCase()}?`
+              ? "¿Qué evidencia ayuda más a evaluar un tema con rigor?"
               : normalized === "fr"
-                ? `Quelle preuve est la plus utile pour appliquer ${subject} à ${lessonTheme.toLowerCase()} ?`
+                ? "Quelle preuve permet d’évaluer un sujet avec rigueur ?"
                 : normalized === "pt-BR"
-                  ? `Qual evidência é mais útil ao aplicar ${subject} a ${lessonTheme.toLowerCase()}?`
+                  ? "Qual evidência ajuda a avaliar um tema com rigor?"
                   : `Which evidence is most useful when applying ${subject} to ${lessonTheme.toLowerCase()}?`,
           options: localizedAssessment.evidence,
           answer: 0,
-          explanation: `Primary sources and explicit assumptions let learners evaluate ${subject} in context; they do not remove uncertainty.`,
+          explanation: localizedAssessment.evidenceExplanation,
         },
         {
           id: questionId(3),
@@ -1383,7 +1613,7 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
           type: "short-answer",
           prompt: localizedAssessment.shortPrompt,
           answer: localizedAssessment.shortAnswer,
-          explanation: localizedAssessment.shortPrompt,
+          explanation: localizedAssessment.shortExplanation,
         },
         {
           id: questionId(5),
@@ -1391,7 +1621,7 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
           prompt: localizedAssessment.prompt,
           options: localizedAssessment.action,
           answer: 0,
-          explanation: `A deliberate evidence check addresses this ${lessonTheme.toLowerCase()} error while keeping the result appropriately limited.`,
+          explanation: localizedAssessment.actionExplanation,
         },
       ];
       const finalQuestions = normalized === "en"
@@ -1723,8 +1953,10 @@ export function buildLessonBlueprint(
     }
     return result;
   };
-  const title = isHousehold ? titleByLanguage[normalized] : titleByLanguageTerm(englishTitle, normalized);
-  const summary = isHousehold ? summaryByLanguage[normalized] : course.summary ?? "";
+  const title = isHousehold
+    ? titleByLanguage[normalized]
+    : localizedCourseTitle(course, normalized) || titleByLanguageTerm(englishTitle, normalized);
+  const summary = isHousehold ? summaryByLanguage[normalized] : localizedCourseSummary(course, normalized);
 
   const stages = isHousehold
     ? buildHouseholdBudgetLesson(language).map((stage, index) => {
@@ -1836,28 +2068,21 @@ export function buildLessonBlueprint(
             course.sourceLinks?.[index % (course.sourceLinks?.length || 1)] ?? "https://www.oecd.org/financial/education/",
           ),
         }
-        : {
-          ...stage,
-          body: [],
-          bullets: undefined,
-          table: undefined,
-          example: undefined,
-          commonMistakes: undefined,
-          riskConsiderations: undefined,
-          pages: stage.pages?.map((page) => ({
-            ...page,
-            paragraphs: [],
-            exercise: undefined,
-            learningObjectives: [],
-            definitions: [],
-            formulas: [],
-            examples: [],
-            tables: [],
-            supplementary: [],
-            references: [],
-          })),
-          questions: [],
-        };
+        : normalized === "ht"
+          ? {
+            ...stage,
+            body: [],
+            bullets: undefined,
+            table: undefined,
+            example: undefined,
+          }
+            : {
+              ...stage,
+              body: [],
+              bullets: undefined,
+              table: undefined,
+              example: undefined,
+            };
     const contentOrigin: LessonStage["contentOrigin"] = authoredLesson ? "authored" : "generated";
     return {
       ...contentStage,

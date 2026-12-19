@@ -148,9 +148,9 @@ function CoursePageContent({
   const score = allQuestions.length > 0 ? Math.round((correctCount / allQuestions.length) * 100) : 0;
   const answeredCount = allQuestions.filter((question) => question.id in answers).length;
   const isComplete = progress.includes(courseId);
-  const activeStageQuestions = activeStageHasAuthoredContent ? lesson.stages[activeStage]?.questions ?? [] : [];
-  const activeStagePages = activeStageHasAuthoredContent ? lesson.stages[activeStage]?.pages ?? [] : [];
-  const stagePage = activeStageHasAuthoredContent ? lesson.stages[activeStage]?.pages?.[activePage] : undefined;
+  const activeStageQuestions = lesson.stages[activeStage]?.questions ?? [];
+  const activeStagePages = lesson.stages[activeStage]?.pages ?? [];
+  const stagePage = lesson.stages[activeStage]?.pages?.[activePage];
   const stageCompleted = activeStageHasAuthoredContent && lessonRequirementsMet(
     activeStagePages.map((page) => page.id),
     activeStageQuestions.map((question) => question.id),
@@ -420,11 +420,12 @@ function CoursePageContent({
           </div>
 
           <div className="mt-6 space-y-5 text-parchment-100/80">
-            {stage.contentOrigin === "generated" ? (
+            {stage.contentOrigin === "generated" && (
               <div className="rounded-xl border border-amber-300/20 bg-amber-300/[0.04] px-4 py-4 text-sm leading-6 text-amber-100/85" role="status">
                 {t("course.lessonContentPending")}
               </div>
-            ) : stage.pages ? (
+            )}
+            {stage.pages ? (
               <section className="lesson-reading-card" aria-labelledby="lesson-page-heading">
                 <div className="flex items-center justify-between gap-3">
                   <p className="section-kicker">{t("course.page")} {activePage + 1} {t("learn.of")} {stage.pages.length}</p>
@@ -596,11 +597,11 @@ function CoursePageContent({
                   </div>
                 )}
               </section>
-            ) : (
+            ) : stage.contentOrigin === "authored" ? (
               stage.body.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-7">{paragraph}</p>
               ))
-            )}
+            ) : null}
 
             {stage.contentOrigin === "authored" && stage.bullets && (
               <ul className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-parchment-100/75">

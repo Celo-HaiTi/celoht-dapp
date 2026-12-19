@@ -266,6 +266,24 @@ test("Virtual Card Operations exposes researched content beyond its first lesson
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
+test("generated catalog lessons remain readable when switching across all five languages", async ({ page }) => {
+  await page.goto("/learn/crypto-altcoins/");
+  const languageSelector = page.locator(".academy-language-selector select");
+
+  for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
+    await languageSelector.selectOption(language);
+    await expect(page.locator(".lesson-page-title")).toBeVisible();
+    await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+    await expect(page.locator(".lesson-page-navigation button")).toHaveCount(5);
+    await expect(page.getByRole("heading", { name: /[1-5]\.1/ })).toBeVisible();
+    if (language !== "en") {
+      await expect(page.getByRole("status").filter({
+        hasText: /Kontni edikatif bouyon|material educativo preliminar|contenu pédagogique provisoire|material didático preliminar/i,
+      }).first()).toBeVisible();
+    }
+  }
+});
+
 test("Household Budget Design shows complete English lesson drafts", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/financial-literacy-household-budget-design/");

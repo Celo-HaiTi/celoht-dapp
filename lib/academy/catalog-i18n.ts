@@ -1,6 +1,7 @@
 import type { Course, CourseTranslationStatus, CourseLevel } from "../../courses";
 
 export type AcademyLanguage = Extract<CourseTranslationStatus, "ht" | "en" | "es" | "fr" | "pt-BR">;
+type LocalizableCourse = Partial<Pick<Course, "id" | "title" | "summary" | "localizedTitles" | "localizedSummaries">>;
 
 const titleTranslations: Record<string, Partial<Record<AcademyLanguage, string>>> = {
   "trading-market-foundations": {
@@ -173,13 +174,13 @@ export function localizedCategoryTitle(schoolId: string, language: AcademyLangua
   return categoryTitles[schoolId]?.[language] ?? categoryTitles[schoolId]?.en ?? schoolId;
 }
 
-export function localizedCourseTitle(course: Course, language: AcademyLanguage): string {
+export function localizedCourseTitle(course: LocalizableCourse, language: AcademyLanguage): string {
   if (course.localizedTitles?.[language]) return course.localizedTitles[language]!;
-  const override = titleTranslations[course.id]?.[language];
+  const override = titleTranslations[course.id ?? ""]?.[language];
   if (override) return override;
 
-  if (language === "en") return course.title;
-  const en = course.title;
+  if (language === "en") return course.title ?? "";
+  const en = course.title ?? "";
   const wordMap: Array<[RegExp, Record<AcademyLanguage, string>]> = [
     [/Foundations/gi, { ht: "Fondasyon", en: "Foundations", es: "Fundamentos", fr: "Fondements", "pt-BR": "Fundamentos" }],
     [/Analysis/gi, { ht: "Analiz", en: "Analysis", es: "Análisis", fr: "Analyse", "pt-BR": "Análise" }],
@@ -189,14 +190,55 @@ export function localizedCourseTitle(course: Course, language: AcademyLanguage):
   ];
   let translated = en;
   for (const [pattern, replacements] of wordMap) translated = translated.replace(pattern, replacements[language]);
+  if (language === "ht") {
+    translated = translated
+      .replace(/\bCrypto\b/gi, "Kriptomonnen")
+      .replace(/\bCryptocurrency\b/gi, "Kriptomonnen")
+      .replace(/\bBitcoin\b/gi, "Bitcoin")
+      .replace(/\bEthereum\b/gi, "Ethereum")
+      .replace(/\bCelo\b/gi, "Celo")
+      .replace(/\bStablecoins?\b/gi, "Stablecoin")
+      .replace(/\bToken Standards?\b/gi, "Estanda Token")
+      .replace(/\bTrading\b/gi, "Komès")
+      .replace(/\bTechnical\b/gi, "Teknik")
+      .replace(/\bFundamental\b/gi, "Fondamantal")
+      .replace(/\bBacktesting\b/gi, "Tès Retwo")
+      .replace(/\bPsychology\b/gi, "Psikoloji")
+      .replace(/\bProfessional\b/gi, "Pwofesyonèl")
+      .replace(/\bJournal\b/gi, "Jounal")
+      .replace(/\bMarket\b/gi, "Mache")
+      .replace(/\bMarkets\b/gi, "Machè")
+      .replace(/\bRisk\b/gi, "Risk")
+      .replace(/\bPosition Sizing\b/gi, "Gwosè Pozisyon")
+      .replace(/\bPortfolio\b/gi, "Pòtfolyo")
+      .replace(/\bStocks?\b/gi, "Aksyon")
+      .replace(/\bFinancial\b/gi, "Finansye")
+      .replace(/\bLiteracy\b/gi, "Literasi")
+      .replace(/\bCompliance\b/gi, "Konfòmite")
+      .replace(/\bFraud\b/gi, "Fwod")
+      .replace(/\bPrevention\b/gi, "Prevansyon")
+      .replace(/\bIncome\b/gi, "Revni")
+      .replace(/\bEntrepreneurship\b/gi, "Antreprenarya")
+      .replace(/\bCard\b/gi, "Kat")
+      .replace(/\bPayments\b/gi, "Pemàn")
+      .replace(/\bFinance\b/gi, "Finans")
+      .replace(/\bVirtual\b/gi, "Vityèl")
+      .replace(/\bDigital\b/gi, "Dijital")
+      .replace(/\bSecurity\b/gi, "Sekirite")
+      .replace(/\bGovernance\b/gi, "Gouvènans")
+      .replace(/\bExchanges?\b/gi, "Bous")
+      .replace(/\bBridges?\b/gi, "Pòn")
+      .replace(/\bResearch\b/gi, "Rechèch")
+      .replace(/\bAdvanced\b/gi, "Avanse");
+  }
   return translated;
 }
 
-export function localizedCourseSummary(course: Course, language: AcademyLanguage): string {
+export function localizedCourseSummary(course: LocalizableCourse, language: AcademyLanguage): string {
   if (course.localizedSummaries?.[language]) return course.localizedSummaries[language]!;
-  if (course.id.startsWith("trading-")) return summaryByTopic.trading[language];
-  if (course.id.startsWith("crypto-") || course.id.startsWith("defi-")) return summaryByTopic.crypto[language];
-  if (language === "en") return course.summary;
+  if (course.id?.startsWith("trading-")) return summaryByTopic.trading[language];
+  if (course.id?.startsWith("crypto-") || course.id?.startsWith("defi-")) return summaryByTopic.crypto[language];
+  if (language === "en") return course.summary ?? "";
 
   const templates: Record<AcademyLanguage, string> = {
     en: "Learn concepts, practice, and risk controls for ",
