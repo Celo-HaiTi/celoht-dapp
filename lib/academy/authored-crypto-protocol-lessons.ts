@@ -1,6 +1,6 @@
 import type { LessonPage, LessonQuestion } from "./lessons.ts";
 
-type CryptoCourseProfile = {
+export type AuthoredCourseProfile = {
   courseId: string;
   courseSlug: string;
   title: string;
@@ -12,7 +12,7 @@ type CryptoCourseProfile = {
   references: LessonPage["references"];
 };
 
-type AuthoredCryptoLesson = {
+export type AuthoredCourseLesson = {
   courseId: string;
   lessonId: string;
   language: "en";
@@ -234,7 +234,93 @@ const tokenStandardReferences = [
   },
 ];
 
-const profiles: CryptoCourseProfile[] = [
+const cryptoExchangeReferences = [
+  {
+    id: "finra-crypto-assets",
+    title: "Crypto Assets",
+    publisher: "Financial Industry Regulatory Authority",
+    url: "https://www.finra.org/investors/investing/investment-products/crypto-assets",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "fsb-crypto-asset-recommendations",
+    title: "High-level Recommendations for Crypto-asset Activities and Markets",
+    publisher: "Financial Stability Board",
+    url: "https://www.fsb.org/2023/07/high-level-recommendations-for-the-regulation-supervision-and-oversight-of-crypto-asset-activities/",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "ethereum-smart-contracts-exchanges",
+    title: "Introduction to Smart Contracts",
+    publisher: "Ethereum.org",
+    url: "https://ethereum.org/en/developers/docs/smart-contracts/",
+    accessedAt: "2026-12-19",
+  },
+];
+
+const cryptoBridgeReferences = [
+  {
+    id: "ethereum-bridges",
+    title: "Blockchain Bridges",
+    publisher: "Ethereum.org",
+    url: "https://ethereum.org/en/bridges/",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "ethereum-smart-contracts-bridges",
+    title: "Introduction to Smart Contracts",
+    publisher: "Ethereum.org",
+    url: "https://ethereum.org/en/developers/docs/smart-contracts/",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "celo-l2-architecture-bridges",
+    title: "L2 Architecture",
+    publisher: "Celo Documentation",
+    url: "https://docs.celo.org/learn/network/architecture",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "fsb-crypto-asset-recommendations-bridges",
+    title: "High-level Recommendations for Crypto-asset Activities and Markets",
+    publisher: "Financial Stability Board",
+    url: "https://www.fsb.org/2023/07/high-level-recommendations-for-the-regulation-supervision-and-oversight-of-crypto-asset-activities/",
+    accessedAt: "2026-12-19",
+  },
+];
+
+const cryptoResearchReferences = [
+  {
+    id: "finra-crypto-assets-research",
+    title: "Crypto Assets",
+    publisher: "Financial Industry Regulatory Authority",
+    url: "https://www.finra.org/investors/investing/investment-products/crypto-assets",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "fsb-crypto-asset-recommendations-research",
+    title: "High-level Recommendations for Crypto-asset Activities and Markets",
+    publisher: "Financial Stability Board",
+    url: "https://www.fsb.org/2023/07/high-level-recommendations-for-the-regulation-supervision-and-oversight-of-crypto-asset-activities/",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "ethereum-developer-docs-research",
+    title: "Ethereum Developer Documentation",
+    publisher: "Ethereum.org",
+    url: "https://ethereum.org/en/developers/docs/",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "bitcoin-developer-guide-research",
+    title: "Bitcoin Developer Guide",
+    publisher: "Bitcoin Developer Documentation",
+    url: "https://developer.bitcoin.org/devguide/",
+    accessedAt: "2026-12-19",
+  },
+];
+
+const profiles: AuthoredCourseProfile[] = [
   {
     courseId: "crypto-bitcoin",
     courseSlug: "bitcoin-protocol-and-use",
@@ -301,6 +387,39 @@ const profiles: CryptoCourseProfile[] = [
     roleAnswer: "a standard defines interface expectations but does not guarantee implementation safety, metadata permanence, or legal rights",
     references: tokenStandardReferences,
   },
+  {
+    courseId: "crypto-exchanges",
+    courseSlug: "crypto-exchanges-and-market-infrastructure",
+    title: "Crypto Exchanges",
+    systemSummary: "Crypto-asset trading venues include centralized intermediaries and decentralized protocols, and the term exchange does not by itself identify custody, execution, settlement, or legal status. A centralized service may maintain customer records on its own systems and control withdrawals, while a decentralized exchange commonly executes trades through smart contracts and onchain liquidity. Analyze the venue's actual model and jurisdiction-specific disclosures rather than assuming that a trading interface provides the safeguards of a securities exchange.",
+    dataModel: "A displayed account balance at a custodial platform may be an entry in the platform's internal ledger; it is not necessarily a separate onchain asset controlled by the customer. In an onchain swap, the transaction interacts with contracts and changes token balances according to contract rules, fees, and available liquidity. Order books, pool reserves, quotes, trade confirmations, custody statements, and blockchain records represent different evidence and must not be treated as interchangeable.",
+    operationalModel: "Venue risks vary with custody, key management, market structure, conflicts, liquidity, smart-contract permissions, and the ability to suspend or reverse service actions. A visible quote does not guarantee execution at that price, and a blockchain transaction does not establish that an offchain venue has settled a customer claim. Regulatory protections depend on the product, activity, operator, and jurisdiction; FINRA and FSB materials describe risks and regulatory principles, not a universal approval of any platform.",
+    coreAnswer: "a venue-specific execution and custody model with distinct settlement and counterparty risks",
+    roleAnswer: "a platform interface does not establish whether funds are custodied, how a trade executes, or which protections apply",
+    references: cryptoExchangeReferences,
+  },
+  {
+    courseId: "crypto-bridges",
+    courseSlug: "blockchain-bridges-and-interoperability",
+    title: "Crypto Bridges",
+    systemSummary: "A blockchain bridge coordinates actions or messages across networks that do not share one state machine. A user-facing transfer may involve a source-chain transaction, confirmation or finality conditions, bridge validators or proof verification, a destination-chain message, and a representation of the asset on the receiving chain. The bridge does not move the original blockchain record; it applies a design-specific process whose trust assumptions and failure handling must be examined.",
+    dataModel: "Common designs lock or escrow an asset on one chain and mint a representation on another, then burn that representation and release the original on return; other systems use liquidity pools, message passing, or different verification models. A wrapped token is a distinct contract asset whose value depends on the bridge's backing, redemption, and operational model. Track the source transaction, message identifier, destination event, token contract, and finality policy separately; a source-side success alone does not prove that destination delivery completed.",
+    operationalModel: "Bridge security depends on more than the consensus of either connected chain. Relevant assumptions include validator or signer thresholds, proof systems, contract correctness, upgrade authority, relayers, monitoring, liquidity, and how the design responds to reorganizations or outages. Compromise or failure can produce delayed transfers, stuck assets, unbacked representations, or losses. Risk labels such as trusted or trust-minimized are not substitutes for documenting the specific authorities and verification rules.",
+    coreAnswer: "a cross-chain coordination design whose asset representation, verification, and trust assumptions must be traced",
+    roleAnswer: "a bridge transfer depends on its own verification, custody, and message-delivery model in addition to both chains",
+    references: cryptoBridgeReferences,
+  },
+  {
+    courseId: "crypto-research",
+    courseSlug: "cryptocurrency-research-and-due-diligence",
+    title: "Crypto Research",
+    systemSummary: "Responsible crypto-asset research starts with a narrow, answerable question and separates documented facts from interpretation, forecasts, and promotional claims. Evidence can include protocol specifications, versioned developer documentation, governance records, issuer disclosures, onchain data, and independent analysis; each source has a different scope and reliability. A reproducible conclusion records the date, network, contract, data method, assumptions, and limitations instead of implying certainty about future value or safety.",
+    dataModel: "Onchain records can establish that a transaction or contract event was recorded under a particular network's rules, but they do not automatically identify a real person, explain an issuer's offchain liabilities, or validate an adoption claim. Metrics such as active addresses, total value locked, token supply, and trading volume depend on definitions, data providers, exclusions, and timestamps. Preserve the query or calculation method, distinguish circulating from maximum or fully diluted supply, and check whether contract migrations or token wrappers affect the count.",
+    operationalModel: "Research can be biased by survivorship, selective time windows, self-reported data, opaque token allocations, affiliate incentives, and dependence on a single indexer or rating source. Compare project statements with primary documentation and independently observable evidence, then state any mismatch without filling gaps with assumptions. Legal classification and investor protections vary by jurisdiction and facts; general research cannot replace legal, tax, investment, or security advice. FINRA cautions that crypto-asset sources vary in reliability and that social-media promotion is not a substitute for due diligence.",
+    coreAnswer: "a reproducible, question-driven method that triangulates primary evidence and states uncertainty",
+    roleAnswer: "promotional statements and social posts are claims to verify, not primary evidence of protocol behavior or legal rights",
+    references: cryptoResearchReferences,
+  },
 ];
 
 const lessonTypes = [
@@ -320,7 +439,7 @@ const pageTitles = [
 ] as const;
 
 function makePage(
-  profile: CryptoCourseProfile,
+  profile: AuthoredCourseProfile,
   lessonId: string,
   chapterNumber: number,
   lessonNumber: number,
@@ -334,36 +453,36 @@ function makePage(
     title: pageTitle,
     editorialStatus: "research_completed",
     learningObjectives: [
-      `Explain ${chapterTheme.toLowerCase()} using the documented rules and terminology of ${profile.title}.`,
-      "Distinguish protocol behavior from wallet, application, custodian, or market-provider behavior.",
-      "Identify what the cited evidence does and does not establish about an onchain event.",
+      `Explain ${chapterTheme.toLowerCase()} using documented rules and terminology from ${profile.title}.`,
+      "Distinguish documented rules, observed evidence, interpretation, and assumptions.",
+      "Identify what a cited source or record can and cannot establish.",
     ],
     paragraphs: [
-      `Chapter ${chapterNumber}, ${chapterTheme}. Lesson ${lessonNumber}, ${lessonType}, begins with "${pageTitle}" by stating which network, protocol layer, time, and claim the learner is examining. ${profile.systemSummary} A label such as "coin," "account," "validator," or "final" can mean different things across systems. Use the definition in the selected protocol's current documentation and name any software or service that adds its own policy. This scope prevents a general explanation from being mistaken for proof about a specific wallet, transaction, token, or provider.`,
-      `For Chapter ${chapterNumber}'s ${chapterTheme.toLowerCase()}, ${profile.dataModel} In lesson ${lessonNumber}, "${pageTitle.toLowerCase()}", the ${lessonType.toLowerCase()} review separates recorded data from interpretation: a transaction identifier or block reference is evidence of a protocol record, while a displayed account value may be an indexer's or wallet's interpretation. Ask which source produced the value, whether the record was included, and what confirmation or settlement rule applies. A cryptographic signature can show authorization under a key model; it does not prove that the external purpose, recipient identity, or associated claim is truthful.`,
-      `The fictional case for Chapter ${chapterNumber}, lesson ${lessonNumber}, "${pageTitle.toLowerCase()}", should be reconstructed one event at a time for ${chapterTheme.toLowerCase()}. Identify the sender or initiating actor, signed instruction, network path, validation rule, state change, and user-facing status. ${profile.operationalModel} Do not skip from a submitted request to a claim of completed settlement. If a transaction fails, is replaced, is reorganized, or depends on a third-party service, record the relevant evidence and protocol-specific state rather than guessing from a notification or screenshot.`,
-      `A source review in lesson ${lessonNumber}, the ${lessonType.toLowerCase()} treatment of Chapter ${chapterNumber}'s ${chapterTheme.toLowerCase()}, should cite official developer or protocol documentation that supports the exact claim. Check the source's date, version, network, and scope; a general overview may not document the latest deployment or the rules of an exchange, wallet, bridge, or custody provider. For "${pageTitle.toLowerCase()}", compare a primary record or specification with the learner-facing explanation. Note where documentation describes intended behavior rather than proving that a particular real-world event occurred.`,
-      `The practical conclusion for Chapter ${chapterNumber}, lesson ${lessonNumber}, "${pageTitle.toLowerCase()}", should report the observation, method, assumption, and unresolved risk for ${chapterTheme.toLowerCase()}. Never treat a public address as verified real-world identity, consensus as proof of offchain truth, code execution as an audit, or a token as a guaranteed claim on an issuer. ${profile.title} has protocol-specific trade-offs and operational dependencies; this ${lessonType.toLowerCase()} activity should state what evidence would change the conclusion and avoid turning an educational example into investment, legal, or security advice.`,
+      `Chapter ${chapterNumber}, ${chapterTheme}. Lesson ${lessonNumber}, ${lessonType}, begins with "${pageTitle}" by defining the system, organization, rule set, time period, and claim being examined. ${profile.systemSummary} Terms such as "account," "approved," "settled," "compliant," or "secure" can have different meanings across products and jurisdictions. State the definition used, identify who applies it, and separate a general explanation from a conclusion about a particular service, transaction, organization, or person.`,
+      `For Chapter ${chapterNumber}'s ${chapterTheme.toLowerCase()}, ${profile.dataModel} In lesson ${lessonNumber}, "${pageTitle.toLowerCase()}", the ${lessonType.toLowerCase()} review separates source data from interpretation: a transaction record, filed statement, policy, contract term, invoice, or measured result supports only claims within its scope and method. Ask who produced the evidence, when it applies, which units or definitions it uses, and what may be missing. A displayed value or summary can reflect a provider's processing choices; it does not by itself establish the underlying event, identity, compliance, or future outcome.`,
+      `The fictional case for Chapter ${chapterNumber}, lesson ${lessonNumber}, "${pageTitle.toLowerCase()}", should be reconstructed in an auditable sequence for ${chapterTheme.toLowerCase()}. Identify the actors, decision or request, inputs, applicable rule or process, resulting state, control, and user-facing status. ${profile.operationalModel} Do not jump from an initial request or reported result to a claim that the full process completed as intended. If an event is delayed, reversed, disputed, incomplete, or dependent on another provider, record the evidence and applicable procedure rather than guessing from a notification or summary screen.`,
+      `A source review in lesson ${lessonNumber}, the ${lessonType.toLowerCase()} treatment of Chapter ${chapterNumber}'s ${chapterTheme.toLowerCase()}, should cite an authoritative source that supports the exact claim, such as a regulator, standard, official technical document, contract, filing, or documented data method. Check its publication date, version, jurisdiction, scope, and intended audience; a general overview may not establish the terms of a specific product or provider. For "${pageTitle.toLowerCase()}", compare the source with the case evidence and note where a rule describes expected behavior rather than proving what happened in practice.`,
+      `The practical conclusion for Chapter ${chapterNumber}, lesson ${lessonNumber}, "${pageTitle.toLowerCase()}", should report the observation, method, assumptions, and unresolved risks for ${chapterTheme.toLowerCase()}. Never treat one record as proof of every external fact, a scenario calculation as a forecast, code as an audit, a marketing claim as independently verified, or a general rule as individualized advice. ${profile.title} has context-specific constraints and operational dependencies; this ${lessonType.toLowerCase()} activity should state what evidence could change the conclusion and avoid turning an educational example into investment, legal, tax, or security advice.`,
     ],
     examples: [{
-      title: `Illustrative ${profile.title} protocol review`,
+      title: `Illustrative ${profile.title} evidence review`,
       illustrative: true,
       steps: [
-        `Define one question about ${chapterTheme.toLowerCase()} and name the relevant network layer.`,
-        "List the actors, records, state changes, and rules needed to answer the question.",
+        `Define one question about ${chapterTheme.toLowerCase()} and name the relevant system or process boundary.`,
+        "List the actors, evidence, decisions, rules, and outputs needed to answer the question.",
         `Apply the documented model: ${profile.dataModel.slice(0, 130)}`,
-        "Compare a pending, included, failed, or otherwise different state using a primary source.",
+        "Compare a base case with one changed assumption using an authoritative source.",
         "Write a conclusion with the strongest assumption and remaining limitation.",
       ],
       conclusion: "This fictional review teaches protocol literacy and does not establish the safety, value, or suitability of an asset or service.",
     }],
-    exercise: `Create an evidence table for ${chapterTheme.toLowerCase()}: claim, protocol layer, record or source, observed state, interpretation, assumption, and limitation.`,
+    exercise:     `Create an evidence table for ${chapterTheme.toLowerCase()}: claim, scope, source or record, observation, method, assumption, and limitation.`,
     references: profile.references,
   };
 }
 
 function makeQuestions(
-  profile: CryptoCourseProfile,
+  profile: AuthoredCourseProfile,
   lessonId: string,
   chapterNumber: number,
   lessonNumber: number,
@@ -374,61 +493,61 @@ function makeQuestions(
       id: `${lessonId}-authored-q1`,
       type: "multiple-choice",
       prompt: `What should be defined before analyzing ${chapterTheme.toLowerCase()} in ${profile.title}?`,
-      options: ["The network, protocol layer, claim, data source, and confirmation rule", "Only the displayed token price", "Only an address copied from a chat", "Only the preferred outcome"],
-      answer: "The network, protocol layer, claim, data source, and confirmation rule",
-      explanation: "Protocol claims depend on the specific network, evidence source, and state being described.",
+      options: ["The scope, claim, time period, evidence source, and relevant rule", "Only a recent headline", "Only the preferred outcome", "Only one reported figure without its method"],
+      answer: "The scope, claim, time period, evidence source, and relevant rule",
+      explanation: "A defensible analysis states its scope, evidence, method, and applicable rules before drawing a conclusion.",
     },
     {
       id: `${lessonId}-authored-q2`,
       type: "true-false",
-      prompt: "A wallet or explorer screen alone proves every underlying protocol and settlement detail.",
+      prompt: "A platform screen or summary alone proves every underlying fact, method, and outcome.",
       answer: false,
-      explanation: "Interfaces can rely on indexers, providers, and their own policies; verify the relevant primary record and protocol state.",
+      explanation: "Interfaces and summaries can omit provider choices, source limitations, or unfinished steps; verify the relevant underlying evidence.",
     },
     {
       id: `${lessonId}-authored-q3`,
       type: "multiple-choice",
       prompt: `Which core model is associated with ${profile.title}?`,
-      options: [profile.coreAnswer, "A centralized spreadsheet controlled by every wallet", "A universal model identical across all blockchains", "An account balance guaranteed by an exchange"],
+      options: [profile.coreAnswer, "A universal model that applies unchanged in every context", "A result guaranteed by the presence of a written policy", "A conclusion based only on the preferred outcome"],
       answer: profile.coreAnswer,
-      explanation: "The cited protocol documentation describes a specific data and execution model; it should not be generalized to all networks.",
+      explanation: "The cited sources and course material describe a specific model; its meaning and limits should not be generalized without evidence.",
     },
     {
       id: `${lessonId}-authored-q4`,
       type: "true-false",
-      prompt: "Submission, inclusion, execution, and finality can be treated as identical events.",
+      prompt: "A reported successful result automatically proves that every required process and control operated correctly.",
       answer: false,
-      explanation: "These are distinct protocol or service states; an accurate explanation names the state and evidence being shown.",
+      explanation: "A reported result may not establish each underlying step; verify the process, evidence, and control relevant to the claim.",
     },
     {
       id: `${lessonId}-authored-q5`,
       type: "multiple-choice",
-      prompt: "Which statement about the network role is best supported?",
-      options: [profile.roleAnswer, "One operator can freely change all valid protocol rules", "Wallets determine consensus for every node", "An explorer guarantees transaction execution"],
+      prompt: `Which statement about responsibilities in ${profile.title} is best supported?`,
+      options: [profile.roleAnswer, "One operator removes every risk from the process", "A summary headline establishes every actor's responsibilities", "A written policy proves that every action followed it"],
       answer: profile.roleAnswer,
-      explanation: "Roles are defined by the particular architecture; distinguish protocol participants and their responsibilities.",
+      explanation: "Responsibilities depend on the actual arrangement and evidence; distinguish stated roles from demonstrated actions.",
     },
     {
       id: `${lessonId}-authored-q6`,
       type: "short-answer",
-      prompt: `Name one piece of evidence that could support an analysis of ${chapterTheme.toLowerCase()}.`,
-      answer: "official documentation",
-      explanation: "Accept a protocol specification, official developer guide, transaction record, block reference, or versioned service disclosure.",
+      prompt: `Name one authoritative source or record that could support an analysis of ${chapterTheme.toLowerCase()}.`,
+      answer: "authoritative source",
+      explanation: "Accept a relevant regulation, official technical document, contract, filing, reliable record, or documented data methodology.",
     },
     {
       id: `${lessonId}-authored-q7`,
       type: "multiple-choice",
-      prompt: "What can a valid digital signature establish?",
-      options: ["Authorization under the associated key and signature scheme", "That every offchain claim is true", "That an account belongs to a named person", "That a transaction cannot ever be reorganized"],
-      answer: "Authorization under the associated key and signature scheme",
-      explanation: "A signature supports an authorization claim, not external identity, truth, or a universal finality guarantee.",
+      prompt: "What can a well-scoped primary record or measurement establish?",
+      options: ["A limited claim supported by its source, method, and scope", "That every external claim is true", "That all controls always work", "That future outcomes are guaranteed"],
+      answer: "A limited claim supported by its source, method, and scope",
+      explanation: "Evidence supports only the claims its source and method can establish; it does not remove all uncertainty.",
     },
     {
       id: `${lessonId}-authored-q8`,
       type: "true-false",
-      prompt: `The data model for ${profile.title} can be assumed to apply unchanged to every other blockchain.`,
+      prompt: `A method or rule used in ${profile.title} can be assumed to apply unchanged in every jurisdiction and context.`,
       answer: false,
-      explanation: "Networks differ in state representation, transaction validation, consensus, and application interfaces.",
+      explanation: "Rules, terms, and methods can vary by product, institution, date, and jurisdiction; check the relevant scope.",
     },
     {
       id: `${lessonId}-authored-q9`,
@@ -441,14 +560,14 @@ function makeQuestions(
     {
       id: `${lessonId}-authored-q10`,
       type: "short-answer",
-      prompt: "Name one risk that can remain even when a protocol record is valid.",
-      answer: "custody risk",
-      explanation: "Accept custody, application defects, provider failure, governance, privacy, user error, or legal uncertainty.",
+      prompt: "Name one limitation or residual risk that can remain even when a documented process is followed.",
+      answer: "residual risk",
+      explanation: "Accept data quality, implementation, liquidity, provider, governance, privacy, user error, or legal uncertainty.",
     },
   ];
 }
 
-function buildCourseLessons(profile: CryptoCourseProfile, chapterThemes: readonly string[]): AuthoredCryptoLesson[] {
+export function buildCourseLessons(profile: AuthoredCourseProfile, chapterThemes: readonly string[]): AuthoredCourseLesson[] {
   return chapterThemes.flatMap((chapterTheme, chapterIndex) =>
     lessonTypes.flatMap((lessonType, lessonIndex) => {
       const chapterNumber = chapterIndex + 1;
@@ -561,9 +680,57 @@ const tokenStandardChapterThemes = [
   "Token-standard comparison and evidence exercise",
 ] as const;
 
+const cryptoExchangeChapterThemes = [
+  "Centralized and decentralized venue roles and custody models",
+  "Order books, automated market makers, and execution mechanics",
+  "Quotes, liquidity, spreads, and price formation",
+  "Order types, routing, and transaction stages",
+  "Custodial balances, onchain settlement, and withdrawals",
+  "Fees, rebates, listing practices, and conflicts of interest",
+  "Decentralized exchange contracts, permissions, and liquidity",
+  "Market integrity, surveillance, and manipulation risks",
+  "Counterparty, operational, and technology risks",
+  "Disclosures, jurisdiction, and consumer protections",
+  "Venue due diligence and evidence limitations",
+  "Exchange comparison case and risk assessment",
+] as const;
+
+const cryptoBridgeChapterThemes = [
+  "Cross-chain purpose, scope, and trust boundaries",
+  "Lock-and-mint, burn-and-release, and asset representations",
+  "Validators, multisigs, proofs, and message relayers",
+  "Source and destination chain transaction states",
+  "Finality, confirmations, and reorganization handling",
+  "Bridge liquidity, fees, limits, and transfer delays",
+  "Contract permissions, upgrades, and governance",
+  "Failure modes, exploits, and incident evidence",
+  "Wrapped assets, canonical assets, and redemption claims",
+  "Monitoring, recovery, and user communication",
+  "Bridge due diligence and threat-model comparison",
+  "Cross-chain transfer case and limitations",
+] as const;
+
+const cryptoResearchChapterThemes = [
+  "Research questions, scope, and evidence hierarchy",
+  "Protocol documentation and version verification",
+  "Token functions, supply data, and contract inspection",
+  "Onchain records, explorers, and indexing limits",
+  "Governance, issuers, and control disclosures",
+  "Adoption metrics, data quality, and denominators",
+  "Market data, liquidity, and snapshot timing",
+  "Incentives, conflicts, and promotional claims",
+  "Security, dependencies, and risk documentation",
+  "Jurisdiction, investor safeguards, and uncertainty",
+  "Reproducible research notes and source citation",
+  "Integrated crypto-asset research case",
+] as const;
+
 export const authoredBitcoinLessons = buildCourseLessons(profiles[0], bitcoinChapterThemes);
 export const authoredEthereumLessons = buildCourseLessons(profiles[1], ethereumChapterThemes);
 export const authoredCeloLessons = buildCourseLessons(profiles[2], celoChapterThemes);
 export const authoredAltcoinLessons = buildCourseLessons(profiles[3], altcoinChapterThemes);
 export const authoredStablecoinLessons = buildCourseLessons(profiles[4], stablecoinChapterThemes);
 export const authoredTokenStandardLessons = buildCourseLessons(profiles[5], tokenStandardChapterThemes);
+export const authoredCryptoExchangeLessons = buildCourseLessons(profiles[6], cryptoExchangeChapterThemes);
+export const authoredCryptoBridgeLessons = buildCourseLessons(profiles[7], cryptoBridgeChapterThemes);
+export const authoredCryptoResearchLessons = buildCourseLessons(profiles[8], cryptoResearchChapterThemes);

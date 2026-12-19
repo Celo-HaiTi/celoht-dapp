@@ -2,9 +2,16 @@ import type { CourseTranslationStatus } from "../../courses";
 import type { LessonPage, LessonQuestion } from "./lessons.ts";
 import { authoredMarketFoundationsLesson } from "./authored-market-foundations.ts";
 import { authoredBlockchainFoundationsLessons } from "./authored-blockchain-foundations.ts";
+import { authoredFinanceAnalysisLessons } from "./authored-academic-finance-analysis.ts";
+import { authoredFintechPaymentsLessons } from "./authored-academic-fintech-payments.ts";
+import { authoredFraudIncomeLessons } from "./authored-academic-fraud-income.ts";
+import { authoredSecurityDefiLessons } from "./authored-academic-security-defi.ts";
 import {
   authoredAltcoinLessons,
   authoredBitcoinLessons,
+  authoredCryptoBridgeLessons,
+  authoredCryptoExchangeLessons,
+  authoredCryptoResearchLessons,
   authoredCeloLessons,
   authoredEthereumLessons,
   authoredStablecoinLessons,
@@ -409,6 +416,13 @@ const authoredLessons = new Map(
     ...authoredAltcoinLessons,
     ...authoredStablecoinLessons,
     ...authoredTokenStandardLessons,
+    ...authoredCryptoExchangeLessons,
+    ...authoredCryptoBridgeLessons,
+    ...authoredCryptoResearchLessons,
+    ...authoredSecurityDefiLessons,
+    ...authoredFintechPaymentsLessons,
+    ...authoredFraudIncomeLessons,
+    ...authoredFinanceAnalysisLessons,
     authoredMarketFoundationsMechanismLesson,
     authoredMarketFoundationsWorkedCaseLesson,
     authoredMarketFoundationsExerciseLesson,

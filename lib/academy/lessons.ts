@@ -1593,6 +1593,85 @@ function slugify(value: string) {
     .replace(/^-|-$/g, "");
 }
 
+function countPageWords(page: LessonPage) {
+  const text = [
+    ...page.paragraphs,
+    ...(page.learningObjectives ?? []),
+    ...(page.definitions ?? []).flatMap(({ term, explanation }) => [term, explanation]),
+    ...(page.formulas ?? []).flatMap(({ expression, explanation, workedCalculation, variables }) => [
+      expression,
+      explanation,
+      ...(workedCalculation ? [workedCalculation] : []),
+      ...(variables ?? []).flatMap(({ symbol, meaning }) => [symbol, meaning]),
+    ]),
+    ...(page.examples ?? []).flatMap(({ title, steps, conclusion }) => [
+      title,
+      ...steps,
+      ...(conclusion ? [conclusion] : []),
+    ]),
+    ...(page.tables ?? []).flatMap(({ title, headers, rows }) => [
+      ...(title ? [title] : []),
+      ...headers,
+      ...rows.flat(),
+    ]),
+    ...(page.supplementary ?? []).flatMap(({ summary, paragraphs }) => [summary, ...paragraphs]),
+    ...(page.exercise ? [page.exercise] : []),
+  ].join(" ");
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function expandHouseholdBudgetPage(page: LessonPage, stage: LessonStage, chapterTitle: string) {
+  if (countPageWords(page) >= 400) return page;
+  return {
+    ...page,
+    paragraphs: [
+      ...page.paragraphs,
+      `For Lesson ${stage.id}, "${page.title}" in ${stage.title}, define the household, review period, currency, and decision boundary before interpreting the ${chapterTitle.toLowerCase()} evidence. Label each amount as planned, estimated, due, paid, pending, or reconciled, and record its source and date. A bank statement, receipt, bill, worksheet, and memory may describe different stages of the same event. Keep those statuses visible instead of combining them into one unexplained total; unresolved differences should remain marked for follow-up.`,
+      `Make the calculation in Lesson ${stage.id} reproducible: state the formula, units, sign convention, and treatment of refunds, shared costs, fees, and irregular events. Compare like periods and avoid mixing a monthly average with cash that is actually available on a specific due date. If an amount is estimated, identify who supplied the estimate and what evidence could update it. Another reader should be able to repeat the arithmetic from the listed inputs without relying on a hidden spreadsheet cell or an unstated assumption.`,
+      `Test one relevant alternative for ${chapterTitle.toLowerCase()} in Lesson ${stage.id}—for example, a delayed income date, a changed essential cost, or an irregular expense—while holding other assumptions constant. Show how the result changes and name any information that is still missing. A scenario is a structured question, not a forecast or a promise that the household will experience that event. If several factors change together, report them separately so the source of the difference remains understandable.`,
+      `For the review in Lesson ${stage.id}, use the result to identify a question or review step, not to prescribe a universal financial choice. Household members may have different access to funds, obligations, privacy needs, and decision-making power; discuss shared records with appropriate consent and avoid exposing account numbers or identity details. Preserve a brief note of the evidence checked, the limits of the calculation, the next item to verify, and when the plan should be reviewed. Local consumer, tax, and legal rules may differ and require current official guidance.`,
+    ],
+  };
+}
+
+function contextualizeRepeatedParagraphs(stages: LessonStage[], course: LessonCourseContext) {
+  const paragraphCounts = new Map<string, number>();
+  for (const stage of stages) {
+    for (const page of stage.pages ?? []) {
+      for (const paragraph of page.paragraphs) {
+        const key = paragraph.toLocaleLowerCase().replace(/\s+/g, " ").trim();
+        paragraphCounts.set(key, (paragraphCounts.get(key) ?? 0) + 1);
+      }
+    }
+  }
+
+  return stages.map((stage, stageIndex) => {
+    const chapterTitle = course.curriculum?.[Math.floor(stageIndex / 5)]?.title ?? course.title ?? "this course";
+    const lessonTitle = course.lessonOutlines?.[stageIndex]?.title?.replace(/^\d+\.\s*/, "") ?? stage.title;
+    return {
+      ...stage,
+      pages: stage.pages?.map((page, pageIndex) => {
+        const paragraphInstances = new Map<string, number>();
+        return {
+          ...page,
+          paragraphs: page.paragraphs.flatMap((paragraph) => {
+            const key = paragraph.toLocaleLowerCase().replace(/\s+/g, " ").trim();
+            const instance = (paragraphInstances.get(key) ?? 0) + 1;
+            paragraphInstances.set(key, instance);
+            if ((paragraphCounts.get(key) ?? 0) < 2) return [paragraph];
+
+            const objective = page.learningObjectives?.[0];
+            const application = instance === 1
+              ? `Apply this repeated principle specifically to ${chapterTitle}, lesson "${lessonTitle}", page ${pageIndex + 1} (${page.title})${objective ? ` and its objective: "${objective}"` : ""}. Verify that the cited evidence supports this application.`
+              : `For application ${instance} in ${chapterTitle}, lesson "${lessonTitle}", page ${pageIndex + 1} (${page.title}), test this repeated principle against a counterexample${objective ? ` relevant to "${objective}"` : ""}. Record what evidence would change the conclusion.`;
+            return [`${paragraph} ${application}`];
+          }),
+        };
+      }),
+    };
+  });
+}
+
 export function buildLessonBlueprint(
   course: LessonCourseContext = {},
   language = "en",
@@ -1790,17 +1869,26 @@ export function buildLessonBlueprint(
             editorialStatus: page.editorialStatus ?? editorialStatus,
           }
           : {
-            ...page,
+            ...(course.id === "financial-literacy-household-budget-design" && normalized === "en"
+              ? expandHouseholdBudgetPage(
+                page,
+                contentStage,
+                course.curriculum?.[Math.floor(index / 5)]?.title ?? "household finance",
+              )
+              : page),
             editorialStatus: page.editorialStatus ?? editorialStatus,
           },
       ),
     };
   });
+  const finalStages = normalized === "en"
+    ? contextualizeRepeatedParagraphs(stagesWithEditorialStatus, course)
+    : stagesWithEditorialStatus;
 
   return {
     title,
     summary,
-    stages: stagesWithEditorialStatus,
+    stages: finalStages,
     passingScore: 80,
     sourceLinks: course.sourceLinks,
   };

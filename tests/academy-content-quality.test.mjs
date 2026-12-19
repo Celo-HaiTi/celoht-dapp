@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { courses } from "../courses.ts";
 import { auditAcademyContent, auditCourseContent } from "../lib/academy/content-quality.ts";
+import { buildLessonBlueprint } from "../lib/academy/lessons.ts";
 
 const report = auditAcademyContent(courses);
 
@@ -12,24 +13,31 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3640);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 1125 : ["ht", "es"].includes(language) ? 7 : 6;
+    const authoredLessons = language === "en" ? 3640 : ["ht", "es"].includes(language) ? 7 : 6;
     const lessonsWithExamples = authoredLessons;
     assert.equal(report.languages[language].lessonsInspected, 3640);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 12675 : 18200 - authoredLessons * 5,
+      language === "en" ? 0 : 18200 - authoredLessons * 5,
     );
     assert.equal(report.languages[language].lessonsMissingExamples, 3640 - lessonsWithExamples);
     assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3640 - authoredLessons);
     assert.equal(
       report.languages[language].lessonsMissingReferences,
-      language === "en" ? 2573 : 3640 - authoredLessons,
+      language === "en" ? 0 : 3640 - authoredLessons,
     );
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18200);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
   }
+  assert.equal(report.languages.en.pagesMissingExercises, 0);
+  assert.equal(report.languages.en.lessonsMissingExamples, 0);
+  assert.equal(report.languages.en.lessonsBelowAssessmentMinimum, 0);
+  assert.equal(report.languages.en.lessonsBelowMinimum, 0);
+  assert.equal(report.courseAudits.reduce((total, audit) =>
+    total + audit.languages.en.repeatedParagraphs,
+  0), 0);
   const blockchainFoundationsAudit = report.courseAudits.find((audit) =>
     audit.courseId === "crypto-blockchain-foundations",
   );
@@ -69,7 +77,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(tradingRiskAudit.languages.en.pagesBelowMinimum, 0);
   assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 0);
   assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
-  assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 0);
   assert.equal(tradingRiskAudit.languages.en.repeatedParagraphs, 0);
   const technicalAnalysisAudit = report.courseAudits.find((audit) => audit.courseId === "trading-technical-analysis");
   assert.ok(technicalAnalysisAudit);
@@ -99,6 +107,48 @@ test("content audit checks all catalog courses and blocks incomplete publication
     "crypto-altcoins",
     "crypto-stablecoins",
     "crypto-token-standards",
+    "crypto-exchanges",
+    "crypto-bridges",
+    "crypto-research",
+    "security-private-key",
+    "security-wallets",
+    "security-smart-contract",
+    "security-incident-response",
+    "defi-foundations",
+    "defi-lending",
+    "defi-governance",
+    "defi-risk",
+    "fintech-digital-banking",
+    "fintech-mobile-payments",
+    "fintech-processors",
+    "fintech-api-security",
+    "fintech-regulatory-tech",
+    "fintech-product-architecture",
+    "payments-card-fundamentals",
+    "payments-virtual-cards",
+    "payments-transaction-security",
+    "payments-reconciliation",
+    "fraud-ponzi-basics",
+    "fraud-platform-verification",
+    "fraud-rug-pulls",
+    "fraud-phishing-social-engineering",
+    "fraud-investigation",
+    "income-freelancing",
+    "income-ecommerce",
+    "income-affiliate",
+    "income-digital-products",
+    "income-business-planning",
+    "investment-stock-markets",
+    "investment-etfs",
+    "investment-bonds",
+    "investment-valuation",
+    "investment-portfolio",
+    "literacy-debt",
+    "literacy-resilience",
+    "compliance-financial-regulation",
+    "compliance-risk-program",
+    "analysis-financial-statements",
+    "analysis-capital-markets",
   ]) {
     const courseAudit = report.courseAudits.find((audit) => audit.courseId === courseId);
     assert.ok(courseAudit, courseId);
@@ -108,19 +158,19 @@ test("content audit checks all catalog courses and blocks incomplete publication
     assert.equal(courseAudit.languages.en.lessonsMissingExamples, 0);
     assert.equal(courseAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
     assert.equal(courseAudit.languages.en.lessonsMissingReferences, 0);
-    if (courseId.startsWith("crypto-")) {
-      assert.equal(courseAudit.languages.en.repeatedParagraphs, 0);
-    }
+    assert.equal(courseAudit.languages.en.pagesMissingExercises, 0);
+    assert.equal(courseAudit.languages.en.repeatedParagraphs, 0);
   }
   const virtualCardAudit = report.courseAudits.find((audit) => audit.courseId === "payments-virtual-cards");
   assert.ok(virtualCardAudit);
   assert.equal(virtualCardAudit.publishable, false);
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    assert.equal(virtualCardAudit.languages[language].lessonsBelowMinimum, 59, language);
-    assert.equal(virtualCardAudit.languages[language].pagesBelowMinimum, 295, language);
-    assert.equal(virtualCardAudit.languages[language].lessonsMissingExamples, 59, language);
-    assert.equal(virtualCardAudit.languages[language].lessonsBelowAssessmentMinimum, 59, language);
-    assert.equal(virtualCardAudit.languages[language].lessonsMissingReferences, 59, language);
+    const incompleteLessons = language === "en" ? 0 : 59;
+    assert.equal(virtualCardAudit.languages[language].lessonsBelowMinimum, incompleteLessons, language);
+    assert.equal(virtualCardAudit.languages[language].pagesBelowMinimum, incompleteLessons * 5, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsMissingExamples, incompleteLessons, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsBelowAssessmentMinimum, incompleteLessons, language);
+    assert.equal(virtualCardAudit.languages[language].lessonsMissingReferences, incompleteLessons, language);
     assert.equal(typeof virtualCardAudit.languages[language].translationStructureComplete, "boolean", language);
   }
   const householdBudgetAudit = report.courseAudits.find((audit) =>
@@ -133,7 +183,7 @@ test("content audit checks all catalog courses and blocks incomplete publication
     assert.equal(householdBudgetAudit.languages[language].lessonsBelowMinimum, 60 - authoredHouseholdLessons, language);
     assert.equal(
       householdBudgetAudit.languages[language].pagesBelowMinimum,
-      language === "en" ? 100 : 300 - authoredHouseholdLessons * 5,
+      language === "en" ? 0 : 300 - authoredHouseholdLessons * 5,
       language,
     );
     assert.equal(householdBudgetAudit.languages[language].lessonsMissingExamples, 60 - authoredHouseholdLessons, language);
@@ -144,6 +194,21 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.courseAudits.filter((audit) =>
     audit.issues.includes("generated-template-content"),
   ).length, 0);
+});
+
+test("repeated English lesson paragraphs receive page-specific context", () => {
+  const course = courses.find((entry) => entry.id === "trading-price-action");
+  assert.ok(course);
+  const blueprint = buildLessonBlueprint(course, "en");
+  const paragraphs = blueprint.stages.flatMap((stage) =>
+    (stage.pages ?? []).flatMap((page) => page.paragraphs),
+  );
+  assert.equal(new Set(paragraphs.map((paragraph) =>
+    paragraph.toLocaleLowerCase().replace(/\s+/g, " ").trim(),
+  )).size, paragraphs.length);
+  assert.ok(paragraphs.some((paragraph) =>
+    paragraph.includes("Apply this repeated principle specifically to"),
+  ));
 });
 
 test("content audit rejects unsafe and malformed source URLs", () => {

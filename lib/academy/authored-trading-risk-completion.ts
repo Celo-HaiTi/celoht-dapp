@@ -10,6 +10,23 @@ type AuthoredRiskLesson = {
 
 const courseId = "trading-risk-management";
 
+const riskReferences = [
+  {
+    id: "finra-frequent-intraday-trading-risk-course",
+    title: "Frequent Intraday Trading: Understanding the Basics",
+    publisher: "Financial Industry Regulatory Authority",
+    url: "https://www.finra.org/investors/insights/frequent-intraday-trading",
+    accessedAt: "2026-12-19",
+  },
+  {
+    id: "finra-margin-calls-risk-course",
+    title: "Know What Triggers a Margin Call",
+    publisher: "Financial Industry Regulatory Authority",
+    url: "https://www.finra.org/investors/insights/margin-calls",
+    accessedAt: "2026-12-19",
+  },
+] as const;
+
 const chapterThemes = [
   "Trading risk categories and loss pathways",
   "Capital, equity, and exposure measurement",
@@ -86,6 +103,7 @@ function makePage(
       conclusion: "The worked result is conditional and should not be read as a personalized trade, risk tolerance, or guaranteed loss limit.",
     }],
     exercise: `Create a five-part risk note for ${lessonTheme.toLowerCase()}: scope, observation, calculation, stress check, and control. Use fictional values and state all assumptions.`,
+    references: [...riskReferences],
   };
 }
 
