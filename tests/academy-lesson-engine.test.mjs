@@ -198,13 +198,17 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(generatedCourse);
   const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
   assert.equal(generatedLesson.stages[0].contentOrigin, "authored");
-  assert.equal(generatedLesson.stages[2].contentOrigin, "generated");
+  assert.equal(generatedLesson.stages[2].contentOrigin, "authored");
   assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "academic_review_pending"), true);
   assert.equal(generatedLesson.stages[1].pages?.every((page) => page.editorialStatus === "research_completed"), true);
-  assert.ok(generatedLesson.stages.slice(2).every((stage) =>
-    stage.contentOrigin === "generated" &&
+  assert.ok(generatedLesson.stages.every((stage) =>
+    stage.contentOrigin === "authored" &&
     stage.pages?.length === 5 &&
-    stage.pages.every((page) => page.editorialStatus === "draft" || page.editorialStatus === "academic_review_pending" || page.editorialStatus === "research_completed"),
+    stage.pages.every((page) =>
+      page.editorialStatus === "draft" ||
+      page.editorialStatus === "academic_review_pending" ||
+      page.editorialStatus === "research_completed"
+    ),
   ));
 
   const householdCourse = courses.find((course) => course.id === "financial-literacy-household-budget-design");

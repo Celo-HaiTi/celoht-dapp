@@ -15,13 +15,16 @@ import { authoredMarketOrderTypeLessons } from "./authored-market-order-types.ts
 import { authoredMarketOrderFollowupLessons } from "./authored-market-order-followup.ts";
 import { authoredMarketTransactionCostLessons } from "./authored-market-transaction-costs.ts";
 import { authoredMarketLiquidityLessons } from "./authored-market-liquidity.ts";
+import { authoredMarketLiquidityCompletionLessons } from "./authored-market-liquidity-completion.ts";
 import { authoredMarketPriceDiscoveryLessons } from "./authored-market-price-discovery.ts";
 import { authoredMarketSettlementLessons } from "./authored-market-settlement.ts";
 import { authoredMarketSessionLessons } from "./authored-market-sessions.ts";
 import { authoredMarketIntegrityLessons } from "./authored-market-integrity.ts";
 import { authoredMarketCaseAnalysisLessons } from "./authored-market-case-analysis.ts";
 import { authoredTechnicalAnalysisFoundationsLessons } from "./authored-technical-analysis-foundations.ts";
+import { authoredTechnicalAnalysisCompletionLessons } from "./authored-technical-analysis-completion.ts";
 import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
+import { authoredTradingRiskCompletionLessons } from "./authored-trading-risk-completion.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
 import { authoredPaymentsCardFundamentalsLessons } from "./authored-payments-card-fundamentals.ts";
@@ -397,15 +400,18 @@ const authoredLessons = new Map(
     ...authoredMarketOrderFollowupLessons,
     ...authoredMarketTransactionCostLessons,
     ...authoredMarketLiquidityLessons,
+    ...authoredMarketLiquidityCompletionLessons,
     ...authoredMarketPriceDiscoveryLessons,
     ...authoredMarketSettlementLessons,
     ...authoredMarketSessionLessons,
     ...authoredMarketIntegrityLessons,
     ...authoredMarketCaseAnalysisLessons,
     ...authoredTechnicalAnalysisFoundationsLessons,
+    ...authoredTechnicalAnalysisCompletionLessons,
     authoredTradingRiskLesson,
     authoredTradingMarginCallLesson,
     ...authoredTradingRiskTranslations,
+    ...authoredTradingRiskCompletionLessons,
     ...authoredTradingMarginCallTranslations,
     ...authoredPaymentsCardFundamentalsLessons,
     authoredVirtualCardOperationsLesson,

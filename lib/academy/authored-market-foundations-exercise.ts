@@ -30,6 +30,16 @@ const pages: LessonPage[] = [
       "For example, the issue quantity and price are case inputs, whereas the $100,000 gross amount is a calculation. The bid and ask are another supplied snapshot; the $0.40 spread is derived from them. The 20-bond execution is described as hypothetical evidence and should not be reported as a live fill. This vocabulary lets the reviewer check both the math and the status of each statement without making assumptions about missing data.",
     ],
     exercise: "Create the evidence-ledger columns and enter the issue proposal, quote, sell limit, and 20-bond partial-fill record. Mark at least four missing facts without guessing.",
+    examples: [{
+      title: "Evidence-ledger example",
+      illustrative: true,
+      steps: [
+        "Classify the proposed issue as a supplied assumption.",
+        "Classify the $97.80/$98.20 quote as a snapshot and the 20-bond fill as a hypothetical execution record.",
+        "Mark closing status, time alignment, fees, and the remainder as unknown.",
+      ],
+      conclusion: "The ledger records the evidence status before calculating or interpreting the case.",
+    }],
     references: [references.bonds, references.orderTypes],
   },
   {

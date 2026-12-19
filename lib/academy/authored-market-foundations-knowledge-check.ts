@@ -35,6 +35,16 @@ const pages: LessonPage[] = [
       { term: "Jurisdiction", explanation: "The legal and regulatory context that helps determine which rules and protections apply." },
     ],
     exercise: "Define market, venue, instrument, and quote in your own words, then state why the Northline case is a teaching scenario rather than verified financial evidence.",
+    examples: [{
+      title: "Knowledge-check classification",
+      illustrative: true,
+      steps: [
+        "Identify the 1,000-bond issue as a fictional primary-issue scenario.",
+        "Identify the $97.80/$98.20 figures as a hypothetical quote.",
+        "Identify the 20-bond report as a hypothetical partial execution, not verified market history.",
+      ],
+      conclusion: "Each term and evidence class remains within the stated scope of the teaching case.",
+    }],
     references: [references.stocks, references.bonds, references.orderTypes],
   },
   {

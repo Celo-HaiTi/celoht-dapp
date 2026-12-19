@@ -12,17 +12,20 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 130 : ["ht", "es"].includes(language) ? 7 : 6;
-    const lessonsWithExamples = language === "en" ? 128 : authoredLessons;
+    const authoredLessons = language === "en" ? 245 : ["ht", "es"].includes(language) ? 7 : 6;
+    const lessonsWithExamples = language === "en" ? 245 : authoredLessons;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 17450 : 18000 - authoredLessons * 5,
+      language === "en" ? 16875 : 18000 - authoredLessons * 5,
     );
     assert.equal(report.languages[language].lessonsMissingExamples, 3600 - lessonsWithExamples);
     assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredLessons);
-    assert.equal(report.languages[language].lessonsMissingReferences, 3600 - authoredLessons);
+    assert.equal(
+      report.languages[language].lessonsMissingReferences,
+      language === "en" ? 3413 : 3600 - authoredLessons,
+    );
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18000);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
     assert.equal(report.languages[language].coursesProfessionallyReviewed, 0);
@@ -49,10 +52,27 @@ test("content audit checks all catalog courses and blocks incomplete publication
   }
   const tradingRiskAudit = report.courseAudits.find((audit) => audit.courseId === "trading-risk-management");
   assert.ok(tradingRiskAudit);
-  assert.equal(tradingRiskAudit.languages.en.lessonsBelowMinimum, 58);
-  assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 58);
-  assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 58);
+  assert.equal(tradingRiskAudit.languages.en.lessonCount, 60);
+  assert.equal(tradingRiskAudit.languages.en.lessonsBelowMinimum, 0);
+  assert.equal(tradingRiskAudit.languages.en.pagesBelowMinimum, 0);
+  assert.equal(tradingRiskAudit.languages.en.lessonsMissingExamples, 0);
+  assert.equal(tradingRiskAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
   assert.equal(tradingRiskAudit.languages.en.lessonsMissingReferences, 58);
+  assert.equal(tradingRiskAudit.languages.en.repeatedParagraphs, 0);
+  const technicalAnalysisAudit = report.courseAudits.find((audit) => audit.courseId === "trading-technical-analysis");
+  assert.ok(technicalAnalysisAudit);
+  assert.equal(technicalAnalysisAudit.languages.en.lessonCount, 60);
+  assert.equal(technicalAnalysisAudit.languages.en.lessonsBelowMinimum, 0);
+  assert.equal(technicalAnalysisAudit.languages.en.pagesBelowMinimum, 0);
+  assert.equal(technicalAnalysisAudit.languages.en.lessonsMissingExamples, 0);
+  assert.equal(technicalAnalysisAudit.languages.en.lessonsBelowAssessmentMinimum, 0);
+  assert.equal(technicalAnalysisAudit.languages.en.repeatedParagraphs, 0);
+  const marketFoundationsAudit = report.courseAudits.find((audit) => audit.courseId === "trading-market-foundations");
+  assert.ok(marketFoundationsAudit);
+  assert.equal(marketFoundationsAudit.languages.en.lessonCount, 60);
+  assert.equal(marketFoundationsAudit.languages.en.lessonsBelowMinimum, 0);
+  assert.equal(marketFoundationsAudit.languages.en.pagesBelowMinimum, 0);
+  assert.equal(marketFoundationsAudit.languages.en.lessonsMissingExamples, 0);
   const virtualCardAudit = report.courseAudits.find((audit) => audit.courseId === "payments-virtual-cards");
   assert.ok(virtualCardAudit);
   assert.equal(virtualCardAudit.publishable, false);
