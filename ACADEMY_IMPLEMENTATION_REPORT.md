@@ -1,8 +1,10 @@
 # CeloHT Academy Content Audit and Implementation Report
 
-## Verified audit — 2026-12-19
+## Historical audit snapshot — 2026-12-19
 
-The following values were produced directly from the current repository on 2026-12-19:
+> This snapshot predates the current 3,640-lesson catalog and final 141-test suite. Use the [current comprehensive platform audit](./PLATFORM_AUDIT_2026-12-19.md) for the latest verified status. The figures below are retained as historical audit records.
+
+The following values were produced from an earlier repository state on 2026-12-19:
 
 | Measure | Verified result |
 |---|---:|

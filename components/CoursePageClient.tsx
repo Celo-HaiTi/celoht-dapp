@@ -21,12 +21,33 @@ import {
 import { buildLessonBlueprint, type LessonQuestion } from "@/lib/academy/lessons";
 import { evaluateLessonAnswer, lessonRequirementsMet } from "@/lib/academy/assessment";
 import { auditCourseContent } from "@/lib/academy/content-quality";
-import { enrollBackendCourse, isBackendConfigured, saveBackendProgress, submitBackendAssessment } from "@/lib/backend";
+import {
+  BackendRequestError,
+  enrollBackendCourse,
+  isBackendConfigured,
+  saveBackendProgress,
+  submitBackendAssessment,
+} from "@/lib/backend";
 import { useI18n } from "@/lib/i18n/context";
 import { localizedChapterTitle, localizedCourseTitle } from "@/lib/academy/catalog-i18n";
 import AcademyLanguageSelector from "@/components/AcademyLanguageSelector";
 
 const progressCache = new Map<string, { raw: string; value: string[] }>();
+
+function logAcademyBackendFailure(operation: string, error: unknown) {
+  if (error instanceof BackendRequestError) {
+    console.error(`[academy] ${operation} failed`, {
+      status: error.status,
+      code: error.details.code,
+      requestId: error.details.requestId,
+    });
+    return;
+  }
+
+  console.error(`[academy] ${operation} failed unexpectedly`, {
+    errorType: error instanceof Error ? error.name : "unknown",
+  });
+}
 
 export default function CoursePageClient({ courseId }: { courseId: string }) {
   const { address } = useAccount();
@@ -74,6 +95,7 @@ function CoursePageContent({
   const [bookmarkedLessonIds, setBookmarkedLessonIds] = useState(
     () => getAcademyState(undefined, studentId).bookmarkedLessonIds[courseId] ?? [],
   );
+  const [statusMessage, setStatusMessage] = useState<string>("");
 
   useEffect(() => {
     function updateReadingProgress() {
@@ -96,16 +118,19 @@ function CoursePageContent({
   useEffect(() => {
     if (!course || !isBackendConfigured()) return;
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(course.id)) return;
-    void enrollBackendCourse(course.id).catch(() => undefined);
-  }, [course]);
+    let active = true;
+    void enrollBackendCourse(course.id).catch((error: unknown) => {
+      logAcademyBackendFailure("enrollment sync", error);
+      if (active) setStatusMessage(t("course.enrollmentUnconfirmed"));
+    });
+    return () => { active = false; };
+  }, [course, t]);
   const [answers, setAnswers] = useState<Record<string, string | number | boolean>>(() =>
     getAssessmentProgress(courseId, undefined, studentId).answers,
   );
   const [results, setResults] = useState<Record<string, { correct: boolean; feedback: string }>>(() =>
     getAssessmentProgress(courseId, undefined, studentId).results,
   );
-  const [statusMessage, setStatusMessage] = useState<string>("");
-
   if (!course) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16">
@@ -217,7 +242,10 @@ function CoursePageContent({
     setActiveLesson(selectedCourse.id, lessonId, undefined, studentId);
     window.dispatchEvent(new Event("celoht-progress"));
     if (isBackendConfigured() && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(lessonId)) {
-      void saveBackendProgress(lessonId, true).catch(() => undefined);
+      void saveBackendProgress(lessonId, true).catch((error: unknown) => {
+        logAcademyBackendFailure("lesson progress sync", error);
+        setStatusMessage(t("course.progressSyncUnconfirmed"));
+      });
     }
   }
 
@@ -270,14 +298,18 @@ function CoursePageContent({
       })));
       saveAssessmentProgress(courseId, answers, results, undefined, studentId, attempt);
       if (!attempt.passed) {
-        setStatusMessage(t("course.assessmentFailed"));
+        setStatusMessage(t("course.assessmentNotPassed", {
+          score: attempt.score,
+          passingScore: lesson.passingScore,
+        }));
         return;
       }
       markCourseComplete(courseId, undefined, address?.toLowerCase() ?? "guest");
       window.dispatchEvent(new Event("celoht-progress"));
       setStatusMessage(t("course.assessmentSubmitted"));
-    } catch {
-      setStatusMessage(t("course.assessmentFailed"));
+    } catch (error) {
+      logAcademyBackendFailure("assessment submission", error);
+      setStatusMessage(t("course.assessmentUnconfirmed"));
     }
   }
 
@@ -735,7 +767,7 @@ function CoursePageContent({
           )}
 
           <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
-            <div className="text-sm text-parchment-100/60">
+            <div className="text-sm text-parchment-100/60" role="status" aria-live="polite">
               {statusMessage || (activeStageHasAuthoredContent ? t("course.answerStageRequired") : "")}
             </div>
 
