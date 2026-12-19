@@ -55,8 +55,7 @@ The repository has some page-level editorial labels and a local review workspace
 
 - A live read-only request to the configured Celo Sepolia RPC returned **Chain ID 11142220**, block **44,434,821**, and non-empty bytecode for the five configured contracts (Agent Registry, Service Payments, Education, Reforestation, Governance).
 - No wallet signature, state-changing transaction, certificate issuance, or transaction-record verification was performed in this audit. Contract code presence alone does not prove all interactions work.
-- `https://app.celoht.com/` returned HTTP 200. The existing GitHub Pages deployment workflow run `50545633088` succeeded for commit `a29dfd4` on 2026-12-19.
-- The current source changes in this audit are **not deployed**. The successful workflow above predates them.
+- `https://app.celoht.com/` returned HTTP 200. The GitHub Pages deployment workflow run `50547742392` succeeded for commit `4489920` on 2026-12-19, deploying the source changes in this audit.
 - `https://api.celoht.com/api/v1/health` returned HTTP 503. Its response reported database, indexer data, and Celo Sepolia RPC healthy, but `rateLimitStore` unavailable.
 
 ## Security, reliability, and data boundary
@@ -89,7 +88,7 @@ The repository has some page-level editorial labels and a local review workspace
 - `npm audit --omit=dev --audit-level=moderate` — zero vulnerabilities.
 - `npm audit --audit-level=moderate` — zero vulnerabilities.
 - Celo Sepolia read-only chain/code checks — passed; no write transaction sent.
-- Public app reachability — HTTP 200.
+- Deployment run `50547742392` for commit `4489920` — succeeded; public app reachability — HTTP 200.
 - Backend health — **HTTP 503**, rate-limit store unavailable.
 
 ## Outstanding blockers
@@ -100,4 +99,4 @@ The repository has some page-level editorial labels and a local review workspace
 4. Map the static catalog IDs to canonical backend records, then implement persistent student/module progress and assessment history with server-side validation.
 5. Implement certificate eligibility, QR verification, revocation/audit behavior, and issuance only from authoritative academic records.
 6. Complete human academic and professional translation review. Automated content-length or localization checks cannot replace subject-matter review.
-7. Deploy these source changes and record a new successful deployment before claiming they are live.
+7. Keep deployment evidence current for future changes; the source changes in this report were deployed by run `50547742392`.
