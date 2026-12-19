@@ -28,6 +28,9 @@ import { authoredTradingRiskTranslations } from "./authored-trading-risk-transla
 import { authoredTradingRiskCompletionLessons } from "./authored-trading-risk-completion.ts";
 import { authoredTradingPsychologyLessons } from "./authored-trading-psychology.ts";
 import { authoredTradingForexLessons } from "./authored-trading-forex.ts";
+import { authoredTradingIndicesCommoditiesLessons } from "./authored-trading-indices-commodities.ts";
+import { authoredTradingFundamentalAnalysisLessons } from "./authored-trading-fundamental-analysis.ts";
+import { authoredTradingBacktestingLessons } from "./authored-trading-backtesting.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
 import { authoredPaymentsCardFundamentalsLessons } from "./authored-payments-card-fundamentals.ts";
@@ -418,6 +421,9 @@ const authoredLessons = new Map(
     ...authoredTradingRiskCompletionLessons,
     ...authoredTradingPsychologyLessons,
     ...authoredTradingForexLessons,
+    ...authoredTradingIndicesCommoditiesLessons,
+    ...authoredTradingFundamentalAnalysisLessons,
+    ...authoredTradingBacktestingLessons,
     ...authoredTradingMarginCallTranslations,
     ...authoredPaymentsCardFundamentalsLessons,
     authoredVirtualCardOperationsLesson,

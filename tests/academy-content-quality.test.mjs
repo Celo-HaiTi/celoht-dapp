@@ -12,19 +12,19 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(report.lessonsPerLanguage, 3600);
 
   for (const language of ["ht", "en", "es", "fr", "pt-BR"]) {
-    const authoredLessons = language === "en" ? 425 : ["ht", "es"].includes(language) ? 7 : 6;
-    const lessonsWithExamples = language === "en" ? 425 : authoredLessons;
+    const authoredLessons = language === "en" ? 605 : ["ht", "es"].includes(language) ? 7 : 6;
+    const lessonsWithExamples = language === "en" ? 605 : authoredLessons;
     assert.equal(report.languages[language].lessonsInspected, 3600);
     assert.equal(report.languages[language].lessonsBelowMinimum, 3600 - authoredLessons);
     assert.equal(
       report.languages[language].pagesBelowMinimum,
-      language === "en" ? 15975 : 18000 - authoredLessons * 5,
+      language === "en" ? 15075 : 18000 - authoredLessons * 5,
     );
     assert.equal(report.languages[language].lessonsMissingExamples, 3600 - lessonsWithExamples);
     assert.equal(report.languages[language].lessonsBelowAssessmentMinimum, 3600 - authoredLessons);
     assert.equal(
       report.languages[language].lessonsMissingReferences,
-      language === "en" ? 3233 : 3600 - authoredLessons,
+      language === "en" ? 3053 : 3600 - authoredLessons,
     );
     assert.equal(report.languages[language].pagesWithoutEditorialApproval, 18000);
     assert.equal(report.languages[language].coursesWithCompleteTranslation, 0);
@@ -73,7 +73,14 @@ test("content audit checks all catalog courses and blocks incomplete publication
   assert.equal(marketFoundationsAudit.languages.en.lessonsBelowMinimum, 0);
   assert.equal(marketFoundationsAudit.languages.en.pagesBelowMinimum, 0);
   assert.equal(marketFoundationsAudit.languages.en.lessonsMissingExamples, 0);
-  for (const courseId of ["trading-price-action", "trading-psychology", "trading-forex"]) {
+  for (const courseId of [
+    "trading-price-action",
+    "trading-psychology",
+    "trading-forex",
+    "trading-indices-commodities",
+    "trading-fundamental-analysis",
+    "trading-backtesting",
+  ]) {
     const courseAudit = report.courseAudits.find((audit) => audit.courseId === courseId);
     assert.ok(courseAudit, courseId);
     assert.equal(courseAudit.languages.en.lessonCount, 60);
