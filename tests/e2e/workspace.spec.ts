@@ -228,7 +228,7 @@ test("Card Networks first four researched lessons render and translations remain
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
-test("Virtual Card Operations distinguishes researched lessons from generated drafts", async ({ page }) => {
+test("Virtual Card Operations exposes researched content beyond its first lesson", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/payments-virtual-cards/");
   await expect(page.getByRole("heading", { name: "Virtual Card Operations" })).toBeVisible();
@@ -254,11 +254,10 @@ test("Virtual Card Operations distinguishes researched lessons from generated dr
 
   await languageSelector.selectOption("en");
   await page.getByRole("button", { name: /^2\s1\.2 virtual cards:/i }).click();
-  await expect(page.getByText(/This lesson does not yet have lesson-specific researched content/i)).toBeVisible();
-  await expect(page.getByRole("radio")).toHaveCount(0);
-  await expect(page.getByRole("navigation", { name: "Lesson page navigation" })).toHaveCount(0);
-  await expect(page.getByText(/This lesson focuses on/i)).toHaveCount(0);
-  await expect(page.getByText(/Worked case: A learner assessing/i)).toHaveCount(0);
+  await expect(page.locator(".lesson-page-title")).toHaveText("Set the protocol boundary");
+  await expect(page.getByText(/A virtual card is a digitally represented card credential/i).first()).toBeVisible();
+  await expect(page.getByText(/This lesson does not yet have lesson-specific researched content/i)).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Lesson page navigation" }).getByRole("button")).toHaveCount(5);
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(mobileWidth).toBeLessThanOrEqual(390);
