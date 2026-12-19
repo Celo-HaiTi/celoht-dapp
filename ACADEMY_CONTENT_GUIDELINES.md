@@ -3,7 +3,7 @@
 ## Canonical structure
 
 - One catalog contains 60 courses and 12 categories.
-- One course contains 12 chapters and 60 lesson positions.
+- The catalog contains 3,640 lesson positions: 59 courses have 12 chapters and 60 lessons; Blockchain and Cryptocurrency Foundations has 20 chapters and 100 lessons.
 - One chapter contains five distinct lessons.
 - Supported language identifiers are `ht`, `en`, `es`, `fr`, and `pt-BR`.
 
@@ -28,4 +28,6 @@ Use primary official sources or recognized academic publications. Include title,
 
 ## Editorial lifecycle
 
-Use `DRAFT`, `IN_PROGRESS`, `TRANSLATION_PENDING`, `ACADEMIC_REVIEW`, `VERIFIED`, and `PUBLISHED`. AI-assisted drafting may begin at `DRAFT` or `IN_PROGRESS`, but never implies review or verification.
+The required lifecycle is Draft → Research Completed → Linguistic Review → Academic Review → Approved → Published → Archived. Each language edition requires its own review record and approval. A generated or template-expanded edition remains a draft until an authorized reviewer records evidence-based approval.
+
+The current frontend lifecycle and browser-stored review model do not yet implement this complete workflow. Existing `authored` registry labels and `research_completed` page states are not proof of human authorship, completed research, or academic approval. See the dated audit report for measured gaps.

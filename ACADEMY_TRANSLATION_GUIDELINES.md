@@ -20,7 +20,7 @@ Preserve technical, legal, financial, and scientific meaning. Haitian Creole mus
 
 A language is complete only when:
 
-- all 60 lesson positions per course exist;
+- every lesson position in the catalog exists (60 lessons in 59 courses and 100 in Blockchain and Cryptocurrency Foundations);
 - lesson structure matches the canonical lesson;
 - exercises and assessments are translated;
 - correct answers and explanations remain valid;

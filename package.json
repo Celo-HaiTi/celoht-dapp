@@ -18,6 +18,7 @@
     "guard:mock-data": "node scripts/check-no-mock-data.mjs",
     "contracts:sync": "node scripts/sync-contracts.mjs --check",
     "contracts:sync-abis": "node scripts/sync-contracts.mjs",
+    "academy:audit": "node --experimental-strip-types scripts/generate-academy-audit.mjs",
     "test": "node --experimental-strip-types --test tests/*.mjs"
   },
   "dependencies": {
