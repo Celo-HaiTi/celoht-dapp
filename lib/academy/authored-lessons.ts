@@ -23,8 +23,11 @@ import { authoredMarketIntegrityLessons } from "./authored-market-integrity.ts";
 import { authoredMarketCaseAnalysisLessons } from "./authored-market-case-analysis.ts";
 import { authoredTechnicalAnalysisFoundationsLessons } from "./authored-technical-analysis-foundations.ts";
 import { authoredTechnicalAnalysisCompletionLessons } from "./authored-technical-analysis-completion.ts";
+import { authoredTradingPriceActionLessons } from "./authored-trading-price-action.ts";
 import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
 import { authoredTradingRiskCompletionLessons } from "./authored-trading-risk-completion.ts";
+import { authoredTradingPsychologyLessons } from "./authored-trading-psychology.ts";
+import { authoredTradingForexLessons } from "./authored-trading-forex.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
 import { authoredPaymentsCardFundamentalsLessons } from "./authored-payments-card-fundamentals.ts";
@@ -408,10 +411,13 @@ const authoredLessons = new Map(
     ...authoredMarketCaseAnalysisLessons,
     ...authoredTechnicalAnalysisFoundationsLessons,
     ...authoredTechnicalAnalysisCompletionLessons,
+    ...authoredTradingPriceActionLessons,
     authoredTradingRiskLesson,
     authoredTradingMarginCallLesson,
     ...authoredTradingRiskTranslations,
     ...authoredTradingRiskCompletionLessons,
+    ...authoredTradingPsychologyLessons,
+    ...authoredTradingForexLessons,
     ...authoredTradingMarginCallTranslations,
     ...authoredPaymentsCardFundamentalsLessons,
     authoredVirtualCardOperationsLesson,
