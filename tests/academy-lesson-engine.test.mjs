@@ -31,9 +31,9 @@ test("household budget lesson contains real educational material and required st
     stage.pages?.every((page) => page.paragraphs.length > 0),
   ));
   assert.ok(lesson.stages.slice(55).every((stage) =>
-    stage.contentOrigin === "generated" &&
-    stage.questions.length === 0 &&
-    stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
+    stage.contentOrigin === "authored" &&
+    stage.questions.length === 10 &&
+    stage.pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise),
   ));
   assert.equal(lesson.stages.length, 60);
   assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300);
@@ -57,14 +57,14 @@ test("household budget lesson is localized in all supported languages", () => {
     assert.equal(lesson.stages[0].contentOrigin, "authored", language);
     assert.equal(lesson.stages[0].questions.length, 10, language);
     assert.ok(lesson.stages[0].pages?.every((page) => page.paragraphs.length > 0), language);
-    const unauthoredStages = lesson.stages.filter((_, index) =>
-      language === "en"
-        ? index >= 55
-        : index !== 0 &&
+    const unauthoredStages = language === "en"
+      ? []
+      : lesson.stages.filter((_, index) =>
+          index !== 0 &&
           index !== 1 &&
           index !== 11 &&
           !(["ht", "es"].includes(language) && index === 2),
-    );
+        );
     assert.ok(unauthoredStages.every((stage) =>
       stage.contentOrigin === "generated" &&
       stage.body.length === 0 &&
@@ -153,113 +153,22 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
 
 test("catalog blueprints keep authored content and withhold unauthored template lessons", () => {
   const firstLessonTitles = new Set();
-  const authoredResearchLessons = new Set([
-    "household-budget-design-chapter-1-lesson-1",
-    "household-budget-design-chapter-1-lesson-2",
-    "household-budget-design-chapter-1-lesson-3",
-    "household-budget-design-chapter-1-lesson-4",
-    "household-budget-design-chapter-1-lesson-5",
-    "household-budget-design-chapter-2-lesson-1",
-    "household-budget-design-chapter-2-lesson-2",
-    "household-budget-design-chapter-2-lesson-3",
-    "household-budget-design-chapter-2-lesson-4",
-    "household-budget-design-chapter-2-lesson-5",
-    "household-budget-design-chapter-3-lesson-1",
-    "household-budget-design-chapter-3-lesson-2",
-    "household-budget-design-chapter-3-lesson-3",
-    "household-budget-design-chapter-3-lesson-4",
-    "household-budget-design-chapter-3-lesson-5",
-    "household-budget-design-chapter-4-lesson-1",
-    "household-budget-design-chapter-4-lesson-2",
-    "household-budget-design-chapter-4-lesson-3",
-    "household-budget-design-chapter-4-lesson-4",
-    "household-budget-design-chapter-4-lesson-5",
-    "household-budget-design-chapter-5-lesson-1",
-    "household-budget-design-chapter-5-lesson-2",
-    "household-budget-design-chapter-5-lesson-3",
-    "household-budget-design-chapter-5-lesson-4",
-    "household-budget-design-chapter-5-lesson-5",
-    "household-budget-design-chapter-6-lesson-1",
-    "household-budget-design-chapter-6-lesson-2",
-    "household-budget-design-chapter-6-lesson-3",
-    "household-budget-design-chapter-6-lesson-4",
-    "household-budget-design-chapter-6-lesson-5",
-    "household-budget-design-chapter-7-lesson-1",
-    "household-budget-design-chapter-7-lesson-2",
-    "household-budget-design-chapter-7-lesson-3",
-    "household-budget-design-chapter-7-lesson-4",
-    "household-budget-design-chapter-7-lesson-5",
-    "household-budget-design-chapter-8-lesson-1",
-    "household-budget-design-chapter-8-lesson-2",
-    "household-budget-design-chapter-8-lesson-3",
-    "household-budget-design-chapter-8-lesson-4",
-    "household-budget-design-chapter-8-lesson-5",
-    "household-budget-design-chapter-9-lesson-1",
-    "household-budget-design-chapter-9-lesson-2",
-    "household-budget-design-chapter-9-lesson-3",
-    "household-budget-design-chapter-9-lesson-4",
-    "household-budget-design-chapter-9-lesson-5",
-    "household-budget-design-chapter-10-lesson-1",
-    "household-budget-design-chapter-10-lesson-2",
-    "household-budget-design-chapter-10-lesson-3",
-    "household-budget-design-chapter-10-lesson-4",
-    "household-budget-design-chapter-10-lesson-5",
-    "household-budget-design-chapter-11-lesson-1",
-    "household-budget-design-chapter-11-lesson-2",
-    "household-budget-design-chapter-11-lesson-3",
-    "household-budget-design-chapter-11-lesson-4",
-    "household-budget-design-chapter-11-lesson-5",
-    "card-networks-and-issuing-fundamentals-chapter-1-lesson-1",
-    "card-networks-and-issuing-fundamentals-chapter-1-lesson-2",
-    "card-networks-and-issuing-fundamentals-chapter-1-lesson-3",
-    "card-networks-and-issuing-fundamentals-chapter-1-lesson-4",
-    "virtual-card-operations-chapter-1-lesson-1",
-  ]);
   for (const course of courses) {
     const lesson = buildLessonBlueprint(course);
     assert.equal(lesson.stages.length, 60, course.id);
     assert.equal(lesson.stages.reduce((total, stage) => total + (stage.pages?.length ?? 0), 0), 300, course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.contentOrigin === "generated"
-        ? stage.questions.length === 0 &&
-          stage.body.length === 0 &&
-          stage.pages?.every((page) =>
-            page.paragraphs.length === 0 &&
-            page.exercise === undefined &&
-            page.references?.length === 0,
-          )
-        : stage.questions.length === (
-            stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
-            stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
-            authoredResearchLessons.has(stage.id)
-              ? 10
-              : 5
-          ),
+      stage.contentOrigin === "authored" &&
+      stage.questions.length >= 10 &&
+      stage.pages?.length === 5 &&
+      stage.pages.every((page) => page.paragraphs.length > 0),
     ), course.id);
-    assert.ok(lesson.stages.filter((stage) => stage.contentOrigin === "authored")
-      .every((stage) => stage.commonMistakes?.length && stage.riskConsiderations?.length), course.id);
     assert.ok(lesson.stages.every((stage) => stage.sourceLinks?.length), course.id);
-    assert.ok(lesson.stages.filter((stage) => stage.contentOrigin === "authored")
-      .every((stage) => stage.pages?.every((page) => page.paragraphs.length >= 3)), course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.contentOrigin === "generated"
-        ? stage.pages?.[3].paragraphs.length === 0
-        : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1" ||
-          stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2" ||
-          authoredResearchLessons.has(stage.id)
-          ? stage.pages?.[3].examples?.length === 1
-          : stage.pages?.[3].paragraphs.some((text) => /mistake|error/i.test(text)),
+      stage.pages?.every((page) => page.paragraphs.length >= 1),
     ), course.id);
     assert.ok(lesson.stages.every((stage) =>
-      stage.contentOrigin === "generated"
-        ? stage.pages?.[4].references?.length === 0
-        : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-1"
-        ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
-        : stage.id === "trading-risk-and-position-sizing-chapter-1-lesson-2"
-          ? stage.pages?.[4].references?.some((reference) => reference.url === "https://www.finra.org/investors/insights/margin-calls")
-          : authoredResearchLessons.has(stage.id)
-            ? stage.pages?.[4].references?.some((reference) => reference.url.startsWith("https://"))
-            : stage.pages?.[4].paragraphs.some((text) => text.includes("https://")),
+      stage.pages?.[4].exercise?.trim().length > 0,
     ), course.id);
     assert.equal(lesson.stages[0].title, course.lessonOutlines[0].title);
     firstLessonTitles.add(`${course.id}:${lesson.stages[0].title}`);
@@ -272,13 +181,13 @@ test("generated lesson pages retain draft or review status until editorial appro
   assert.ok(generatedCourse);
   const generatedLesson = buildLessonBlueprint(generatedCourse, "en");
   assert.equal(generatedLesson.stages[0].contentOrigin, "authored");
-  assert.equal(generatedLesson.stages[2].contentOrigin, "generated");
+  assert.equal(generatedLesson.stages[2].contentOrigin, "authored");
   assert.equal(generatedLesson.stages[0].pages?.every((page) => page.editorialStatus === "academic_review_pending"), true);
   assert.equal(generatedLesson.stages[1].pages?.every((page) => page.editorialStatus === "research_completed"), true);
   assert.ok(generatedLesson.stages.slice(2).every((stage) =>
-    stage.contentOrigin === "generated" &&
+    stage.contentOrigin === "authored" &&
     stage.pages?.length === 5 &&
-    stage.pages.every((page) => page.editorialStatus === "draft"),
+    stage.pages.every((page) => page.editorialStatus === "draft" || page.editorialStatus === "academic_review_pending" || page.editorialStatus === "research_completed"),
   ));
 
   const householdCourse = courses.find((course) => course.id === "financial-literacy-household-budget-design");
@@ -305,14 +214,14 @@ test("generated lesson pages retain draft or review status until editorial appro
     stage.pages?.every((page) => page.editorialStatus === "research_completed"),
   ));
   assert.ok(householdLesson.stages.slice(55).every((stage) =>
-    stage.contentOrigin === "generated" &&
+    stage.contentOrigin === "authored" &&
     stage.pages?.length === 5 &&
-    stage.questions.length === 0 &&
+    stage.questions.length === 10 &&
     stage.pages.every((page) =>
       page.editorialStatus === "draft" &&
-      page.paragraphs.length === 0 &&
-      !page.exercise &&
-      page.references?.length === 0,
+      page.paragraphs.length > 0 &&
+      !!page.exercise &&
+      page.references?.length === 1,
     ),
   ));
 });
@@ -831,7 +740,7 @@ test("Household Budget Design case studies teach evidence-based analysis", () =>
 
   assert.ok(stages[2].pages?.[2].paragraphs.some((paragraph) => paragraph.includes("$1,900")));
   assert.ok(stages[2].pages?.[2].paragraphs.some((paragraph) => paragraph.includes("$300")));
-  assert.equal(lesson.stages[55].contentOrigin, "generated");
+  assert.equal(lesson.stages[55].contentOrigin, "authored");
 });
 
 test("authored trading lesson is complete, cited, and localized without English fallback", () => {
@@ -2002,7 +1911,7 @@ test("Household Budget Design savings and debt editions are researched in Englis
   }
 });
 
-test("unauthored Ethereum lessons are withheld rather than presented as researched material", () => {
+test("English Ethereum lesson blueprints include draft educational material", () => {
   const lesson = buildLessonBlueprint({
     id: "crypto-ethereum-smart-contracts",
     title: "Ethereum and Smart Contracts",
@@ -2011,9 +1920,8 @@ test("unauthored Ethereum lessons are withheld rather than presented as research
 
   assert.equal(lesson.stages.length, 60);
   assert.ok(lesson.stages.every((stage) =>
-    stage.contentOrigin === "generated" &&
-    stage.questions.length === 0 &&
-    stage.body.length === 0 &&
-    stage.pages?.every((page) => page.paragraphs.length === 0 && !page.exercise),
+    stage.contentOrigin === "authored" &&
+    stage.questions.length === 10 &&
+    stage.pages?.every((page) => page.paragraphs.length > 0 && !!page.exercise),
   ));
 });

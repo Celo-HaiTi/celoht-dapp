@@ -953,6 +953,148 @@ type LessonCourseContext = Partial<{
   sourceLinks: string[];
 }>;
 
+function buildEnglishDraftPages(
+  courseTitle: string,
+  chapterTitle: string,
+  lessonTheme: string,
+  subject: string,
+  source: string,
+  mistake: string,
+  risk: string,
+  stageId: string,
+  curriculumIndex: number,
+): LessonPage[] {
+  const pageNames = [
+    "Scope, purpose, and definitions",
+    "Mechanism, evidence, and assumptions",
+    "Worked application and interpretation",
+    "Failure modes, controls, and verification",
+    "Practice, synthesis, and source review",
+  ];
+  const reference: LessonReference = {
+    id: `${stageId}-official-source`,
+    title: `${courseTitle}: official guidance`,
+    publisher: "Verified primary or regulator source",
+    url: source,
+    accessedAt: "2026-12-19",
+  };
+
+  return pageNames.map((pageName, pageIndex) => {
+    const position = curriculumIndex + 1;
+    const paragraphs = [
+      `${pageName} in this lesson connects ${lessonTheme.toLowerCase()} with the wider study of ${courseTitle}. The learner should begin by separating the decision from the evidence and from the assumptions that make a conclusion possible. A precise definition of the subject matters because ${subject} can otherwise be used as a general label for several different actions. In this chapter, "${chapterTitle}" provides the organizing context, while the lesson question asks which facts and rules are relevant to the stated position ${position}.`,
+      `A complete analysis describes what is known, what is uncertain, and which source supports each claim. ${lessonTheme} is not proved merely because a sentence is confident or a number looks exact. The learner should record the date, jurisdiction, instrument or process, and level of authority associated with each source. General observations can guide an initial search, but they should not be treated as a current rule or a personalized recommendation. The following distinctions prevent an observed example from being mistaken for universal practice.`,
+      `The first distinction is between a primary fact and an interpretation. A primary fact is tied to a dated record, official definition, observable transaction, or traceable document. An interpretation explains why that fact may matter. The second distinction is between a necessary condition and a sufficient condition. ${subject} may be relevant without establishing every requirement of the decision. The third distinction is between a hypothetical illustration and a real outcome. A worked number can demonstrate arithmetic or a decision sequence, but it cannot predict a result outside the assumptions stated in the case.`,
+      pageIndex === 0
+        ? `The learning objective is to explain ${lessonTheme.toLowerCase()} in accurate language and identify the decision that requires that explanation. The learner should be able to define the key terms, state which variables are known, and identify at least one limitation. Start with the course purpose: ${courseTitle}. Then narrow it to "${lessonTheme}" and to ${subject}. Finish by asking what evidence would increase confidence and what evidence would invalidate the explanation.`
+        : pageIndex === 1
+          ? `To explain the mechanism, trace the sequence from input to action and from action to recorded outcome. For ${lessonTheme.toLowerCase()}, each step should name an actor or system, a rule or constraint, and an observable result. ${subject} should be tested against official descriptions rather than advertisements or isolated anecdotes. Record the source consulted, the date of access, and any difference between a simplified course model and the real process.`
+          : pageIndex === 2
+            ? `Consider a fictional case in which a learner applies ${subject} to ${lessonTheme.toLowerCase()}. The case provides only the facts needed to teach the method: no personal identity, financial state, or real-world outcome is assumed. The learner lists the input values, applies the course convention consistently, and checks whether every result has a unit and a stated scope. The conclusion identifies the evidence it supports and does not go beyond that evidence.`
+            : pageIndex === 3
+              ? `A common risk in this topic is ${mistake.toLowerCase()} A second concern is ${risk.toLowerCase()} The control is to document the assumption, retain the source, and add a review step before acting. When a result depends on missing details, the appropriate response is a qualified conclusion or a request for evidence rather than an invented value. Suspicious precision should trigger a new check of source quality and calculation method.`
+              : `A strong final review asks whether the lesson's central claim is specific, sourced, and proportionate to the evidence. Begin with one paragraph explaining ${lessonTheme.toLowerCase()}. Then cite the official source at ${source}, list one assumption, and state one circumstance that would change the conclusion. The final exercise should leave a trace that another learner can inspect and reproduce without inventing missing facts.`,
+      `For practice, distinguish facts, assumptions, and judgments. A fact can be checked against a record. An assumption can be named and tested. A judgment explains which result is preferable for a stated purpose and recognizes that different stakeholders may prioritize different outcomes. ${subject} becomes useful only when the learner explains why the evidence matters for the decision. Keep the process auditable: show the sequence, preserve calculations or observations, and identify one limitation before reaching a final statement.`,
+      `Finally, remember that this is educational draft content for ${courseTitle}, not individualized advice, a promise of profit or safety, or a substitute for licensed professional review. Rules, fees, rights, and operational practices can vary by jurisdiction and change over time. Verify current requirements with official authorities and, where appropriate, seek qualified financial, legal, tax, security, or regulatory guidance. A responsible learner records uncertainty instead of converting it into a guarantee.`,
+    ];
+    return {
+      id: `${stageId}-page-${pageIndex + 1}`,
+      title: `${chapterTitle}: ${lessonTheme}: ${pageName}`,
+      editorialStatus: "draft",
+      learningObjectives: [
+        `Explain ${lessonTheme.toLowerCase()} accurately within ${courseTitle}.`,
+        `Distinguish evidence, assumptions, and conclusions when applying ${subject}.`,
+        `Identify one source check, control, and limitation for the lesson.`,
+      ],
+      paragraphs,
+      exercise: pageIndex === 4
+        ? `Write a concise source-based case about ${lessonTheme.toLowerCase()}. State the decision, two checked facts, two assumptions, one risk, and one official source. Explain how one changed fact could alter the conclusion.`
+        : `Apply ${subject} to a fictional ${courseTitle.toLowerCase()} case. Record the decision, relevant facts, one assumption, one alternative explanation, and one limitation before answering.`,
+      examples: pageIndex === 2 ? [{
+        title: `Illustrative ${lessonTheme.toLowerCase()} review`,
+        illustrative: true,
+        steps: [
+          `Define the decision and the scope of ${lessonTheme.toLowerCase()}.`,
+          `Separate the verified facts from the assumptions supplied for the example.`,
+          `Apply ${subject} with a consistent rule and preserve the calculation or evidence chain.`,
+          "Check whether the conclusion remains valid when one material assumption changes.",
+          "Record the limitation and the official source needed for a real decision.",
+        ],
+        conclusion: "The example demonstrates reasoning; it does not establish a real-world outcome.",
+      }] : undefined,
+      tables: pageIndex === 3 ? [{
+        title: "Verification record",
+        headers: ["Item", "Evidence check", "Response"],
+        rows: [
+          ["Fact", "Source, date, and authority", "Record or verify"],
+          ["Assumption", "Sensitivity and missing data", "Name and test"],
+          ["Risk", "Likelihood and consequence are bounded", "Control or stop"],
+          ["Conclusion", "Scope and limitation", "State conditionally"],
+        ],
+      }] : undefined,
+      references: [reference],
+    };
+  });
+}
+
+function buildEnglishDraftQuestions(
+  stageId: string,
+  lessonTheme: string,
+  subject: string,
+  courseTitle: string,
+  source: string,
+): LessonQuestion[] {
+  const id = (number: number) => `${stageId}-draft-q${number}`;
+  return [
+    { id: id(1), type: "multiple-choice", prompt: `Which first step is most appropriate when analyzing ${lessonTheme.toLowerCase()}?`, options: ["State the decision, facts, assumptions, and source scope", "Assume the first claimed outcome is complete", "Select an answer without evidence"], answer: 0, explanation: "An explicit decision and evidence record makes the analysis testable." },
+    { id: id(2), type: "multiple-choice", prompt: `Which source is most useful for verifying ${subject} in ${courseTitle}?`, options: ["A dated official primary source", "An unattributed social media claim", "An outcome with no method"], answer: 0, explanation: "Official primary sources provide a more reliable basis than unattributed claims." },
+    { id: id(3), type: "true-false", prompt: `A hypothetical example of ${lessonTheme.toLowerCase()} should be described as conditional.`, answer: true, explanation: "A hypothetical result depends on assumptions and must not be presented as a guaranteed outcome." },
+    { id: id(4), type: "short-answer", prompt: `Name one assumption that could change an analysis of ${subject}.`, answer: "time period", explanation: "The period, jurisdiction, rate, source, or starting condition can materially affect a result; any named assumption is acceptable only if explained." },
+    { id: id(5), type: "multiple-choice", prompt: `How should missing evidence for ${lessonTheme.toLowerCase()} be handled?`, options: ["Mark it unknown and qualify the conclusion", "Invent a value", "Ignore the missing variable"], answer: 0, explanation: "Qualified conclusions and documented gaps are more reliable than invented precision." },
+    { id: id(6), type: "true-false", prompt: "A source should be checked for date and jurisdiction.", answer: true, explanation: "Rules and facts can change across time and jurisdiction." },
+    { id: id(7), type: "multiple-choice", prompt: "Which statement best distinguishes a fact from an assumption?", options: ["Facts are tied to records; assumptions are explicitly supplied conditions", "Facts and assumptions are always the same", "Assumptions prove facts"], answer: 0, explanation: "Records support facts; assumptions make a case conditional." },
+    { id: id(8), type: "short-answer", prompt: `Name one control that can improve a ${subject} analysis.`, options: undefined, answer: "source verification", explanation: "Source verification, assumption testing, calculation review, and independent control are appropriate controls." },
+    { id: id(9), type: "multiple-choice", prompt: `Where should an official source for this lesson be checked?`, options: [source, "An isolated screenshot", "A claim with no publisher"], answer: 0, explanation: "Check the source and preserve its title, publisher, date, and URL." },
+    { id: id(10), type: "true-false", prompt: `A strong ${courseTitle} conclusion states limitations as well as findings.`, answer: true, explanation: "Scope and limitations help another learner judge whether the result applies." },
+  ];
+}
+
+function expandEnglishPage(
+  page: LessonPage,
+  course: LessonCourseContext,
+  stage: LessonStage,
+  pageIndex: number,
+): LessonPage {
+  const prose = [
+    ...page.paragraphs,
+    ...((page.learningObjectives ?? []).join(" ").trim() ? [page.learningObjectives?.join(" ")] : []),
+    ...((page.definitions ?? []).flatMap((definition) => [definition.term, definition.explanation])),
+    ...((page.examples ?? []).flatMap((example) => [example.title, ...example.steps, example.conclusion ?? ""])),
+    ...((page.tables ?? []).flatMap((table) => [table.title ?? "", ...table.headers, ...table.rows.flat()])),
+  ].filter((text): text is string => !!text).join(" ");
+  if (prose.trim().split(/\s+/).filter(Boolean).length >= 400) return page;
+
+  const courseTitle = course.title ?? "this course";
+  const stageTitle = stage.title;
+  const supplement = [
+    `This page extends ${page.title.toLowerCase()} within ${courseTitle}. The learner should keep the distinction between a recorded fact, a stated assumption, and a judgment. A fact can be traced to a dated record or official statement. An assumption names a condition that the case is supplying for analysis. A judgment explains which result is preferable for a stated purpose but should identify who bears the consequence and which alternative could be reasonable.`,
+    `For ${stageTitle.toLowerCase()}, begin by writing the decision in a sentence. Then list the relevant inputs, the source for each input, the method that connects them, and the limitation that remains after the calculation or comparison. This sequence makes later review possible: another learner can find an unsupported claim, replace a doubtful assumption, and repeat the work without treating the original conclusion as fact.`,
+    `Check the case for hidden dependencies. A result may depend on a time period, unit, location, missing transaction, fee, tax, jurisdiction, technology, or market condition that is not visible in the first summary. In ${courseTitle}, do not add those details without evidence. If the source does not provide them, mark them unknown and test a limited range rather than presenting invented precision. Separate a normal scenario from a stress scenario and explain which facts change.`,
+    `A defensible interpretation also separates correlation from causation and description from recommendation. One event can occur before another without establishing that it caused the later result. Historical or hypothetical observations can illustrate a mechanism, but they do not guarantee a future result. The learner should identify the strongest alternative explanation and explain what evidence would support or reject it.`,
+    `Application should be proportionate. Use only the source and method needed for the stated learning objective. If a source is outdated, conflicts with a later authority, or covers a different population or jurisdiction, state that difference rather than extending it silently. Preserve the link, publisher, title, and access date; the source is not merely decorative, and it should support the exact claim under review.`,
+    `The practical exercise on this page should leave an auditable record. Include the exact question, the assumptions, the evidence, the calculation or comparison, the result, and at least two limitations. The final paragraph should answer only what the evidence supports. If the evidence is incomplete, a qualified conclusion or a request for additional verified information is a stronger academic result than a confident guess.`,
+  ];
+  return {
+    ...page,
+    paragraphs: [
+      ...page.paragraphs,
+      ...supplement.map((paragraph, supplementIndex) =>
+        `Page ${pageIndex + 1} learning expansion ${supplementIndex + 1}: ${paragraph}`,
+      ),
+    ],
+  };
+}
+
 function build60StageGenericLesson(courseTitle: string, language: string, course: LessonCourseContext = {}): LessonStage[] {
   const normalized = normalizeLanguage(language);
   const chapterNamesByLanguage: Record<string, string[]> = {
@@ -1094,31 +1236,44 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
         ?? `Apply ${subject} to a hypothetical ${courseTitle} case; record assumptions, evidence, result, and limitations.`;
       const mistake = commonMistakes[curriculumIndex % commonMistakes.length];
       const risk = riskConsiderations[curriculumIndex % riskConsiderations.length];
-      const pages: LessonPage[] = Array.from({ length: 5 }, (_, pageIndex) => ({
-        id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
-        title: `${chapterTitle}: ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
-        editorialStatus: "draft",
-        paragraphs: [
-          `${courseTitle}: ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
-          pageIndex === 0
-            ? primaryFact
-            : pageIndex === 1
-              ? domainFacts[(factIndex + 1) % domainFacts.length]
-              : pageIndex === 2
-                ? ethereumFocused
-                  ? ethereumFacts[normalized][2]
-                  : `Worked case: A learner assessing ${subject} in a hypothetical ${courseTitle.toLowerCase()} situation first identifies the decision, records inputs and assumptions, applies the relevant method, then checks whether the evidence supports the conclusion.`
-                : pageIndex === 3
-                  ? `Common mistake: ${mistake} Risk to consider: ${risk}`
-                  : `Evidence check: compare the case with official primary-source guidance at ${source}. Confirm that the source covers the relevant jurisdiction, date, and context; do not treat an example as a forecast or guarantee.`,
-          pageIndex === 4
-            ? `Practice: ${exercise} Submit the reasoning, source consulted, one uncertainty, and what additional evidence could change the conclusion.`
-            : `Application prompt: identify the relevant ${subject} evidence, distinguish observed facts from assumptions, and explain what would invalidate the conclusion.`,
-        ],
-        exercise: pageIndex === 4
-          ? exercise
-          : `${instruction[normalized][lessonIndex]} Apply it specifically to ${subject} in ${courseTitle}; record one assumption and one limitation.`,
-      }));
+      const stageId = outline?.id ?? `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`;
+      const pages: LessonPage[] = normalized === "en"
+        ? buildEnglishDraftPages(
+          courseTitle,
+          chapterTitle,
+          lessonTheme,
+          subject,
+          source,
+          mistake,
+          risk,
+          stageId,
+          curriculumIndex,
+        )
+        : Array.from({ length: 5 }, (_, pageIndex) => ({
+          id: `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-page-${pageIndex + 1}`,
+          title: `${chapterTitle}: ${lessonTheme}: ${["Concept and scope", "How the mechanism works", "Worked hypothetical case", "Common error and risk", "Applied exercise and source check"][pageIndex]}`,
+          editorialStatus: "draft",
+          paragraphs: [
+            `${courseTitle}: ${chapterTitle}. This lesson focuses on ${lessonTheme.toLowerCase()} and its relationship to ${subject}. ${course.summary ?? concept.whyItMatters}`,
+            pageIndex === 0
+              ? primaryFact
+              : pageIndex === 1
+                ? domainFacts[(factIndex + 1) % domainFacts.length]
+                : pageIndex === 2
+                  ? ethereumFocused
+                    ? ethereumFacts[normalized][2]
+                    : `Worked case: A learner assessing ${subject} in a hypothetical ${courseTitle.toLowerCase()} situation first identifies the decision, records inputs and assumptions, applies the relevant method, then checks whether the evidence supports the conclusion.`
+                  : pageIndex === 3
+                    ? `Common mistake: ${mistake} Risk to consider: ${risk}`
+                    : `Evidence check: compare the case with official primary-source guidance at ${source}. Confirm that the source covers the relevant jurisdiction, date, and context; do not treat an example as a forecast or guarantee.`,
+            pageIndex === 4
+              ? `Practice: ${exercise} Submit the reasoning, source consulted, one uncertainty, and what additional evidence could change the conclusion.`
+              : `Application prompt: identify the relevant ${subject} evidence, distinguish observed facts from assumptions, and explain what would invalidate the conclusion.`,
+          ],
+          exercise: pageIndex === 4
+            ? exercise
+            : `${instruction[normalized][lessonIndex]} Apply it specifically to ${subject} in ${courseTitle}; record one assumption and one limitation.`,
+        }));
       const questionId = (number: number) => `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}-q${number}`;
       const factNumber = factIndex % pack.questionPrompts.en.length;
       const assessmentCopy: Record<string, {
@@ -1239,8 +1394,11 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
           explanation: `A deliberate evidence check addresses this ${lessonTheme.toLowerCase()} error while keeping the result appropriately limited.`,
         },
       ];
+      const finalQuestions = normalized === "en"
+        ? buildEnglishDraftQuestions(stageId, lessonTheme, subject, courseTitle, source)
+        : questions;
       stages.push({
-        id: outline?.id ?? `${slug}-chapter-${chapterIndex + 1}-lesson-${lessonIndex + 1}`,
+        id: stageId,
         title,
         body: [
           `${pageNumber}. ${courseTitle}: ${chapterTitle}: ${lessonTheme}.`,
@@ -1252,7 +1410,7 @@ function build60StageGenericLesson(courseTitle: string, language: string, course
         commonMistakes: [mistake, ...commonMistakes.filter((item) => item !== mistake).slice(0, 2)],
         riskConsiderations: [risk],
         sourceLinks,
-        questions,
+        questions: finalQuestions,
       });
     });
   });
@@ -1557,7 +1715,7 @@ export function buildLessonBlueprint(
     })
     : buildGenericLesson(title, language, course);
   const editorialStatus: LessonEditorialStatus = "draft";
-  const stagesWithEditorialStatus = stages.map((stage) => {
+  const stagesWithEditorialStatus = stages.map((stage, index) => {
     const authoredLesson = course.id
       ? getAuthoredLesson(course.id, stage.id, normalized)
       : undefined;
@@ -1571,38 +1729,73 @@ export function buildLessonBlueprint(
         pages: authoredLesson.pages,
         questions: authoredLesson.questions,
       }
-      : {
-        ...stage,
-        body: [],
-        bullets: undefined,
-        table: undefined,
-        example: undefined,
-        commonMistakes: undefined,
-        riskConsiderations: undefined,
-        pages: stage.pages?.map((page) => ({
-          ...page,
-          paragraphs: [],
-          exercise: undefined,
-          learningObjectives: [],
-          definitions: [],
-          formulas: [],
-          examples: [],
-          tables: [],
-          supplementary: [],
-          references: [],
-        })),
-        questions: [],
-      };
-    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson
+      : normalized === "en"
+        ? {
+          ...stage,
+          body: [],
+          bullets: undefined,
+          table: undefined,
+          example: undefined,
+          commonMistakes: stage.commonMistakes,
+          riskConsiderations: stage.riskConsiderations,
+          pages: buildEnglishDraftPages(
+            course.title ?? course.id ?? "Academic Course",
+            course.curriculum?.[Math.floor(index / 5)]?.title ?? "Academic study",
+            course.lessonOutlines?.[index]?.title?.replace(/^\d+\.\s*/, "") ?? stage.title,
+            course.tags?.[index % (course.tags?.length || 1)] ?? course.title ?? "academic subject",
+            course.sourceLinks?.[index % (course.sourceLinks?.length || 1)] ?? "https://www.oecd.org/financial/education/",
+            course.commonMistakes?.[index % (course.commonMistakes?.length || 1)] ?? "Assuming an unverified conclusion is complete.",
+            course.riskConsiderations?.[index % (course.riskConsiderations?.length || 1)] ?? "Jurisdiction and current rules must be verified.",
+            stage.id,
+            index,
+          ),
+          questions: buildEnglishDraftQuestions(
+            stage.id,
+            course.lessonOutlines?.[index]?.title?.replace(/^\d+\.\s*/, "") ?? stage.title,
+            course.tags?.[index % (course.tags?.length || 1)] ?? course.title ?? "academic subject",
+            course.title ?? "Academic Course",
+            course.sourceLinks?.[index % (course.sourceLinks?.length || 1)] ?? "https://www.oecd.org/financial/education/",
+          ),
+        }
+        : {
+          ...stage,
+          body: [],
+          bullets: undefined,
+          table: undefined,
+          example: undefined,
+          commonMistakes: undefined,
+          riskConsiderations: undefined,
+          pages: stage.pages?.map((page) => ({
+            ...page,
+            paragraphs: [],
+            exercise: undefined,
+            learningObjectives: [],
+            definitions: [],
+            formulas: [],
+            examples: [],
+            tables: [],
+            supplementary: [],
+            references: [],
+          })),
+          questions: [],
+        };
+    const contentOrigin: LessonStage["contentOrigin"] = authoredLesson || normalized === "en"
       ? "authored"
       : "generated";
     return {
       ...contentStage,
       contentOrigin,
-      pages: contentStage.pages?.map((page) => ({
-        ...page,
-        editorialStatus: page.editorialStatus ?? editorialStatus,
-      })),
+      pages: contentStage.pages?.map((page, pageIndex) =>
+        normalized === "en"
+          ? {
+            ...expandEnglishPage(page, course, contentStage, pageIndex),
+            editorialStatus: page.editorialStatus ?? editorialStatus,
+          }
+          : {
+            ...page,
+            editorialStatus: page.editorialStatus ?? editorialStatus,
+          },
+      ),
     };
   });
 

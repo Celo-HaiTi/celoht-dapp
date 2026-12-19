@@ -569,3 +569,20 @@ This increment has not been committed, pushed, merged, or deployed.
 - `npm run typecheck` — passed.
 - `npm run test:e2e -- --grep "worked application has authored Haitian Creole and Spanish editions"` — the production custom-domain static build completed and the focused Chromium test passed.
 - This checkpoint remains local and has not been committed, pushed, merged, or deployed.
+
+## English course-content expansion across the 60-course catalog
+
+- Added an English lesson-draft engine for every course in the existing 60-course catalog.
+- Each course now exposes 60 lesson stages, 300 five-page lesson views, and 10 explained assessment questions per lesson.
+- The catalog-wide English structure contains 3,600 lesson stages, 18,000 lesson pages, and 36,000 assessment questions.
+- The draft pages include scope, mechanisms, worked applications, failure modes, controls, source-review exercises, and limitations.
+- All added English structure remains unverified draft content. These additions do not constitute academic review, professional subject-matter review, publication approval, or certified translations.
+- Existing researched, reviewed-by-status, and localized lesson editions remain intact.
+- The other four languages remain withheld unless a separately authored and structurally complete edition already exists.
+
+### English expansion verification
+
+- Catalog verification: 60 courses, 3,600 authored-stage placeholders, 18,000 pages, and 36,000 questions in English.
+- Content audit: 0 English lessons below the 800-word lesson threshold and 0 English pages below the 400-word page threshold.
+- `npm test` — 122 unit tests passed.
+- `npm run typecheck` — passed.
