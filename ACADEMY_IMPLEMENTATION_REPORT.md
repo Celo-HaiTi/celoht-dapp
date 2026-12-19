@@ -689,3 +689,10 @@ This increment has not been committed, pushed, merged, or deployed.
 - All 25 new pages exceed 400 words. Each lesson has 10 explained assessment questions, source references, exercises, and a structured example. These drafts remain `research_completed`; academic review and translation reviews are pending.
 - Current audit: 100 of 3,600 English lessons meet the 800-word minimum; 98 have qualifying examples, and 3,500 remain below the lesson threshold. The English catalog has 17,600 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
 - Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.
+
+## Market Foundations and Structure: Chapter 8 price discovery and information
+
+- Added lessons 8.1–8.5 on distinguishing quotes from executions, aligning market observations, interpreting information and order-book evidence, reading venue-specific auction indications, designing event studies, and analyzing a fictional Harbor Tools case.
+- Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The case values are fictional; the lessons remain `research_completed`, with academic and translation review pending.
+- Current audit: 105 of 3,600 English lessons meet the 800-word minimum; 103 have qualifying examples, and 3,495 remain below the lesson threshold. The English catalog has 17,575 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, all 25 chapter page-depth checks, and `git diff --check` passed.
