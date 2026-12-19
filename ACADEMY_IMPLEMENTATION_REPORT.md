@@ -15,24 +15,25 @@ The following values were produced directly from the current repository on 2026-
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
-| English lessons meeting the 800-word minimum | 67 |
+| English lessons meeting the 800-word minimum | 95 |
+| English lessons with a qualifying worked/practical example | 93 |
 | Lessons meeting the 800-word minimum in Haitian Creole and Spanish | 7 each |
 | Lessons meeting the 800-word minimum in French and Brazilian Portuguese | 6 each |
-| English lessons below the 800-word minimum | 3,533 |
+| English lessons below the 800-word minimum | 3,505 |
 | Lessons below the 800-word minimum in Haitian Creole and Spanish | 3,593 each |
 | Lessons below the 800-word minimum in French and Brazilian Portuguese | 3,594 each |
-| English pages below the 400-word page minimum | 17,765 |
+| English pages below the 400-word page minimum | 17,625 |
 | Pages below the 400-word page minimum in Haitian Creole and Spanish | 17,965 each |
 | Pages below the 400-word page minimum in French and Brazilian Portuguese | 17,970 each |
 
-The 67 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs with substantive editions are not published or academically certified. The remaining 3,533 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 95 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs meeting the lesson-length threshold are not published or academically certified. Two of the 95 English lessons still lack a qualifying worked/practical example. The remaining 3,505 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
-- `npm test`: 126 tests passed.
-- `npm run lint`: passed.
+- `npm test`: 136 tests passed.
+- Targeted ESLint for the new lesson modules, registry, and affected tests: passed.
 - `npm run typecheck`: passed.
-- `npm run build`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
+- `npm run build:custom-domain`: passed; 93 routes generated, including all 60 `/learn/[course]` routes.
 - Legacy `/education` and `/education/courses` routes forward to the canonical `/learn` catalog.
 - All 60 catalog records remain `in_review`.
 - The current UI clearly labels incomplete translations and pending lesson content.
@@ -62,7 +63,7 @@ This report tracks the catalog-wide content audit, publication gate, and subsequ
 | Lessons meeting the 800-word minimum | 33 English; 7 Haitian Creole; 7 Spanish; 6 French; 6 Brazilian Portuguese, each of 3,600 |
 | Courses with complete, structured academic references | 0 of 60 |
 
-Sixty-seven English lessons, seven Haitian Creole lessons, seven Spanish lessons, and six lessons in each of French and Brazilian Portuguese have five pages meeting the 400-word page threshold. The audit therefore finds 17,765 English pages, 17,965 Haitian Creole and Spanish pages, and 17,970 French and Brazilian Portuguese pages below threshold. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
+Sixty-eight English lessons, seven Haitian Creole lessons, seven Spanish lessons, and six lessons in each of French and Brazilian Portuguese have five pages meeting the 400-word page threshold. The audit therefore finds 17,760 English pages, 17,965 Haitian Creole and Spanish pages, and 17,970 French and Brazilian Portuguese pages below threshold. The audit also detects repeated paragraphs in every course and known generated-template text in 59 courses. Exact-text comparisons are not a language-detection score.
 
 ## Changes made
 
@@ -635,3 +636,49 @@ This increment has not been committed, pushed, merged, or deployed.
 - This is a page-depth correction, not academic approval. All 300 Household English pages still require documented academic review; translations and professional review remain incomplete, and 0 of 60 courses pass the publication audit.
 - Validation: 126 unit tests, targeted ESLint, typecheck, custom-domain production build (93 static routes), chapter-specific page audit, and `git diff --check` passed. No browser test was rerun for this prose-only increment.
 - These changes remain local and have not been committed, pushed, or deployed.
+
+## Market Foundations and Structure: first catalog lesson
+
+- Added the first lesson in the second catalog course, **Chapter 1, lesson 1: Definitions, scope, and decision context**. It distinguishes instruments, markets, venues, primary issuance, secondary trading, liquidity, price discovery, and the limits of introductory evidence.
+- The English edition has five substantive pages above the 400-word threshold, page exercises, an illustrative funding-flow table and case, FINRA references for stocks, bonds, and order types, and ten explained questions.
+- The lesson is marked `research_completed`, not academically reviewed. It uses U.S. securities sources as bounded examples and does not present them as rules for every jurisdiction or product. No trading recommendation is given.
+- Current audit: 68 of 3,600 English lessons meet the 800-word lesson threshold; 3,532 remain below it. The catalog has 17,760 English pages below the 400-word page threshold; 0 of 60 courses pass the publication audit.
+- Validation: 127 unit tests, targeted ESLint, typecheck, and custom-domain production build (93 static routes) passed. This increment has not been committed, pushed, or deployed.
+
+## Market Foundations and Structure: Chapter 1 complete
+
+- Authored and registered English lessons 1.1–1.5 in the first chapter: market definitions and scope, transaction and quote mechanics, a worked issuance/resale case, a practical exercise, and a knowledge check.
+- Each lesson has five source-mapped pages with at least 400 words of prose per page, ten explained questions, and relevant exercises or worked calculations. All five are catalogued as `research_completed`; academic review and translation reviews remain pending.
+- FINRA materials are cited for the U.S. securities concepts used as examples. The fictional case is explicitly illustrative; the lessons do not claim universal jurisdictional rules, guarantee execution or settlement outcomes, or provide trading recommendations.
+- Current audit at that increment: 72 of 3,600 English lessons met the 800-word minimum, 70 had a qualifying example, and 3,528 were below the lesson-length minimum. There were 17,740 English pages below the 400-word threshold; 0 of 60 courses passed the publication audit.
+- Validation at that increment: 130 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), chapter page-depth checks, and `git diff --check` passed.
+- These changes are local only; they have not been committed, pushed, or deployed.
+
+## Market Foundations and Structure: Chapter 2 complete
+
+- Added all five English lessons in Chapter 2: participant roles, transaction workflow, a worked case, a practical evidence exercise, and a knowledge check.
+- Each lesson has five pages above 400 words each, 10 explained assessment questions, relevant exercises, and FINRA source references. They remain `research_completed`; academic review and translation reviews are pending.
+- Current audit: 77 of 3,600 English lessons meet the 800-word minimum; 75 have qualifying examples, and 3,523 remain below the lesson threshold. The English catalog has 17,715 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: 131 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.
+- These changes remain local and have not been committed, pushed, or deployed.
+
+## Market Foundations and Structure: Chapter 3 venues and auctions
+
+- Added Chapter 3 lessons 3.1–3.5, covering venue models, auctions, a worked venue comparison, a practical comparison exercise, and a knowledge check. All five pages in each of the three latest lessons exceed 400 words; each has 10 explained questions, exercises, source references, and a structured example. These editions remain `research_completed`; academic review and translation reviews are pending.
+- Current audit: 82 of 3,600 English lessons meet the 800-word minimum; 80 have qualifying examples, and 3,518 remain below the lesson threshold. The English catalog has 17,690 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: 133 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.
+
+## Market Foundations and Structure: Chapter 4 instruments and contracts
+
+- Added lessons 4.1–4.5 on instrument claims, equity and debt terms, bond cash flows, source verification, and a worked Harbor Transit case. The material uses FINRA's official investor-education pages on stocks and bonds; all case values are explicitly hypothetical.
+- All 25 lesson pages exceed 400 words. Each lesson has 10 explained assessment questions, source references, exercises, and a structured example. Academic review and translation reviews remain pending.
+- Current audit: 87 of 3,600 English lessons meet the 800-word minimum; 85 have qualifying examples, and 3,513 remain below the lesson threshold. The English catalog has 17,665 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: 134 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.
+- These changes remain local and have not been committed, pushed, or deployed.
+
+## Market Foundations and Structure: Chapter 5 order types and Chapter 6 quote mechanics
+
+- Added lessons 5.1–5.5 on market and limit orders, stop and stop-limit behavior, time conditions, execution priority, partial fills, order-choice practice, and a knowledge check. Added lessons 6.1–6.3 on bid/ask quotes, spread and midpoint calculations, transaction-cost definitions, and a fictional quote-and-fill case. The material uses FINRA and NYSE references and distinguishes general mechanics from broker-specific procedures.
+- All 25 new lesson pages exceed 400 words. Each lesson has 10 explained assessment questions, source references, exercises, and a structured example. Academic review and translation reviews remain pending.
+- Current audit: 95 of 3,600 English lessons meet the 800-word minimum; 93 have qualifying examples, and 3,505 remain below the lesson threshold. The English catalog has 17,625 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.

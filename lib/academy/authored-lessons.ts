@@ -1,5 +1,18 @@
 import type { CourseTranslationStatus } from "../../courses";
 import type { LessonPage, LessonQuestion } from "./lessons.ts";
+import { authoredMarketFoundationsLesson } from "./authored-market-foundations.ts";
+import { authoredMarketFoundationsMechanismLesson } from "./authored-market-foundations-mechanism.ts";
+import { authoredMarketFoundationsWorkedCaseLesson } from "./authored-market-foundations-worked-case.ts";
+import { authoredMarketFoundationsExerciseLesson } from "./authored-market-foundations-exercise.ts";
+import { authoredMarketFoundationsKnowledgeCheckLesson } from "./authored-market-foundations-knowledge-check.ts";
+import { authoredMarketParticipantsLessons } from "./authored-market-participants.ts";
+import { authoredMarketParticipantCaseLessons } from "./authored-market-participant-cases.ts";
+import { authoredMarketVenueLessons } from "./authored-market-venues.ts";
+import { authoredMarketVenueCaseLessons } from "./authored-market-venue-cases.ts";
+import { authoredMarketInstrumentLessons } from "./authored-market-instruments.ts";
+import { authoredMarketInstrumentPracticeLessons } from "./authored-market-instrument-practice.ts";
+import { authoredMarketOrderTypeLessons } from "./authored-market-order-types.ts";
+import { authoredMarketOrderFollowupLessons } from "./authored-market-order-followup.ts";
 import { authoredTradingRiskTranslations } from "./authored-trading-risk-translations.ts";
 import { authoredTradingMarginCallLesson } from "./authored-trading-margin-call.ts";
 import { authoredTradingMarginCallTranslations } from "./authored-trading-margin-call-translations.ts";
@@ -361,6 +374,19 @@ const authoredTradingRiskLesson: AuthoredLesson = {
 
 const authoredLessons = new Map(
   [
+    authoredMarketFoundationsLesson,
+    authoredMarketFoundationsMechanismLesson,
+    authoredMarketFoundationsWorkedCaseLesson,
+    authoredMarketFoundationsExerciseLesson,
+    authoredMarketFoundationsKnowledgeCheckLesson,
+    ...authoredMarketParticipantsLessons,
+    ...authoredMarketParticipantCaseLessons,
+    ...authoredMarketVenueLessons,
+    ...authoredMarketVenueCaseLessons,
+    ...authoredMarketInstrumentLessons,
+    ...authoredMarketInstrumentPracticeLessons,
+    ...authoredMarketOrderTypeLessons,
+    ...authoredMarketOrderFollowupLessons,
     authoredTradingRiskLesson,
     authoredTradingMarginCallLesson,
     ...authoredTradingRiskTranslations,

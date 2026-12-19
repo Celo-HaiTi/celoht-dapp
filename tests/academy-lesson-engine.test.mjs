@@ -409,6 +409,267 @@ test("Household Budget Design scenario knowledge check assesses cash timing and 
   assert.equal(stage.pages?.[3].examples?.length, 1);
 });
 
+test("Market Foundations 1.1 defines markets with source-mapped substantive pages", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+    item.id === "market-foundations-and-structure-chapter-1-lesson-1",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.pages?.length, 5);
+  assert.equal(stage.questions.length, 10);
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) => reference.publisher.includes("FINRA")),
+  ));
+  assert.ok(stage.pages?.every((page) =>
+    page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+  ));
+  assert.ok(stage.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+});
+
+test("Market Foundations 1.2 explains transaction stages and quote mechanics", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+    item.id === "market-foundations-and-structure-chapter-1-lesson-2",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.pages?.length, 5);
+  assert.equal(stage.questions.length, 10);
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) => reference.title === "Order Types"),
+  ));
+  assert.ok(stage.pages?.every((page) =>
+    page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+  ));
+  assert.ok(stage.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+});
+
+test("Market Foundations 1.3 reconciles a fictional issuance and secondary trade", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+    item.id === "market-foundations-and-structure-chapter-1-lesson-3",
+  );
+  assert.ok(stage);
+  assert.equal(stage.contentOrigin, "authored");
+  assert.equal(stage.pages?.length, 5);
+  assert.equal(stage.questions.length, 10);
+  assert.ok(stage.pages?.every((page) =>
+    page.editorialStatus === "research_completed" &&
+    page.exercise?.trim() &&
+    page.references?.some((reference) => reference.title === "Bonds"),
+  ));
+  assert.ok(stage.pages?.every((page) =>
+    page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+  ));
+  assert.ok(stage.questions.every((question) =>
+    question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+  ));
+});
+
+test("Market Foundations 1.4 and 1.5 assess the case with source-mapped pages", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const lessonNumber of [4, 5]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-1-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.publisher.includes("FINRA")),
+    ));
+    assert.ok(stage.pages?.every((page) =>
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
+test("Market Foundations chapter two teaches participant roles, cases, and evidence", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const lessonNumber of [1, 2, 3, 4, 5]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-2-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 3 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.publisher.includes("FINRA")) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
+test("Market Foundations 3.1 and 3.2 explain venue models and auctions", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const lessonNumber of [1, 2]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-3-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 5 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) =>
+        reference.publisher.includes("NYSE") || reference.publisher.includes("FINRA"),
+      ) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
+test("Market Foundations 3.3–3.5 apply venue evidence to cases, comparison, and assessment", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const lessonNumber of [3, 4, 5]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-3-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 5 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) =>
+        reference.publisher.includes("NYSE") || reference.publisher.includes("FINRA"),
+      ) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
+test("Market Foundations 4.1–4.5 cover instrument claims, bond terms, and evidence practice", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const lessonNumber of [1, 2, 3, 4, 5]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-4-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 5 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.publisher.includes("FINRA")) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
+test("Market Foundations 5.1–5.3 explain order types, mechanics, and a worked case", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const lessonNumber of [1, 2, 3]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-5-lesson-${lessonNumber}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 5 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) => reference.publisher.includes("FINRA")) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
+test("Market Foundations 5.4–6.3 teach order decisions, quotes, and benchmark arithmetic", () => {
+  const course = courses.find((item) => item.id === "trading-market-foundations");
+  assert.ok(course);
+
+  for (const [chapter, lesson] of [[5, 4], [5, 5], [6, 1], [6, 2], [6, 3]]) {
+    const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
+      item.id === `market-foundations-and-structure-chapter-${chapter}-lesson-${lesson}`,
+    );
+    assert.ok(stage);
+    assert.equal(stage.contentOrigin, "authored");
+    assert.equal(stage.pages?.length, 5);
+    assert.equal(stage.questions.length, 10);
+    assert.ok(stage.pages?.every((page) =>
+      page.editorialStatus === "research_completed" &&
+      page.paragraphs.length >= 5 &&
+      page.exercise?.trim() &&
+      page.references?.some((reference) =>
+        ["FINRA", "NYSE"].some((publisher) => reference.publisher.includes(publisher)) &&
+        reference.url.startsWith("https://"),
+      ) &&
+      page.paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length >= 400,
+    ));
+    assert.ok(stage.pages?.some((page) => page.examples?.length));
+    assert.ok(stage.questions.every((question) =>
+      question.explanation.trim() && evaluateLessonAnswer(question, question.answer),
+    ));
+  }
+});
+
 test("Household Budget Design tracking foundations explain actual-versus-plan variance", () => {
   const course = courses.find((item) => item.id === "financial-literacy-household-budget-design");
   assert.ok(course);
