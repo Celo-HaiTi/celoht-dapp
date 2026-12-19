@@ -659,7 +659,7 @@ function CoursePageContent({
                 const result = results[question.id];
 
                 return (
-                  <div key={question.id} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                  <div key={question.id} className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] p-4">
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-base font-medium text-white">{question.prompt}</p>
                       {result && (
@@ -673,13 +673,13 @@ function CoursePageContent({
                       {question.type === "multiple-choice" && question.options?.map((option, optionIndex) => {
                         const optionId = `${question.id}-${optionIndex}`;
                         return (
-                          <label key={optionId} className="flex cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-black/10 px-3 py-2 text-sm text-parchment-100/70">
+                          <label key={optionId} className="flex min-w-0 cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-black/10 px-3 py-2 text-sm text-parchment-100/70">
                             <input
                               type="radio"
                               name={question.id}
                               checked={selectedValue === option}
                               onChange={() => handleAnswer(question, option)}
-                              className="h-4 w-4 accent-gold-300"
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-gold-300"
                             />
                             <span>{option}</span>
                           </label>

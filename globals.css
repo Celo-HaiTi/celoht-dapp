@@ -1043,7 +1043,7 @@ body {
 .course-reading-progress { display: flex; align-items: center; gap: 0.8rem; color: rgba(238, 242, 246, 0.56); font-size: 0.72rem; }
 .course-reading-progress-track { height: 0.3rem; flex: 1; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.11); }
 .course-reading-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f6b4f, #f5c842); }
-.lesson-reading-card { overflow: hidden; border: 1px solid rgba(248, 220, 143, 0.16); border-radius: 1.15rem; background: radial-gradient(ellipse at 92% 0%, rgba(245, 200, 66, 0.055), transparent 28rem), linear-gradient(155deg, rgba(20, 30, 50, 0.88), rgba(11, 17, 32, 0.96) 58%); padding: clamp(1.15rem, 3.5vw, 2.25rem); box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.2); }
+.lesson-reading-card { width: 100%; max-width: 100%; overflow: hidden; border: 1px solid rgba(248, 220, 143, 0.16); border-radius: 1.15rem; background: radial-gradient(ellipse at 92% 0%, rgba(245, 200, 66, 0.055), transparent 28rem), linear-gradient(155deg, rgba(20, 30, 50, 0.88), rgba(11, 17, 32, 0.96) 58%); padding: clamp(1.15rem, 3.5vw, 2.25rem); box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.2); }
 .lesson-page-progress { height: 0.22rem; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
 .lesson-page-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f6b4f, #f5c842); transition: width 180ms ease; }
 .lesson-page-navigation { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; }
@@ -1057,7 +1057,7 @@ body {
 .lesson-page-title { max-width: 34ch; line-height: 1.2; text-wrap: balance; }
 .lesson-draft-notice { border-left: 2px solid rgba(245, 200, 66, 0.65); background: rgba(245, 200, 66, 0.055); padding: 0.7rem 0.85rem; color: rgba(248, 220, 143, 0.85); font-size: 0.76rem; line-height: 1.55; }
 .lesson-block-label { color: #f8dc8f; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.lesson-prose { max-width: 74ch; color: rgba(238, 242, 246, 0.82); font-size: 1rem; line-height: 1.85; }
+.lesson-prose { width: 100%; max-width: 74ch; overflow-wrap: anywhere; color: rgba(238, 242, 246, 0.82); font-size: 1rem; line-height: 1.85; }
 .lesson-prose p + p { margin-top: 1.1rem; }
 .lesson-objectives { max-width: 74ch; border: 1px solid rgba(108, 194, 146, 0.2); border-radius: 0.85rem; background: rgba(47, 107, 79, 0.09); padding: 1rem 1.1rem; }
 .lesson-definition { max-width: 74ch; border-left: 3px solid #4c9271; border-radius: 0 0.7rem 0.7rem 0; background: rgba(47, 107, 79, 0.1); padding: 0.9rem 1rem; }

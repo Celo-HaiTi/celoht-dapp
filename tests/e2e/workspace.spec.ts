@@ -228,7 +228,7 @@ test("Card Networks first four researched lessons render and translations remain
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
-test("Virtual Card Operations shows the researched English lesson and hides unauthored editions", async ({ page }) => {
+test("Virtual Card Operations shows researched and complete English lesson drafts", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/payments-virtual-cards/");
   await expect(page.getByRole("heading", { name: "Virtual Card Operations" })).toBeVisible();
@@ -254,11 +254,12 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
 
   await languageSelector.selectOption("en");
   await page.getByRole("button", { name: /^2\s1\.2 virtual cards:/i }).click();
-  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
-  await expect(page.getByRole("radio")).toHaveCount(0);
-  await expect(page.getByRole("navigation", { name: "Lesson page navigation" })).toHaveCount(0);
+  await expect(page.locator(".lesson-page-title")).toBeVisible();
+  await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+  await expect(page.getByRole("radio").first()).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Lesson page navigation" }).getByRole("button")).toHaveCount(5);
+  await expect(page.getByText(/This lesson does not yet have lesson-specific researched content/i)).toHaveCount(0);
   await expect(page.getByText(/This lesson focuses on/i)).toHaveCount(0);
-  await expect(page.getByText(/Application prompt:/i)).toHaveCount(0);
   await expect(page.getByText(/Worked case: A learner assessing/i)).toHaveCount(0);
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -268,7 +269,7 @@ test("Virtual Card Operations shows the researched English lesson and hides unau
   expect(desktopWidth).toBeLessThanOrEqual(1440);
 });
 
-test("Household Budget Design shows authored content and withholds filler for unauthored lessons", async ({ page }) => {
+test("Household Budget Design shows complete English lesson drafts", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn/financial-literacy-household-budget-design/");
   await expect(page.getByRole("heading", { name: "Household Budget Design" })).toBeVisible();
@@ -366,8 +367,10 @@ test("Household Budget Design shows authored content and withholds filler for un
 
   await page.getByRole("button", { name: /^12\sFinal examination and project/ }).click();
   await page.getByRole("button", { name: /^56\s/ }).click();
-  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toBeVisible();
-  await expect(page.getByRole("radio")).toHaveCount(0);
+  await expect(page.locator(".lesson-page-title")).toBeVisible();
+  await expect(page.locator(".lesson-prose p").first()).toBeVisible();
+  await expect(page.getByText("This lesson does not yet have lesson-specific researched content.", { exact: false })).toHaveCount(0);
+  await expect(page.getByRole("radio").first()).toBeVisible();
 
   const mobileWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(mobileWidth).toBeLessThanOrEqual(390);
