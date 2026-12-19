@@ -720,3 +720,11 @@ This increment has not been committed, pushed, merged, or deployed.
 - Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
 - Current audit: 120 of 3,600 English lessons meet the 800-word minimum; 118 have qualifying examples, and 3,480 remain below the lesson threshold. The English catalog has 17,500 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
 - Validation: all 25 pages exceed the 400-word minimum (shortest: 404 words); the full test suite passes (136 tests), targeted Academy lint passes, typecheck passes, and `npm run build:custom-domain` succeeds. Academic review and professional translation review remain pending.
+
+## Market Foundations and Structure: Chapter 12 integrated case analysis
+
+- Added lessons 12.1–12.5 on case scope and evidence quality, tracing participants and execution, settlement reconciliation, interruption and conduct analysis, and a fictional Lakeview Instruments capstone.
+- The lessons integrate existing official sources from FINRA, NYSE, CPMI-IOSCO, and the Federal Reserve. U.S. settlement and market-rule examples are explicitly conditional on the cited instrument, jurisdiction, and calendar; all case records and prices are fictional.
+- Each lesson includes five source-referenced pages, practical exercises, and ten explained questions. The lessons remain `research_completed`; academic and translation review are pending.
+- Current audit: 125 of 3,600 English lessons meet the 800-word minimum; 123 have qualifying examples, and 3,475 remain below the lesson threshold. The English catalog has 17,475 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Validation: all 25 pages exceed the 400-word minimum (shortest: 401 words); the full test suite passes (136 tests), targeted Academy lint passes, typecheck passes, and `npm run build:custom-domain` succeeds. Academic review and professional translation review remain pending.
