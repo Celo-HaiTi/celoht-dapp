@@ -15,18 +15,18 @@ The following values were produced directly from the current repository on 2026-
 | Courses passing the content publication audit | 0 of 60 |
 | Courses professionally reviewed | 0 of 60 |
 | Courses with complete translation declarations | 0 of 60 per language |
-| English lessons meeting the 800-word minimum | 95 |
-| English lessons with a qualifying worked/practical example | 93 |
+| English lessons meeting the 800-word minimum | 100 |
+| English lessons with a qualifying worked/practical example | 98 |
 | Lessons meeting the 800-word minimum in Haitian Creole and Spanish | 7 each |
 | Lessons meeting the 800-word minimum in French and Brazilian Portuguese | 6 each |
-| English lessons below the 800-word minimum | 3,505 |
+| English lessons below the 800-word minimum | 3,500 |
 | Lessons below the 800-word minimum in Haitian Creole and Spanish | 3,593 each |
 | Lessons below the 800-word minimum in French and Brazilian Portuguese | 3,594 each |
-| English pages below the 400-word page minimum | 17,625 |
+| English pages below the 400-word page minimum | 17,600 |
 | Pages below the 400-word page minimum in Haitian Creole and Spanish | 17,965 each |
 | Pages below the 400-word page minimum in French and Brazilian Portuguese | 17,970 each |
 
-The 95 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs meeting the lesson-length threshold are not published or academically certified. Two of the 95 English lessons still lack a qualifying worked/practical example. The remaining 3,505 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
+The 100 English lesson IDs, 7 Haitian Creole and Spanish lesson IDs, and 6 French and Brazilian Portuguese lesson IDs meeting the lesson-length threshold are not published or academically certified. Two of the 100 English lessons still lack a qualifying worked/practical example. The remaining 3,500 English positions, 3,593 Haitian Creole and Spanish positions, and 3,594 French and Brazilian Portuguese positions are unauthored, generated, or incomplete. No course can currently pass the publication gate.
 
 ### Verified technical state
 
@@ -680,5 +680,12 @@ This increment has not been committed, pushed, merged, or deployed.
 
 - Added lessons 5.1–5.5 on market and limit orders, stop and stop-limit behavior, time conditions, execution priority, partial fills, order-choice practice, and a knowledge check. Added lessons 6.1–6.3 on bid/ask quotes, spread and midpoint calculations, transaction-cost definitions, and a fictional quote-and-fill case. The material uses FINRA and NYSE references and distinguishes general mechanics from broker-specific procedures.
 - All 25 new lesson pages exceed 400 words. Each lesson has 10 explained assessment questions, source references, exercises, and a structured example. Academic review and translation reviews remain pending.
-- Current audit: 95 of 3,600 English lessons meet the 800-word minimum; 93 have qualifying examples, and 3,505 remain below the lesson threshold. The English catalog has 17,625 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
+- Audit after this increment: 95 of 3,600 English lessons met the 800-word minimum; 93 had qualifying examples, and 3,505 remained below the lesson threshold. The English catalog had 17,625 pages below the 400-word threshold; 0 of 60 courses passed the publication audit.
+- Validation at that increment: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.
+
+## Market Foundations and Structure: Chapter 6 cost analysis and Chapter 7 liquidity
+
+- Added lessons 6.4–6.5 on benchmark selection, side-aware cost arithmetic, explicit charges, sample limitations, and evidence-bounded reporting. Added lessons 7.1–7.3 on liquidity dimensions, quote and depth measurement, activity proxies, resiliency rules, and a fictional three-snapshot case. Official NYSE market-data and trading-information sources are cited alongside FINRA order-type guidance.
+- All 25 new pages exceed 400 words. Each lesson has 10 explained assessment questions, source references, exercises, and a structured example. These drafts remain `research_completed`; academic review and translation reviews are pending.
+- Current audit: 100 of 3,600 English lessons meet the 800-word minimum; 98 have qualifying examples, and 3,500 remain below the lesson threshold. The English catalog has 17,600 pages below the 400-word threshold; 0 of 60 courses pass the publication audit.
 - Validation: 136 tests, targeted ESLint, TypeScript typecheck, custom-domain production build (93 routes), catalog audit, chapter page-depth checks, and `git diff --check` passed.

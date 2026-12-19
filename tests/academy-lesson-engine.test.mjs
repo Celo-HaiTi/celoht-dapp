@@ -641,11 +641,13 @@ test("Market Foundations 5.1–5.3 explain order types, mechanics, and a worked 
   }
 });
 
-test("Market Foundations 5.4–6.3 teach order decisions, quotes, and benchmark arithmetic", () => {
+test("Market Foundations 5.4–7.3 teach orders, costs, and liquidity", () => {
   const course = courses.find((item) => item.id === "trading-market-foundations");
   assert.ok(course);
 
-  for (const [chapter, lesson] of [[5, 4], [5, 5], [6, 1], [6, 2], [6, 3]]) {
+  for (const [chapter, lesson] of [
+    [5, 4], [5, 5], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [7, 1], [7, 2], [7, 3],
+  ]) {
     const stage = buildLessonBlueprint(course, "en").stages.find((item) =>
       item.id === `market-foundations-and-structure-chapter-${chapter}-lesson-${lesson}`,
     );

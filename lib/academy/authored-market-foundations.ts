@@ -58,6 +58,13 @@ export const marketFoundationsReferences = {
     url: "https://www.nyse.com/trade/trading-information",
     accessedAt: "2026-12-19",
   },
+  nyseMarketData: {
+    id: "nyse-market-data-products",
+    title: "NYSE Market Data Products",
+    publisher: "New York Stock Exchange (NYSE)",
+    url: "https://www.nyse.com/data-products",
+    accessedAt: "2026-12-19",
+  },
   nyseAuctions: {
     id: "nyse-auctions",
     title: "Auctions",
