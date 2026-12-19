@@ -329,7 +329,8 @@ This increment has not been committed, pushed, merged, or deployed.
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
 - `npm run build:custom-domain` — passed; 93 static routes generated, including all 60 course routes.
-- This increment has not been committed, pushed, or deployed.
+- Committed as `fd90f72` and pushed to `main`.
+- GitHub Pages deployment workflow [50524551029](https://github.com/Celo-HaiTi/celoht-dapp/actions/runs/50524551029) completed successfully; `https://app.celoht.com/learn/trading-technical-analysis/` returned HTTP 200.
 
 ## English-first household budget batch: practical exercise
 
