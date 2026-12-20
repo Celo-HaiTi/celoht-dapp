@@ -16,6 +16,7 @@ import {
   saveAssessmentProgress,
   toggleLessonBookmark,
   saveLessonNote,
+  setAcademyLanguage,
 } from "../lib/academy/state.ts";
 import { courses } from "../courses.ts";
 
@@ -99,6 +100,15 @@ test("academy state persists assessment answers, corrections, and authoritative 
     passed: true,
     submittedAt: "2025-01-01T00:00:00.000Z",
   });
+  assert.equal(getAssessmentProgress("course-1", storage, "student-4").attemptHistory.length, 1);
+});
+
+test("academy state preserves lesson progress language preference across locale switches", () => {
+  const storage = createMemoryStorage();
+  setAcademyLanguage("pt-BR", storage, "student-language");
+  const state = getAcademyState(storage, "student-language");
+  assert.equal(state.selectedLanguage, "pt-BR");
+  assert.equal(state.studentId, "student-language");
 });
 
 test("legacy household lesson progress migrates to canonical catalog lesson ids", () => {

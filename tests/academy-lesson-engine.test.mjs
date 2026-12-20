@@ -182,6 +182,19 @@ test("generic catalog courses receive a 60-lesson, 300-page learning structure",
       !paragraph.includes("Worked case"),
     ),
   ));
+
+  for (const language of ["ht", "es", "fr", "pt-BR"]) {
+    const localized = buildLessonBlueprint(course, language);
+    assert.ok(localized.stages.every((stage) =>
+      stage.pages?.every((page) =>
+        page.paragraphs.every((paragraph) =>
+          !paragraph.includes("This lesson focuses") &&
+          !paragraph.includes("Application prompt") &&
+          !paragraph.includes("Worked case"),
+        ),
+      ),
+    ), language);
+  }
 });
 
 test("catalog blueprints keep authored content and withhold unauthored template lessons", () => {

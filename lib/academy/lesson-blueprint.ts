@@ -1329,6 +1329,7 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
         : `${chapterIndex + 1}.${lessonIndex + 1} ${chapterNamesByLanguage[normalized][chapterIndex % chapterNamesByLanguage[normalized].length]}: ${lessons[lessonIndex]}`;
       const factIndex = curriculumIndex % domainFacts.length;
       const genericLocalizedFact: Record<string, string> = {
+        ht: `Konsèp santral nan ${lessonTheme.toLowerCase()} gen rapò ak ${subject}. Li dwe verifye ak yon sous ofisyèl epi separe ant reyalite, sipozisyon ak konklizyon.`,
         es: `El concepto central de ${lessonTheme.toLowerCase()} se relaciona con ${subject}. Debe verificarse con una fuente oficial y distinguirse entre hechos, supuestos y conclusiones.`,
         fr: `Le concept central de ${lessonTheme.toLowerCase()} concerne ${subject}. Il doit être vérifié avec une source officielle et distingué des faits, hypothèses et conclusions.`,
         "pt-BR": `O conceito central de ${lessonTheme.toLowerCase()} está relacionado a ${subject}. Ele deve ser verificado com uma fonte oficial e separado em fatos, hipóteses e conclusões.`,
@@ -1336,7 +1337,7 @@ function buildCurriculumStages(courseTitle: string, language: string, course: Le
       const primaryFact = ethereumFocused
         ? ethereumFacts[normalized][lessonIndex]
         : (normalized === "ht"
-          ? localizedDomainFacts?.[domainKey]?.[factIndex] ?? domainFacts[factIndex]
+          ? localizedDomainFacts?.[domainKey]?.[factIndex] ?? genericLocalizedFact.ht
           : genericLocalizedFact[normalized] ?? domainFacts[factIndex]);
       const source = sourceLinks[curriculumIndex % sourceLinks.length];
       const exercise = normalized === "en"

@@ -43,7 +43,12 @@ test("review workflow blocks publication until academic and five translation rev
     record.languages[language].status = "approved";
   }
   assert.equal(review.publicationGate(record, false).eligible, false);
-  assert.deepEqual(review.publicationGate(record, false).missing, ["content-quality"]);
+  assert.ok(review.publicationGate(record, false).missing.includes("100-point-quality-score"));
+  for (const category of Object.keys(record.qualityScores)) {
+    record.qualityScores[category] = review.ACADEMY_QUALITY_STANDARD[category];
+  }
+  assert.equal(review.academyQualityScore(record), 100);
+  assert.equal(review.publicationGate(record, false).eligible, false);
   assert.equal(review.publicationGate(record, true).eligible, true);
   assert.deepEqual(review.publicationGate(record, true).missing, []);
 });

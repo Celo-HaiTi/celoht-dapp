@@ -1,4 +1,5 @@
 import { courses } from "../../courses.ts";
+import type { Language } from "../i18n/types";
 
 export type AcademyCertificateRecord = {
   id: string;
@@ -25,10 +26,12 @@ export type AcademyAssessmentProgress = {
   answers: Record<string, string | number | boolean>;
   results: Record<string, AcademyAssessmentResult>;
   finalAttempt?: StoredAssessmentAttempt;
+  attemptHistory: StoredAssessmentAttempt[];
 };
 
 export type AcademyState = {
   studentId: string;
+  selectedLanguage: Language;
   enrolledCourseIds: string[];
   completedCourseIds: string[];
   certificateRecords: AcademyCertificateRecord[];
@@ -49,6 +52,7 @@ const stateCache = new WeakMap<StorageLike, Map<string, AcademyState>>();
 
 function sameAcademyState(left: AcademyState, right: AcademyState) {
   return left.studentId === right.studentId &&
+    left.selectedLanguage === right.selectedLanguage &&
     left.enrolledCourseIds.length === right.enrolledCourseIds.length &&
     left.enrolledCourseIds.every((courseId, index) => courseId === right.enrolledCourseIds[index]) &&
     left.completedCourseIds.length === right.completedCourseIds.length &&
@@ -106,6 +110,7 @@ export function studentKey(studentId = "guest") {
 
 const defaultState = (studentId = "guest"): AcademyState => ({
   studentId: studentId.toLowerCase(),
+  selectedLanguage: "ht",
   enrolledCourseIds: [],
   completedCourseIds: [],
   certificateRecords: [],
@@ -148,8 +153,18 @@ function normalizeAssessmentProgress(value: unknown): Record<string, AcademyAsse
       typeof attempt.submittedAt === "string"
       ? attempt
       : undefined;
+    const attemptHistory = Array.isArray(candidate.attemptHistory)
+      ? candidate.attemptHistory.filter((entry): entry is StoredAssessmentAttempt =>
+        !!entry && typeof entry === "object" &&
+        typeof entry.attemptId === "string" &&
+        typeof entry.assessmentId === "string" &&
+        typeof entry.score === "number" &&
+        typeof entry.passed === "boolean" &&
+        typeof entry.submittedAt === "string",
+      )
+      : finalAttempt ? [finalAttempt] : [];
 
-    normalized[courseId] = { answers, results, ...(finalAttempt ? { finalAttempt } : {}) };
+    normalized[courseId] = { answers, results, attemptHistory, ...(finalAttempt ? { finalAttempt } : {}) };
   }
 
   return normalized;
@@ -207,6 +222,12 @@ function normalizeLessonNotes(value: unknown): Record<string, Record<string, str
   ]));
 }
 
+function normalizeLanguage(value: unknown): Language {
+  return value === "en" || value === "es" || value === "fr" || value === "pt-BR" || value === "ht"
+    ? value
+    : "ht";
+}
+
 export function getAcademyState(storage?: StorageLike, studentId = "guest"): AcademyState {
   const store = getStorage(storage);
   const key = studentKey(studentId);
@@ -225,6 +246,7 @@ export function getAcademyState(storage?: StorageLike, studentId = "guest"): Aca
     const parsed = JSON.parse(raw) as Partial<AcademyState>;
     const normalized = {
       studentId: (parsed.studentId ?? studentId).toLowerCase(),
+      selectedLanguage: normalizeLanguage(parsed.selectedLanguage),
       enrolledCourseIds: Array.isArray(parsed.enrolledCourseIds) ? parsed.enrolledCourseIds.filter((courseId): courseId is string => typeof courseId === "string") : [],
       completedCourseIds: Array.isArray(parsed.completedCourseIds) ? parsed.completedCourseIds.filter((courseId): courseId is string => typeof courseId === "string") : [],
       certificateRecords: Array.isArray(parsed.certificateRecords) ? parsed.certificateRecords.filter((record): record is AcademyCertificateRecord => !!record && typeof record.courseId === "string" && typeof record.id === "string") : [],
@@ -317,6 +339,12 @@ export function getCompletedCourseIds(storage?: StorageLike, studentId = "guest"
   return getAcademyState(storage, studentId).completedCourseIds;
 }
 
+export function setAcademyLanguage(language: Language, storage?: StorageLike, studentId = "guest") {
+  const state = getAcademyState(storage, studentId);
+  writeAcademyState({ ...state, selectedLanguage: language }, storage);
+  return language;
+}
+
 export function setActiveLesson(courseId: string, lessonId: string, storage?: StorageLike, studentId = "guest") {
   const state = getAcademyState(storage, studentId);
   writeAcademyState({
@@ -390,7 +418,11 @@ export function saveLessonNote(courseId: string, lessonId: string, note: string,
 }
 
 export function getAssessmentProgress(courseId: string, storage?: StorageLike, studentId = "guest") {
-  return getAcademyState(storage, studentId).assessmentProgress[courseId] ?? { answers: {}, results: {} };
+  return getAcademyState(storage, studentId).assessmentProgress[courseId] ?? {
+    answers: {},
+    results: {},
+    attemptHistory: [],
+  };
 }
 
 export function saveAssessmentProgress(
@@ -403,9 +435,16 @@ export function saveAssessmentProgress(
 ) {
   const state = getAcademyState(storage, studentId);
   const previous = state.assessmentProgress[courseId];
+  const attemptHistory = [
+    ...(previous?.attemptHistory ?? (previous?.finalAttempt ? [previous.finalAttempt] : [])),
+    ...(finalAttempt ? [finalAttempt] : []),
+  ].filter((attempt, index, attempts) =>
+    attempts.findIndex((candidate) => candidate.attemptId === attempt.attemptId) === index,
+  );
   const progress: AcademyAssessmentProgress = {
     answers,
     results,
+    attemptHistory,
     ...((finalAttempt ?? previous?.finalAttempt)
       ? { finalAttempt: finalAttempt ?? previous?.finalAttempt }
       : {}),
