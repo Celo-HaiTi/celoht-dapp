@@ -10,7 +10,7 @@ import { PilotNotice } from "@/components/PilotNotice";
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.celoht.com").replace(/\/$/, "");
 const BASE_PATH = process.env.GITHUB_PAGES === "true" || APP_URL.includes("github.io") ? "/celoht-dapp" : "";
-const ICON_VERSION = "2026-11-07";
+const ICON_VERSION = "2026-12-30";
 const buildAssetUrl = (assetPath: string) => {
   const normalizedAssetPath = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
   return new URL(`${BASE_PATH}${normalizedAssetPath}${normalizedAssetPath.includes("?") ? "" : `?v=${ICON_VERSION}`}`, `${APP_URL}/`).toString();
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   manifest: buildAssetUrl("/manifest.json"),
   icons: {
     icon: [
+      { url: buildAssetUrl("/favicon.svg"), type: "image/svg+xml" },
       { url: buildAssetUrl("/favicon-32x32.png"), sizes: "32x32", type: "image/png" },
       { url: buildAssetUrl("/favicon-16x16.png"), sizes: "16x16", type: "image/png" },
       { url: buildAssetUrl("/favicon.ico"), rel: "shortcut icon" },
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="theme-color" content="#0B1120" />
         <meta name="apple-mobile-web-app-title" content="CeloHT" />
         <meta name="application-name" content="CeloHT" />
+        <link rel="icon" href={buildAssetUrl("/favicon.svg")} type="image/svg+xml" />
         <link rel="icon" href={buildAssetUrl("/favicon.ico")} type="image/x-icon" sizes="any" />
         <link rel="icon" href={buildAssetUrl("/favicon-32x32.png")} type="image/png" sizes="32x32" />
         <link rel="icon" href={buildAssetUrl("/favicon-16x16.png")} type="image/png" sizes="16x16" />

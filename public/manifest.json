@@ -11,19 +11,19 @@
   "theme_color": "#0B1120",
   "icons": [
     {
-      "src": "https://app.celoht.com/favicon-192x192.png?v=2026-11-07",
+      "src": "https://app.celoht.com/favicon-192x192.png?v=2026-12-30",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://app.celoht.com/favicon-512x512.png?v=2026-11-07",
+      "src": "https://app.celoht.com/favicon-512x512.png?v=2026-12-30",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://app.celoht.com/apple-touch-icon.png?v=2026-11-07",
+      "src": "https://app.celoht.com/apple-touch-icon.png?v=2026-12-30",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
